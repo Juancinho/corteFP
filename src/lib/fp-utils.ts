@@ -3,6 +3,8 @@ import {
   MODALIDADES,
   TURNOS,
   type ComparacionNota,
+  type DisponibilidadFiltros,
+  type FamiliaProfesional,
   type FiltrosComunidad,
   type Grado,
   type MetricaMapa,
@@ -342,6 +344,81 @@ export function aplicarFiltros(
     }
     return true;
   });
+}
+
+/**
+ * Calcula qué valores de cada filtro seguirían dando al menos un resultado.
+ * Para cada dimensión se ignora el filtro de esa misma dimensión (y para
+ * provincia también la localidad, porque al cambiarla se reinicia). Así una
+ * opción que llevaría a 0 resultados puede mostrarse desactivada en lugar de
+ * dejar que la persona la elija y se quede con una lista vacía.
+ */
+export function getDisponibilidadFiltros(
+  registros: RegistroFP[],
+  filtros: FiltrosComunidad,
+): DisponibilidadFiltros {
+  const grados = new Set<Grado>();
+  const familias = new Set<FamiliaProfesional>();
+  const provincias = new Set<string>();
+  const localidades = new Set<string>();
+  const viasAcceso = new Set<string>();
+  const modalidades = new Set<Modalidad>();
+  const turnos = new Set<Turno>();
+
+  const terminos = normalizarTexto(filtros.q).split(" ").filter(Boolean);
+
+  type Omitir =
+    | "grado"
+    | "familia"
+    | "provincia"
+    | "localidad"
+    | "viaAcceso"
+    | "modalidad"
+    | "turno"
+    | "ubicacion";
+
+  for (const r of registros) {
+    if (terminos.length > 0) {
+      const texto = textoBusqueda(r);
+      if (!terminos.every((termino) => texto.includes(termino))) continue;
+    }
+
+    const pasa = (omitir: Omitir): boolean => {
+      if (omitir !== "grado" && filtros.grado && r.ciclo.grado !== filtros.grado) return false;
+      if (omitir !== "familia" && filtros.familia && r.ciclo.familiaProfesional !== filtros.familia)
+        return false;
+      if (
+        omitir !== "provincia" &&
+        omitir !== "ubicacion" &&
+        filtros.provincia &&
+        r.provincia !== filtros.provincia
+      )
+        return false;
+      if (
+        omitir !== "localidad" &&
+        omitir !== "ubicacion" &&
+        filtros.localidad &&
+        r.localidad !== filtros.localidad
+      )
+        return false;
+      if (omitir !== "viaAcceso" && filtros.viaAcceso && r.admision.viaAcceso !== filtros.viaAcceso)
+        return false;
+      if (omitir !== "modalidad" && filtros.modalidad && r.ciclo.modalidad !== filtros.modalidad)
+        return false;
+      if (omitir !== "turno" && filtros.turno && r.ciclo.turno !== filtros.turno) return false;
+      return true;
+    };
+
+    if (pasa("grado")) grados.add(r.ciclo.grado);
+    if (pasa("familia")) familias.add(r.ciclo.familiaProfesional);
+    if (pasa("ubicacion")) provincias.add(r.provincia);
+    if (pasa("localidad")) localidades.add(r.localidad);
+    if (pasa("viaAcceso")) viasAcceso.add(r.admision.viaAcceso);
+    if (pasa("modalidad")) modalidades.add(r.ciclo.modalidad);
+    if (pasa("turno")) turnos.add(r.ciclo.turno);
+  }
+
+  return { grados, familias, provincias, localidades, viasAcceso, modalidades, turnos };
 }
 
 export function contarFiltrosActivos(filtros: FiltrosComunidad): number {

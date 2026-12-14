@@ -73,11 +73,19 @@ export const metadata: Metadata = {
       "Explora y compara notas de corte de FP por comunidad, familia profesional, centro y vía de acceso.",
   },
   robots: { index: true, follow: true },
+  formatDetection: { telephone: false, date: false, email: false, address: false },
+  appleWebApp: {
+    capable: true,
+    title: "CorteFP",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f3f6fc" },

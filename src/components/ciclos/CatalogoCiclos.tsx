@@ -15,6 +15,13 @@ import { Switch } from "glisse";
 
 import { GradoBadge } from "@/components/fp/Badges";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FAMILIAS_META, getFamiliaMeta } from "@/data/familias";
 import { GRADO_CORTO, GRADO_LABEL, GRADO_ORDEN } from "@/lib/constants";
@@ -148,28 +155,34 @@ export function CatalogoCiclos({
             )}
           </div>
 
-          <div className="relative lg:w-[270px]">
-            <select
-              aria-label="Filtrar catálogo por familia profesional"
-              name="familia"
+          <div className="lg:w-[270px]">
+            <Select
               value={familia}
-              onChange={(event) => {
-                setFamilia(event.target.value as FiltroFamilia);
+              onValueChange={(valor) => {
+                setFamilia(valor as FiltroFamilia);
                 setLimite(POR_PAGINA);
               }}
-              className="h-11 w-full appearance-none truncate rounded-xl border border-input bg-card py-2 pr-9 pl-3.5 text-[13.5px] font-medium text-foreground transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25"
             >
-              <option value="todas">Todas las familias</option>
-              {familiasDisponibles.map((nombre) => (
-                <option key={nombre} value={nombre}>
-                  {nombre}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground opacity-60"
-              aria-hidden="true"
-            />
+              <SelectTrigger
+                aria-label="Filtrar catálogo por familia profesional"
+                className={cn(
+                  "h-11 w-full rounded-xl bg-card px-3.5 text-[13.5px] font-medium",
+                  familia === "todas" && "text-muted-foreground",
+                )}
+              >
+                <SelectValue placeholder="Todas las familias" />
+              </SelectTrigger>
+              <SelectContent className="max-h-[min(340px,var(--radix-select-content-available-height))] rounded-2xl p-0">
+                <SelectItem value="todas" className="py-2.5 pl-3.5">
+                  Todas las familias
+                </SelectItem>
+                {familiasDisponibles.map((nombre) => (
+                  <SelectItem key={nombre} value={nombre} className="py-2.5 pl-3.5">
+                    {nombre}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
         </div>
 

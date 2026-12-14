@@ -4,7 +4,7 @@ import { ArrowUpRight, ChevronRight, Map as MapIcon } from "lucide-react";
 
 import { getCcaaMeta } from "@/data/ccaa-metadata";
 import { getResumenesComunidades } from "@/data/repository";
-import { formatEntero, formatNota, pluralize } from "@/lib/format";
+import { etiquetaEscalaRango, formatEntero, formatNota, pluralize } from "@/lib/format";
 import type { ResumenComunidad } from "@/types/fp";
 
 export const dynamic = "force-dynamic";
@@ -85,7 +85,7 @@ function FilaComunidad({
                   : "Sin corte"}
               </span>
               <span className="mt-0.5 block text-[11.5px] text-muted-foreground">
-                {rango ? `sobre ${rango.escalaMaxima}${rango.normalizado ? " (norm.)" : ""}` : "nota numérica"}
+                {rango ? etiquetaEscalaRango(rango) : "nota numérica"}
               </span>
             </span>
           </>

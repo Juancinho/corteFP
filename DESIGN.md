@@ -97,6 +97,14 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 - Cierra con tres bloques de metodología y una nota de procedencia y transparencia.
 - Las fichas de comunidad sin notas y el panel del mapa usan el mismo tono: motivo concreto + CTA a la web oficial, nunca un enlace a un agregador.
 
+### Móvil y comportamiento nativo
+
+- Viewport bloqueado para gestos de zoom; la interfaz se comporta como app nativa: sin resaltado táctil, sin rebote de scroll, campos a 16 px y áreas seguras respetadas en navbar y hojas.
+- En el mapa, los controles de métrica y vista se compactan en una única fila (conmutador de tres posiciones + botón de cambio a lista), la leyenda se compacta y desaparece la ayuda redundante. El panel de comunidad prioriza cifras, rango, niveles y tres ciclos con más centros; el baremo extenso vive en la ficha.
+- En la ficha de comunidad, el baremo se pliega en un desplegable en móvil y la cabecera se compacta para que los resultados queden a la vista antes.
+- Los rangos normalizados se escriben «base 10» en lugar de asteriscos; los subtítulos de cada ciclo usan una insignia discreta de corte.
+- Los desplegables de filtros usan el componente temático (Radix) en claro y oscuro, nunca el `<select>` nativo del sistema.
+
 ### Comparador
 
 - Rejilla con columna de etiquetas fija al hacer scroll horizontal; hasta cuatro columnas. Solo se muestran las filas de tendencia e histórico si alguna opción tiene serie publicada. El «corte más bajo» se marca solo cuando hay un mínimo único, comparando en base 10.

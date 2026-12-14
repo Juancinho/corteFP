@@ -30,7 +30,7 @@ npm run dev            # http://localhost:3000
 
 npm run typecheck      # TypeScript estricto
 npm run lint           # ESLint (Next core-web-vitals + TypeScript)
-npm test               # 29 pruebas de esquema, filtros, escalas, payload, datos reales, catálogo y fuentes oficiales
+npm test               # 31 pruebas de esquema, filtros, escalas, payload, datos reales, catálogo, fuentes oficiales y facetas
 npm run build          # build de producción
 npm run start          # servidor de producción
 
@@ -331,6 +331,8 @@ npm run data:validate:all
   - La tabla pagina de 10 en 10; el filtrado usa `useDeferredValue` y muestra esqueletos mientras trabaja.
   - El cristal solo se usa en capas funcionales (navbar, controles del mapa, barra de filtros, controles de nota, dock); las filas y tarjetas repetidas usan superficies sólidas adaptativas.
 - **URL como estado:** comunidad, búsqueda, grado, familia, provincia, localidad, vía, modalidad, turno, nota, orden, página y registro abierto se reflejan en la query string y son compartibles/recargables.
+- **Sensación nativa en móvil:** viewport sin zoom (`maximum-scale=1, user-scalable=no`), `touch-action: manipulation`, `overscroll-behavior-y: none`, campos a 16 px para evitar el zoom automático de iOS, `safe-area-inset` en navbar, barra de filtros fija y hojas; blobs ambientales sin animación y tooltip del mapa desactivado en táctil; controles del mapa en una sola fila; selectores temáticos (Radix) en lugar de `<select>` nativo.
+- **Filtros inteligentes:** las opciones que dejarían 0 resultados con el resto de filtros activos se desactivan dinámicamente (`getDisponibilidadFiltros`), tanto en grados, modalidades y turnos como en familia, provincia, localidad y vía.
 - **Comparador:** hasta 4 elementos, persistido en `localStorage`, con ventana de «Deshacer» de 5 s al quitar o vaciar.
 - **Tema:** claro / oscuro / sistema, sin destello inicial (script inline + `data-theme` y `color-scheme`), con `ThemeToggle` en la navbar.
 
@@ -338,12 +340,12 @@ npm run data:validate:all
 
 ## 8. Calidad, accesibilidad y motion
 
-- **Auditoría axe-core** (WCAG 2 A/AA + buenas prácticas) sobre home escritorio y móvil, comunidad, hoja de filtros móvil, diálogo de búsqueda, catálogo de ciclos, fuentes oficiales y comparador: **0 violaciones**.
+- **Auditoría axe-core** (WCAG 2 A/AA + buenas prácticas) sobre home escritorio y móvil, comunidad, hoja de filtros móvil, panel de comunidad, ficha de detalle, diálogo de búsqueda, catálogo de ciclos, fuentes oficiales y comparador: **0 violaciones**. La regla `meta-viewport` se desactiva a propósito porque el viewport bloquea el zoom por decisión de producto (comportamiento de app nativa).
 - **Navegación por teclado:** enlace «Saltar al contenido», navbar con `aria-current`, mapa con `role="button"`, `tabIndex`, `Enter`/`Espacio` y `aria-label` descriptivo por comunidad (incluidos Ceuta y Melilla); `Esc` cierra diálogos y hojas; foco visible en todos los controles; `Cmd/Ctrl + K` abre el buscador; flechas + `Enter` recorren y abren resultados.
 - **Formularios:** inputs con `aria-label`, `name`, `autoComplete="off"` y `spellCheck={false}` en búsquedas; selects nativos con fondo y color explícitos; toggles con `aria-pressed`.
 - **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
 - **Motion:** muelles 320/30, `layoutId` en la pestaña activa, entrada escalonada de familias, `AnimatePresence` en panel de comunidad y tooltip; `prefers-reduced-motion` desactiva animaciones y `MotionConfig reducedMotion="user"` respeta la preferencia del sistema.
-- **Pruebas:** 29 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, compresión, integridad de los 23.413 registros reales, cobertura de los 224 ciclos oficiales y fuentes oficiales de los 19 territorios).
+- **Pruebas:** 31 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión, integridad de los 23.413 registros reales, cobertura de los 224 ciclos oficiales y fuentes oficiales de los 19 territorios).
 
 ---
 

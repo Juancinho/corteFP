@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/sheet";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
 import { FAMILIAS_META, getFamiliaBySlug, getFamiliaMeta } from "@/data/familias";
-import { formatEntero, formatNota, pluralize } from "@/lib/format";
+import { etiquetaEscalaRango, formatEntero, formatNota, pluralize } from "@/lib/format";
 import type {
   CicloDestacado,
   ComunidadId,
@@ -102,9 +102,9 @@ export function HomeExplorer({
   return (
     <>
       {/* ───────── Explorador territorial ───────── */}
-      <section id="explorador" className="shell mt-8 scroll-mt-24 sm:mt-10">
-        <div className="mb-4 flex items-end justify-between gap-4">
-          <h2 className="font-display text-[26px] leading-tight font-semibold tracking-[-0.03em] text-foreground sm:text-[30px]">
+      <section id="explorador" className="shell mt-7 scroll-mt-24 sm:mt-10">
+        <div className="mb-3.5 flex items-end justify-between gap-4 sm:mb-4">
+          <h2 className="font-display text-[24px] leading-tight font-semibold tracking-[-0.03em] text-foreground sm:text-[30px]">
             Explora por comunidad
           </h2>
           <p className="hidden max-w-[300px] text-right text-[12.5px] leading-relaxed text-muted-foreground sm:block">
@@ -112,7 +112,7 @@ export function HomeExplorer({
           </p>
         </div>
 
-        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_336px] xl:grid-cols-[minmax(0,1fr)_352px] xl:gap-6">
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_336px] lg:gap-5 xl:grid-cols-[minmax(0,1fr)_352px] xl:gap-6">
           <SpainMap
             resumenes={resumenes}
             selectedId={selectedId}
@@ -151,8 +151,8 @@ export function HomeExplorer({
                     Elige una comunidad
                   </h3>
                   <p className="mt-2 max-w-[310px] text-[13.5px] leading-relaxed text-muted-foreground">
-                    Selecciona una región en el mapa para ver su rango de corte, cómo funciona su
-                    baremo y abrir la ficha completa.
+                    Selecciona una región en el mapa para ver su rango de corte, los ciclos con más
+                    centros y abrir la ficha completa.
                   </p>
 
                   <div className="mt-6 border-t border-border">
@@ -228,7 +228,7 @@ export function HomeExplorer({
               resumen={selectedResumen}
               onClose={() => setMobileOpen(false)}
               onNavigate={() => setMobileOpen(false)}
-              className="max-h-[86dvh]"
+              className="max-h-[84dvh]"
             />
           )}
         </SheetContent>
@@ -291,8 +291,8 @@ export function HomeExplorer({
             </h2>
             <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
               {familiaSeleccionada
-                ? `${pluralize(ciclosVisibles.length, "ciclo", "ciclos")} con datos publicados. Ordenados por número de centros.`
-                : "Ordenados por número de centros con notas publicadas. No es una estadística de demanda: es lo que hay en los datos."}
+                ? `${pluralize(ciclosVisibles.length, "ciclo", "ciclos")} con datos publicados, ordenados por número de centros.`
+                : "Ordenados por número de centros con notas publicadas. Mide oferta publicada, no demanda."}
             </p>
           </div>
           {familiaSeleccionada && (
@@ -357,9 +357,7 @@ export function HomeExplorer({
                 const IconoFamilia = familia.icono;
                 const rango = ciclo.rango;
                 const href = `/comunidades/${ciclo.comunidadPrincipal}?q=${encodeURIComponent(ciclo.codigoCiclo)}`;
-                const rangoTexto = rango
-                  ? `${formatNota(rango.min)}–${formatNota(rango.max)} / ${rango.escalaMaxima}${rango.normalizado ? "*" : ""}`
-                  : "Sin corte";
+                const escalaTexto = rango ? etiquetaEscalaRango(rango) : null;
                 return (
                   <li key={ciclo.key}>
                     <Link
@@ -385,10 +383,19 @@ export function HomeExplorer({
                         <p className="mt-1.5 font-display text-[17px] leading-snug font-semibold tracking-[-0.025em] text-foreground transition-colors group-hover:text-[var(--accent-strong)] sm:text-[19px]">
                           {ciclo.nombre}
                         </p>
-                        <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
-                          {pluralize(ciclo.centros, "centro", "centros")} ·{" "}
-                          {pluralize(ciclo.comunidades.length, "comunidad", "comunidades")}
-                          <span className="sm:hidden"> · Corte {rangoTexto}</span>
+                        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-relaxed text-muted-foreground">
+                          <span>
+                            {pluralize(ciclo.centros, "centro", "centros")} ·{" "}
+                            {pluralize(ciclo.comunidades.length, "comunidad", "comunidades")}
+                          </span>
+                          {rango && escalaTexto && (
+                            <span className="tnum inline-flex items-center gap-1 rounded-md bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)] px-1.5 py-0.5 text-[11px] font-semibold text-foreground sm:hidden">
+                              Corte {formatNota(rango.min)}–{formatNota(rango.max)}
+                              <span className="font-normal text-muted-foreground">
+                                {escalaTexto}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
 
@@ -397,9 +404,7 @@ export function HomeExplorer({
                           {rango ? `${formatNota(rango.min)}–${formatNota(rango.max)}` : "—"}
                         </p>
                         <p className="mt-1.5 text-[11px] text-muted-foreground">
-                          {rango
-                            ? `sobre ${rango.escalaMaxima}${rango.normalizado ? " (normalizado)" : ""}`
-                            : "sin nota de corte"}
+                          {escalaTexto ?? "sin nota de corte"}
                         </p>
                       </div>
 

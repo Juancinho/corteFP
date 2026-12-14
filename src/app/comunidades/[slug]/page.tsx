@@ -76,7 +76,7 @@ export default async function ComunidadPage({ params, searchParams }: ComunidadP
   return (
     <>
       <CommunityHeader meta={meta} resumen={resumen} />
-      <section className="shell mt-8 sm:mt-10" aria-label="Explorador de notas de corte">
+      <section className="shell mt-5 sm:mt-10" aria-label="Explorador de notas de corte">
         <CommunityExplorer
           meta={meta}
           resumen={resumen}

@@ -502,11 +502,6 @@ export function DetailSheet({
             disabled={compareFull && !seleccionadoComparador}
             onClick={() => onToggleCompare(registro)}
             className="w-full justify-center sm:flex-1"
-            aria-label={
-              seleccionadoComparador
-                ? "Quitar este registro del comparador"
-                : "Añadir este registro al comparador"
-            }
           >
             {seleccionadoComparador
               ? "En el comparador · quitar"
@@ -514,11 +509,7 @@ export function DetailSheet({
                 ? "Comparador lleno (4/4)"
                 : "Añadir al comparador"}
           </GlassButton>
-          <Link
-            href={`/comparar`}
-            className="cta-button cta-ghost hidden sm:inline-flex"
-            aria-label="Ir al comparador"
-          >
+          <Link href={`/comparar`} className="cta-button cta-ghost hidden sm:inline-flex">
             Ver comparador
           </Link>
         </div>

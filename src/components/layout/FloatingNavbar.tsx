@@ -35,22 +35,22 @@ export function FloatingNavbar() {
     ENLACES.find((enlace) => enlace.match(pathname))?.href ?? (pathname === "/" ? "/" : null);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-4 sm:pt-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4">
       <Glass
         variant="regular"
-        className="pointer-events-auto flex w-full max-w-[1060px] items-center gap-0.5 rounded-full p-1.5 sm:gap-2 sm:p-2"
+        className="pointer-events-auto flex w-full max-w-[1060px] items-center gap-0.5 rounded-full p-1.5 pr-2.5 pl-2 sm:gap-2 sm:p-2"
         style={{ borderRadius: 999 }}
       >
         <Link
           href="/"
           aria-label="CorteFP · Inicio"
-          className="flex shrink-0 items-center gap-1.5 rounded-full py-1 pr-0.5 pl-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:gap-2 sm:pr-1 sm:pl-2"
+          className="flex shrink-0 items-center gap-1.5 rounded-full p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:gap-2 sm:p-1"
         >
           <BrandMark className="size-8" />
           <BrandWordmark className="hidden text-[16.5px] sm:inline" />
         </Link>
 
-        <nav aria-label="Navegación principal" className="mx-auto flex items-center gap-0.5">
+        <nav aria-label="Navegación principal" className="mx-auto flex min-w-0 items-center gap-0.5 sm:gap-1">
           {ENLACES.map((enlace) => {
             const activo = rutaActiva === enlace.href;
             return (
@@ -59,7 +59,7 @@ export function FloatingNavbar() {
                 href={enlace.href}
                 aria-current={activo ? "page" : undefined}
                 className={cn(
-                  "relative flex items-center gap-1 rounded-full px-1.5 py-2 text-[11.5px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 min-[380px]:gap-1.5 min-[380px]:px-2.5 min-[380px]:text-[12px] sm:px-3.5 sm:text-[13px]",
+                  "relative flex items-center gap-1 rounded-full px-1.5 py-2 text-[11.5px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 min-[380px]:px-2 min-[380px]:text-[12px] sm:gap-1.5 sm:px-3.5 sm:text-[13px]",
                   activo ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -73,7 +73,7 @@ export function FloatingNavbar() {
                 <span>{enlace.label}</span>
                 {enlace.href === "/comparar" && hydrated && compareItems.length > 0 && (
                   <span
-                    className="tnum inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[var(--accent-strong)] px-1 text-[10px] font-bold text-white dark:text-slate-950"
+                    className="tnum absolute -top-0.5 -right-0.5 z-10 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent-strong)] px-0.5 text-[9.5px] font-bold text-white sm:static sm:h-[18px] sm:min-w-[18px] sm:px-1 sm:text-[10px] dark:text-slate-950"
                     aria-label={`${compareItems.length} elementos en el comparador`}
                   >
                     {compareItems.length}
@@ -84,7 +84,7 @@ export function FloatingNavbar() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
           <GlassButton
             icon={<Search />}
             size="lg"

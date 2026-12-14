@@ -22,7 +22,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
             <CompareProvider>
               <TooltipProvider>
                 {children}
-                <CompareDock />
+                <aside aria-label="Comparador de ciclos y centros">
+                  <CompareDock />
+                </aside>
               </TooltipProvider>
             </CompareProvider>
           </GlobalSearchProvider>

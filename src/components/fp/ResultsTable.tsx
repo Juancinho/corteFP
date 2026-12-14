@@ -270,7 +270,7 @@ export function ResultsTable({
   return (
     <div id="resultados" className="scroll-mt-28">
       {/* Barra de resultados y orden */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
         <div className="flex items-baseline gap-2" role="status" aria-live="polite">
           <p className="tnum text-[15px] font-bold tracking-[-0.02em] text-foreground">
             {formatEntero(registros.length)}{" "}
@@ -314,7 +314,7 @@ export function ResultsTable({
           >
             <SelectTrigger
               aria-label="Ordenar resultados por"
-              className="h-9 w-[164px] rounded-lg bg-[var(--surface-solid)] px-3 text-[12.5px] font-medium"
+              className="h-9 w-[142px] rounded-lg bg-[var(--surface-solid)] px-2.5 text-[12.5px] font-medium sm:w-[164px] sm:px-3"
             >
               <SelectValue placeholder="Ordenar por" />
             </SelectTrigger>
@@ -672,9 +672,6 @@ export function ResultsTable({
                             —
                           </p>
                         )}
-                        <div className="mt-1 flex items-center justify-end gap-1">
-                          <EscalaBadge escalaMaxima={registro.admision.escalaMaxima} />
-                        </div>
                         {hayHistorico && (
                           <div className="mt-1.5 flex justify-end">
                             <Sparkline historico={registro.admision.historico} width={72} height={26} />

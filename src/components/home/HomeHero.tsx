@@ -28,14 +28,14 @@ const INDICE = [
 
 export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
   return (
-    <section className="relative pt-28 pb-2 sm:pt-32 lg:pt-36">
+    <section className="relative pt-24 pb-2 sm:pt-32 lg:pt-36">
       <div className="shell grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
         <div className="min-w-0">
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={SPRING}
-            className="flex items-center gap-2.5 text-[13px] font-medium text-[var(--ink-soft)]"
+            className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--ink-soft)] sm:gap-2.5 sm:text-[13px]"
           >
             <span className="relative flex size-1.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-40" />
@@ -48,7 +48,7 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...SPRING, delay: 0.03 }}
-            className="display-title mt-4 text-[clamp(3.2rem,8.6vw,6.1rem)] text-foreground sm:mt-5"
+            className="display-title mt-3 text-[clamp(2.75rem,13.5vw,6.1rem)] text-foreground sm:mt-5"
           >
             ¿Te da la nota?
           </motion.h1>
@@ -57,17 +57,23 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...SPRING, delay: 0.08 }}
-            className="mt-4 max-w-[560px] text-[16px] leading-[1.6] text-muted-foreground sm:mt-5 sm:text-[17px]"
+            className="mt-3 max-w-[560px] text-[15px] leading-[1.55] text-muted-foreground sm:mt-5 sm:text-[17px] sm:leading-[1.6]"
           >
-            Los {cobertura.catalogoTotal} ciclos oficiales de FP, con notas de corte reales donde
-            están publicadas. Elige una comunidad, encuentra tu ciclo y compara con tu nota.
+            <span className="sm:hidden">
+              Los {cobertura.catalogoTotal} ciclos oficiales de FP, con notas reales donde están
+              publicadas. Elige comunidad y compara con tu nota.
+            </span>
+            <span className="hidden sm:inline">
+              Los {cobertura.catalogoTotal} ciclos oficiales de FP, con notas de corte reales donde
+              están publicadas. Elige una comunidad, encuentra tu ciclo y compara con tu nota.
+            </span>
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...SPRING, delay: 0.13 }}
-            className="mt-6 flex max-w-[620px] flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center"
+            className="mt-5 flex max-w-[620px] flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center"
           >
             <div className="min-w-0 flex-1">
               <HeroSearchTrigger />
@@ -82,7 +88,7 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ ...SPRING, delay: 0.2 }}
-            className="mt-3.5 text-[12.5px] leading-relaxed text-muted-foreground"
+            className="mt-3 text-[12px] leading-relaxed text-muted-foreground sm:mt-3.5 sm:text-[12.5px]"
           >
             {cobertura.comunidadesConDatos} comunidades con datos ·{" "}
             {formatEntero(cobertura.registros)} registros

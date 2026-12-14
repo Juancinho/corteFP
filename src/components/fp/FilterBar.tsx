@@ -1,15 +1,7 @@
 "use client";
 
 import * as React from "react";
-import {
-  Check,
-  ChevronDown,
-  ChevronsUpDown,
-  RotateCcw,
-  Search,
-  SlidersHorizontal,
-  X,
-} from "lucide-react";
+import { Check, ChevronsUpDown, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { Glass, Slider, Switch } from "glisse";
 
 import {
@@ -21,6 +13,13 @@ import {
 } from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   GRADO_CORTO,
@@ -37,6 +36,7 @@ import {
 } from "@/lib/fp-utils";
 import { cn } from "@/lib/utils";
 import type {
+  DisponibilidadFiltros,
   FamiliaProfesional,
   FiltrosComunidad,
   Grado,
@@ -73,11 +73,13 @@ function FamiliaCombobox({
   familias,
   value,
   onChange,
+  disponibles,
   inline = false,
 }: {
   familias: FamiliaProfesional[];
   value: FamiliaProfesional | null;
   onChange: (familia: FamiliaProfesional | null) => void;
+  disponibles?: Set<FamiliaProfesional>;
   inline?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
@@ -116,19 +118,31 @@ function FamiliaCombobox({
                 {value === null && <Check className="size-3.5 text-[var(--accent-strong)]" />}
               </CommandItem>
             )}
-            {filtradas.map((familia) => (
-              <CommandItem
-                key={familia}
-                value={familia}
-                onSelect={() => onSelect(familia)}
-                className="py-2 text-[13px]"
-              >
-                <span className="flex-1">{familia}</span>
-                {value === familia && (
-                  <Check className="size-3.5 shrink-0 text-[var(--accent-strong)]" />
-                )}
-              </CommandItem>
-            ))}
+            {filtradas.map((familia) => {
+              const sinResultados = Boolean(
+                disponibles && !disponibles.has(familia) && value !== familia,
+              );
+              return (
+                <CommandItem
+                  key={familia}
+                  value={familia}
+                  disabled={sinResultados}
+                  onSelect={() => onSelect(familia)}
+                  className="py-2 text-[13px]"
+                >
+                  <span className="flex-1">{familia}</span>
+                  {sinResultados ? (
+                    <span className="shrink-0 text-[10.5px] font-medium text-muted-foreground">
+                      0 resultados
+                    </span>
+                  ) : (
+                    value === familia && (
+                      <Check className="size-3.5 shrink-0 text-[var(--accent-strong)]" />
+                    )
+                  )}
+                </CommandItem>
+              );
+            })}
           </CommandGroup>
         )}
       </CommandList>
@@ -214,9 +228,11 @@ function FamiliaCombobox({
   );
 }
 
-/* ───────────────────────── Select nativo ───────────────────────── */
+/* ───────────────────────── Select con el tema de la app ───────────────────────── */
 
-function SelectNativo({
+const VALOR_TODAS = "__todas__";
+
+function SelectTema({
   label,
   value,
   onChange,
@@ -228,34 +244,40 @@ function SelectNativo({
   value: string | null;
   onChange: (value: string | null) => void;
   placeholder: string;
-  options: { value: string; label: string }[];
+  options: { value: string; label: string; disabled?: boolean }[];
   disabled?: boolean;
 }) {
   return (
-    <div className="relative">
-      <select
+    <Select
+      value={value ?? VALOR_TODAS}
+      onValueChange={(siguiente) => onChange(siguiente === VALOR_TODAS ? null : siguiente)}
+      disabled={disabled}
+    >
+      <SelectTrigger
         aria-label={label}
-        name={normalizarTexto(label).replace(/\s+/g, "-")}
-        value={value ?? ""}
-        disabled={disabled}
-        onChange={(event) => onChange(event.target.value || null)}
         className={cn(
-          "h-10 w-full appearance-none truncate rounded-xl border border-input bg-card py-2 pr-9 pl-3 text-[13px] font-medium text-foreground transition-colors outline-none hover:border-[color-mix(in_srgb,var(--foreground)_24%,transparent)] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50",
+          "h-11 w-full rounded-xl bg-card px-3 text-[13.5px] font-medium shadow-none sm:text-[13px]",
           !value && "text-muted-foreground",
         )}
       >
-        <option value="">{placeholder}</option>
+        <SelectValue placeholder={placeholder} />
+      </SelectTrigger>
+      <SelectContent className="max-h-[min(300px,var(--radix-select-content-available-height))] rounded-2xl p-0">
+        <SelectItem value={VALOR_TODAS} className="text-[13.5px] sm:text-[13px]">
+          {placeholder}
+        </SelectItem>
         {options.map((option) => (
-          <option key={option.value} value={option.value}>
+          <SelectItem
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}
+            className="py-2.5 pl-3 text-[13.5px] sm:text-[13px]"
+          >
             {option.label}
-          </option>
+          </SelectItem>
         ))}
-      </select>
-      <ChevronDown
-        className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground opacity-55"
-        aria-hidden="true"
-      />
-    </div>
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -394,12 +416,14 @@ function FilterControls({
   onChange,
   onReset,
   opciones,
+  disponibilidad,
   compacto = false,
 }: {
   filtros: FiltrosUI;
   onChange: (patch: Partial<FiltrosUI>) => void;
   onReset: () => void;
   opciones: OpcionesFiltro;
+  disponibilidad: DisponibilidadFiltros;
   compacto?: boolean;
 }) {
   const activos = contarFiltrosActivos(filtros);
@@ -452,8 +476,9 @@ function FilterControls({
             <ToggleGroupItem
               key={grado}
               value={grado}
+              disabled={filtros.grado !== grado && !disponibilidad.grados.has(grado)}
               aria-label={GRADO_LABEL[grado]}
-              className={cn("justify-center rounded-lg px-2 text-[12px]", compacto ? "h-10" : "h-8")}
+              className={cn("justify-center rounded-lg px-2 text-[12.5px]", compacto ? "h-10" : "h-8")}
             >
               {GRADO_CORTO[grado]}
             </ToggleGroupItem>
@@ -465,6 +490,7 @@ function FilterControls({
         <FamiliaCombobox
           familias={opciones.familias}
           value={filtros.familia}
+          disponibles={disponibilidad.familias}
           onChange={(familia) => onChange({ familia })}
           inline={compacto}
         />
@@ -472,33 +498,45 @@ function FilterControls({
 
       <div className="grid grid-cols-2 gap-2.5">
         <Campo label="Provincia">
-          <SelectNativo
+          <SelectTema
             label="Provincia"
             value={filtros.provincia}
             onChange={(provincia) => onChange({ provincia, localidad: null })}
             placeholder="Todas"
-            options={opciones.provincias.map((p) => ({ value: p, label: p }))}
+            options={opciones.provincias.map((p) => ({
+              value: p,
+              label: p,
+              disabled: filtros.provincia !== p && !disponibilidad.provincias.has(p),
+            }))}
           />
         </Campo>
         <Campo label="Localidad">
-          <SelectNativo
+          <SelectTema
             label="Localidad"
             value={filtros.localidad}
             onChange={(localidad) => onChange({ localidad })}
             placeholder={filtros.provincia ? "Todas" : "Elige provincia"}
-            options={localidades}
+            options={localidades.map((l) => ({
+              value: l.value,
+              label: l.label,
+              disabled: filtros.localidad !== l.value && !disponibilidad.localidades.has(l.value),
+            }))}
             disabled={!filtros.provincia || localidades.length === 0}
           />
         </Campo>
       </div>
 
       <Campo label="Vía de acceso o cupo">
-        <SelectNativo
+        <SelectTema
           label="Vía de acceso o cupo"
           value={filtros.viaAcceso}
           onChange={(viaAcceso) => onChange({ viaAcceso })}
           placeholder="Todas las vías"
-          options={opciones.viasAcceso.map((via) => ({ value: via, label: via }))}
+          options={opciones.viasAcceso.map((via) => ({
+            value: via,
+            label: via,
+            disabled: filtros.viaAcceso !== via && !disponibilidad.viasAcceso.has(via),
+          }))}
         />
       </Campo>
 
@@ -517,7 +555,10 @@ function FilterControls({
               <ToggleGroupItem
                 key={modalidad}
                 value={modalidad}
-                className={cn("rounded-lg px-2.5 text-[12px]", compacto ? "h-10" : "h-8")}
+                disabled={
+                  filtros.modalidad !== modalidad && !disponibilidad.modalidades.has(modalidad)
+                }
+                className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-10" : "h-8")}
               >
                 {MODALIDAD_LABEL[modalidad]}
               </ToggleGroupItem>
@@ -539,7 +580,8 @@ function FilterControls({
               <ToggleGroupItem
                 key={turno}
                 value={turno}
-                className={cn("rounded-lg px-2.5 text-[12px]", compacto ? "h-10" : "h-8")}
+                disabled={filtros.turno !== turno && !disponibilidad.turnos.has(turno)}
+                className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-10" : "h-8")}
               >
                 {TURNO_LABEL[turno]}
               </ToggleGroupItem>
@@ -571,6 +613,7 @@ export interface FilterBarProps {
   onChange: (patch: Partial<FiltrosUI>) => void;
   onReset: () => void;
   opciones: OpcionesFiltro;
+  disponibilidad: DisponibilidadFiltros;
   modo: "toolbar" | "sheet" | "sticky";
   escala: number;
   resultados: number;
@@ -583,6 +626,7 @@ export function FilterBar({
   onChange,
   onReset,
   opciones,
+  disponibilidad,
   modo,
   escala,
   resultados,
@@ -606,6 +650,7 @@ export function FilterBar({
           onChange={onChange}
           onReset={onReset}
           opciones={opciones}
+          disponibilidad={disponibilidad}
           compacto
         />
       </div>
@@ -660,6 +705,7 @@ export function FilterBar({
             <ToggleGroupItem
               key={grado}
               value={grado}
+              disabled={filtros.grado !== grado && !disponibilidad.grados.has(grado)}
               aria-label={GRADO_LABEL[grado]}
               className="h-8 rounded-lg px-3 text-[12.5px]"
             >
@@ -672,6 +718,7 @@ export function FilterBar({
           <FamiliaCombobox
             familias={opciones.familias}
             value={filtros.familia}
+            disponibles={disponibilidad.familias}
             onChange={(familia) => onChange({ familia })}
           />
         </div>
@@ -755,7 +802,7 @@ export function FilterBar({
 
       {filtros.usarNota ? (
         <div className="flex min-w-0 flex-1 items-center gap-2 px-1">
-          <span className="hidden shrink-0 text-[11.5px] font-semibold text-[var(--ink-soft)] min-[390px]:inline">
+          <span className="hidden shrink-0 text-[11.5px] font-semibold text-[var(--ink-soft)] min-[380px]:inline">
             Mi nota
           </span>
           <Slider
@@ -777,13 +824,16 @@ export function FilterBar({
           </span>
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={onOpenSheet}
-          className="min-w-0 flex-1 truncate px-1 text-left text-[12.5px] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground"
-        >
-          Grado, familia, provincia, mi nota…
-        </button>
+        <>
+          <button
+            type="button"
+            onClick={onOpenSheet}
+            className="hidden min-h-10 min-w-0 flex-1 items-center truncate px-1 text-left text-[12px] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground min-[360px]:flex"
+          >
+            {activos > 0 ? "Ver o cambiar filtros" : "Grado, familia, centro…"}
+          </button>
+          {activos === 0 && <span className="min-[360px]:hidden" aria-hidden="true" />}
+        </>
       )}
 
       <span

@@ -23,6 +23,7 @@ import {
   type ArchivoCcaa,
   type CicloCatalogo,
   type CicloDestacado,
+  type CicloDestacadoComunidad,
   type CicloOficial,
   type ComunidadId,
   type DatasetComunidad,
@@ -160,6 +161,7 @@ export function getResumenComunidad(id: ComunidadId): ResumenComunidad {
         especializacion: resumenGradoVacio(),
       },
       rangoGeneral: null,
+      destacados: [],
       urlPortal: meta.portalOficial.url,
       urlAdmision: meta.portalAdmision.url,
       nombrePortalAdmision: meta.portalAdmision.nombre,
@@ -192,6 +194,41 @@ export function getResumenComunidad(id: ComunidadId): ResumenComunidad {
     .filter(Boolean)
     .sort();
 
+  // Ciclos con más centros publicados en la comunidad (oferta, no demanda).
+  // Se calcula una sola vez por comunidad y alimenta el panel del mapa.
+  const porCiclo = new Map<
+    string,
+    { nombre: string; codigoCiclo: string; grado: Grado; centros: Set<string>; registros: number }
+  >();
+  for (const r of registros) {
+    const clave = `${r.ciclo.grado}|${r.ciclo.codigoCiclo}`;
+    const actual = porCiclo.get(clave) ?? {
+      nombre: r.ciclo.nombre,
+      codigoCiclo: r.ciclo.codigoCiclo,
+      grado: r.ciclo.grado,
+      centros: new Set<string>(),
+      registros: 0,
+    };
+    actual.centros.add(r.centro.codigoCentro);
+    actual.registros += 1;
+    porCiclo.set(clave, actual);
+  }
+  const destacados: CicloDestacadoComunidad[] = [...porCiclo.values()]
+    .sort(
+      (a, b) =>
+        b.centros.size - a.centros.size ||
+        b.registros - a.registros ||
+        a.nombre.localeCompare(b.nombre, "es"),
+    )
+    .slice(0, 3)
+    .map((c) => ({
+      nombre: c.nombre,
+      codigoCiclo: c.codigoCiclo,
+      grado: c.grado,
+      centros: c.centros.size,
+      registros: c.registros,
+    }));
+
   const resumen: ResumenComunidad = {
     id,
     nombre: meta.nombre,
@@ -208,6 +245,7 @@ export function getResumenComunidad(id: ComunidadId): ResumenComunidad {
     fechaActualizacion: fechas[fechas.length - 1] ?? null,
     porGrado,
     rangoGeneral: getRangoNotas(registros),
+    destacados,
     urlPortal: meta.portalOficial.url,
     urlAdmision: meta.portalAdmision.url,
     nombrePortalAdmision: meta.portalAdmision.nombre,

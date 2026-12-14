@@ -29,6 +29,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { agruparResultados, buscarEnIndice } from "@/lib/search";
 import { cn } from "@/lib/utils";
 import type { SearchIndexItem, SearchItemType } from "@/types/fp";
@@ -405,13 +406,16 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
  */
 export function HeroSearchTrigger({ className }: { className?: string }) {
   const { openSearch, prefetchSearch } = useSearch();
+  const esMovil = useMediaQuery("(max-width: 639px)");
 
   const abrir = () => openSearch();
 
   return (
     <SearchField
       aria-label="Abrir el buscador global de ciclos, familias, ciudades y centros"
-      placeholder="Busca por ciclo, familia, ciudad o centro…"
+      placeholder={
+        esMovil ? "Ciclo, familia, ciudad o centro…" : "Busca por ciclo, familia, ciudad o centro…"
+      }
       size="lg"
       readOnly
       onClick={abrir}
@@ -424,9 +428,11 @@ export function HeroSearchTrigger({ className }: { className?: string }) {
         }
       }}
       trailing={
-        <kbd className="pointer-events-none shrink-0 rounded-lg border border-border bg-card/70 px-2 py-1 font-sans text-[11px] font-semibold text-muted-foreground shadow-xs">
-          ⌘K
-        </kbd>
+        esMovil ? undefined : (
+          <kbd className="pointer-events-none shrink-0 rounded-lg border border-border bg-card/70 px-2 py-1 font-sans text-[11px] font-semibold text-muted-foreground shadow-xs">
+            ⌘K
+          </kbd>
+        )
       }
       className={cn("hero-search w-full cursor-pointer", className)}
     />

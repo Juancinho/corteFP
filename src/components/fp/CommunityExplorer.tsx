@@ -25,6 +25,7 @@ import { formatEntero, formatNota } from "@/lib/format";
 import {
   aplicarFiltros,
   contarFiltrosActivos,
+  getDisponibilidadFiltros,
   getEscalaParaGrado,
   getOpcionesFiltro,
   ordenarRegistros,
@@ -198,6 +199,10 @@ export function CommunityExplorer({
     () => aplicarFiltros(registros, filtrosDiferidos),
     [registros, filtrosDiferidos],
   );
+  const disponibilidad = React.useMemo(
+    () => getDisponibilidadFiltros(registros, filtrosDiferidos),
+    [registros, filtrosDiferidos],
+  );
   const ordenados = React.useMemo(
     () => ordenarRegistros(filtrados, sortKey, sortDir),
     [filtrados, sortKey, sortDir],
@@ -296,12 +301,13 @@ export function CommunityExplorer({
   return (
     <>
       {/* Barra de filtros fija en móvil y tablet */}
-      <div className="sticky top-[4.55rem] z-30 mb-5 sm:top-[4.95rem] lg:hidden">
+      <div className="sticky top-[calc(4.55rem+env(safe-area-inset-top))] z-30 mb-4 sm:top-[calc(4.95rem+env(safe-area-inset-top))] sm:mb-5 lg:hidden">
         <FilterBar
           filtros={filtros}
           onChange={onChangeFiltros}
           onReset={onReset}
           opciones={opciones}
+          disponibilidad={disponibilidad}
           modo="sticky"
           escala={escalaUsuario}
           resultados={filtrados.length}
@@ -311,12 +317,13 @@ export function CommunityExplorer({
       </div>
 
       {/* Barra de filtros flotante en escritorio */}
-      <div className="sticky top-[5rem] z-30 mb-5 hidden lg:block">
+      <div className="sticky top-[calc(5rem+env(safe-area-inset-top))] z-30 mb-5 hidden lg:block">
         <FilterBar
           filtros={filtros}
           onChange={onChangeFiltros}
           onReset={onReset}
           opciones={opciones}
+          disponibilidad={disponibilidad}
           modo="toolbar"
           escala={escalaUsuario}
           resultados={filtrados.length}
@@ -390,6 +397,7 @@ export function CommunityExplorer({
               onChange={onChangeFiltros}
               onReset={onReset}
               opciones={opciones}
+              disponibilidad={disponibilidad}
               modo="sheet"
               escala={escalaUsuario}
               resultados={filtrados.length}

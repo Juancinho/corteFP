@@ -187,6 +187,7 @@ export function CompareView() {
           className="grid w-full"
           style={{ gridTemplateColumns: columnas }}
         >
+          <div role="row" className="contents">
           {/* Cabecera */}
           <div
             role="columnheader"
@@ -268,6 +269,8 @@ export function CompareView() {
             );
           })}
 
+          </div>
+          <div role="row" className="contents">
           {/* Nota de corte */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
             Nota de corte
@@ -313,6 +316,8 @@ export function CompareView() {
             );
           })}
 
+          </div>
+          <div role="row" className="contents">
           {/* Centro */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
             Centro y ubicación
@@ -337,6 +342,8 @@ export function CompareView() {
             </div>
           ))}
 
+          </div>
+          <div role="row" className="contents">
           {/* Ciclo */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
             Grado y familia
@@ -357,6 +364,8 @@ export function CompareView() {
             </div>
           ))}
 
+          </div>
+          <div role="row" className="contents">
           {/* Modalidad y turno */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
             Modalidad y turno
@@ -372,6 +381,8 @@ export function CompareView() {
             </div>
           ))}
 
+          </div>
+          <div role="row" className="contents">
           {/* Vía de acceso */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
             Vía de acceso y adjudicación
@@ -387,9 +398,11 @@ export function CompareView() {
             </div>
           ))}
 
+          </div>
           {/* Tendencia e histórico: solo si alguna opción tiene serie publicada */}
           {hayHistorico && (
             <>
+          <div role="row" className="contents">
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
             Tendencia
           </div>
@@ -433,6 +446,8 @@ export function CompareView() {
             );
           })}
 
+          </div>
+          <div role="row" className="contents">
           {/* Histórico */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
             Histórico publicado
@@ -466,9 +481,11 @@ export function CompareView() {
               </div>
             );
           })}
+          </div>
             </>
           )}
 
+          <div role="row" className="contents">
           {/* Fuente */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
             Fuente oficial
@@ -492,6 +509,7 @@ export function CompareView() {
               </a>
             </div>
           ))}
+          </div>
         </div>
       </div>
 

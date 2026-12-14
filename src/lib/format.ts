@@ -72,3 +72,14 @@ export function formatCursoCorto(curso: string | null | undefined): string {
 export function pluralize(count: number, singular: string, plural?: string): string {
   return `${formatEntero(count)} ${count === 1 ? singular : (plural ?? `${singular}s`)}`;
 }
+
+/**
+ * Etiqueta breve de la escala de un rango de notas.
+ * Evita asteriscos y abreviaturas opacas: "sobre 28" o "base 10".
+ */
+export function etiquetaEscalaRango(rango: {
+  escalaMaxima: number;
+  normalizado: boolean;
+}): string {
+  return rango.normalizado ? "base 10" : `sobre ${rango.escalaMaxima}`;
+}

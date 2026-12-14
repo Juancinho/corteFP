@@ -14,6 +14,7 @@ import {
   aplicarFiltros,
   compararNotaConUsuario,
   FILTROS_VACIOS,
+  getDisponibilidadFiltros,
   getEscalaParaGrado,
   getOpcionesFiltro,
   getRangoNotas,
@@ -236,6 +237,52 @@ describe("rangos, filtros y orden", () => {
     expect(getEscalaParaGrado(opciones, "superior")).toBe(26);
     expect(getEscalaParaGrado(opciones, null)).toBe(26);
   });
+
+  it("desactiva las opciones de filtro que dejarían 0 resultados con el resto de filtros", () => {
+    const registros: RegistroFP[] = [
+      comoFP(crearRegistro({ codigoCiclo: "IFC303", grado: "superior" }), "a"),
+      comoFP(
+        crearRegistro({
+          provincia: "Pontevedra",
+          localidad: "Vigo",
+          centro: "IES Castelao",
+          codigoCentro: "36006765",
+          ciclo: "Administración y Finanzas",
+          codigoCiclo: "ADG301",
+          familia: "Administración y Gestión",
+          grado: "superior",
+          via: "FP Grado Medio",
+        }),
+        "b",
+      ),
+      comoFP(
+        crearRegistro({
+          provincia: "Lugo",
+          localidad: "Lugo",
+          centro: "CIFP Politécnico",
+          codigoCentro: "27006574",
+          ciclo: "Sistemas Microinformáticos y Redes",
+          codigoCiclo: "IFC201",
+          grado: "medio",
+          via: "ESO",
+          turno: "tarde",
+        }),
+        "c",
+      ),
+    ];
+
+    const disp = getDisponibilidadFiltros(registros, { ...FILTROS_VACIOS, grado: "medio" });
+    // El propio grado ignora su filtro: ambos siguen disponibles para cambiar.
+    expect([...disp.grados].sort()).toEqual(["medio", "superior"]);
+    // El resto de dimensiones solo ofrece lo compatible con Grado Medio.
+    expect([...disp.familias]).toEqual(["Informática y Comunicaciones"]);
+    expect([...disp.localidades]).toEqual(["Lugo"]);
+    expect([...disp.turnos]).toEqual(["tarde"]);
+    expect([...disp.modalidades]).toEqual(["presencial"]);
+    expect([...disp.viasAcceso]).toEqual(["ESO"]);
+    expect(disp.provincias.has("Lugo")).toBe(true);
+    expect(disp.provincias.has("Pontevedra")).toBe(false);
+  });
 });
 
 describe("payload compacto", () => {
@@ -296,6 +343,16 @@ describe("datos reales cargados", () => {
     expect(destacados).toHaveLength(5);
     expect(destacados[0]!.centros).toBeGreaterThan(100);
     expect(destacados[0]!.comunidades.length).toBeGreaterThan(5);
+  });
+
+  it("resume los tres ciclos con más centros de cada comunidad para el panel del mapa", () => {
+    const madrid = resumenes.find((r) => r.id === "madrid")!;
+    expect(madrid.destacados).toHaveLength(3);
+    expect(madrid.destacados[0]!.centros).toBeGreaterThanOrEqual(madrid.destacados[1]!.centros);
+    expect(madrid.destacados[1]!.centros).toBeGreaterThanOrEqual(madrid.destacados[2]!.centros);
+    expect(madrid.destacados.every((c) => c.codigoCiclo && c.nombre && c.centros > 0)).toBe(true);
+    const asturias = resumenes.find((r) => r.id === "asturias")!;
+    expect(asturias.destacados).toEqual([]);
   });
 });
 

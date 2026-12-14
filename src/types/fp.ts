@@ -280,6 +280,14 @@ export interface ResumenGrado {
   rango: RangoNotas | null;
 }
 
+export interface CicloDestacadoComunidad {
+  nombre: string;
+  codigoCiclo: string;
+  grado: Grado;
+  centros: number;
+  registros: number;
+}
+
 export interface ResumenComunidad {
   id: ComunidadId;
   nombre: string;
@@ -294,6 +302,8 @@ export interface ResumenComunidad {
   fechaActualizacion: string | null;
   porGrado: Record<Grado, ResumenGrado>;
   rangoGeneral: RangoNotas | null;
+  /** Tres ciclos con más centros publicados (oferta, no demanda). */
+  destacados: CicloDestacadoComunidad[];
   urlPortal: string;
   /** Página oficial de admisión o de notas de corte de la comunidad. */
   urlAdmision: string;
@@ -318,6 +328,20 @@ export interface FiltrosComunidad {
   viaAcceso: string | null;
   modalidad: Modalidad | null;
   turno: Turno | null;
+}
+
+/**
+ * Opciones que aún tendrían al menos un resultado si se eligieran, teniendo en
+ * cuenta el resto de filtros activos. Sirve para desactivar opciones con 0.
+ */
+export interface DisponibilidadFiltros {
+  grados: Set<Grado>;
+  familias: Set<FamiliaProfesional>;
+  provincias: Set<string>;
+  localidades: Set<string>;
+  viasAcceso: Set<string>;
+  modalidades: Set<Modalidad>;
+  turnos: Set<Turno>;
 }
 
 export type EstadoComparacionNota = "verde" | "ambar" | "rojo" | "sin_corte" | "inactivo";

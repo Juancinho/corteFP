@@ -14,7 +14,7 @@ import {
   type FormaMapa,
   type MapaEspana,
 } from "@/lib/geo";
-import { formatEntero, formatNota } from "@/lib/format";
+import { etiquetaEscalaRango, formatEntero, formatNota } from "@/lib/format";
 import { getMetricaResumen } from "@/lib/fp-utils";
 import { cn } from "@/lib/utils";
 import type {
@@ -94,7 +94,7 @@ function ariaDeComunidad(nombre: string, metrica: ResumenMetrica, tieneDatos: bo
     return `${nombre}: sin datos cargados. Pulsa para ver el portal oficial.`;
   }
   const rango = metrica.rango
-    ? `notas de corte entre ${formatNota(metrica.rango.min)} y ${formatNota(metrica.rango.max)} sobre ${metrica.rango.escalaMaxima}${metrica.rango.normalizado ? " (normalizado)" : ""}`
+    ? `notas de corte entre ${formatNota(metrica.rango.min)} y ${formatNota(metrica.rango.max)}, ${etiquetaEscalaRango(metrica.rango)}`
     : "sin notas numéricas de corte";
   return `${nombre}: ${metrica.ciclos} ciclos, ${metrica.registros} registros, ${rango}. Pulsa para seleccionar.`;
 }
@@ -179,7 +179,7 @@ function TooltipComunidad({
               <span className="text-muted-foreground">Rango de corte</span>
               <span className="tnum font-semibold text-foreground">
                 {metrica.rango
-                  ? `${formatNota(metrica.rango.min)} – ${formatNota(metrica.rango.max)} / ${metrica.rango.escalaMaxima}${metrica.rango.normalizado ? " (norm.)" : ""}`
+                  ? `${formatNota(metrica.rango.min)} – ${formatNota(metrica.rango.max)} · ${etiquetaEscalaRango(metrica.rango)}`
                   : "Sin notas con corte"}
               </span>
             </div>
@@ -213,7 +213,7 @@ function TooltipComunidad({
 
 /* ───────────────────────── Vista mapa ───────────────────────── */
 
-function RegionPath({
+const RegionPath = React.memo(function RegionPath({
   forma,
   resumen,
   metrica,
@@ -270,7 +270,30 @@ function RegionPath({
       <title>{`${resumen.nombre} · ${etiquetaMetrica}`}</title>
     </path>
   );
-}
+});
+
+const EtiquetasMapa = React.memo(function EtiquetasMapa() {
+  return (
+    <g aria-hidden="true">
+      {ETIQUETAS.map((etiqueta) => (
+        <text
+          key={etiqueta.id}
+          x={etiqueta.x}
+          y={etiqueta.y}
+          textAnchor="middle"
+          className={cn(
+            "map-label",
+            etiqueta.suave && "map-label--soft",
+            etiqueta.prioridad === "baja" && "map-label--minor",
+          )}
+          style={{ fontSize: tamanoFuente(etiqueta.prioridad) }}
+        >
+          {etiqueta.texto}
+        </text>
+      ))}
+    </g>
+  );
+});
 
 /* ───────────────────────── Vista lista ───────────────────────── */
 
@@ -358,9 +381,7 @@ function VistaLista({
                         : "—"}
                     </span>
                     <span className="block text-[11px] text-muted-foreground">
-                      {dato.rango
-                        ? `sobre ${dato.rango.escalaMaxima}${dato.rango.normalizado ? "*" : ""}`
-                        : "sin corte"}
+                      {dato.rango ? etiquetaEscalaRango(dato.rango) : "sin corte"}
                     </span>
                   </span>
                 </button>
@@ -398,6 +419,13 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
 
   const containerRef = React.useRef<HTMLDivElement>(null);
   const ocultarTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  // En pantallas táctiles no calculamos tooltip ni posición en cada toque:
+  // el resumen se abre directamente en la hoja inferior.
+  const puedeHoverRef = React.useRef(true);
+
+  React.useEffect(() => {
+    puedeHoverRef.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  }, []);
 
   const datos = useDatosMetrica(resumenes, metrica);
   const resumenPorId = React.useMemo(
@@ -452,6 +480,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
 
   const mostrarHover = React.useCallback(
     (id: ComunidadId, clientX: number, clientY: number) => {
+      if (!puedeHoverRef.current) return;
       cancelarOcultar();
       setHoverId(id);
       colocarTooltip(clientX, clientY);
@@ -513,43 +542,99 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
 
   return (
     <div ref={containerRef} className={cn("map-canvas", className)}>
-      {/* Controles flotantes (Glisse) */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 p-3 pb-0 md:absolute md:inset-x-3 md:top-3 md:p-0">
-        <SegmentedControl
+      {/* Controles compactos en móvil: métrica + cambio de vista en una sola fila */}
+      <div className="relative z-20 flex items-center gap-2 px-3 pt-3 md:hidden">
+        <div
+          role="radiogroup"
           aria-label="Métrica visualizada en el mapa"
-          items={OPCIONES_METRICA}
-          value={metrica}
-          onValueChange={(valor) => {
-            if (valor === "superior" || valor === "medio" || valor === "todos") setMetrica(valor);
-          }}
-          size="md"
-        />
-        <SegmentedControl
-          aria-label="Cambiar entre vista de mapa y lista de comunidades"
-          items={[
-            {
-              value: "mapa",
-              label: (
-                <span className="inline-flex items-center gap-1.5">
-                  <MapIcon className="size-3.5" />
-                  Mapa
-                </span>
-              ),
-            },
-            {
-              value: "lista",
-              label: (
-                <span className="inline-flex items-center gap-1.5">
-                  <ListIcon className="size-3.5" />
-                  Lista
-                </span>
-              ),
-            },
-          ]}
-          value={vista}
-          onValueChange={cambiarVista}
-          size="md"
-        />
+          className="relative flex h-11 min-w-0 flex-1 items-center rounded-full border border-border bg-[color-mix(in_srgb,var(--surface-solid)_78%,transparent)] p-1 shadow-[0_1px_2px_rgba(11,19,36,0.05)]"
+        >
+          {OPCIONES_METRICA.map((opcion) => {
+            const activo = metrica === opcion.value;
+            return (
+              <button
+                key={opcion.value}
+                type="button"
+                role="radio"
+                aria-checked={activo}
+                onClick={() => setMetrica(opcion.value)}
+                className={cn(
+                  "relative flex h-9 flex-1 items-center justify-center rounded-full px-1.5 text-[12.5px] font-semibold transition-colors",
+                  activo ? "text-foreground" : "text-muted-foreground",
+                )}
+              >
+                {activo && (
+                  <motion.span
+                    layoutId="map-metric-pill"
+                    className="absolute inset-0 -z-10 rounded-full bg-[var(--surface-solid)] shadow-[0_1px_3px_rgba(11,19,36,0.12)]"
+                    transition={SPRING}
+                  />
+                )}
+                {opcion.label}
+              </button>
+            );
+          })}
+        </div>
+        <button
+          type="button"
+          onClick={() => cambiarVista(vista === "mapa" ? "lista" : "mapa")}
+          aria-label={
+            vista === "mapa"
+              ? "Cambiar a vista de lista de comunidades"
+              : "Cambiar a vista de mapa de comunidades"
+          }
+          className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-border bg-[color-mix(in_srgb,var(--surface-solid)_78%,transparent)] px-3.5 text-[12.5px] font-semibold text-foreground shadow-[0_1px_2px_rgba(11,19,36,0.05)] transition-colors active:bg-secondary"
+        >
+          {vista === "mapa" ? (
+            <ListIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+          ) : (
+            <MapIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+          )}
+          {vista === "mapa" ? "Lista" : "Mapa"}
+        </button>
+      </div>
+
+      {/* Controles flotantes de escritorio (Glisse) */}
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-20 hidden items-center justify-between gap-2 md:flex">
+        <div className="pointer-events-auto">
+          <SegmentedControl
+            aria-label="Métrica visualizada en el mapa"
+            items={OPCIONES_METRICA}
+            value={metrica}
+            onValueChange={(valor) => {
+              if (valor === "superior" || valor === "medio" || valor === "todos") setMetrica(valor);
+            }}
+            size="md"
+          />
+        </div>
+        <div className="pointer-events-auto">
+          <SegmentedControl
+            aria-label="Cambiar entre vista de mapa y lista de comunidades"
+            items={[
+              {
+                value: "mapa",
+                label: (
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapIcon className="size-3.5" />
+                    Mapa
+                  </span>
+                ),
+              },
+              {
+                value: "lista",
+                label: (
+                  <span className="inline-flex items-center gap-1.5">
+                    <ListIcon className="size-3.5" />
+                    Lista
+                  </span>
+                ),
+              },
+            ]}
+            value={vista}
+            onValueChange={cambiarVista}
+            size="md"
+          />
+        </div>
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -560,7 +645,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={SPRING}
-            className="relative z-10 md:pt-14"
+            className="relative z-10 pt-1.5 md:pt-14"
           >
             <svg
               viewBox={`0 0 ${mapa.width} ${mapa.height}`}
@@ -619,24 +704,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
               </g>
 
               {/* Etiquetas */}
-              <g aria-hidden="true">
-                {ETIQUETAS.map((etiqueta) => (
-                  <text
-                    key={etiqueta.id}
-                    x={etiqueta.x}
-                    y={etiqueta.y}
-                    textAnchor="middle"
-                    className={cn(
-                      "map-label",
-                      etiqueta.suave && "map-label--soft",
-                      etiqueta.prioridad === "baja" && "map-label--minor",
-                    )}
-                    style={{ fontSize: tamanoFuente(etiqueta.prioridad) }}
-                  >
-                    {etiqueta.texto}
-                  </text>
-                ))}
-              </g>
+              <EtiquetasMapa />
 
               {/* Marcadores accesibles de Ceuta y Melilla */}
               {(["ceuta", "melilla"] as const).map((id) => {
@@ -759,37 +827,38 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
       </AnimatePresence>
 
       {/* Leyenda y ayuda */}
-      <div className="relative z-10 flex flex-col gap-3 px-3.5 pt-1 pb-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:pb-4">
-        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+      <div className="relative z-10 flex flex-col gap-2 px-4 pt-1.5 pb-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:pb-4 md:gap-3">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2.5">
           <span className="text-[11px] font-medium text-foreground">
             Ciclos por comunidad
             <span className="ml-1 font-normal text-muted-foreground">
               {ETIQUETA_METRICA[metrica].toLowerCase()}
             </span>
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-            <span className="size-2.5 rounded-[3px] border border-border bg-[var(--map-zero)]" />
-            Sin datos
-          </span>
-          {leyenda.map((item) => (
-            <span
-              key={item.nivel}
-              className="inline-flex items-center gap-1 text-[11px] text-muted-foreground"
-            >
-              <span
-                className="size-2.5 rounded-[3px]"
-                style={{ background: `var(--map-${item.nivel})` }}
-              />
-              {item.label}
+          <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground sm:text-[11px]">
+              <span className="size-2.5 rounded-[3px] border border-border bg-[var(--map-zero)]" />
+              Sin datos
             </span>
-          ))}
+            {leyenda.map((item) => (
+              <span
+                key={item.nivel}
+                className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground sm:text-[11px]"
+              >
+                <span
+                  className="size-2.5 rounded-[3px]"
+                  style={{ background: `var(--map-${item.nivel})` }}
+                />
+                {item.label}
+              </span>
+            ))}
+          </span>
         </div>
-        <p className="text-[11px] leading-relaxed text-muted-foreground">
+        <p className="hidden text-[11px] leading-relaxed text-muted-foreground md:block">
           <span className="hidden lg:inline">
             {maxCiclos > 0 ? "El color indica número de ciclos, no dificultad. " : ""}
           </span>
-          <span className="hidden md:inline">Pasa el cursor o toca una comunidad para verla.</span>
-          <span className="md:hidden">Toca una comunidad para verla.</span>
+          Pasa el cursor o toca una comunidad para verla.
         </p>
       </div>
     </div>

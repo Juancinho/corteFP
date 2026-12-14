@@ -181,6 +181,8 @@
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior-y: none;
   }
 
   body {
@@ -193,6 +195,8 @@
     text-rendering: optimizeLegibility;
     overflow-x: clip;
     min-height: 100dvh;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1,
@@ -221,6 +225,22 @@
   button,
   [role="button"] {
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* iOS hace zoom automático al enfocar campos con tipografía < 16 px. */
+  @media (max-width: 639px) {
+    input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 }
 
@@ -617,6 +637,18 @@
 
   @media (hover: none) {
     .map-tooltip {
+      display: none;
+    }
+  }
+
+  /* En móvil el fondo ambiental no anima: misma profundidad, sin coste de GPU. */
+  @media (max-width: 767px) {
+    .ambient-blob {
+      animation: none !important;
+      filter: blur(72px);
+    }
+
+    .ambient-blob-c {
       display: none;
     }
   }
