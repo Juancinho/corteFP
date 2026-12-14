@@ -1,0 +1,506 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ExternalLink,
+  GitCompareArrows,
+  Info,
+  MapPin,
+  Plus,
+  Search,
+  Trash2,
+  TrendingDown,
+  TrendingUp,
+  X,
+} from "lucide-react";
+
+import { EscalaBadge, EstadoBadge, GradoBadge, TitularidadBadge } from "@/components/fp/Badges";
+import { Sparkline } from "@/components/fp/Sparkline";
+import { useCompare } from "@/components/providers/CompareProvider";
+import { useSearch } from "@/components/search/GlobalSearch";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { getCcaaMeta } from "@/data/ccaa-metadata";
+import {
+  ESTADO_DESCRIPCION,
+  GRADO_LABEL,
+  MODALIDAD_LABEL,
+  TURNO_LABEL,
+} from "@/lib/constants";
+import { formatDiferencia, formatFecha, formatNota, formatNotaCompacta } from "@/lib/format";
+import { getTendencia } from "@/lib/fp-utils";
+import { cn } from "@/lib/utils";
+
+const SPRING = { type: "spring" as const, stiffness: 320, damping: 30 };
+
+export function CompareView() {
+  const { items, hydrated, removeItem, clear, undo, notice } = useCompare();
+  const { openSearch } = useSearch();
+
+  if (!hydrated) {
+    return (
+      <div className="panel p-6">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="space-y-3 rounded-2xl border border-border p-4">
+              <Skeleton className="h-4 w-24 rounded-full" />
+              <Skeleton className="h-6 w-3/4" />
+              <Skeleton className="h-4 w-1/2" />
+              <Skeleton className="mt-5 h-10 w-28" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <div className="panel flex flex-col items-center px-5 py-14 text-center sm:px-10 sm:py-16">
+        <div className="flex size-14 items-center justify-center rounded-[20px] bg-[color-mix(in_srgb,var(--accent-strong)_11%,transparent)] text-[var(--accent-strong)]">
+          <GitCompareArrows className="size-6" />
+        </div>
+        <h2 className="mt-5 text-[24px] font-bold tracking-[-0.03em] text-foreground">
+          Tu comparador está vacío
+        </h2>
+        <p className="mt-2 max-w-[460px] text-[14px] leading-relaxed text-muted-foreground">
+          Añade hasta 4 ciclos y centros desde cualquier tabla de resultados. Los guardamos en este
+          dispositivo para que puedas compararlos cuando quieras.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+          <Link href="/" className="cta-button cta-primary">
+            Explorar el mapa
+            <ArrowRight className="size-4" />
+          </Link>
+          <button type="button" onClick={() => openSearch()} className="cta-button cta-ghost">
+            <Search className="size-4" />
+            Buscar un ciclo
+          </button>
+        </div>
+        {notice?.tipo === "cleared" && (
+          <p role="status" aria-live="polite" className="mt-5 flex items-center gap-2 text-[13px] text-muted-foreground">
+            {notice.mensaje}.
+            <button
+              type="button"
+              onClick={undo}
+              className="rounded-md px-2 py-1 font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+            >
+              Deshacer
+            </button>
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  const hayEjemplo = items.some((item) => item.registro.isSampleData);
+  const hayHistorico = items.some((item) =>
+    (item.registro.admision.historico ?? []).some((punto) => punto.notaCorte !== null),
+  );
+
+  // Corte más bajo del grupo, comparando siempre en base 10.
+  const normalizadas = items.map((item) => {
+    const { estado, notaCorte, escalaMaxima } = item.registro.admision;
+    if (estado !== "con_corte" || notaCorte === null) return null;
+    return notaCorte / escalaMaxima;
+  });
+  const valores = normalizadas.filter((v): v is number => v !== null);
+  const minimo = valores.length > 0 ? Math.min(...valores) : null;
+  const indicesMinimos = normalizadas
+    .map((valor, index) => (valor !== null && minimo !== null && Math.abs(valor - minimo) < 1e-9 ? index : -1))
+    .filter((index) => index >= 0);
+  const indiceCorteMasBajo = indicesMinimos.length === 1 ? indicesMinimos[0] : null;
+
+  const columnas = `164px repeat(${items.length}, minmax(232px, 1fr))`;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={SPRING}
+    >
+      {/* Barra de acciones */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
+          <span className="tnum font-bold text-foreground">
+            {items.length} de 4
+          </span>
+          <span>opciones seleccionadas</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          {items.length < 4 && (
+            <Link
+              href="/"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-[var(--surface-solid)] px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-secondary"
+            >
+              <Plus className="size-3.5" />
+              Añadir otra
+            </Link>
+          )}
+          <button
+            type="button"
+            onClick={clear}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          >
+            <Trash2 className="size-3.5" />
+            Vaciar comparador
+          </button>
+        </div>
+      </div>
+
+      {notice && (notice.tipo === "removed" || notice.tipo === "cleared") && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-border bg-[var(--surface-soft)] px-3.5 py-2.5 text-[12.5px] text-muted-foreground"
+        >
+          <span>{notice.mensaje}</span>
+          <button
+            type="button"
+            onClick={undo}
+            className="shrink-0 rounded-md px-2 py-1 font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+          >
+            Deshacer
+          </button>
+        </div>
+      )}
+
+      {hayEjemplo && (
+        <div className="mt-4 flex gap-2.5 rounded-2xl border border-[var(--warning-border)] bg-[var(--warning-bg)] px-3.5 py-3 text-[12px] leading-relaxed text-[var(--warning)]">
+          <Info className="mt-0.5 size-4 shrink-0" />
+          <p>
+            <strong>Alguna opción usa datos de ejemplo.</strong> Sirven para probar el comparador,
+            no son notas oficiales. Cada columna indica su fuente.
+          </p>
+        </div>
+      )}
+
+      {/* Rejilla comparativa con columna de etiquetas fija al hacer scroll horizontal */}
+      <div className="thin-scrollbar mt-4 overflow-x-auto rounded-[26px] border border-border bg-[var(--surface-solid)] shadow-[var(--surface-shadow)]">
+        <div
+          role="table"
+          aria-label="Comparación de ciclos y centros"
+          className="grid w-full"
+          style={{ gridTemplateColumns: columnas }}
+        >
+          {/* Cabecera */}
+          <div
+            role="columnheader"
+            className="sticky left-0 z-20 border-r border-b border-border bg-secondary/45 p-4 sm:p-5"
+          >
+            <p className="text-[11px] font-semibold text-muted-foreground">Comparando</p>
+            <p className="mt-1.5 text-[15px] font-bold tracking-[-0.02em] text-foreground">
+              {items.length} {items.length === 1 ? "opción" : "opciones"}
+            </p>
+            <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground">
+              Desliza en horizontal para ver todas las columnas.
+            </p>
+            <Link
+              href="/"
+              className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+            >
+              <ArrowLeft className="size-3.5" />
+              Seguir explorando
+            </Link>
+          </div>
+
+          {items.map((item, index) => {
+            const meta = getCcaaMeta(item.comunidadId);
+            return (
+              <div
+                key={item.id}
+                role="columnheader"
+                className="relative border-r border-b border-border bg-secondary/45 p-4 last:border-r-0 sm:p-5"
+              >
+                <div
+                  className="absolute inset-x-0 top-0 h-1"
+                  style={{
+                    background: `linear-gradient(90deg, ${meta?.color ?? "var(--accent-strong)"}, ${meta?.colorSecundario ?? "var(--accent-secondary, #06b6d4)"})`,
+                  }}
+                  aria-hidden="true"
+                />
+                <div className="flex items-start justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--ink-soft)]">
+                    <span
+                      className="size-2 rounded-full"
+                      style={{ background: meta?.color ?? "var(--accent-strong)" }}
+                      aria-hidden="true"
+                    />
+                    {item.comunidadNombre}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeItem(item.id)}
+                    aria-label={`Quitar ${item.registro.ciclo.nombre} de ${item.registro.centro.nombre} de la comparación`}
+                    title="Quitar de la comparación"
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[var(--surface-solid)] hover:text-foreground"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <GradoBadge grado={item.registro.ciclo.grado} />
+                  {item.registro.isSampleData && (
+                    <span className="rounded-full border border-[var(--warning-border)] bg-[var(--warning-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--warning)]">
+                      Ejemplo
+                    </span>
+                  )}
+                </div>
+                <h2 className="mt-2.5 text-[17px] leading-[1.18] font-bold tracking-[-0.025em] text-foreground">
+                  {item.registro.ciclo.nombre}
+                </h2>
+                <p className="mt-1.5 text-[12px] leading-snug text-muted-foreground">
+                  {item.registro.centro.nombre}
+                </p>
+                <Link
+                  href={`/comunidades/${item.comunidadId}?registro=${item.id}`}
+                  className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                >
+                  Abrir ficha
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+                <span className="sr-only">Columna {index + 1}</span>
+              </div>
+            );
+          })}
+
+          {/* Nota de corte */}
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+            Nota de corte
+          </div>
+          {items.map((item, index) => {
+            const a = item.registro.admision;
+            const tieneCorte = a.estado === "con_corte" && a.notaCorte !== null;
+            return (
+              <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+                {tieneCorte ? (
+                  <p className="tnum text-[34px] leading-none font-bold tracking-[-0.04em] text-foreground">
+                    {formatNota(a.notaCorte)}
+                    <span className="ml-1 text-[13px] font-semibold text-muted-foreground">
+                      /{a.escalaMaxima}
+                    </span>
+                  </p>
+                ) : (
+                  <p className="text-[32px] leading-none font-bold text-muted-foreground/70">—</p>
+                )}
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  {tieneCorte ? (
+                    <>
+                      <EscalaBadge escalaMaxima={a.escalaMaxima} />
+                      {indiceCorteMasBajo === index && (
+                        <Badge variant="success">Corte más bajo</Badge>
+                      )}
+                    </>
+                  ) : (
+                    <EstadoBadge estado={a.estado} />
+                  )}
+                </div>
+                {tieneCorte && a.escalaMaxima !== 10 && (
+                  <p className="mt-1.5 text-[11px] text-muted-foreground">
+                    Equivale a {formatNota((a.notaCorte as number) * 10 / a.escalaMaxima)} sobre 10.
+                  </p>
+                )}
+                {!tieneCorte && (
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-muted-foreground">
+                    {ESTADO_DESCRIPCION[a.estado]}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+
+          {/* Centro */}
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+            Centro y ubicación
+          </div>
+          {items.map((item) => (
+            <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+              <p className="text-[13px] leading-snug font-semibold text-foreground">
+                {item.registro.centro.nombre}
+              </p>
+              <p className="mt-1.5 flex items-start gap-1.5 text-[12px] leading-snug text-muted-foreground">
+                <MapPin className="mt-0.5 size-3.5 shrink-0" />
+                {item.registro.localidad}, {item.registro.provincia}
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <TitularidadBadge titularidad={item.registro.centro.titularidad} />
+                {!item.registro.centro.codigoCentro.startsWith("EDU-") && (
+                  <span className="text-[11px] text-muted-foreground">
+                    Cód. {item.registro.centro.codigoCentro}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+
+          {/* Ciclo */}
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+            Grado y familia
+          </div>
+          {items.map((item) => (
+            <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+              <p className="text-[13px] font-semibold text-foreground">
+                {GRADO_LABEL[item.registro.ciclo.grado]}
+              </p>
+              <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+                {item.registro.ciclo.familiaProfesional}
+              </p>
+              {!item.registro.ciclo.codigoCiclo.startsWith("EDU-") && (
+                <p className="mt-1.5 text-[11px] text-muted-foreground">
+                  Código {item.registro.ciclo.codigoCiclo}
+                </p>
+              )}
+            </div>
+          ))}
+
+          {/* Modalidad y turno */}
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+            Modalidad y turno
+          </div>
+          {items.map((item) => (
+            <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+              <p className="text-[13px] font-semibold text-foreground">
+                {MODALIDAD_LABEL[item.registro.ciclo.modalidad]}
+              </p>
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                Turno de {TURNO_LABEL[item.registro.ciclo.turno].toLowerCase()}
+              </p>
+            </div>
+          ))}
+
+          {/* Vía de acceso */}
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+            Vía de acceso y adjudicación
+          </div>
+          {items.map((item) => (
+            <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+              <p className="text-[13px] font-semibold text-foreground">
+                {item.registro.admision.viaAcceso}
+              </p>
+              <p className="mt-1 text-[12px] text-muted-foreground">
+                {item.registro.admision.adjudicacion} · curso {item.registro.admision.curso}
+              </p>
+            </div>
+          ))}
+
+          {/* Tendencia e histórico: solo si alguna opción tiene serie publicada */}
+          {hayHistorico && (
+            <>
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+            Tendencia
+          </div>
+          {items.map((item) => {
+            const tendencia = getTendencia(item.registro.admision.historico);
+            return (
+              <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+                <Sparkline
+                  historico={item.registro.admision.historico}
+                  width={112}
+                  height={34}
+                />
+                <div className="mt-2">
+                  {tendencia ? (
+                    <span
+                      className={cn(
+                        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold",
+                        tendencia.delta > 0
+                          ? "score-ambar"
+                          : tendencia.delta < 0
+                            ? "score-verde"
+                            : "score-neutro",
+                      )}
+                    >
+                      {tendencia.delta > 0 ? (
+                        <TrendingUp className="size-3.5" />
+                      ) : tendencia.delta < 0 ? (
+                        <TrendingDown className="size-3.5" />
+                      ) : null}
+                      {tendencia.delta === 0
+                        ? "Sin cambios"
+                        : `${formatDiferencia(tendencia.delta)} pts`}
+                    </span>
+                  ) : (
+                    <span className="text-[11.5px] text-muted-foreground">
+                      Sin serie histórica suficiente
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+
+          {/* Histórico */}
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+            Histórico publicado
+          </div>
+          {items.map((item) => {
+            const historico = item.registro.admision.historico ?? [];
+            return (
+              <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+                {historico.length > 0 ? (
+                  <ul className="space-y-1.5">
+                    {historico.map((punto) => (
+                      <li
+                        key={punto.curso}
+                        className="flex items-center justify-between gap-3 text-[12px]"
+                      >
+                        <span className="text-muted-foreground">{punto.curso}</span>
+                        <span className="tnum font-semibold text-foreground">
+                          {punto.notaCorte === null ? "—" : formatNotaCompacta(punto.notaCorte)}
+                          {punto.notaCorte !== null && (
+                            <span className="ml-0.5 text-[10.5px] font-medium text-muted-foreground">
+                              /{item.registro.admision.escalaMaxima}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-[12px] text-muted-foreground">Sin cursos anteriores publicados.</p>
+                )}
+              </div>
+            );
+          })}
+            </>
+          )}
+
+          {/* Fuente */}
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+            Fuente oficial
+          </div>
+          {items.map((item) => (
+            <div key={item.id} role="cell" className="border-r border-border p-4 last:border-r-0 sm:p-5">
+              <p className="text-[12px] leading-snug font-semibold text-foreground">
+                {item.registro.admision.fuente.nombre}
+              </p>
+              <p className="mt-1 text-[11.5px] text-muted-foreground">
+                Actualizado el {formatFecha(item.registro.admision.fuente.fechaActualizacion)}
+              </p>
+              <a
+                href={item.registro.admision.fuente.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+              >
+                Ver fuente oficial
+                <ExternalLink className="size-3.5" />
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <p className="mt-4 flex items-start gap-2 px-1 text-[11.5px] leading-relaxed text-muted-foreground">
+        <Info className="mt-0.5 size-3.5 shrink-0" />
+        «Corte más bajo» compara las notas normalizadas a base 10 y solo se marca cuando hay un único
+        mínimo. Un corte más bajo no significa mejor centro: depende de la demanda, las plazas y la
+        vía de acceso de cada curso.
+      </p>
+    </motion.div>
+  );
+}

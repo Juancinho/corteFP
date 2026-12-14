@@ -1,0 +1,112 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
+import { BrandMark, BrandWordmark } from "@/components/layout/Brand";
+
+export function Footer() {
+  return (
+    <footer className="mt-20 border-t border-border/70 pb-28 sm:mt-28 sm:pb-24">
+      <div className="shell flex flex-col gap-9 py-10 md:flex-row md:justify-between md:gap-12">
+        <div className="max-w-[380px]">
+          <Link href="/" className="inline-flex items-center gap-2" aria-label="CorteFP · Inicio">
+            <BrandMark className="size-8" />
+            <BrandWordmark />
+          </Link>
+          <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
+            Notas de corte de Formación Profesional en España, comunidad a comunidad. Datos reales,
+            escala original y enlace a la web oficial en cada registro.
+          </p>
+        </div>
+
+        <div className="flex gap-12 sm:gap-20">
+          <div>
+            <p className="text-[12.5px] font-semibold text-foreground">Explorar</p>
+            <ul className="mt-3 space-y-2 text-[13px]">
+              <li>
+                <Link href="/" className="text-muted-foreground transition-colors hover:text-foreground">
+                  Mapa de comunidades
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/comunidades"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Todas las comunidades
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/ciclos"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Catálogo oficial de ciclos
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/comparar"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Mi comparador
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#familias"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Familias profesionales
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-[12.5px] font-semibold text-foreground">Fuentes</p>
+            <ul className="mt-3 space-y-2 text-[13px]">
+              <li>
+                <Link
+                  href="/fuentes"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Fuentes oficiales y metodología
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://www.todofp.es/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  TodoFP · Ministerio de Educación
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.todofp.es/sobre-fp/webs-fp-ccaa.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Webs oficiales de FP por CC. AA.
+                  <ArrowUpRight className="size-3.5" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div className="shell flex flex-col gap-1.5 border-t border-border/60 py-5 text-[11.5px] leading-relaxed text-muted-foreground sm:flex-row sm:justify-between sm:gap-6">
+        <p>
+          Las notas de corte son orientativas y cambian cada curso. La información vinculante es la
+          que publica tu comunidad autónoma.
+        </p>
+        <p className="shrink-0">CorteFP no está afiliado a ningún organismo público.</p>
+      </div>
+    </footer>
+  );
+}

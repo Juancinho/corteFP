@@ -1,0 +1,363 @@
+# CorteFP
+
+Explorador y comparador de **notas de corte reales de Formación Profesional en España**. Mapa interactivo de las 17 comunidades autónomas + Ceuta y Melilla, filtros combinables, comparación con «Mi nota» y comparador de hasta 4 ciclos/centros.
+
+> **Datos reales, no inventados, y cobertura completa de ciclos.** La aplicación incluye 23.413 registros de notas de corte de 16 comunidades y **cada registro enlaza a la página oficial de admisión o de notas de corte de su comunidad** (las 19 referencias oficiales están en `/fuentes`). Además, el catálogo oficial de **TodoFP** está integrado al completo: **224 de 224 ciclos** de las **27 familias** profesionales en Grado Básico, Grado Medio, Grado Superior y Cursos de Especialización. De ellos, 153 tienen notas de corte cargadas en alguna comunidad y 71 (los 28 de Básico, los 38 de Especialización y 5 de GM/GS) se muestran en `/ciclos` y en el buscador con su ficha oficial, sin inventar notas. Las tres comunidades sin notas cargadas (Asturias, Extremadura y País Vasco) explican por qué su administración no publica listados abiertos de corte y enlazan a su canal oficial de admisión.
+
+| Escritorio: mapa + inspector | Comunidad | Móvil |
+| --- | --- | --- |
+| ![Mapa interactivo con panel de Madrid](docs/screenshots/home-mapa.png) | ![Ficha de Madrid con barra de filtros](docs/screenshots/comunidad-madrid.png) | ![Home móvil](docs/screenshots/home-movil.png) |
+
+---
+
+## 1. Stack
+
+- **Next.js 16.5** (App Router, Turbopack) + **React 19.3** + **TypeScript 5.9** en modo `strict`.
+- **Tailwind CSS v4** + **shadcn/ui** (Radix UI: Dialog, Sheet, Popover, Tooltip, ToggleGroup, Command/`cmdk`, Table, Badge, Select…).
+- **[Glisse](https://glisse.kelvinzhang.ca) 1.0.2** (`glisse/styles.css`) para la capa funcional de Liquid Glass: navbar flotante, controles del mapa, barra de filtros fija, slider/switch de «Mi nota» y dock del comparador.
+- **Motion** (`motion/react`) con física de muelle `stiffness: 320, damping: 30` y `MotionConfig reducedMotion="user"`.
+- **d3-geo + topojson-client** para proyectar un TopoJSON simplificado propio (32 KB) con península, Baleares, Ceuta, Melilla y recuadro de Canarias.
+- **Zod 4** para validar datos; **tsx** + `csv-parse` para la ingesta; **Vitest** para pruebas.
+- Tipografía: **Instrument Sans** (titulares) + **Inter** (texto y cifras tabulares), autoalojadas con `next/font`.
+
+---
+
+## 2. Puesta en marcha
+
+```bash
+npm install
+npm run dev            # http://localhost:3000
+
+npm run typecheck      # TypeScript estricto
+npm run lint           # ESLint (Next core-web-vitals + TypeScript)
+npm test               # 29 pruebas de esquema, filtros, escalas, payload, datos reales, catálogo y fuentes oficiales
+npm run build          # build de producción
+npm run start          # servidor de producción
+
+npm run data:validate:all   # valida los 16 JSON de data/ccaa con Zod
+npm run data:officialize    # actualiza las referencias visibles a la web oficial de cada comunidad
+npm run catalog:build       # regenera el catálogo oficial de TodoFP (224 ciclos)
+```
+
+> `npm install` puede mostrar un aviso de scripts de `esbuild` bloqueados por la política de `allowScripts` de npm 12. Vitest y tsx funcionan igualmente; si tu entorno los bloquea, ejecuta `npm install-scripts approve esbuild`.
+
+### Variables de entorno
+
+No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en tiempo de ejecución. Si despliegas en un entorno serverless, `next.config.ts` ya incluye `outputFileTracingIncludes` para esos JSON.
+
+---
+
+## 3. Árbol del proyecto
+
+```text
+.
+├── data/
+│   ├── ccaa/                         # 16 datasets reales normalizados (uno por comunidad)
+│   ├── catalogo-ciclos.json          # catálogo oficial TodoFP: 224 ciclos, 27 familias, 4 niveles
+│   ├── fuentes/plantilla.csv         # CSV canónico de ejemplo
+│   └── raw/                          # (ignorado) descargas oficiales sin procesar
+├── public/
+│   ├── icon.svg, favicon.ico, apple-touch-icon.png
+├── scripts/
+│   ├── scrape-educaweb.mjs           # extracción inicial → data/ccaa/*.json (con caché)
+│   ├── officialize-data.ts           # referencias visibles → web oficial + origenCompilacion
+│   ├── validate-data.ts              # validador/ingesta CSV y JSON con Zod
+│   ├── build-catalog.mjs             # catálogo oficial de ciclos desde las 27 familias de TodoFP
+│   ├── build-map.mjs                 # regenera TopoJSON + siluetas desde GeoJSON
+│   └── mappings/ejemplo-ceuta.json   # mapeo de columnas para CSV
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx                # fuentes, metadata, Glisse, providers
+│   │   ├── page.tsx                  # Home: hero + mapa + familias + ciclos
+│   │   ├── globals.css               # Tailwind v4 + tokens + capas Liquid Glass
+│   │   ├── api/busqueda/route.ts     # índice global bajo demanda (Cmd/Ctrl + K)
+│   │   ├── comunidades/page.tsx      # índice de las 19 comunidades
+│   │   ├── comunidades/[slug]/page.tsx
+│   │   ├── ciclos/page.tsx           # catálogo oficial completo (224 ciclos)
+│   │   ├── fuentes/page.tsx          # 19 portales oficiales, cobertura y metodología
+│   │   ├── comparar/page.tsx
+│   │   └── not-found.tsx
+│   ├── components/
+│   │   ├── layout/                   # FloatingNavbar, ThemeToggle, Footer, Brand
+│   │   ├── ciclos/CatalogoCiclos.tsx # catálogo oficial filtrable por texto, grado y familia
+│   │   ├── map/                      # SpainMap, CommunityPanel, CommunitySilhouette
+│   │   ├── home/                     # HomeHero, HomeExplorer, FamilyGrid
+│   │   ├── fp/                       # FilterBar, ResultsTable, DetailSheet, CompareDock,
+│   │   │                             # CompareView, CommunityExplorer, CommunityHeader,
+│   │   │                             # EmptyCommunity, Badges, Sparkline, TrendChart
+│   │   ├── search/GlobalSearch.tsx   # buscador global + carga diferida del índice
+│   │   ├── providers/                # Theme, Ambient, Compare, AppProviders
+│   │   └── ui/                       # componentes shadcn/ui
+│   ├── data/
+│   │   ├── repository.ts             # capa de datos desacoplada (fs + Zod + resúmenes + catálogo)
+│   │   ├── ccaa-metadata.ts          # 19 territorios: nombres, escalas, portales, siluetas
+│   │   ├── familias.ts               # 27 familias con icono y color (26 + IA y Data)
+│   │   ├── spain-ccaa.topo.json      # TopoJSON simplificado (generado)
+│   │   └── ccaa-siluetas.json        # siluetas SVG (generadas)
+│   ├── lib/
+│   │   ├── fp-utils.ts               # filtros, orden, comparación con «Mi nota», escalas
+│   │   ├── catalogo.ts               # emparejamiento de títulos oficiales con nombres de la fuente compilada
+│   │   ├── payload.ts                # compresión servidor→cliente de registros
+│   │   ├── geo.ts                    # proyecciones y niveles del mapa
+│   │   ├── search.ts                 # búsqueda tolerante a acentos
+│   │   └── format.ts, constants.ts, utils.ts
+│   └── types/fp.ts                   # esquema Zod + tipos del dominio
+├── tests/fp.test.ts
+├── DESIGN.md                         # dirección visual y decisiones de diseño
+└── components.json                   # configuración shadcn/ui
+```
+
+---
+
+## 4. Modelo de datos (`src/types/fp.ts`)
+
+Cada comunidad vive en `data/ccaa/<slug>.json`:
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "comunidadId": "madrid",
+  "isSampleData": false,
+  "fechaImportacion": "2026-12-14",
+  "fuenteGeneral": {
+    "nombre": "Comunidad de Madrid · Admisión en Formación Profesional",
+    "url": "https://www.comunidad.madrid/educacion/admision-formacion-profesional",
+    "fechaActualizacion": "2026-12-14"
+  },
+  "origenCompilacion": {
+    "nombre": "Educaweb · Notas de corte de Formación Profesional (recopilación pública inicial)",
+    "url": "https://www.educaweb.com/notas-corte/",
+    "fechaRecopilacion": "2026-12-14"
+  },
+  "registros": [
+    {
+      "comunidadId": "madrid",
+      "provincia": "Madrid",
+      "localidad": "Madrid",
+      "centro": { "nombre": "IES Las Musas", "codigoCentro": "EDU-XXXXXXX", "titularidad": "publico" },
+      "ciclo": {
+        "nombre": "Higiene Bucodental",
+        "codigoCiclo": "EDU-XXXXXXX",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 21.44,
+        "escalaMaxima": 28,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Comunidad de Madrid · Admisión en Formación Profesional",
+          "url": "https://www.comunidad.madrid/educacion/admision-formacion-profesional",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    }
+  ]
+}
+```
+
+Reglas que valida Zod (y que el repositorio vuelve a comprobar al cargar):
+
+- `estado: "con_corte"` **exige** `notaCorte` numérico entre `0` y `escalaMaxima`.
+- `sin_corte_vacantes`, `por_prioridad` y `sin_datos_publicados` **exigen** `notaCorte: null`.
+- `escalaMaxima` es configurable por registro (1–100): la app soporta 10, 17, 22, 26, 28, 70, 80…
+- `comunidadId` del registro debe coincidir con el del archivo.
+- Las claves funcionales duplicadas (mismo centro, ciclo, modalidad, turno, curso, adjudicación y vía) se rechazan.
+- `historico` es opcional; si existe, se valida contra la escala y pinta sparklines y gráficos de evolución. **Los datos actuales no traen histórico** porque la fuente no lo publica: la interfaz oculta la columna vacía en la tabla y muestra un estado vacío honesto en la ficha.
+- `isSampleData` marca de forma inequívoca datos de ejemplo (la UI muestra badges y avisos). Los 16 archivos actuales tienen `isSampleData: false`.
+
+### Escalas autonómicas soportadas
+
+| Comunidad | Escala | Motivo |
+| --- | --- | --- |
+| Madrid | **28** | Nota media (10) + hasta 5 por año de titulación + 5 por estudiar/residir en Madrid + 3 por vía vinculada + hasta 5 por idioma en ciclos bilingües |
+| Cataluña | **17** en GS / **10** en GM | La nota de acceso se multiplica por 1,7 si la modalidad o familia es preferente |
+| Castilla y León | **26** en GS / **16** en GM | Baremo propio con modalidad, materia, familia numerosa, ciclo de GM y territorio |
+| La Rioja | **70** en GS / **80** en GM | Hasta 60/70 puntos por año de titulación + 10 de nota media |
+| Ceuta y Melilla | **22** | Nota media (10) + hasta 8 por año/residencia + hasta 4 por modalidad o título preferente |
+| Resto | **10** | Nota de corte sobre 10 |
+
+La tabla, el comparador y la ficha muestran siempre la escala original (`/28`, `/70`…) y un badge explicativo cuando difiere de 10. El slider «Mi nota» cambia automáticamente de escala al elegir Grado Medio o Grado Superior en las comunidades que mezclan baremos. La normalización a base 10 solo se usa para resumir rangos que mezclan escalas o para el «corte más bajo» del comparador.
+
+---
+
+## 5. Datos reales incluidos (14/12/2026)
+
+| Comunidad | Registros | Ciclos | Centros | Curso | Escala |
+| --- | ---: | ---: | ---: | --- | --- |
+| Andalucía | 5.221 | 265 | 631 | 2025-2026 | 10 |
+| Aragón | 768 | 113 | 97 | 2025-2026 | 10 |
+| Illes Balears | 393 | 92 | 80 | 2025-2026 | 10 |
+| Canarias | 787 | 113 | 126 | 2023-2024 | 10 |
+| Cantabria | 267 | 108 | 55 | 2025-2026 | 10 |
+| Castilla-La Mancha | 2.524 | 109 | 135 | 2025-2026 | 10 |
+| Castilla y León | 2.311 | 117 | 185 | 2025-2026 | 16 / 26 |
+| Cataluña | 3.797 | 171 | 383 | 2025-2026 | 10 / 17 |
+| Ceuta | 51 | 42 | 6 | 2025-2026 | 22 |
+| Comunidad Valenciana | 2.608 | 113 | 277 | 2025-2026 | 10 |
+| Galicia | 800 | 111 | 186 | 2023-2024 | 10 |
+| La Rioja | 145 | 69 | 26 | 2025-2026 | 70 / 80 |
+| Madrid | 1.667 | 182 | 246 | 2025-2026 | 28 |
+| Melilla | 36 | 33 | 7 | 2025-2026 | 22 |
+| Región de Murcia | 1.388 | 140 | 114 | 2025-2026 | 10 |
+| Navarra | 650 | 135 | 29 | 2025-2026 | 10 |
+| **Total** | **23.413** | — | — | — | — |
+
+### Fuentes oficiales por territorio
+
+La referencia visible de cada registro (ficha, comparador, ficha de comunidad y `/fuentes`) es la página oficial de admisión o de notas de corte de su comunidad:
+
+| Territorio | Referencia oficial | Estado |
+| --- | --- | --- |
+| Andalucía | [Escolarización FP](https://www.juntadeandalucia.es/educacion/portales/web/escolarizacion/formacion-profesional) | 5.221 registros |
+| Aragón | [Proceso de admisión a FP](https://educa.aragon.es/-/admisionfp) | 768 registros |
+| Asturias | [Admisión FP presencial, semipresencial y virtual](https://www.educastur.es/estudiantes/fp/admision-presencial) | Sin listado público: consulta individual (DNI + SMS) |
+| Castilla-La Mancha | [Admisión FP presencial](https://educacion.castillalamancha.es/admision-de-alumnado/fp-presencial) | 2.524 registros |
+| Castilla y León | [Admisión FP](https://www.educa.jcyl.es/fp/es/admision-alumnado-87329/calendario-admision-matricula) | 2.311 registros |
+| Cataluña | [Preinscripció FP](https://preinscripcio.gencat.cat/ca/inici) | 3.797 registros |
+| Ceuta | [Admisión FP Ceuta](https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/ceuta/formacionprofesional/admision-fp/admision-presencial.html) | 51 registros |
+| Comunidad Valenciana | [CEICE Notes de tall](https://ceice.gva.es/es/web/formacion-profesional/notes-de-tall) | 2.608 registros |
+| Extremadura | [Admisión Grado Medio y Superior](https://www.educarex.es/fp/admision-grado-medio-superior.html) | Sin listado público: listados en Rayuela |
+| Galicia | [Admisión FP 2026-2027](https://www.edu.xunta.gal/fp/admision-fp-26-27) | 800 registros |
+| Illes Balears | [Cercador de notes de tall](https://www.caib.es/sites/fp/ca/cercador_notes_de_tall/) | 393 registros |
+| La Rioja | [FP Grado Superior](https://www.larioja.org/educarioja-fp/es/grado-superior) | 145 registros |
+| Madrid | [Admisión en Formación Profesional](https://www.comunidad.madrid/educacion/admision-formacion-profesional) | 1.667 registros |
+| Melilla | [Admisión FP Melilla](https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/melilla/portada/formacion-profesional/admision-alumnos-fp.html) | 36 registros |
+| Navarra | [Admisión Grado Superior](https://www.educacion.navarra.es/web/dpto/admisi%C3%B3n-gs) | 650 registros |
+| País Vasco | [Proceso de adjudicación de plazas](https://www.euskadi.eus/informacion/proceso-de-adjudicacion-de-plazas-en-ciclos-formativos-de-fp/web01-a2hlanhz/es/) | Sin listado público: consulta individual en Ikasgunea |
+| Región de Murcia | [Admisión a ciclos formativos de FP](https://www.carm.es/web/pagina?IDCONTENIDO=23242&IDTIPO=100&RASTRO=c816$m17010) | 1.388 registros |
+
+- **Referencia visible y procedencia:** cada registro guarda en `admision.fuente` la página oficial de su comunidad (la misma que enlazan la ficha, el comparador y `/fuentes`). La recopilación inicial de los 23.413 registros se hizo el 14/12/2026 a partir de las páginas públicas de Educaweb, que a su vez recopila datos de las administraciones educativas; esa procedencia queda registrada en `origenCompilacion` de cada dataset y explicada en `/fuentes`, pero ninguna referencia visible en la interfaz enlaza a Educaweb.
+- **Comunidades sin notas cargadas:** Asturias, Extremadura y País Vasco. Sus administraciones no publican un listado abierto de notas de corte por ciclo: Asturias publica baremo y adjudicación mediante consulta individual (DNI + código SMS); Extremadura publica los listados en Rayuela (acceso restringido); Euskadi consulta la adjudicación en Ikasgunea. La ficha explica el motivo y enlaza a la página oficial de admisión y al portal de FP, sin cifras inventadas.
+- **Códigos `EDU-`:** la fuente compilada no publica códigos oficiales de centro ni de ciclo en esas fichas. Para no inventar códigos oficiales, el scraper genera claves internas estables con prefijo `EDU-` y la interfaz las oculta. Los nombres de centros, ciclos, familias y localidades sí son los publicados; las localidades que aparecen como barrios o con erratas se resolvieron contra el municipio del INE o el centro educativo (ver `ALIAS_LOCALIDADES` en el scraper).
+- **Vías codificadas:** en Andalucía, Aragón, Castilla y León, Castilla-La Mancha, Cataluña, Comunidad Valenciana, Murcia y Navarra la fuente agrupa cupos con códigos (`A`, `1A`, `2B`…). Se conservan como `Cupo A`, `Cupo 1A`… en `viaAcceso`; en el resto se usa la etiqueta literal de la fuente (`Bachillerato`, `ESO`, `Técnico (GM)`…).
+- **Básico y Especialización:** no hay notas públicas cargadas de estos niveles (la fuente compilada solo recoge Grado Medio y Grado Superior). Sí están todos sus ciclos en el catálogo oficial (ver abajo) y el esquema, los filtros, las badges y las escalas ya soportan `basico` y `especializacion`: al añadir registros con esos grados aparecen automáticamente.
+
+### Cobertura del catálogo oficial (TodoFP)
+
+El catálogo se genera con `scripts/build-catalog.mjs` leyendo las 27 familias de TodoFP y se valida con Zod (`CatalogoCiclosSchema`). Después se cruza con los 23.413 registros reales para saber qué ciclos tienen notas y en qué comunidades.
+
+| Nivel | Ciclos oficiales | Con notas cargadas | Sin notas publicadas |
+| --- | ---: | ---: | ---: |
+| Grado Básico | 28 | 0 | 28 |
+| Grado Medio | 64 | 62 | 2 |
+| Grado Superior | 94 | 91 | 3 |
+| Cursos de Especialización | 38 | 0 | 38 |
+| **Total** | **224** | **153** | **71** |
+
+- **224 de 224 ciclos oficiales** están en `/ciclos` y en el buscador global (los 71 sin notas se añaden al índice como «Sin notas publicadas» y enlazan a su ficha oficial de TodoFP y a «Dónde estudiarlo»).
+- Los 153 ciclos con notas enlazan directamente a la comunidad con más registros y al filtro exacto de esa oferta.
+- Las dos únicas titulaciones de la nueva familia **Inteligencia Artificial y Data** («Aprendizaje automático: gestión de datos y entrenamiento» y «Aprendizaje automático: instalación, despliegue y explotación de sistemas») aparecen en `/ciclos` y en el buscador con el estado «Sin notas publicadas»; la familia se muestra en la home como «Sin notas · 2 oficiales».
+- Los 5 ciclos de GM/GS sin notas cargadas son: Procesado y Transformación de la Madera (GM), Servicios Funerarios (GM), Diseño y construcción artesanal de instrumentos musicales de cuerda (GS), Mantenimiento Aeromecánico de Aviones con Motor de Pistón (GS) y Mantenimiento Aeromecánico de Helicópteros con Motor de Pistón (GS).
+
+---
+
+## 6. Cómo añadir o actualizar datos reales sin tocar la UI
+
+### Opción A — JSON ya normalizado
+
+1. Crea `data/ccaa/<slug>.json` con el esquema de arriba (`<slug>` debe ser uno de los 19 ids de `COMUNIDAD_IDS`).
+2. Valídalo:
+
+   ```bash
+   npm run data:validate -- --file data/ccaa/mi-comunidad.json
+   npm run data:validate:all
+   ```
+
+3. Reinicia `npm run dev` (o reconstruye/reinicia en producción). El repositorio memoriza los archivos por proceso; la UI, el mapa, los filtros, el buscador y el comparador se actualizan solos.
+
+### Opción B — CSV oficial descargado (Xunta, Junta, Gencat, Madrid, TodoFP…)
+
+1. Copia el CSV a `data/raw/<nombre>.csv` (ignorado por git).
+2. Si las cabeceras no son alias reconocidos (provincia, localidad, centro, ciclo, grado, familia, modalidad, turno, vía de acceso, nota de corte, escala, estado, fuente…), crea un mapeo como `scripts/mappings/ejemplo-ceuta.json`:
+
+   ```json
+   {
+     "columns": { "ciclo.nombre": "Titulació", "admision.notaCorte": "Nota tall" },
+     "constants": { "admision.curso": "2025-2026" }
+   }
+   ```
+
+3. Valida e importa:
+
+   ```bash
+   npm run data:validate -- \
+     --file data/raw/mi-comunidad.csv \
+     --ccaa galicia \
+     --map scripts/mappings/mi-comunidad.json \
+     --fuente-fecha 2025-09-12 \
+     --out data/ccaa/galicia.json
+   ```
+
+4. El script normaliza acentos, coma decimal, `--`/vacío → `null`, estados, grados, familias, histórico compacto (`2023-2024:8,1|2024-2025:8,3`), booleano `--sample` para datos de ejemplo y rechaza cualquier fila inválida sin escribir nada. Después ejecuta `npm run data:validate:all`.
+
+### Opción C — Regenerar la recopilación y aplicar las fuentes oficiales
+
+```bash
+npm run data:scrape             # extrae con caché en .cache/educaweb y ejecuta data:officialize
+npm run data:validate:all
+```
+
+El scraper se apoya en el HTML público de Educaweb, espacia las peticiones (concurrencia 3 y pausa), cachea cada página y separa el parseo de tarjetas de la escritura final. Al terminar, `npm run data:officialize` sustituye la referencia visible de cada registro por la página oficial de su comunidad (definida en `src/data/ccaa-metadata.ts`) y conserva la procedencia de la recopilación en `origenCompilacion`. Respeta los términos de uso de la fuente y vuelve a comprobar la estructura HTML si cambia. Para un despliegue serio, contrasta siempre con el portal oficial de cada comunidad.
+
+### Opción D — Actualizar solo las referencias oficiales
+
+```bash
+npm run data:officialize        # reescribe fuenteGeneral y admision.fuente con la web oficial
+npm run data:validate:all
+```
+
+### Otras herramientas
+
+- `npm run data:officialize` sincroniza las referencias visibles de los 16 JSON con `portalAdmision` de `src/data/ccaa-metadata.ts` sin tocar las notas.
+- `npm run catalog:build` regenera `data/catalogo-ciclos.json` desde las 27 familias de TodoFP (224 ciclos; sin notas de corte).
+- `npm run map:build` regenera `src/data/spain-ccaa.topo.json` y `src/data/ccaa-siluetas.json` desde el GeoJSON de comunidades (incluye Ceuta y Melilla).
+- `npm run data:validate -- --help` muestra todas las opciones.
+- El validador acepta JSON con sobre (`{ comunidadId, registros }`) o un array de registros + `--ccaa`.
+
+---
+
+## 7. Arquitectura y rendimiento
+
+- **Capa de datos desacoplada:** `src/data/repository.ts` lee, valida con Zod, detecta duplicados y calcula resúmenes por comunidad, grado y familia; la UI nunca lee archivos directamente.
+- **Carga ligera en móvil:**
+  - El índice global (5.727 destinos, ~1,8 MB, incluidos los 71 ciclos oficiales sin notas) ya **no viaja en el HTML**: se descarga una sola vez desde `/api/busqueda` al abrir o precargar el buscador (`hover`, `pointerdown`, `Cmd/Ctrl + K`).
+  - Los registros de una comunidad se envían comprimidos por índices (`src/lib/payload.ts`): Andalucía pasa de ~4,5 MB a ~0,75 MB de HTML.
+  - La tabla pagina de 10 en 10; el filtrado usa `useDeferredValue` y muestra esqueletos mientras trabaja.
+  - El cristal solo se usa en capas funcionales (navbar, controles del mapa, barra de filtros, controles de nota, dock); las filas y tarjetas repetidas usan superficies sólidas adaptativas.
+- **URL como estado:** comunidad, búsqueda, grado, familia, provincia, localidad, vía, modalidad, turno, nota, orden, página y registro abierto se reflejan en la query string y son compartibles/recargables.
+- **Comparador:** hasta 4 elementos, persistido en `localStorage`, con ventana de «Deshacer» de 5 s al quitar o vaciar.
+- **Tema:** claro / oscuro / sistema, sin destello inicial (script inline + `data-theme` y `color-scheme`), con `ThemeToggle` en la navbar.
+
+---
+
+## 8. Calidad, accesibilidad y motion
+
+- **Auditoría axe-core** (WCAG 2 A/AA + buenas prácticas) sobre home escritorio y móvil, comunidad, hoja de filtros móvil, diálogo de búsqueda, catálogo de ciclos, fuentes oficiales y comparador: **0 violaciones**.
+- **Navegación por teclado:** enlace «Saltar al contenido», navbar con `aria-current`, mapa con `role="button"`, `tabIndex`, `Enter`/`Espacio` y `aria-label` descriptivo por comunidad (incluidos Ceuta y Melilla); `Esc` cierra diálogos y hojas; foco visible en todos los controles; `Cmd/Ctrl + K` abre el buscador; flechas + `Enter` recorren y abren resultados.
+- **Formularios:** inputs con `aria-label`, `name`, `autoComplete="off"` y `spellCheck={false}` en búsquedas; selects nativos con fondo y color explícitos; toggles con `aria-pressed`.
+- **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
+- **Motion:** muelles 320/30, `layoutId` en la pestaña activa, entrada escalonada de familias, `AnimatePresence` en panel de comunidad y tooltip; `prefers-reduced-motion` desactiva animaciones y `MotionConfig reducedMotion="user"` respeta la preferencia del sistema.
+- **Pruebas:** 29 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, compresión, integridad de los 23.413 registros reales, cobertura de los 224 ciclos oficiales y fuentes oficiales de los 19 territorios).
+
+---
+
+## 9. Diseño
+
+La dirección visual, tokens y referencias están en [`DESIGN.md`](./DESIGN.md). En resumen:
+
+- **Instrument Sans + Inter**, cifras tabulares, jerarquía por tamaño y peso (sin texto en degradado ni «kickers» decorativos).
+- **Liquid Glass con criterio**: Glisse en navbar, controles del mapa, barra de filtros, slider/switch de nota y dock; el resto son superficies limpias con separadores finos.
+- **Mapa como protagonista**: TopoJSON simplificado, coropleta por número de ciclos (no por dificultad), tooltip interactivo, lista alternativa, Canarias en recuadro y Ceuta/Melilla con marcadores accesibles.
+- **Referencias**: Apple Human Interface Guidelines y WWDC25 «Meet Liquid Glass» (claridad, deferencia, profundidad; el cristal como capa funcional), la disciplina tipográfica de Linear/Raycast y la claridad de datos de Flighty/Apple Weather.
+
+---
+
+## 10. Aviso legal
+
+CorteFP es un proyecto independiente sin afiliación con ninguna administración pública ni con las fuentes públicas compiladas. Las notas de corte son orientativas, cambian cada curso y pueden depender de cupos, desempates y criterios de prioridad autonómicos. La información vinculante es la que publica el portal oficial de tu comunidad. Verifica las condiciones de uso de cualquier fuente antes de redistribuir sus datos.

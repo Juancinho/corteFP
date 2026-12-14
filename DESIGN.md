@@ -1,0 +1,119 @@
+# CorteFP · Dirección de diseño
+
+## Punto de partida
+
+CorteFP es una herramienta de consulta: la persona llega con una duda concreta —«¿me da la nota para este ciclo?»— y necesita orientarse en segundos. El diseño anterior acumulaba señales de plantilla generada: titular con degradado, etiquetas en mayúsculas sobre cada sección, tarjetas redondeadas idénticas, insignias en cápsula por todas partes y cristal decorativo. Se sustituyó por una dirección más cercana a Apple y a los mejores productos de datos:
+
+- **Claridad:** una idea por pantalla. El mapa es el protagonista; los filtros son una barra, no un muro.
+- **Deferencia:** la interfaz no compite con los datos. Sin degradados en el texto, sin sombras apiladas, sin «kickers» decorativos.
+- **Profundidad:** el cristal de Glisse se reserva para la capa funcional que flota sobre el contenido (navbar, controles del mapa, barra de filtros fija, controles de nota, dock del comparador). Las filas y tarjetas repetidas son superficies sólidas adaptativas para mantener 60 FPS en móvil y Safari.
+
+## Referencias
+
+- **Apple HIG — Clarity, Deference, Depth** y **WWDC25 «Meet Liquid Glass»**: el material vítreo solo tiene sentido como capa de controles y navegación sobre contenido que se mueve por debajo.
+- **Apple Newsroom, iOS 26 / macOS Tahoe 26**: tipografía compacta, controles en cápsula, escasa saturación en el fondo, jerarquía por peso y espacio.
+- **Linear / Raycast**: disciplina en tablas de datos, separadores finos, estados de foco nítidos y consistencia de controles.
+- **Flighty / Apple Weather**: números grandes y limpios, resúmenes que se leen de un vistazo y estados vacíos honestos.
+- **Web Interface Guidelines (Vercel)**: foco visible, etiquetas, `aria-live`, URL como estado y respeto a `prefers-reduced-motion`.
+
+## Tipografía
+
+| Rol | Fuente | Uso |
+| --- | --- | --- |
+| Display | **Instrument Sans** (600–700) | Titulares, nombres de comunidad, títulos de ciclo, cifras de rango |
+| Texto y datos | **Inter** (400–600) | Párrafos, tablas, etiquetas, controles; `font-variant-numeric: tabular-nums` en todas las cifras |
+
+- Escala de titulares: `clamp(3rem, 8vw, 5.4rem)` para el `h1` de home y comunidad; `h2` de sección 26–32 px; cuerpo 15–16 px; metadatos 12–13 px.
+- Tracking de display entre `-0.03em` y `-0.04em`; nunca por debajo de `-0.04em`.
+- Sin mayúsculas forzadas ni `letter-spacing` en etiquetas. Las etiquetas son frases cortas en caja baja.
+- Copy en español, segunda persona, verbos concretos: «Ver página completa», «Añadir al comparador», «Limpiar filtros», «Deshacer».
+
+## Paleta
+
+### Modo claro
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--background` | `#f4f6fa` | Lienzo porcelana frío |
+| `--surface-solid` | `#ffffff` | Tablas, fichas, panel lateral |
+| `--surface-soft` | `#f7f9fc` | Cabeceras de tabla, bloques secundarios |
+| `--foreground` | `#0b1324` | Tinta principal |
+| `--muted-foreground` | `#5a687e` | Texto secundario (contraste ≥ 4,5:1) |
+| `--ink-faint` | `#5b6a80` | Etiquetas discretas (contraste ≥ 4,5:1) |
+| `--accent-strong` | `#1f5bff` | Cobalto de acción, foco y enlaces |
+| `--accent-2` | `#0b9a96` | Acento secundario del ambiente |
+| `--success` / `--warning` / `--danger` | `#0f7a3b` / `#96560a` / `#b3261e` | Comparación con «Mi nota» |
+
+### Modo oscuro
+
+| Token | Valor |
+| --- | --- |
+| `--background` | `#080c16` |
+| `--surface-solid` | `#0f1626` |
+| `--surface-soft` | `#121b2d` |
+| `--foreground` | `#f3f6fc` |
+| `--muted-foreground` | `#96a4bd` |
+| `--accent-strong` | `#7fb0ff` |
+| `--accent-2` | `#4fd1c5` |
+
+El fondo ambiental es un campo de tres orbes desenfocados (azul cobalto, turquesa y un tercer acento tenue) que cambia suavemente con la comunidad seleccionada en el mapa. No hay rejillas decorativas ni patrones de puntos: el único patrón con derecho propio es la geometría del mapa. El contenedor ambiental lleva `data-glisse-backdrop` para que la refracción de Glisse funcione también en Safari y Firefox.
+
+### Mapa
+
+Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de ciclos) más gris azulado para territorios sin archivo. Tonos propios en claro y oscuro; las etiquetas usan halo para mantener legibilidad sobre cualquier relleno. El color indica **cantidad de ciclos**, nunca dificultad.
+
+## Espacio, forma y elevación
+
+- Rejilla base de 4 px; secciones separadas por 64–96 px en escritorio y 56–64 px en móvil.
+- Radios: controles 10–12 px; tarjetas y hojas de datos 16–20 px; paneles principales 22–26 px; cápsulas solo en navbar, barra móvil de filtros y botones de acción.
+- Elevación única: los paneles principales usan borde fino + sombra amplia y suave; las tarjetas repetidas usan solo borde. No se apilan sombras.
+- Una sola escala de grises y un solo acento fuerte por pantalla; los colores de comunidad solo aparecen como punto identificativo, silueta y tinte del ambiente.
+
+## Patrones por pantalla
+
+### Home
+
+1. **Hero compacto:** titular «¿Te da la nota?» en Instrument Sans, una frase de apoyo, buscador Glisse y botón «Ver el mapa». Sin tarjeta de métricas ni insignias decorativas. Debajo, una línea factual: comunidades con datos, registros y atajo de teclado.
+2. **Mapa + inspector:** mapa a la izquierda; a la derecha, un inspector ligero que, sin selección, explica los tres pasos y lista las comunidades con datos como filas limpias. Con selección, aparece el panel de la comunidad (rango, por nivel, baremo, CTA).
+3. **Familias:** hoja de datos única con 27 filas (26 familias consolidadas + IA y Data) en una cuadrícula de 1/2/3 columnas. Sin tarjetas individuales: icono plano, nombre y contador.
+4. **Ciclos:** lista editorial ordenada por número de centros, con rango de corte a la derecha. No es una estadística de demanda.
+
+### Comunidad
+
+- Cabecera con migas, titular, resumen, metadatos útiles (curso, actualización, portal oficial) y silueta en un campo tintado sin marco pesado. La explicación del baremo vive en una franja entre dos filetes, no en una tarjeta más.
+- **Barra de filtros fija** en cristal: búsqueda, grado, familia, «Más filtros» y control «Mi nota» (switch + slider Glisse). En móvil se compacta en una cápsula con «Filtros», slider de nota cuando está activo y contador de resultados. La hoja de filtros (lateral en escritorio, inferior en móvil) contiene todos los criterios y el bloque de nota con su leyenda.
+- **Tabla tipo libro mayor:** sin tarjeta contenedora con sombra; cabecera de columnas en caja baja, filas amplias, nota de corte grande en cifras tabulares, badge de escala en la cabecera de la columna (no repetido en cada fila), estado de comparación como punto + etiqueta. Al activar «Mi nota», la fila se tiñe suavemente y aparece un resumen de cuántos ciclos entras / estás al límite / quedas por encima.
+- **Ficha lateral:** resumen de la oferta, desglose por vía/cupo, evolución histórica (o estado vacío explicando que la fuente no la publica), ubicación con enlace a OpenStreetMap y trazabilidad de la fuente. CTA fija al pie.
+
+### Catálogo oficial (`/ciclos`)
+
+- Mismo lenguaje editorial que el resto: titular, cuatro cifras de cobertura entre filetes, filtros en una fila (buscador, familia, grado y switch «Solo con notas cargadas») y lista en `data-sheet`.
+- Cada fila muestra grado, familia, nombre oficial, disponibilidad y CTA: «Ver notas en…» si hay cortes, o «Ficha oficial en TodoFP» + «Dónde estudiarlo» si aún no los hay. Los ciclos con notas aparecen primero.
+
+### Fuentes oficiales (`/fuentes`)
+
+- Misma cabecera editorial y cuatro cifras de cobertura; lista tipo libro mayor con los 19 territorios, su referencia oficial de admisión o notas de corte, estado (con notas o consulta individual) y CTA principal a la web oficial.
+- En los territorios sin listado público se explica el motivo en la propia fila (sin cifras inventadas) y se ofrecen enlaces al canal oficial y al portal de FP.
+- Cierra con tres bloques de metodología y una nota de procedencia y transparencia.
+- Las fichas de comunidad sin notas y el panel del mapa usan el mismo tono: motivo concreto + CTA a la web oficial, nunca un enlace a un agregador.
+
+### Comparador
+
+- Rejilla con columna de etiquetas fija al hacer scroll horizontal; hasta cuatro columnas. Solo se muestran las filas de tendencia e histórico si alguna opción tiene serie publicada. El «corte más bajo» se marca solo cuando hay un mínimo único, comparando en base 10.
+- El dock inferior es una superficie Glisse que aparece al añadir elementos, con chips, CTA y acción de vaciado con ventana de «Deshacer» de 5 s.
+
+## Movimiento
+
+- Muelles `stiffness: 320, damping: 30` en panel de comunidad, tooltip, dock y píldora activa de navegación (`layoutId`).
+- Entrada escalonada solo en las filas de familias y en la lista de comunidades; el resto de transiciones son de respuesta a la acción (hover, apertura, cambio de vista).
+- `prefers-reduced-motion`: `MotionConfig reducedMotion="user"` + CSS que detiene orbes ambientales, shimmer y desplazamientos.
+
+## Auditoría aplicada (resumen)
+
+- **axe-core (WCAG 2 A/AA + best practices):** 0 violaciones en home (escritorio y móvil), comunidad, hoja de filtros móvil, buscador y comparador. Se corrigieron contrastes de `--ink-faint`, textos con opacidad y el nombre accesible de las filas de familia y del combobox.
+- **Teclado:** mapa, fichas, filtros, buscador y comparador operables sin ratón; foco visible; `Esc` cierra; `Cmd/Ctrl + K` abre el buscador.
+- **URL:** filtros, orden, página, nota y registro abierto se sincronizan con la query string.
+- **Formularios:** atributos `name`, `autoComplete="off"`, `spellCheck={false}` y etiquetas accesibles en búsquedas.
+- **Táctil:** controles de la hoja móvil a 40–44 px, `overscroll-contain` en hojas y `touch-action: manipulation`.
+- **Rendimiento:** índice de búsqueda bajo demanda, payload comprimido por índices, tabla paginada y transiciones limitadas a propiedades compositivas.
+- **Pendiente razonable:** no se virtualiza el índice de búsqueda porque nunca se renderizan más de 32 resultados; el filtrado de una comunidad grande (5.221 filas) es lineal en memoria y usa `useDeferredValue`.

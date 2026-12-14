@@ -1,0 +1,28 @@
+{
+  "columns": {
+    "provincia": "Provincia",
+    "localidad": "Localidad",
+    "centro.nombre": "Centro",
+    "centro.codigoCentro": "Código centro",
+    "centro.titularidad": "Titularidad",
+    "ciclo.nombre": "Ciclo",
+    "ciclo.codigoCiclo": "Código ciclo",
+    "ciclo.grado": "Grado",
+    "ciclo.familiaProfesional": "Familia profesional",
+    "ciclo.modalidad": "Modalidad",
+    "ciclo.turno": "Turno",
+    "admision.curso": "Curso",
+    "admision.adjudicacion": "Adjudicación",
+    "admision.viaAcceso": "Vía de acceso",
+    "admision.notaCorte": "Nota de corte",
+    "admision.escalaMaxima": "Escala máxima",
+    "admision.estado": "Estado",
+    "admision.historico": "Histórico",
+    "admision.fuente.nombre": "Fuente",
+    "admision.fuente.url": "URL",
+    "admision.fuente.fechaActualizacion": "Fecha actualización"
+  },
+  "constants": {
+    "admision.curso": "2025-2026"
+  }
+}

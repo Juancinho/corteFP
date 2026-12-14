@@ -1,0 +1,2010 @@
+{
+  "schemaVersion": 1,
+  "fuente": {
+    "nombre": "TodoFP · Ministerio de Educación, Formación Profesional y Deportes",
+    "url": "https://www.todofp.es/que-estudiar/familias-profesionales.html",
+    "fechaActualizacion": "2026-12-14"
+  },
+  "total": 224,
+  "ciclos": [
+    {
+      "id": "basico-a7f41282",
+      "nombre": "Título Profesional Básico en Acceso y Conservación en Instalaciones Deportivas",
+      "grado": "basico",
+      "familiaProfesional": "Actividades Físicas y Deportivas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/actividades-fisicas-deportivas/acceso-y-conservacion-en-instalaciones-deportivas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2501",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2018/02/19/73"
+    },
+    {
+      "id": "basico-8e8005b1",
+      "nombre": "Título Profesional Básico en Informática de Oficina",
+      "grado": "basico",
+      "familiaProfesional": "Administración y Gestión",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/administracion-gestion/informatica-oficina.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2002",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/05/16/356"
+    },
+    {
+      "id": "basico-5011df52",
+      "nombre": "Título Profesional Básico en Servicios Administrativos",
+      "grado": "basico",
+      "familiaProfesional": "Administración y Gestión",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/administracion-gestion/servicios-administrativos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2101",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-74f73409",
+      "nombre": "Título Profesional Básico en Actividades Agropecuarias",
+      "grado": "basico",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/actividades-agropecuarias.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0102",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/05/16/356"
+    },
+    {
+      "id": "basico-052615c7",
+      "nombre": "Título Profesional Básico en Agro-jardinería y Composiciones Florales",
+      "grado": "basico",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/agrojardineria-composiciones-florales.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0101",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-cd218504",
+      "nombre": "Título Profesional Básico en Aprovechamientos Forestales",
+      "grado": "basico",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/aprovechamientos-forestales.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0103",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/05/16/356"
+    },
+    {
+      "id": "basico-5211a328",
+      "nombre": "Título Profesional Básico en Artes Gráficas",
+      "grado": "basico",
+      "familiaProfesional": "Artes Gráficas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/artes-graficas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1801",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/05/16/356"
+    },
+    {
+      "id": "basico-bd6f88c9",
+      "nombre": "Título Profesional Básico en Servicios Comerciales",
+      "grado": "basico",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/servicios-comerciales.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2201",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-babc8b8c",
+      "nombre": "Título Profesional Básico en Reforma y Mantenimiento de Edificios",
+      "grado": "basico",
+      "familiaProfesional": "Edificación y Obra Civil",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/edificacion-obra-civil/reforma-mantenimiento-edificios.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1401",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-a475585e",
+      "nombre": "Título Profesional Básico en Electricidad y Electrónica",
+      "grado": "basico",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/electricidad-electronica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1001",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-a017857f",
+      "nombre": "Título Profesional Básico en Fabricación de Elementos Metálicos",
+      "grado": "basico",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/fabricacion-elementos-metalicos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0802",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2015/08/28/774/con"
+    },
+    {
+      "id": "basico-83fa5a51",
+      "nombre": "Título Profesional Básico en Instalaciones Electrotécnicas y Mecánica",
+      "grado": "basico",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/instalaciones-electrotecnicas-mecanica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1002",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2015/08/28/774/con"
+    },
+    {
+      "id": "basico-5bcf30ae",
+      "nombre": "Título Profesional Básico en Fabricación y Montaje",
+      "grado": "basico",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/fabricacion-montaje.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0801",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-bf77cc53",
+      "nombre": "Título Profesional Básico en Actividades de Panadería y Pastelería",
+      "grado": "basico",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/actividades-panaderia-pasteleria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2403",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2015/08/28/774/con"
+    },
+    {
+      "id": "basico-50664473",
+      "nombre": "Título Profesional Básico en Alojamiento y Lavandería",
+      "grado": "basico",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/alojamiento-lavanderia.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2402",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/05/16/356"
+    },
+    {
+      "id": "basico-e60ddb95",
+      "nombre": "Título Profesional Básico en Cocina y Restauración",
+      "grado": "basico",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/cocina-restauracion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2401",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-4c65bec6",
+      "nombre": "Título Profesional Básico en Peluquería y Estética",
+      "grado": "basico",
+      "familiaProfesional": "Imagen Personal",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/peluqueria-estetica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0501",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-dda1bd4e",
+      "nombre": "Título Profesional Básico en Industrias Alimentarias",
+      "grado": "basico",
+      "familiaProfesional": "Industrias Alimentarias",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-alimentarias/industrias-alimentarias.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0301",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/05/16/356"
+    },
+    {
+      "id": "basico-06113ab4",
+      "nombre": "Título Profesional Básico en Informática y Comunicaciones",
+      "grado": "basico",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/informatica-comunicaciones.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2001",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-2eb6955c",
+      "nombre": "Título Profesional Básico en Mantenimiento de Viviendas",
+      "grado": "basico",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/mantenimiento-viviendas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0901",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2015/08/28/774/con"
+    },
+    {
+      "id": "basico-8cfc07c0",
+      "nombre": "Título Profesional Básico en Carpintería y Mueble",
+      "grado": "basico",
+      "familiaProfesional": "Madera, Mueble y Corcho",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/madera-mueble-corcho/fpb-carpinteria-mueble.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1601",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2024/05/21/498"
+    },
+    {
+      "id": "basico-355b62a1",
+      "nombre": "Título Profesional Básico en Actividades Marítimo-Pesqueras",
+      "grado": "basico",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/actividades-maritimo-pesquera.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_0201",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/05/16/356"
+    },
+    {
+      "id": "basico-b6accc99",
+      "nombre": "Título Profesional Básico en Mantenimiento de Embarcaciones Deportivas y de Recreo",
+      "grado": "basico",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/mnto-embarcaciones-deportivas-recreo.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1202",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2015/08/28/774/con"
+    },
+    {
+      "id": "basico-68d3bde1",
+      "nombre": "Título Profesional Básico en Actividades Domésticas y Limpieza de Edificios",
+      "grado": "basico",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/activ-domesticas-limpieza-edificios.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2301",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2015/08/28/774/con"
+    },
+    {
+      "id": "basico-55919b7b",
+      "nombre": "Título Profesional Básico en Arreglo y Reparación de Artículos Textiles y de Piel",
+      "grado": "basico",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/arreglo-reparacion-articulos-textil-piel.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1701",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-850549d4",
+      "nombre": "Título Profesional Básico en Tapicería y Cortinaje",
+      "grado": "basico",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/tapiceria-cortinaje.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1702",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-72dd2f39",
+      "nombre": "Título Profesional Básico en Mantenimiento de Vehículos",
+      "grado": "basico",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mantenimiento-vehiculos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1201",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "basico-c80756a4",
+      "nombre": "Título Profesional Básico en Vidriería y Alfarería",
+      "grado": "basico",
+      "familiaProfesional": "Vidrio y Cerámica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/vidrio-ceramica/vidreria-alfareria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_1501",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2014/02/28/127/con"
+    },
+    {
+      "id": "medio-509b98b9",
+      "nombre": "Técnico en Guía en el Medio Natural y de Tiempo Libre",
+      "grado": "medio",
+      "familiaProfesional": "Actividades Físicas y Deportivas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/actividades-fisicas-deportivas/guia-medio-natural-tiempo-libre.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_2502",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-2738"
+    },
+    {
+      "id": "medio-0e727168",
+      "nombre": "Técnico en Gestión Administrativa",
+      "grado": "medio",
+      "familiaProfesional": "Administración y Gestión",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/administracion-gestion/gestion-administrativa.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_2101",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-19148"
+    },
+    {
+      "id": "medio-99782760",
+      "nombre": "Técnico en Actividades Ecuestres",
+      "grado": "medio",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/actividades-ecuestres.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_2501",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2017-7982"
+    },
+    {
+      "id": "medio-8b5523b3",
+      "nombre": "Técnico en Aprovechamiento y Conservación del Medio Natural",
+      "grado": "medio",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/aprovechamiento-conservacion-medio-natural.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0104",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-10863"
+    },
+    {
+      "id": "medio-eb227c51",
+      "nombre": "Técnico en Jardinería y Floristería",
+      "grado": "medio",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/jardineria-floristeria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0103",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-15357"
+    },
+    {
+      "id": "medio-81061a95",
+      "nombre": "Técnico en Producción Agroecológica",
+      "grado": "medio",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/produccion-agroecologica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0101",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-18476"
+    },
+    {
+      "id": "medio-e35c396c",
+      "nombre": "Técnico en Producción Agropecuaria",
+      "grado": "medio",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/produccion-agropecuaria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0102",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-19149"
+    },
+    {
+      "id": "medio-13bb8aaf",
+      "nombre": "Técnico en Impresión Gráfica",
+      "grado": "medio",
+      "familiaProfesional": "Artes Gráficas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/impresion-grafica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1803",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19539"
+    },
+    {
+      "id": "medio-5eb75e6b",
+      "nombre": "Técnico en Postimpresión y Acabados Gráficos",
+      "grado": "medio",
+      "familiaProfesional": "Artes Gráficas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/postimpresion-acabados-graficos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1801",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19602"
+    },
+    {
+      "id": "medio-c21aa610",
+      "nombre": "Técnico en Preimpresión Digital",
+      "grado": "medio",
+      "familiaProfesional": "Artes Gráficas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/preimpresion-digital.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1802",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19535"
+    },
+    {
+      "id": "medio-3f9c0f47",
+      "nombre": "Técnico en Actividades Comerciales",
+      "grado": "medio",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/actividades-comerciales.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_2201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-20275"
+    },
+    {
+      "id": "medio-b9662381",
+      "nombre": "Técnico en Comercialización de Productos Alimentarios",
+      "grado": "medio",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/comercializacion-productos-alimentarios.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_2202",
+      "urlRealDecreto": "http://boe.es/diario_boe/txt.php?id=BOE-A-2018-4748"
+    },
+    {
+      "id": "medio-00c6060d",
+      "nombre": "Técnico en Construcción",
+      "grado": "medio",
+      "familiaProfesional": "Edificación y Obra Civil",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/edificacion-obra-civil/construccion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1401",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19440"
+    },
+    {
+      "id": "medio-1175774b",
+      "nombre": "Técnico en Obras de Interior, Decoración y Rehabilitación",
+      "grado": "medio",
+      "familiaProfesional": "Edificación y Obra Civil",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/edificacion-obra-civil/obras-interior-decoracion-rehabilitacion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1402",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19604"
+    },
+    {
+      "id": "medio-4ca675d7",
+      "nombre": "Técnico en Instalaciones de Telecomunicaciones",
+      "grado": "medio",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/instalaciones-telecomunicaciones.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1002",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-18404"
+    },
+    {
+      "id": "medio-19e79730",
+      "nombre": "Técnico en Instalaciones Eléctricas y Automáticas",
+      "grado": "medio",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/instalaciones-electricas-automaticas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1001",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-3957"
+    },
+    {
+      "id": "medio-f753fb92",
+      "nombre": "Técnico en Redes y Estaciones de Tratamiento de Aguas",
+      "grado": "medio",
+      "familiaProfesional": "Energía y Agua",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/energia-agua/redes-estaciones-trata-aguas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1101",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2017-2310"
+    },
+    {
+      "id": "medio-3be0be8f",
+      "nombre": "Técnico en Conformado por Moldeo de Metales y Polímeros",
+      "grado": "medio",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/conformado-moldeo-metales-polimeros.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0803",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6712"
+    },
+    {
+      "id": "medio-b2c0aefe",
+      "nombre": "Técnico en Joyería",
+      "grado": "medio",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/logse/fabricacion-mecanica/joyeria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?nivel=141&familia=120010&ensenanza=12101005",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2003-10468"
+    },
+    {
+      "id": "medio-57fbb243",
+      "nombre": "Técnico en Mecanizado",
+      "grado": "medio",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/mecanizado.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0801",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2007-20203"
+    },
+    {
+      "id": "medio-01769da3",
+      "nombre": "Técnico en Montaje de Estructuras e Instalación de Sistemas Aeronáuticos",
+      "grado": "medio",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/montaje-de-estr-e-instalacion-de-sist-aeronauticos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1206",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-2329"
+    },
+    {
+      "id": "medio-0649167d",
+      "nombre": "Técnico en Soldadura y Calderería",
+      "grado": "medio",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/soldadura-caldereria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0802",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-820"
+    },
+    {
+      "id": "medio-e1d1f873",
+      "nombre": "Técnico en Cocina y Gastronomía",
+      "grado": "medio",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/cocina-gastronomia.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=123_2401",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2007-20084"
+    },
+    {
+      "id": "medio-b632815d",
+      "nombre": "Técnico en Servicios en Restauración",
+      "grado": "medio",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/servicios-restauracion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_2402",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-901"
+    },
+    {
+      "id": "medio-25254d3c",
+      "nombre": "Técnico en Estética y Belleza",
+      "grado": "medio",
+      "familiaProfesional": "Imagen Personal",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/estetica-belleza.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0501",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6232"
+    },
+    {
+      "id": "medio-e6153e2d",
+      "nombre": "Técnico en Peluquería y Cosmética Capilar",
+      "grado": "medio",
+      "familiaProfesional": "Imagen Personal",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/peluqueria-cosmetica-capilar.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0502",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19537"
+    },
+    {
+      "id": "medio-9e139fe8",
+      "nombre": "Técnico en Vídeo Disc-Jockey y Sonido",
+      "grado": "medio",
+      "familiaProfesional": "Imagen y Sonido",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-sonido/video-discjockey-sonido.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1901",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-5239"
+    },
+    {
+      "id": "medio-65891c0b",
+      "nombre": "Técnico en Aceites de Oliva y Vinos",
+      "grado": "medio",
+      "familiaProfesional": "Industrias Alimentarias",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-alimentarias/aceites-oliva-vinos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0302",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-18993"
+    },
+    {
+      "id": "medio-7bb18c7b",
+      "nombre": "Técnico en Elaboración de Productos Alimenticios",
+      "grado": "medio",
+      "familiaProfesional": "Industrias Alimentarias",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-alimentarias/elaboracion-productos-alimenticios.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0303",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-8069"
+    },
+    {
+      "id": "medio-399ab457",
+      "nombre": "Técnico en Panadería, Repostería y Confitería",
+      "grado": "medio",
+      "familiaProfesional": "Industrias Alimentarias",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-alimentarias/panaderia-reposteria-confiteria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0301",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2007-20204"
+    },
+    {
+      "id": "medio-1b577137",
+      "nombre": "Técnico en Excavaciones y Sondeos",
+      "grado": "medio",
+      "familiaProfesional": "Industrias Extractivas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-extractivas/excavaciones-sondeos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1302",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19541"
+    },
+    {
+      "id": "medio-e538c69b",
+      "nombre": "Técnico en Piedra Natural",
+      "grado": "medio",
+      "familiaProfesional": "Industrias Extractivas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-extractivas/piedra-natural.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1301",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19536"
+    },
+    {
+      "id": "medio-3b4cad35",
+      "nombre": "Técnico en Sistemas Microinformáticos y Redes",
+      "grado": "medio",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/sistemas-microniformaticos-redes.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_2001",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-819"
+    },
+    {
+      "id": "medio-c2c688f4",
+      "nombre": "Técnico en Instalaciones de Producción de Calor",
+      "grado": "medio",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/instalaciones-produccion-calor.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0901",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-1956"
+    },
+    {
+      "id": "medio-95f39014",
+      "nombre": "Técnico en Instalaciones Frigoríficas y de Climatización",
+      "grado": "medio",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/instalaciones-frigorificas-climatizacion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0902",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-1957"
+    },
+    {
+      "id": "medio-5de1da87",
+      "nombre": "Técnico en Mantenimiento Electromecánico",
+      "grado": "medio",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/mantenimiento-electromecanico.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0903",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19538"
+    },
+    {
+      "id": "medio-786cc859",
+      "nombre": "Técnico en Carpintería y Mueble",
+      "grado": "medio",
+      "familiaProfesional": "Madera, Mueble y Corcho",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/madera-mueble-corcho/carpinteria-mueble.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1601",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2010/09/10/1128"
+    },
+    {
+      "id": "medio-08e605c5",
+      "nombre": "Técnico en Instalación y Amueblamiento",
+      "grado": "medio",
+      "familiaProfesional": "Madera, Mueble y Corcho",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/madera-mueble-corcho/instalacion-amueblamiento.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1602",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-12633"
+    },
+    {
+      "id": "medio-36c92cdb",
+      "nombre": "Técnico en Procesado y Transformación de la Madera",
+      "grado": "medio",
+      "familiaProfesional": "Madera, Mueble y Corcho",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/madera-mueble-corcho/tec-procesado-transformacion-madera.html",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-11820"
+    },
+    {
+      "id": "medio-27167e35",
+      "nombre": "Técnico en Cultivos Acuícolas",
+      "grado": "medio",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/cultivos-acuicolas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6230"
+    },
+    {
+      "id": "medio-04e2e7a5",
+      "nombre": "Técnico en Mantenimiento y Control de la Maquinaria de Buques y Embarcaciones",
+      "grado": "medio",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/mnto-control-maquinaria-buques-embarcaciones.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0202",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-10864"
+    },
+    {
+      "id": "medio-2c671c20",
+      "nombre": "Técnico en Navegación y Pesca de Litoral",
+      "grado": "medio",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/navegacion-pesca-litoral.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0203",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-11209"
+    },
+    {
+      "id": "medio-38a2f92d",
+      "nombre": "Técnico en Operaciones Subacuáticas e Hiperbáricas",
+      "grado": "medio",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/oper-subacuaticas-hiperbaricas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0204",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-10865"
+    },
+    {
+      "id": "medio-5dd22bae",
+      "nombre": "Técnico en Operaciones de Laboratorio",
+      "grado": "medio",
+      "familiaProfesional": "Química",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/operaciones-laboratorio.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0402",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-5181"
+    },
+    {
+      "id": "medio-a51c1981",
+      "nombre": "Técnico en Planta Química",
+      "grado": "medio",
+      "familiaProfesional": "Química",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/planta-quimica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0401",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2008-3958"
+    },
+    {
+      "id": "medio-c5ff6888",
+      "nombre": "Técnico en Cuidados Auxiliares de Enfermería",
+      "grado": "medio",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/logse/sanidad/cuidados-auxiliares-enfermeria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?nivel=141&familia=120019&ensenanza=12101901",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-1995-13533"
+    },
+    {
+      "id": "medio-7ae42146",
+      "nombre": "Técnico en Emergencias Sanitarias",
+      "grado": "medio",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/emergencias-sanitarias.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0601",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2007-20202"
+    },
+    {
+      "id": "medio-166dcd24",
+      "nombre": "Técnico en Farmacia y Parafarmacia",
+      "grado": "medio",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/farmacia-parafarmacia.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0602",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2008-818"
+    },
+    {
+      "id": "medio-03ecebc4",
+      "nombre": "Técnico en Emergencias y Protección Civil",
+      "grado": "medio",
+      "familiaProfesional": "Seguridad y Medio Ambiente",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/emergencias-proteccion-civil.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0701",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-13164"
+    },
+    {
+      "id": "medio-8aa83aa7",
+      "nombre": "Técnico en Sanidad Ambiental Aplicada",
+      "grado": "medio",
+      "familiaProfesional": "Seguridad y Medio Ambiente",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/sanidad-ambiental-aplicada.html",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-24102"
+    },
+    {
+      "id": "medio-2f6d8827",
+      "nombre": "Técnico en Seguridad",
+      "grado": "medio",
+      "familiaProfesional": "Seguridad y Medio Ambiente",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/tecnico-seguridad-gm.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_0702",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2023/07/04/570"
+    },
+    {
+      "id": "medio-a44438ec",
+      "nombre": "Técnico en Atención a Personas en Situación de Dependencia",
+      "grado": "medio",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/atencion-personas-situacion-dependencia.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_2301",
+      "urlRealDecreto": "http://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19542"
+    },
+    {
+      "id": "medio-1fccc883",
+      "nombre": "Técnico en Servicios Funerarios",
+      "grado": "medio",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/servicios-funerarios.html",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2025/06/24/533"
+    },
+    {
+      "id": "medio-654af8a6",
+      "nombre": "Técnico en Calzado y Complementos de Moda",
+      "grado": "medio",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/calzado-complementos-moda.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1702",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6233"
+    },
+    {
+      "id": "medio-ceb85e3a",
+      "nombre": "Técnico en Confección y Moda",
+      "grado": "medio",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/confeccion-moda.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1701",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-10638"
+    },
+    {
+      "id": "medio-2953793a",
+      "nombre": "Técnico en Fabricación y Ennoblecimiento de Productos Textiles",
+      "grado": "medio",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/fabr-ennoblecimiento-prod-textiles.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1703",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19540"
+    },
+    {
+      "id": "medio-b8a5b191",
+      "nombre": "Técnico en Carrocería",
+      "grado": "medio",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/carroceria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-3524"
+    },
+    {
+      "id": "medio-37a0f41f",
+      "nombre": "Técnico en Conducción de Vehículos de Transporte por Carretera",
+      "grado": "medio",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/conduccion-vehiculos-transporte-carretera.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1204",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-5238"
+    },
+    {
+      "id": "medio-e9b6ec81",
+      "nombre": "Técnico en Electromecánica de Maquinaria",
+      "grado": "medio",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/electromecanica-maquinaria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1203",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6231"
+    },
+    {
+      "id": "medio-d2df0d7c",
+      "nombre": "Técnico en Electromecánica de Vehículos Automóviles",
+      "grado": "medio",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/electromecanica-vehiculos-automoviles.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1202",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-8119"
+    },
+    {
+      "id": "medio-253e0b0d",
+      "nombre": "Técnico en Mantenimiento de Embarcaciones de Recreo",
+      "grado": "medio",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mtmo-embarcaciones-recreo.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1208",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-2999"
+    },
+    {
+      "id": "medio-a38e3b6b",
+      "nombre": "Técnico en Mantenimiento de Estructuras de Madera y Mobiliario de Embarcaciones de Recreo",
+      "grado": "medio",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mtmo-estructuras-mobiliario-embarcaciones-recreo.html",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2018-2998"
+    },
+    {
+      "id": "medio-ec1d1abc",
+      "nombre": "Técnico en Mantenimiento de Material Rodante Ferroviario",
+      "grado": "medio",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mnto-material-rodante-ferroviario.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1205",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-11210"
+    },
+    {
+      "id": "medio-1f56d50b",
+      "nombre": "Técnico en Fabricación de Productos Cerámicos",
+      "grado": "medio",
+      "familiaProfesional": "Vidrio y Cerámica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/vidrio-ceramica/fabr-productos-ceramicos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=121_1501",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-8120"
+    },
+    {
+      "id": "superior-4c75455d",
+      "nombre": "Técnico Superior en Acondicionamiento Físico",
+      "grado": "superior",
+      "familiaProfesional": "Actividades Físicas y Deportivas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/actividades-fisicas-deportivas/acondicionamiento-fisico.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2501",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2017-7981"
+    },
+    {
+      "id": "superior-3983b73f",
+      "nombre": "Técnico Superior en Enseñanza y Animación Sociodeportiva",
+      "grado": "superior",
+      "familiaProfesional": "Actividades Físicas y Deportivas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/actividades-fisicas-deportivas/ensenanza-animacion-sociodeportiva.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2502",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2017-8301"
+    },
+    {
+      "id": "superior-3eb9ca6f",
+      "nombre": "Técnico Superior en Administración y Finanzas",
+      "grado": "superior",
+      "familiaProfesional": "Administración y Gestión",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/administracion-gestion/administracion-finanzas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2102",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19533"
+    },
+    {
+      "id": "superior-d4eac1d0",
+      "nombre": "Técnico Superior en Asistencia a la Dirección",
+      "grado": "superior",
+      "familiaProfesional": "Administración y Gestión",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/administracion-gestion/asistencia-direccion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2101",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19531"
+    },
+    {
+      "id": "superior-44d9c8b4",
+      "nombre": "Técnico Superior en Ganadería y Asistencia en Sanidad Animal",
+      "grado": "superior",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/ganaderia-asistencia-sanidad-animal.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0103",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-155"
+    },
+    {
+      "id": "superior-c559f90e",
+      "nombre": "Técnico Superior en Gestión Forestal y del Medio Natural",
+      "grado": "superior",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/gestion-forestal-medio-natural.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0101",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6236"
+    },
+    {
+      "id": "superior-beddfc1c",
+      "nombre": "Técnico Superior en Paisajismo y Medio Rural",
+      "grado": "superior",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/paisajismo-medio-rural.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0102",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6235"
+    },
+    {
+      "id": "superior-a3778d95",
+      "nombre": "Técnico Superior en Diseño y Edición de Publicaciones Impresas y Multimedia",
+      "grado": "superior",
+      "familiaProfesional": "Artes Gráficas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/diseno-edicion-public-impresas-multimedia.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1802",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-3703"
+    },
+    {
+      "id": "superior-70e2591e",
+      "nombre": "Técnico Superior en Diseño y Gestión de la Producción Gráfica",
+      "grado": "superior",
+      "familiaProfesional": "Artes Gráficas",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-graficas/diseno-gestion-produccion-grafica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1801",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-3233"
+    },
+    {
+      "id": "superior-5d0f3f60",
+      "nombre": "Técnico Superior Artista Fallero y Construcción de Escenografías",
+      "grado": "superior",
+      "familiaProfesional": "Artes y Artesanías",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-artesanias/artista-fallero.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2601",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19605"
+    },
+    {
+      "id": "superior-9042539a",
+      "nombre": "Técnico Superior en Diseño y construcción artesanal de instrumentos musicales de cuerda",
+      "grado": "superior",
+      "familiaProfesional": "Artes y Artesanías",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/artes-artesanias/construccion-artesanal-instrumentos-de-cuerda.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/04/10/pdfs/BOE-A-2026-8022.pdf"
+    },
+    {
+      "id": "superior-e9170423",
+      "nombre": "Técnico Superior en Comercio Internacional",
+      "grado": "superior",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/comercio-internacional.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19439"
+    },
+    {
+      "id": "superior-34866a64",
+      "nombre": "Técnico Superior en Gestión de Ventas y Espacios Comerciales",
+      "grado": "superior",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/gestion-ventas-espacios-comerciales.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2202",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19438"
+    },
+    {
+      "id": "superior-e6da88c3",
+      "nombre": "Técnico Superior en Marketing y Publicidad",
+      "grado": "superior",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/marketing-publicidad.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2203",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19436"
+    },
+    {
+      "id": "superior-c6523596",
+      "nombre": "Técnico Superior en Transporte y Logística",
+      "grado": "superior",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/transporte-logistica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2204",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19437"
+    },
+    {
+      "id": "superior-fce825a7",
+      "nombre": "Técnico Superior en Organización y Control de Obras de Construcción",
+      "grado": "superior",
+      "familiaProfesional": "Edificación y Obra Civil",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/edificacion-obra-civil/org-control-obras-construccion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1403",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-8804"
+    },
+    {
+      "id": "superior-2cb6dfdc",
+      "nombre": "Técnico Superior en Proyectos de Edificación",
+      "grado": "superior",
+      "familiaProfesional": "Edificación y Obra Civil",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/edificacion-obra-civil/proyectos-edificacion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1401",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-9273"
+    },
+    {
+      "id": "superior-576676a9",
+      "nombre": "Técnico Superior en Proyectos de Obra Civil",
+      "grado": "superior",
+      "familiaProfesional": "Edificación y Obra Civil",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/edificacion-obra-civil/proyectos-obra-civil.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1402",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6711"
+    },
+    {
+      "id": "superior-b9de5330",
+      "nombre": "Técnico Superior en Automatización y Robótica Industrial",
+      "grado": "superior",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/automatizacion-robotica-industrial.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1004",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19530"
+    },
+    {
+      "id": "superior-8de2d665",
+      "nombre": "Técnico Superior en Electromedicina Clínica",
+      "grado": "superior",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/electromedicina-clinica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1005",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2015-10728"
+    },
+    {
+      "id": "superior-6c7a3a02",
+      "nombre": "Técnico Superior en Mantenimiento Electrónico",
+      "grado": "superior",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/mantenimiento-electronico.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1003",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19528"
+    },
+    {
+      "id": "superior-f6a226be",
+      "nombre": "Técnico Superior en Sistemas de Telecomunicaciones e Informáticos",
+      "grado": "superior",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/sistemas-telecomunicaciones-informaticos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1002",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-12724"
+    },
+    {
+      "id": "superior-ee34130e",
+      "nombre": "Técnico Superior en Sistemas Electrotécnicos y Automatizados",
+      "grado": "superior",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/sistemas-electrotecnicos-automatizados.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1001",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-15355"
+    },
+    {
+      "id": "superior-7aa0ce45",
+      "nombre": "Técnico Superior en Centrales Eléctricas",
+      "grado": "superior",
+      "familiaProfesional": "Energía y Agua",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/energia-agua/centrales-electricas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1103",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6234"
+    },
+    {
+      "id": "superior-1d2b0db7",
+      "nombre": "Técnico Superior en Eficiencia Energética y Energía Solar Térmica",
+      "grado": "superior",
+      "familiaProfesional": "Energía y Agua",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/energia-agua/eficiencia-energetica-solar-termica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1101",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-12846"
+    },
+    {
+      "id": "superior-7d9f42c9",
+      "nombre": "Técnico Superior en Energías Renovables",
+      "grado": "superior",
+      "familiaProfesional": "Energía y Agua",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/energia-agua/energias-renovables.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1102",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6710"
+    },
+    {
+      "id": "superior-1ff7dba1",
+      "nombre": "Técnico Superior en Gestión del Agua",
+      "grado": "superior",
+      "familiaProfesional": "Energía y Agua",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/energia-agua/gestion-agua.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1104",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2017-2309"
+    },
+    {
+      "id": "superior-57f41a9c",
+      "nombre": "Técnico Superior en Construcciones Metálicas",
+      "grado": "superior",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/construcciones-metalicas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0802",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-3867"
+    },
+    {
+      "id": "superior-5fc62fb9",
+      "nombre": "Técnico Superior en Diseño en Fabricación Mecánica",
+      "grado": "superior",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/diseno-fabricacion-mecanica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0803",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-19147"
+    },
+    {
+      "id": "superior-f47a636d",
+      "nombre": "Técnico Superior en Óptica de Anteojería",
+      "grado": "superior",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/logse/fabricacion-mecanica/optica-anteojeria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?nivel=141&familia=120010&ensenanza=12201055",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-8794"
+    },
+    {
+      "id": "superior-531cc7ec",
+      "nombre": "Técnico Superior en Programación de la Producción en Fabricación Mecánica",
+      "grado": "superior",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/programacion-produccion-fab-mecanica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0801",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-749"
+    },
+    {
+      "id": "superior-7d6b46c2",
+      "nombre": "Técnico Superior en Programación de la Producción en Moldeo de Metales y Polímeros",
+      "grado": "superior",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/programacion-produccion-moldeo-metales-polimeros.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0804",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-12723"
+    },
+    {
+      "id": "superior-39e0773a",
+      "nombre": "Técnico Superior en Agencias de Viajes y Gestión de Eventos",
+      "grado": "superior",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/agencias-viajes-gestion-eventos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2403",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-14260"
+    },
+    {
+      "id": "superior-4ae04685",
+      "nombre": "Técnico Superior en Dirección de Cocina",
+      "grado": "superior",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/direccion-cocina.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2404",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-9270"
+    },
+    {
+      "id": "superior-51594ff2",
+      "nombre": "Técnico Superior en Dirección de Servicios de Restauración",
+      "grado": "superior",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/direccion-servicios-restauracion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2405",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-9271"
+    },
+    {
+      "id": "superior-728bb724",
+      "nombre": "Técnico Superior en Gestión de Alojamientos Turísticos",
+      "grado": "superior",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/gestion-alojamientos-turisticos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2401",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-646"
+    },
+    {
+      "id": "superior-61bd27d5",
+      "nombre": "Técnico Superior en Guía, Información y Asistencias Turísticas",
+      "grado": "superior",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/guia-informacion-asistencias-turisticas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2402",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-14261"
+    },
+    {
+      "id": "superior-cff35724",
+      "nombre": "Técnico Superior en Asesoría de Imagen Personal y Corporativa",
+      "grado": "superior",
+      "familiaProfesional": "Imagen Personal",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/asesoria-imagen-personal-corporativa.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0503",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-20273"
+    },
+    {
+      "id": "superior-c5f5b896",
+      "nombre": "Técnico Superior en Caracterización y Maquillaje Profesional",
+      "grado": "superior",
+      "familiaProfesional": "Imagen Personal",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/caracterizacion-maquillaje-profesional.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0504",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-5180"
+    },
+    {
+      "id": "superior-66f85be1",
+      "nombre": "Técnico Superior en Estética Integral y Bienestar",
+      "grado": "superior",
+      "familiaProfesional": "Imagen Personal",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/estetica-integral-bienestar.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0501",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-12722"
+    },
+    {
+      "id": "superior-652c0245",
+      "nombre": "Técnico Superior en Estilismo y Dirección de Peluquería",
+      "grado": "superior",
+      "familiaProfesional": "Imagen Personal",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/estilismo-direccion-peluqueria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0502",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19352"
+    },
+    {
+      "id": "superior-b0f25b3e",
+      "nombre": "Técnico Superior en Termalismo y Bienestar",
+      "grado": "superior",
+      "familiaProfesional": "Imagen Personal",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-personal/termalismo-bienestar.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0505",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-341"
+    },
+    {
+      "id": "superior-ccb49e1d",
+      "nombre": "Técnico Superior en Animaciones 3D, Juegos y Entornos Interactivos",
+      "grado": "superior",
+      "familiaProfesional": "Imagen y Sonido",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-sonido/animaciones3d-juegos-entornos-interactivos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1904",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19532"
+    },
+    {
+      "id": "superior-3e7c20e5",
+      "nombre": "Técnico Superior en Iluminación, Captación y Tratamiento de Imagen",
+      "grado": "superior",
+      "familiaProfesional": "Imagen y Sonido",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-sonido/iluminacion-captacion-tratamiento-imagen.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1905",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-20274"
+    },
+    {
+      "id": "superior-0a8f2257",
+      "nombre": "Técnico Superior en Producción de Audiovisuales y Espectáculos",
+      "grado": "superior",
+      "familiaProfesional": "Imagen y Sonido",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-sonido/produccion-audiovisuales-espectaculos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1902",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19600"
+    },
+    {
+      "id": "superior-3897bf21",
+      "nombre": "Técnico Superior en Realización de Proyectos Audiovisuales y Espectáculos",
+      "grado": "superior",
+      "familiaProfesional": "Imagen y Sonido",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-sonido/realizacion-proy-audiovisuales-espectaculos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1903",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19599"
+    },
+    {
+      "id": "superior-0e570a2c",
+      "nombre": "Técnico Superior en Sonido para Audiovisuales y Espectáculos",
+      "grado": "superior",
+      "familiaProfesional": "Imagen y Sonido",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-sonido/sonido-audiovisuales-espectaculos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1901",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19601"
+    },
+    {
+      "id": "superior-22275e55",
+      "nombre": "Técnico Superior en Procesos y Calidad en la Industria Alimentaria",
+      "grado": "superior",
+      "familiaProfesional": "Industrias Alimentarias",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-alimentarias/procesos-calidad-industria-alimentaria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0302",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-8068"
+    },
+    {
+      "id": "superior-14179fb0",
+      "nombre": "Técnico Superior en Vitivinicultura",
+      "grado": "superior",
+      "familiaProfesional": "Industrias Alimentarias",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-alimentarias/vitivinicultura.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0301",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-750"
+    },
+    {
+      "id": "superior-b7408df1",
+      "nombre": "Técnico Superior en Administración de Sistemas Informáticos en Red",
+      "grado": "superior",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/admin-sist-informaticos-red.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2001",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2009-18355"
+    },
+    {
+      "id": "superior-dc8e3682",
+      "nombre": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma",
+      "grado": "superior",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/des-aplicaciones-multiplataforma.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2002",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-8067"
+    },
+    {
+      "id": "superior-8e31f94d",
+      "nombre": "Técnico Superior en Desarrollo de Aplicaciones Web",
+      "grado": "superior",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/des-aplicaciones-web.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2003",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-9269"
+    },
+    {
+      "id": "superior-ca2706b9",
+      "nombre": "Técnico Superior en Desarrollo de Proyectos de Instalaciones Térmicas y de Fluidos",
+      "grado": "superior",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/desarrollo-proyectos-inst-termicas-fluidos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0901",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-4141"
+    },
+    {
+      "id": "superior-c3597df7",
+      "nombre": "Técnico Superior en Mantenimiento de Instalaciones Térmicas y de Fluidos",
+      "grado": "superior",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/mnto-inst-termicas-fluidos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0902",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-4142"
+    },
+    {
+      "id": "superior-7ebaa1e9",
+      "nombre": "Técnico Superior en Mecatrónica Industrial",
+      "grado": "superior",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/mecatronica-industrial.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0903",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19351"
+    },
+    {
+      "id": "superior-d81f641b",
+      "nombre": "Técnico Superior en Diseño y Amueblamiento",
+      "grado": "superior",
+      "familiaProfesional": "Madera, Mueble y Corcho",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/madera-mueble-corcho/diseno-amueblamiento.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1601",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19353"
+    },
+    {
+      "id": "superior-294e96ca",
+      "nombre": "Técnico Superior en Acuicultura",
+      "grado": "superior",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/acuicultura.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0202",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19534"
+    },
+    {
+      "id": "superior-15c80f21",
+      "nombre": "Técnico Superior en Organización del Mantenimiento de Maquinaria de Buques y Embarcaciones",
+      "grado": "superior",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/org-mnto-maquinaria-buques-embarcaciones.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0203",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2012-10867"
+    },
+    {
+      "id": "superior-d1d63d9f",
+      "nombre": "Técnico Superior en Transporte Marítimo y Pesca de Altura",
+      "grado": "superior",
+      "familiaProfesional": "Marítimo-Pesquera",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/maritimo-pesquera/transporte-maritimo-pesca-altura.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19606"
+    },
+    {
+      "id": "superior-ee850ae4",
+      "nombre": "Técnico Superior en Fabricación de Productos Farmacéuticos, Biotecnológicos y Afines",
+      "grado": "superior",
+      "familiaProfesional": "Química",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/fab-prod-farmaceuticos-biotec-afines.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0403",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-10872"
+    },
+    {
+      "id": "superior-9bfd9623",
+      "nombre": "Técnico Superior en Laboratorio de Análisis y de Control de Calidad",
+      "grado": "superior",
+      "familiaProfesional": "Química",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/lab-analisis-control-calidad.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0401",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2007-20083"
+    },
+    {
+      "id": "superior-2702f550",
+      "nombre": "Técnico Superior en Química Industrial",
+      "grado": "superior",
+      "familiaProfesional": "Química",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/quimica-industrial.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0402",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-3419"
+    },
+    {
+      "id": "superior-0882710f",
+      "nombre": "Técnico Superior en Anatomía Patológica y Citodiagnóstico",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/anatomia-patologica-citodiagnostico.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0604",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-10064"
+    },
+    {
+      "id": "superior-ae0a759c",
+      "nombre": "Técnico Superior en Audiología Protésica",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/audiologia-protesica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0601",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2008-645"
+    },
+    {
+      "id": "superior-605911df",
+      "nombre": "Técnico Superior en Dietética",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/logse/sanidad/dietetica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?nivel=141&familia=120019&ensenanza=12201952",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-1995-13285"
+    },
+    {
+      "id": "superior-de306356",
+      "nombre": "Técnico Superior en Documentación y Administración Sanitarias",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/documentacion-administracion-sanitarias.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0605",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-10065"
+    },
+    {
+      "id": "superior-17c1d004",
+      "nombre": "Técnico Superior en Higiene Bucodental",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/higiente-bucodental.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0606",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-10066"
+    },
+    {
+      "id": "superior-f5dabc8a",
+      "nombre": "Técnico Superior en Imagen para el Diagnóstico y Medicina Nuclear",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/imagen-diagnostico-medicina-nuclear.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0607",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-10067"
+    },
+    {
+      "id": "superior-46a70128",
+      "nombre": "Técnico Superior en Laboratorio Clínico y Biomédico",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/laboratorio-clinico-biomedico.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0608",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-10068"
+    },
+    {
+      "id": "superior-90dae281",
+      "nombre": "Técnico Superior en Ortoprótesis y Productos de Apoyo",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/ortoprotesis-productos-apoyo.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0603",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-13162"
+    },
+    {
+      "id": "superior-73d98101",
+      "nombre": "Técnico Superior en Prótesis Dentales",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/protesis-dentales.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0602",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19603"
+    },
+    {
+      "id": "superior-f0b7e8a8",
+      "nombre": "Técnico Superior en Radioterapia y Dosimetría",
+      "grado": "superior",
+      "familiaProfesional": "Sanidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/sanidad/radioterapia-dosimetria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0609",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2014-10069"
+    },
+    {
+      "id": "superior-c14c1952",
+      "nombre": "Técnico Superior en Coordinación de Emergencias y Protección Civil",
+      "grado": "superior",
+      "familiaProfesional": "Seguridad y Medio Ambiente",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/coord-emergencias-proteccion-civil.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0702",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-13163"
+    },
+    {
+      "id": "superior-4ce24e8e",
+      "nombre": "Técnico Superior en Educación y Control Ambiental",
+      "grado": "superior",
+      "familiaProfesional": "Seguridad y Medio Ambiente",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/educacion-control-ambiental.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0701",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-6709 "
+    },
+    {
+      "id": "superior-5a7c6f75",
+      "nombre": "Técnico Superior en Prevención de Riesgos Profesionales",
+      "grado": "superior",
+      "familiaProfesional": "Seguridad y Medio Ambiente",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/prevencion-riesgos-profesionales.html",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-20842"
+    },
+    {
+      "id": "superior-f5854ec0",
+      "nombre": "Técnico Superior en Prevención de Riesgos Profesionales (Título LOGSE)",
+      "grado": "superior",
+      "familiaProfesional": "Seguridad y Medio Ambiente",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/logse/mantenimiento-servicios-produccion/prevencion-riesgos-profesionales.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?nivel=141&familia=120016&ensenanza=12201654",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2001-21714"
+    },
+    {
+      "id": "superior-33264917",
+      "nombre": "Técnico Superior en Química y Salud Ambiental",
+      "grado": "superior",
+      "familiaProfesional": "Seguridad y Medio Ambiente",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/seguridad-medio-ambiente/quimica-salud-ambiental.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_0703",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-6882"
+    },
+    {
+      "id": "superior-180415a9",
+      "nombre": "Técnico Superior en Animación Sociocultural y Turística",
+      "grado": "superior",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/animacion-sociocultural-turistica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2302",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-20272"
+    },
+    {
+      "id": "superior-f33c1d6f",
+      "nombre": "Técnico Superior en Educación Infantil",
+      "grado": "superior",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/educacion-infantil.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2301",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2007-20201"
+    },
+    {
+      "id": "superior-b557e956",
+      "nombre": "Técnico Superior en Formación para la Movilidad Segura y Sostenible",
+      "grado": "superior",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/formacion-movilidad-segura-sostenible.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2306",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-4569"
+    },
+    {
+      "id": "superior-b980e3ee",
+      "nombre": "Técnico Superior en Integración Social",
+      "grado": "superior",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/integracion-social.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2303",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2012-10866"
+    },
+    {
+      "id": "superior-e0f01031",
+      "nombre": "Técnico Superior en Mediación Comunicativa",
+      "grado": "superior",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/mediacion-comunicativa.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2305",
+      "urlRealDecreto": "https://www.boe.es/buscar/doc.php?id=BOE-A-2014-10871"
+    },
+    {
+      "id": "superior-3e4850b4",
+      "nombre": "Técnico Superior en Promoción de Igualdad de Género",
+      "grado": "superior",
+      "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/servicios-socioculturales-comunidad/promocion-igualdad-genero.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_2304",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2013-12146"
+    },
+    {
+      "id": "superior-fc0a8fcb",
+      "nombre": "Técnico Superior en Diseño Técnico en Textil y Piel",
+      "grado": "superior",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/diseno-tecnico-textil-piel.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1704",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19529"
+    },
+    {
+      "id": "superior-d494347e",
+      "nombre": "Técnico Superior en Diseño y Producción de Calzado y Complementos",
+      "grado": "superior",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/diseno-prod-calzado-complementos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1702",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2010-9272"
+    },
+    {
+      "id": "superior-f6f83cde",
+      "nombre": "Técnico Superior en Patronaje y Moda",
+      "grado": "superior",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/patronaje-moda.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1701",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-10619"
+    },
+    {
+      "id": "superior-448fc887",
+      "nombre": "Técnico Superior en Vestuario a Medida y de Espectáculos",
+      "grado": "superior",
+      "familiaProfesional": "Textil, Confección y Piel",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/textil-confeccion-piel/vestuario-medida-espectaculos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1703",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2011-19598"
+    },
+    {
+      "id": "superior-32382ac4",
+      "nombre": "Técnico Superior en Automoción",
+      "grado": "superior",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/automocion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-18991"
+    },
+    {
+      "id": "superior-b3d1e900",
+      "nombre": "Técnico Superior en Mantenimiento Aeromecánico de Aviones con Motor de Pistón",
+      "grado": "superior",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mtmo-aeromecanico-aviones-motor-piston.html",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-544"
+    },
+    {
+      "id": "superior-c0496bb4",
+      "nombre": "Técnico Superior en Mantenimiento Aeromecánico de Aviones con Motor de Turbina",
+      "grado": "superior",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mtmo-aeromecanica-aviones-motor-turbina.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1203",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-545"
+    },
+    {
+      "id": "superior-cd878921",
+      "nombre": "Técnico Superior en Mantenimiento Aeromecánico de Helicópteros con Motor de Pistón",
+      "grado": "superior",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mtmo-aeromecanico-helicopteros-motor-piston.html",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-546"
+    },
+    {
+      "id": "superior-961a2ecc",
+      "nombre": "Técnico Superior en Mantenimiento Aeromecánico de Helicópteros con Motor de Turbina",
+      "grado": "superior",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mtmo-aeromecanico-helicopteros-motor-turbina.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1205",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-547"
+    },
+    {
+      "id": "superior-58376215",
+      "nombre": "Técnico Superior en Mantenimiento de Sistemas Electrónicos y Aviónicos de Aeronaves",
+      "grado": "superior",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/mtmo-sistemas-electronicos-avionicos-aeronaves.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1206",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-548"
+    },
+    {
+      "id": "superior-80a2df4a",
+      "nombre": "Técnico Superior en Desarrollo y Fabricación de Productos Cerámicos",
+      "grado": "superior",
+      "familiaProfesional": "Vidrio y Cerámica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/vidrio-ceramica/desarrollo-fabricacion-prod-ceramicos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=122_1501",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2008-18992"
+    },
+    {
+      "id": "especializacion-be444bf1",
+      "nombre": "Curso de especialización en Floristería y arte floral (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/ce-floristeria-arte-floral.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=125_0101",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-21707"
+    },
+    {
+      "id": "especializacion-11069ad0",
+      "nombre": "Curso de especialización en Insecticultura (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Agraria",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/agraria/ce-fp-insecticultura.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/03/13/pdfs/BOE-A-2026-5871.pdf "
+    },
+    {
+      "id": "especializacion-fb96ae4c",
+      "nombre": "Comercio electrónico (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/ce-comercio-electronico.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_2203",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-12502"
+    },
+    {
+      "id": "especializacion-9d172d07",
+      "nombre": "Posicionamiento en buscadores (SEO/SEM) y comunicación en redes sociales (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/ce-posicionamiento-buscadores-comunicacion-rrss.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_2201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3537"
+    },
+    {
+      "id": "especializacion-247932ec",
+      "nombre": "Redacción de contenidos digitales para marketing y ventas (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Comercio y Marketing",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/comercio-marketing/ce-redaccion-contenidos-marketing-ventas.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_2202",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3538"
+    },
+    {
+      "id": "especializacion-7ee2ba8b",
+      "nombre": "Curso de Especialización en Ciberseguridad en entornos de las tecnologías de operación (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/ce-ciberseguridad-tecnologias-operacion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1001",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-4962"
+    },
+    {
+      "id": "especializacion-2856f0da",
+      "nombre": "Curso de Especialización en Implementación de redes 5G (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/ce-implementacion-redes-5g.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=125_1001",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-7556 "
+    },
+    {
+      "id": "especializacion-3ed241f2",
+      "nombre": "Curso de Especialización en Instalación y mantenimiento de sistemas conectados a internet (IoT) (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/ce-instalacion-mto-sitemas-conectados-internet.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=125_1002",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-5596"
+    },
+    {
+      "id": "especializacion-52e0bb7b",
+      "nombre": "Curso de Especialización en Robótica colaborativa (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/ce-robotica-colaborativa.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1003",
+      "urlRealDecreto": "https://boe.es/diario_boe/txt.php?id=BOE-A-2022-18596"
+    },
+    {
+      "id": "especializacion-05929031",
+      "nombre": "Curso de Especialización en Sistemas de señalización y telecomunicaciones ferroviarias (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/ce-sistemas-senalizacion-ferroviaria.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1002",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-5947"
+    },
+    {
+      "id": "especializacion-d043f1b9",
+      "nombre": "Desarrollo de equipos y sistemas electrónicos (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Electricidad y Electrónica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/electricidad-electronica/ce-desarrollo-equipos-sistemas-electronicos.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/07/21/pdfs/BOE-A-2026-15853.pdf"
+    },
+    {
+      "id": "especializacion-8d05fd11",
+      "nombre": "Curso de especialización en Auditoría energética (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Energía y Agua",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/energia-agua/ce-auditoria-energetica.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1101",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2022/10/31/921"
+    },
+    {
+      "id": "especializacion-d3d91d9a",
+      "nombre": "Curso de Especialización en Fabricación aditiva (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/ce-fabricacion-aditiva.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_0801",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-8974"
+    },
+    {
+      "id": "especializacion-fc18cd67",
+      "nombre": "Curso de especialización en Materiales compuestos en la industria aeroespacial (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Fabricación Mecánica",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/fabricacion-mecanica/ce-materiales-compuestos-industria-aeroespacial.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_0802",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-1056"
+    },
+    {
+      "id": "especializacion-b18b1898",
+      "nombre": "Coordinación del Personal en Reuniones Profesionales, Congresos, Ferias, Exposiciones y Eventos (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/ce-coordinacion-personal-reuniones-profesionales.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=125_2402",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2024/07/23/711"
+    },
+    {
+      "id": "especializacion-da229a57",
+      "nombre": "Curso de Especialización en Maestría de corte y cata de jamón y paleta curados (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/ce-maestria-corte-y-cata-de-jamon-y-paleta-curados.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/02/12/pdfs/BOE-A-2026-3208.pdf"
+    },
+    {
+      "id": "especializacion-24cfa059",
+      "nombre": "Curso de Especialización en Panadería y bollería artesanales (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/ce-panaderia-bolleria-artesanal.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=125_2401",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-4966"
+    },
+    {
+      "id": "especializacion-6e589c79",
+      "nombre": "Curso de especialización en Turismo micológico (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Hostelería y Turismo",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/hosteleria-turismo/ce-turismo-micologico.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/02/28/pdfs/BOE-A-2026-4674.pdf"
+    },
+    {
+      "id": "especializacion-7c4b8110",
+      "nombre": "Curso de Especialización en Audiodescripción y subtitulación (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Imagen y Sonido",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/imagen-sonido/ce-audiodescripcion-subtitulacion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1901",
+      "urlRealDecreto": "https://boe.es/diario_boe/txt.php?id=BOE-A-2019-4153"
+    },
+    {
+      "id": "especializacion-a8b5a8ef",
+      "nombre": "Curso de especialización en Tecnología y gestión quesera (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Industrias Alimentarias",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/industrias-alimentarias/ce-tecnologia-gestion-quesera.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_0301",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-21708"
+    },
+    {
+      "id": "especializacion-e584324a",
+      "nombre": "Curso de Especialización en Ciberseguridad en Entornos de las Tecnologías de la Información (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/ce-ciberseguridad-entornos-tecnologias-informacion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_2001",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-4963"
+    },
+    {
+      "id": "especializacion-90386ece",
+      "nombre": "Curso de Especialización en Desarrollo de aplicaciones en lenguaje Python (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/ce-lenguaje-phyton.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_2004",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-12503"
+    },
+    {
+      "id": "especializacion-f422cfdc",
+      "nombre": "Curso de Especialización en Desarrollo de videojuegos y realidad virtual (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/ce-desarrollo-videojuegos-realidad-virtual.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_2002",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-7555 "
+    },
+    {
+      "id": "especializacion-2a9a3a7b",
+      "nombre": "Curso de Especialización en Despliegue de Productos Software en Contenedores (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/ce-despliegue-productos-software-en-contenedores.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/02/28/pdfs/BOE-A-2026-4672.pdf"
+    },
+    {
+      "id": "especializacion-367b2ff6",
+      "nombre": "Curso de Especialización en Inteligencia Artificial y Big Data (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/ce-inteligencia-artificial-bigdata.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_2003",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-7686"
+    },
+    {
+      "id": "especializacion-3e024fb8",
+      "nombre": "Curso de Especialización en Recursos y Servicios en la Nube (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Informática y Comunicaciones",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/informatica-comunicaciones/ce-recursos-servicios-en-la-nube.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/02/28/pdfs/BOE-A-2026-4673.pdf"
+    },
+    {
+      "id": "especializacion-61cb4566",
+      "nombre": "Curso de Especialización en Digitalización del Mantenimiento Industrial (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/ce-digita-mante-industrial.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_0901",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-4964"
+    },
+    {
+      "id": "especializacion-8a9601e0",
+      "nombre": "Curso de Especialización en Fabricación Inteligente (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/ce-fabricacion-inteligente.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_0902",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-4965"
+    },
+    {
+      "id": "especializacion-7763788a",
+      "nombre": "Curso de Especialización en Modelado de la información en la construcción (BIM) (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Instalación y Mantenimiento",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/instalacion-mantenimiento/ce-modelado-informacion-construccion.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_0903",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-7557"
+    },
+    {
+      "id": "especializacion-ccde3011",
+      "nombre": "Curso de especialización de Aprendizaje automático: gestión de datos y entrenamiento (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Inteligencia Artificial y Data",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/inteligencia-artificial-data/aprendizaje-automatico-gestion-datos-entrenamiento.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/03/13/pdfs/BOE-A-2026-5869.pdf "
+    },
+    {
+      "id": "especializacion-9c07a138",
+      "nombre": "Curso de especialización en Aprendizaje automático: instalación, despliegue y explotación de sistemas (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Inteligencia Artificial y Data",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/inteligencia-artificial-data/aprendizaje-automatico-instalacion-despliegue.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/03/13/pdfs/BOE-A-2026-5870.pdf"
+    },
+    {
+      "id": "especializacion-89d3de3e",
+      "nombre": "Curso de Especialización en Cultivos Celulares (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Química",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/quimica/ce-cultivos-celulares.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_0401",
+      "urlRealDecreto": "https://boe.es/diario_boe/txt.php?id=BOE-A-2019-4152"
+    },
+    {
+      "id": "especializacion-afd81cf4",
+      "nombre": "Curso de especialización de Montaje integral y mantenimiento de bicicletas y vehículos de movilidad personal (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/ce-mont-integral-mnto-bicicleta-vehic-mov-personal.html",
+      "urlRealDecreto": "https://www.boe.es/boe/dias/2026/07/21/pdfs/BOE-A-2026-15852.pdf"
+    },
+    {
+      "id": "especializacion-981b4691",
+      "nombre": "Curso de Especialización en Aeronaves pilotadas de forma remota-Drones (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/ce-aeronaves-drones.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1203",
+      "urlRealDecreto": "https://www.boe.es/eli/es/rd/2022/05/24/393"
+    },
+    {
+      "id": "especializacion-1f8a1d87",
+      "nombre": "Curso de Especialización en Inspección técnica y peritación de siniestros en vehículos (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/ce-inspeccion-tecnica-peritacion-siniestro.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1204",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-21706"
+    },
+    {
+      "id": "especializacion-81db2504",
+      "nombre": "Curso de Especialización en Mantenimiento avanzado de sistemas de material rodante ferroviario (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/ce-mtmo-material-rodante-ferroviario.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-5948"
+    },
+    {
+      "id": "especializacion-6bc4379f",
+      "nombre": "Curso de Especialización en Mantenimiento de vehículos híbridos y eléctricos (Acceso GM)",
+      "grado": "especializacion",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/ce-mantenimiento-vehiculos-electricos-hibridos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=125_1201",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2021-7687"
+    },
+    {
+      "id": "especializacion-ec111075",
+      "nombre": "Curso de Especialización en Mantenimiento y seguridad en sistemas de vehículos híbridos y eléctricos (Acceso GS)",
+      "grado": "especializacion",
+      "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+      "urlTodoFp": "https://www.todofp.es/que-estudiar/familias-profesionales/transporte-mantenimiento-vehiculos/ce-mantenimiento-seguridad-hibridos-electricos.html",
+      "urlDondeEstudiar": "https://www.educacion.gob.es/centros/buscarCentros?ensenanzaFP=124_1202",
+      "urlRealDecreto": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-2057 "
+    }
+  ]
+}

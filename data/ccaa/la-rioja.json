@@ -1,0 +1,4513 @@
+{
+  "schemaVersion": 1,
+  "comunidadId": "la-rioja",
+  "isSampleData": false,
+  "fechaImportacion": "2026-12-14",
+  "fuenteGeneral": {
+    "nombre": "Gobierno de La Rioja · FP Grado Superior",
+    "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+    "fechaActualizacion": "2026-12-14"
+  },
+  "registros": [
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Anatomía Patológica y Citodiagnóstico",
+        "codigoCiclo": "EDU-0E4F0C6",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 68.19,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Laboratorio Clínico y Biomédico",
+        "codigoCiclo": "EDU-116E7B0",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 67.31,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Acondicionamiento Físico",
+        "codigoCiclo": "EDU-9CDCEB9",
+        "grado": "superior",
+        "familiaProfesional": "Actividades Físicas y Deportivas",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66.63,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Educación Infantil",
+        "codigoCiclo": "EDU-537216A",
+        "grado": "superior",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66.63,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Laboratorio Clínico y Biomédico",
+        "codigoCiclo": "EDU-116E7B0",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66.59,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "Colegio Santa María",
+        "codigoCentro": "EDU-8259A75",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Higiene Bucodental",
+        "codigoCiclo": "EDU-A8DFF68",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66.26,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de Aplicaciones Web",
+        "codigoCiclo": "EDU-F7A262E",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66.25,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Enseñanza y Animación Sociodeportiva",
+        "codigoCiclo": "EDU-E35CD12",
+        "grado": "superior",
+        "familiaProfesional": "Actividades Físicas y Deportivas",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66.13,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Automoción",
+        "codigoCiclo": "EDU-876646C",
+        "grado": "superior",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Integración Social",
+        "codigoCiclo": "EDU-88F66C0",
+        "grado": "superior",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Automoción",
+        "codigoCiclo": "EDU-876646C",
+        "grado": "superior",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 66,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Dietética",
+        "codigoCiclo": "EDU-B7604C4",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 65.98,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Marketing y Publicidad",
+        "codigoCiclo": "EDU-E4D9008",
+        "grado": "superior",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 65.94,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 65.25,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Proyectos de Edificación",
+        "codigoCiclo": "EDU-970085E",
+        "grado": "superior",
+        "familiaProfesional": "Edificación y Obra Civil",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 65.24,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Comercio Internacional",
+        "codigoCiclo": "EDU-F938656",
+        "grado": "superior",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 59.12,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Higiene Bucodental",
+        "codigoCiclo": "EDU-A8DFF68",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 57.93,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 56.69,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de Aplicaciones Multiplataforma",
+        "codigoCiclo": "EDU-93D8769",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 56.63,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Automatización y Robótica Industrial",
+        "codigoCiclo": "EDU-9D51931",
+        "grado": "superior",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 56.13,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Mecatrónica Industrial",
+        "codigoCiclo": "EDU-BC16628",
+        "grado": "superior",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 55.88,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Práxedes Mateo Sagasta",
+        "codigoCentro": "EDU-F396EBC",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Animaciones 3D, Juegos y Entornos Interactivos",
+        "codigoCiclo": "EDU-3CDD8D9",
+        "grado": "superior",
+        "familiaProfesional": "Imagen y Sonido",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 55.63,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Laboratorio de Análisis y de Control de Calidad",
+        "codigoCiclo": "EDU-25DE1E3",
+        "grado": "superior",
+        "familiaProfesional": "Química",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 46.71,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Forestal y del Medio Natural",
+        "codigoCiclo": "EDU-5A3687B",
+        "grado": "superior",
+        "familiaProfesional": "Agraria",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 46.65,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mecatrónica Industrial",
+        "codigoCiclo": "EDU-BC16628",
+        "grado": "superior",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 46.41,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Diseño en Fabricación Mecánica",
+        "codigoCiclo": "EDU-4E7F08E",
+        "grado": "superior",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 46.35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Documentación y Administración Sanitarias",
+        "codigoCiclo": "EDU-9730B32",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 38.57,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 38.28,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de Aplicaciones Multiplataforma + Desarrollo de Aplicaciones Web",
+        "codigoCiclo": "EDU-B99050B",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 38.2,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Electrotécnicos y Automatizados",
+        "codigoCiclo": "EDU-6C4EE23",
+        "grado": "superior",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 38.19,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de Aplicaciones Multiplataforma",
+        "codigoCiclo": "EDU-93D8769",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 37.66,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mecatrónica Industrial",
+        "codigoCiclo": "EDU-BC16628",
+        "grado": "superior",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 37.63,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "CPFPE Escuela Familiar Agraria la Planilla",
+        "codigoCentro": "EDU-9648134",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Transporte y Logística",
+        "codigoCiclo": "EDU-AA31781",
+        "grado": "superior",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 37.59,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Laboratorio Clínico y Biomédico",
+        "codigoCiclo": "EDU-116E7B0",
+        "grado": "superior",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 37.36,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de Aplicaciones Multiplataforma",
+        "codigoCiclo": "EDU-93D8769",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 37.19,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Arnedo",
+      "centro": {
+        "nombre": "IES Virgen de Vico",
+        "codigoCentro": "EDU-BC1CF0F",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 36.78,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 36.59,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Educación Infantil",
+        "codigoCiclo": "EDU-537216A",
+        "grado": "superior",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 36.3,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES D'Elhuyar",
+        "codigoCentro": "EDU-A7A469D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Patronaje y Moda",
+        "codigoCiclo": "EDU-3D38BA3",
+        "grado": "superior",
+        "familiaProfesional": "Textil, Confección y Piel",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 36.16,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 36.12,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de Aplicaciones Multiplataforma",
+        "codigoCiclo": "EDU-93D8769",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 36.02,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "Colegio Menesiano Santo Domingo",
+        "codigoCentro": "EDU-DFB4A6E",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Integración Social",
+        "codigoCiclo": "EDU-88F66C0",
+        "grado": "superior",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 36,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "CPFPE Escuela Familiar Agraria la Planilla",
+        "codigoCentro": "EDU-9648134",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Educación Infantil",
+        "codigoCiclo": "EDU-537216A",
+        "grado": "superior",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.94,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.93,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Asistencia a la Dirección",
+        "codigoCiclo": "EDU-0EF1FB1",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.91,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración de Sistemas Informáticos en Red",
+        "codigoCiclo": "EDU-C19A7FE",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.9,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Diseño en Fabricación Mecánica",
+        "codigoCiclo": "EDU-4E7F08E",
+        "grado": "superior",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.88,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Animación Sociocultural y Turística",
+        "codigoCiclo": "EDU-1475A23",
+        "grado": "superior",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.86,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mecatrónica Industrial",
+        "codigoCiclo": "EDU-BC16628",
+        "grado": "superior",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.71,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Vitivinicultura",
+        "codigoCiclo": "EDU-E8878A4",
+        "grado": "superior",
+        "familiaProfesional": "Industrias Alimentarias",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.65,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Energías Renovables",
+        "codigoCiclo": "EDU-D8D8D91",
+        "grado": "superior",
+        "familiaProfesional": "Energía y Agua",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.62,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Administración de Sistemas Informáticos en Red",
+        "codigoCiclo": "EDU-C19A7FE",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.5,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "Escuela de Hostelería yTurismo de la Rioja",
+        "codigoCentro": "EDU-E531453",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Dirección de Cocina",
+        "codigoCiclo": "EDU-7B80D9A",
+        "grado": "superior",
+        "familiaProfesional": "Hostelería y Turismo",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.42,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Programación de la Producción en Fabricación Mecánica",
+        "codigoCiclo": "EDU-9B0387D",
+        "grado": "superior",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.24,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Química y Salud Ambiental",
+        "codigoCiclo": "EDU-BAF9B88",
+        "grado": "superior",
+        "familiaProfesional": "Seguridad y Medio Ambiente",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.18,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Armedo",
+      "centro": {
+        "nombre": "IES Celso Díaz",
+        "codigoCentro": "EDU-670D8FE",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Comercio Internacional",
+        "codigoCiclo": "EDU-F938656",
+        "grado": "superior",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.15,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de Aplicaciones Web",
+        "codigoCiclo": "EDU-F7A262E",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.1,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Administración y Finanzas",
+        "codigoCiclo": "EDU-640194B",
+        "grado": "superior",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35.09,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Sistemas de Telecomunicaciones e Informáticos",
+        "codigoCiclo": "EDU-4847417",
+        "grado": "superior",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Vitivinicultura",
+        "codigoCiclo": "EDU-E8878A4",
+        "grado": "superior",
+        "familiaProfesional": "Industrias Alimentarias",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Arnedo",
+      "centro": {
+        "nombre": "IES Virgen de Vico",
+        "codigoCentro": "EDU-BC1CF0F",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Diseño y Producción de Calzado y Complementos",
+        "codigoCiclo": "EDU-0129949",
+        "grado": "superior",
+        "familiaProfesional": "Textil, Confección y Piel",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Proyectos de Obra Civil",
+        "codigoCiclo": "EDU-00F1DB3",
+        "grado": "superior",
+        "familiaProfesional": "Edificación y Obra Civil",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Sistemas de Telecomunicaciones e Informáticos",
+        "codigoCiclo": "EDU-4847417",
+        "grado": "superior",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Vitivinicultura",
+        "codigoCiclo": "EDU-E8878A4",
+        "grado": "superior",
+        "familiaProfesional": "Industrias Alimentarias",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Práxedes Mateo Sagasta",
+        "codigoCentro": "EDU-F396EBC",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Iluminación, Captación y Tratamiento de la Imagen",
+        "codigoCiclo": "EDU-041EF32",
+        "grado": "superior",
+        "familiaProfesional": "Imagen y Sonido",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de Aplicaciones Multiplataforma",
+        "codigoCiclo": "EDU-93D8769",
+        "grado": "superior",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES D'Elhuyar",
+        "codigoCentro": "EDU-A7A469D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Guía, Información y Asistencias Turísticas",
+        "codigoCiclo": "EDU-90DD6DE",
+        "grado": "superior",
+        "familiaProfesional": "Hostelería y Turismo",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Sistemas de Telecomunicaciones e Informáticos",
+        "codigoCiclo": "EDU-4847417",
+        "grado": "superior",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Electrotécnicos y Automatizados",
+        "codigoCiclo": "EDU-6C4EE23",
+        "grado": "superior",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "Bachillerato",
+        "notaCorte": 35,
+        "escalaMaxima": 70,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "Colegio Menesiano Santo Domingo",
+        "codigoCentro": "EDU-DFB4A6E",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Guía en el Medio Natural y de Tiempo Libre",
+        "codigoCiclo": "EDU-9DD4213",
+        "grado": "medio",
+        "familiaProfesional": "Actividades Físicas y Deportivas",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 77.1,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Microinformáticos y Redes",
+        "codigoCiclo": "EDU-2B0EC12",
+        "grado": "medio",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.84,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Paula Montal",
+        "codigoCentro": "EDU-CB4FEE0",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Farmacia y Parafarmacia",
+        "codigoCiclo": "EDU-7B75758",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.76,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Electromecánica de Vehículos Automóviles",
+        "codigoCiclo": "EDU-FECF32C",
+        "grado": "medio",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.73,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Paula Montal",
+        "codigoCentro": "EDU-CB4FEE0",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Cuidados Auxiliares de Enfermería",
+        "codigoCiclo": "EDU-2AF0917",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.69,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Cuidados Auxiliares de Enfermería",
+        "codigoCiclo": "EDU-2AF0917",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.4,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento Electromecánico",
+        "codigoCiclo": "EDU-A03C94E",
+        "grado": "medio",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.32,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Actividades Comerciales",
+        "codigoCiclo": "EDU-0EC9429",
+        "grado": "medio",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.3,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Microinformáticos y Redes",
+        "codigoCiclo": "EDU-2B0EC12",
+        "grado": "medio",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.27,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento Electromecánico",
+        "codigoCiclo": "EDU-A03C94E",
+        "grado": "medio",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.08,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Microinformáticos y Redes",
+        "codigoCiclo": "EDU-2B0EC12",
+        "grado": "medio",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.02,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76.01,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Electromecánica de Vehículos Automóviles",
+        "codigoCiclo": "EDU-FECF32C",
+        "grado": "medio",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 76,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Electromecánica de Vehículos Automóviles",
+        "codigoCiclo": "EDU-FECF32C",
+        "grado": "medio",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.98,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.97,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Obras de Interior, Decoración y Rehabilitación",
+        "codigoCiclo": "EDU-EE2B7EF",
+        "grado": "medio",
+        "familiaProfesional": "Edificación y Obra Civil",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.96,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Emergencias Sanitarias",
+        "codigoCiclo": "EDU-E13EE80",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.95,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.89,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Instalaciones Eléctricas y Automáticas",
+        "codigoCiclo": "EDU-AF56850",
+        "grado": "medio",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.85,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mecanizado",
+        "codigoCiclo": "EDU-B093AFB",
+        "grado": "medio",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.83,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Instalaciones Eléctricas y Automáticas",
+        "codigoCiclo": "EDU-AF56850",
+        "grado": "medio",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.64,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Carrocería",
+        "codigoCiclo": "EDU-6B0E65D",
+        "grado": "medio",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.63,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.6,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Cuidados Auxiliares de Enfermería",
+        "codigoCiclo": "EDU-2AF0917",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.59,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "Colegio Santa María",
+        "codigoCentro": "EDU-8259A75",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Cuidados Auxiliares de Enfermería",
+        "codigoCiclo": "EDU-2AF0917",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.54,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Instalaciones Eléctricas y Automáticas",
+        "codigoCiclo": "EDU-AF56850",
+        "grado": "medio",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.54,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Esteban Manuel Villegas",
+        "codigoCentro": "EDU-805A5E0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Aprovechamiento y Conservación del Medio Natural",
+        "codigoCiclo": "EDU-F73276C",
+        "grado": "medio",
+        "familiaProfesional": "Agraria",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.36,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Soldadura y Calderería",
+        "codigoCiclo": "EDU-52B32D2",
+        "grado": "medio",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.34,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "Escuela de Hostelería yTurismo de la Rioja",
+        "codigoCentro": "EDU-E531453",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Cocina y Gastronomía",
+        "codigoCiclo": "EDU-8E64404",
+        "grado": "medio",
+        "familiaProfesional": "Hostelería y Turismo",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 75.13,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 74.83,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Farmacia y Parafarmacia",
+        "codigoCiclo": "EDU-7B75758",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 66.84,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Purísima Concepción y Santa María Micaela",
+        "codigoCentro": "EDU-9757721",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Estética y Belleza",
+        "codigoCiclo": "EDU-DEF24F1",
+        "grado": "medio",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 66.79,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Instalaciones de Telecomunicaciones",
+        "codigoCiclo": "EDU-AFEB536",
+        "grado": "medio",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 66.16,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Operaciones de Laboratorio",
+        "codigoCiclo": "EDU-CC1CFC3",
+        "grado": "medio",
+        "familiaProfesional": "Química",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 66.16,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Paula Montal",
+        "codigoCentro": "EDU-CB4FEE0",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 66.1,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "Colegio Santa Teresa",
+        "codigoCentro": "EDU-5564080",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 66,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Atención a Personas en Situación de Dependencia",
+        "codigoCiclo": "EDU-388CD27",
+        "grado": "medio",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 65.81,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Armedo",
+      "centro": {
+        "nombre": "IES Celso Díaz",
+        "codigoCentro": "EDU-670D8FE",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Actividades Comerciales",
+        "codigoCiclo": "EDU-0EC9429",
+        "grado": "medio",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 65.75,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 65.71,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Carpintería y Mueble",
+        "codigoCiclo": "EDU-6219FE3",
+        "grado": "medio",
+        "familiaProfesional": "Madera, Mueble y Corcho",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 65.5,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES D'Elhuyar",
+        "codigoCentro": "EDU-A7A469D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Confección y Moda",
+        "codigoCiclo": "EDU-86917DD",
+        "grado": "medio",
+        "familiaProfesional": "Textil, Confección y Piel",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 65.33,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 65.18,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPES La Salle-La Estrella",
+        "codigoCentro": "EDU-5F7D269",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Producción Agropecuaria",
+        "codigoCiclo": "EDU-B820F92",
+        "grado": "medio",
+        "familiaProfesional": "Agraria",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 65,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Microinformáticos y Redes",
+        "codigoCiclo": "EDU-2B0EC12",
+        "grado": "medio",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 64.92,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "Escuela de Hostelería yTurismo de la Rioja",
+        "codigoCentro": "EDU-E531453",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios en Restauración",
+        "codigoCiclo": "EDU-783FDA9",
+        "grado": "medio",
+        "familiaProfesional": "Hostelería y Turismo",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 56.67,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Instalaciones Eléctricas y Automáticas",
+        "codigoCiclo": "EDU-AF56850",
+        "grado": "medio",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 55.75,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Atención a Personas en Situación de Dependencia",
+        "codigoCiclo": "EDU-388CD27",
+        "grado": "medio",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 55.74,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Microinformáticos y Redes",
+        "codigoCiclo": "EDU-2B0EC12",
+        "grado": "medio",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 55.2,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Aprovechamiento y Conservación del Medio Natural",
+        "codigoCiclo": "EDU-F73276C",
+        "grado": "medio",
+        "familiaProfesional": "Agraria",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 55.05,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento Electromecánico",
+        "codigoCiclo": "EDU-A03C94E",
+        "grado": "medio",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 55,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Arnedo",
+      "centro": {
+        "nombre": "IES Virgen de Vico",
+        "codigoCentro": "EDU-BC1CF0F",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 46.4,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Mecanizado",
+        "codigoCiclo": "EDU-B093AFB",
+        "grado": "medio",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.95,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "IES Valle del Oja",
+        "codigoCentro": "EDU-CF6E978",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Electromecánica de Maquinaria",
+        "codigoCiclo": "EDU-359C9D1",
+        "grado": "medio",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.95,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Aceites de Oliva y Vinos",
+        "codigoCiclo": "EDU-C632FDD",
+        "grado": "medio",
+        "familiaProfesional": "Industrias Alimentarias",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.67,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Impresión Gráfica",
+        "codigoCiclo": "EDU-688A075",
+        "grado": "medio",
+        "familiaProfesional": "Artes Gráficas",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.65,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "CPFPE Escuela Familiar Agraria la Planilla",
+        "codigoCentro": "EDU-9648134",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Estética y Belleza",
+        "codigoCiclo": "EDU-DEF24F1",
+        "grado": "medio",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.6,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Instalaciones de Telecomunicaciones",
+        "codigoCiclo": "EDU-AFEB536",
+        "grado": "medio",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.52,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "Colegio Menesiano Santo Domingo",
+        "codigoCentro": "EDU-DFB4A6E",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Atención a Personas en Situación de Dependencia",
+        "codigoCiclo": "EDU-388CD27",
+        "grado": "medio",
+        "familiaProfesional": "Servicios Socioculturales y a la Comunidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.5,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "Colegio Compañía de María La Enseñanza",
+        "codigoCentro": "EDU-8BD034B",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Microinformáticos y Redes",
+        "codigoCiclo": "EDU-2B0EC12",
+        "grado": "medio",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "CPFPE Escuela Familiar Agraria la Planilla",
+        "codigoCentro": "EDU-9648134",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Cosmética Capilar",
+        "codigoCiclo": "EDU-9DD62C5",
+        "grado": "medio",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Sistemas Microinformáticos y Redes",
+        "codigoCiclo": "EDU-2B0EC12",
+        "grado": "medio",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.29,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Arnedo",
+      "centro": {
+        "nombre": "IES Virgen de Vico",
+        "codigoCentro": "EDU-BC1CF0F",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Instalaciones de Telecomunicaciones",
+        "codigoCiclo": "EDU-AFEB536",
+        "grado": "medio",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.17,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Soldadura y Calderería",
+        "codigoCiclo": "EDU-52B32D2",
+        "grado": "medio",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.08,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Instalaciones de Telecomunicaciones",
+        "codigoCiclo": "EDU-AFEB536",
+        "grado": "medio",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45.07,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Cosmética Capilar",
+        "codigoCiclo": "EDU-9DD62C5",
+        "grado": "medio",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Esteban Manuel Villegas",
+        "codigoCentro": "EDU-805A5E0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Cuidados Auxiliares de Enfermería",
+        "codigoCiclo": "EDU-2AF0917",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "Escuela de Hostelería yTurismo de la Rioja",
+        "codigoCentro": "EDU-E531453",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Panadería, Repostería y Confitería",
+        "codigoCiclo": "EDU-3E77E9B",
+        "grado": "medio",
+        "familiaProfesional": "Industrias Alimentarias",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Mecanizado",
+        "codigoCiclo": "EDU-B093AFB",
+        "grado": "medio",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Purísima Concepción y Santa María Micaela",
+        "codigoCentro": "EDU-9757721",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Cosmética Capilar",
+        "codigoCiclo": "EDU-9DD62C5",
+        "grado": "medio",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Electromecánica de Vehículos Automóviles",
+        "codigoCiclo": "EDU-FECF32C",
+        "grado": "medio",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Electromecánica de Vehículos Automóviles",
+        "codigoCiclo": "EDU-FECF32C",
+        "grado": "medio",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento Electromecánico",
+        "codigoCiclo": "EDU-A03C94E",
+        "grado": "medio",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Cuidados Auxiliares de Enfermería",
+        "codigoCiclo": "EDU-2AF0917",
+        "grado": "medio",
+        "familiaProfesional": "Sanidad",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Arnedo",
+      "centro": {
+        "nombre": "IES Virgen de Vico",
+        "codigoCentro": "EDU-BC1CF0F",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Calzado y Complementos de Moda",
+        "codigoCiclo": "EDU-22615BB",
+        "grado": "medio",
+        "familiaProfesional": "Textil, Confección y Piel",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Gestión Administrativa",
+        "codigoCiclo": "EDU-02A63DF",
+        "grado": "medio",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación publicada",
+        "viaAcceso": "ESO",
+        "notaCorte": 45,
+        "escalaMaxima": 80,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · FP Grado Superior",
+          "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
+          "fechaActualizacion": "2026-12-14"
+        }
+      }
+    }
+  ],
+  "origenCompilacion": {
+    "nombre": "Educaweb · Notas de corte de Formación Profesional (recopilación pública inicial)",
+    "url": "https://www.educaweb.com/notas-corte/",
+    "fechaRecopilacion": "2026-12-14"
+  }
+}

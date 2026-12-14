@@ -1,0 +1,433 @@
+"use client";
+
+import * as React from "react";
+import { useDeferredValue } from "react";
+
+import { DetailSheet } from "@/components/fp/DetailSheet";
+import { FilterBar, filtrosIniciales, type FiltrosUI } from "@/components/fp/FilterBar";
+import { ResultsTable } from "@/components/fp/ResultsTable";
+import { useSetAmbient } from "@/components/providers/AmbientProvider";
+import { MAX_COMPARE, useCompare } from "@/components/providers/CompareProvider";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import type { CcaaMetadata } from "@/data/ccaa-metadata";
+import { useMediaQuery } from "@/hooks/use-media-query";
+import { SORT_LABEL, type SortDir, type SortKey } from "@/lib/constants";
+import { formatEntero, formatNota } from "@/lib/format";
+import {
+  aplicarFiltros,
+  contarFiltrosActivos,
+  getEscalaParaGrado,
+  getOpcionesFiltro,
+  ordenarRegistros,
+} from "@/lib/fp-utils";
+import { descomprimirRegistros, type PayloadComunidad } from "@/lib/payload";
+import type {
+  FiltrosComunidad,
+  Grado,
+  Modalidad,
+  OpcionesFiltro,
+  RegistroFP,
+  ResumenComunidad,
+  Turno,
+} from "@/types/fp";
+
+export type InitialCommunityParams = Record<string, string | undefined>;
+
+function escalarNumero(valor: string | undefined): number | null {
+  if (!valor) return null;
+  const numero = Number(valor.replace(",", "."));
+  return Number.isFinite(numero) ? numero : null;
+}
+
+function inicialesDesdeParams(
+  opciones: OpcionesFiltro,
+  params: InitialCommunityParams,
+): FiltrosUI {
+  const grado =
+    params.grado && (opciones.grados as readonly string[]).includes(params.grado)
+      ? (params.grado as Grado)
+      : null;
+  const escala = getEscalaParaGrado(opciones, grado);
+  const base = filtrosIniciales(escala);
+
+  const familia =
+    params.familia && (opciones.familias as readonly string[]).includes(params.familia)
+      ? (params.familia as FiltrosUI["familia"])
+      : null;
+  const provincia =
+    params.provincia && opciones.provincias.includes(params.provincia)
+      ? params.provincia
+      : null;
+  const localidades = provincia
+    ? (opciones.localidadesPorProvincia[provincia] ?? [])
+    : [];
+  const localidad =
+    provincia && params.localidad && localidades.includes(params.localidad)
+      ? params.localidad
+      : null;
+  const viaAcceso =
+    params.via && opciones.viasAcceso.includes(params.via) ? params.via : null;
+  const modalidad =
+    params.modalidad && (opciones.modalidades as readonly string[]).includes(params.modalidad)
+      ? (params.modalidad as Modalidad)
+      : null;
+  const turno =
+    params.turno && (opciones.turnos as readonly string[]).includes(params.turno)
+      ? (params.turno as Turno)
+      : null;
+
+  const notaParam = escalarNumero(params.nota);
+  const usarNota = notaParam !== null;
+  const notaUsuario =
+    notaParam !== null
+      ? Math.min(escala, Math.max(0, Math.round(notaParam * 10) / 10))
+      : base.notaUsuario;
+
+  return {
+    ...base,
+    q: params.q ?? "",
+    grado,
+    familia,
+    provincia,
+    localidad,
+    viaAcceso,
+    modalidad,
+    turno,
+    usarNota,
+    notaUsuario,
+  };
+}
+
+function inicialesOrden(params: InitialCommunityParams): { sortKey: SortKey; sortDir: SortDir } {
+  const sortKey =
+    params.sort && params.sort in SORT_LABEL ? (params.sort as SortKey) : "nota";
+  const sortDir: SortDir =
+    params.dir === "asc" || params.dir === "desc"
+      ? params.dir
+      : sortKey === "nota"
+        ? "desc"
+        : "asc";
+  return { sortKey, sortDir };
+}
+
+export function CommunityExplorer({
+  meta,
+  resumen,
+  payload,
+  initialParams,
+}: {
+  meta: CcaaMetadata;
+  resumen: ResumenComunidad;
+  payload: PayloadComunidad;
+  initialParams: InitialCommunityParams;
+}) {
+  const registros = React.useMemo(
+    () => descomprimirRegistros(payload, meta.id, resumen.isSampleData),
+    [payload, meta.id, resumen.isSampleData],
+  );
+  const opciones = React.useMemo(() => getOpcionesFiltro(registros), [registros]);
+  const [filtros, setFiltros] = React.useState<FiltrosUI>(() =>
+    inicialesDesdeParams(opciones, initialParams),
+  );
+  const [{ sortKey, sortDir }, setOrden] = React.useState(() => inicialesOrden(initialParams));
+  const [pagina, setPagina] = React.useState(() => {
+    const n = Number(initialParams.pagina);
+    return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1;
+  });
+  const [filtrosSheetOpen, setFiltrosSheetOpen] = React.useState(false);
+  const esPantallaMedia = useMediaQuery("(min-width: 768px)");
+
+  const [detalleId, setDetalleId] = React.useState<string | null>(() => {
+    const id = initialParams.registro;
+    return id && registros.some((r) => r.id === id) ? id : null;
+  });
+  const [detalleOpen, setDetalleOpen] = React.useState(() => {
+    const id = initialParams.registro;
+    return Boolean(id && registros.some((r) => r.id === id));
+  });
+
+  const { items: compareItems, toggleItem } = useCompare();
+  const compareIds = React.useMemo(
+    () => new Set(compareItems.map((item) => item.id)),
+    [compareItems],
+  );
+  const compareFull = compareItems.length >= MAX_COMPARE;
+
+  useSetAmbient(meta.id);
+
+  const escalaUsuario = getEscalaParaGrado(opciones, filtros.grado);
+  const activos = contarFiltrosActivos(filtros);
+
+  // Solo los campos de filtrado pasan por useDeferredValue: el slider de nota
+  // responde al instante y el filtrado pesado no bloquea la escritura.
+  const filtrosBase = React.useMemo<FiltrosComunidad>(
+    () => ({
+      q: filtros.q,
+      grado: filtros.grado,
+      familia: filtros.familia,
+      provincia: filtros.provincia,
+      localidad: filtros.localidad,
+      viaAcceso: filtros.viaAcceso,
+      modalidad: filtros.modalidad,
+      turno: filtros.turno,
+    }),
+    [
+      filtros.q,
+      filtros.grado,
+      filtros.familia,
+      filtros.provincia,
+      filtros.localidad,
+      filtros.viaAcceso,
+      filtros.modalidad,
+      filtros.turno,
+    ],
+  );
+  const filtrosDiferidos = useDeferredValue(filtrosBase);
+  const isFiltering = filtrosDiferidos !== filtrosBase;
+
+  const filtrados = React.useMemo(
+    () => aplicarFiltros(registros, filtrosDiferidos),
+    [registros, filtrosDiferidos],
+  );
+  const ordenados = React.useMemo(
+    () => ordenarRegistros(filtrados, sortKey, sortDir),
+    [filtrados, sortKey, sortDir],
+  );
+
+  const claveTabla = `${filtrosDiferidos.q}|${filtrosDiferidos.grado ?? ""}|${filtrosDiferidos.familia ?? ""}|${filtrosDiferidos.provincia ?? ""}|${filtrosDiferidos.localidad ?? ""}|${filtrosDiferidos.viaAcceso ?? ""}|${filtrosDiferidos.modalidad ?? ""}|${filtrosDiferidos.turno ?? ""}|${sortKey}|${sortDir}`;
+
+  // Sincroniza el estado con la URL sin navegación (compartible y recargable).
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams();
+    if (filtros.q) params.set("q", filtros.q);
+    if (filtros.grado) params.set("grado", filtros.grado);
+    if (filtros.familia) params.set("familia", filtros.familia);
+    if (filtros.provincia) params.set("provincia", filtros.provincia);
+    if (filtros.localidad) params.set("localidad", filtros.localidad);
+    if (filtros.viaAcceso) params.set("via", filtros.viaAcceso);
+    if (filtros.modalidad) params.set("modalidad", filtros.modalidad);
+    if (filtros.turno) params.set("turno", filtros.turno);
+    if (filtros.usarNota) params.set("nota", String(filtros.notaUsuario));
+    if (sortKey !== "nota") params.set("sort", sortKey);
+    if (sortDir !== (sortKey === "nota" ? "desc" : "asc")) params.set("dir", sortDir);
+    if (pagina > 1) params.set("pagina", String(pagina));
+    if (detalleOpen && detalleId) params.set("registro", detalleId);
+    const qs = params.toString();
+    const url = `/comunidades/${meta.id}${qs ? `?${qs}` : ""}`;
+    window.history.replaceState(null, "", url);
+  }, [filtros, sortKey, sortDir, pagina, detalleOpen, detalleId, meta.id]);
+
+  const onChangeFiltros = React.useCallback(
+    (patch: Partial<FiltrosUI>) => {
+      setPagina(1);
+      setFiltros((prev) => {
+        const siguienteGrado = patch.grado !== undefined ? patch.grado : prev.grado;
+        const escala = getEscalaParaGrado(opciones, siguienteGrado);
+        const cambioDeGrado = patch.grado !== undefined && patch.grado !== prev.grado;
+        // Al cambiar de grado se recoloca la nota por defecto en la escala nueva
+        // (Castilla y León, Cataluña y La Rioja usan baremos distintos por nivel).
+        const notaBase = cambioDeGrado
+          ? filtrosIniciales(escala).notaUsuario
+          : prev.notaUsuario;
+        const siguienteNota = patch.notaUsuario !== undefined ? patch.notaUsuario : notaBase;
+        return {
+          ...prev,
+          ...patch,
+          notaUsuario: Math.min(escala, Math.max(0, Math.round(siguienteNota * 10) / 10)),
+        };
+      });
+    },
+    [opciones],
+  );
+
+  const onReset = React.useCallback(() => {
+    setPagina(1);
+    setFiltros((prev) => {
+      const escalaGeneral = getEscalaParaGrado(opciones, null);
+      return {
+        ...filtrosIniciales(escalaGeneral),
+        usarNota: prev.usarNota,
+      };
+    });
+  }, [opciones]);
+
+  const onSortChange = React.useCallback((key: SortKey, dir?: SortDir) => {
+    setPagina(1);
+    setOrden((prev) => {
+      if (dir) return { sortKey: key, sortDir: dir };
+      if (prev.sortKey === key) {
+        return { sortKey: key, sortDir: prev.sortDir === "asc" ? "desc" : "asc" };
+      }
+      return { sortKey: key, sortDir: key === "nota" ? "desc" : "asc" };
+    });
+  }, []);
+
+  const onToggleCompare = React.useCallback(
+    (registro: RegistroFP) => {
+      toggleItem(registro, resumen.nombre);
+    },
+    [toggleItem, resumen.nombre],
+  );
+
+  const registroDetalle = React.useMemo(
+    () => (detalleId ? (registros.find((r) => r.id === detalleId) ?? null) : null),
+    [detalleId, registros],
+  );
+
+  const abrirDetalle = React.useCallback((registro: RegistroFP) => {
+    setDetalleId(registro.id);
+    setDetalleOpen(true);
+  }, []);
+
+  const seleccionarEnDetalle = React.useCallback((registro: RegistroFP) => {
+    setDetalleId(registro.id);
+  }, []);
+
+  return (
+    <>
+      {/* Barra de filtros fija en móvil y tablet */}
+      <div className="sticky top-[4.55rem] z-30 mb-5 sm:top-[4.95rem] lg:hidden">
+        <FilterBar
+          filtros={filtros}
+          onChange={onChangeFiltros}
+          onReset={onReset}
+          opciones={opciones}
+          modo="sticky"
+          escala={escalaUsuario}
+          resultados={filtrados.length}
+          total={registros.length}
+          onOpenSheet={() => setFiltrosSheetOpen(true)}
+        />
+      </div>
+
+      {/* Barra de filtros flotante en escritorio */}
+      <div className="sticky top-[5rem] z-30 mb-5 hidden lg:block">
+        <FilterBar
+          filtros={filtros}
+          onChange={onChangeFiltros}
+          onReset={onReset}
+          opciones={opciones}
+          modo="toolbar"
+          escala={escalaUsuario}
+          resultados={filtrados.length}
+          total={registros.length}
+          onOpenSheet={() => setFiltrosSheetOpen(true)}
+        />
+      </div>
+
+      <ResultsTable
+        key={claveTabla}
+        registros={ordenados}
+        totalRegistros={registros.length}
+        sortKey={sortKey}
+        sortDir={sortDir}
+        onSortChange={onSortChange}
+        usarNota={filtros.usarNota}
+        notaUsuario={filtros.notaUsuario}
+        escalaUsuario={escalaUsuario}
+        compareIds={compareIds}
+        compareFull={compareFull}
+        onToggleCompare={onToggleCompare}
+        onOpen={abrirDetalle}
+        isFiltering={isFiltering}
+        onReset={onReset}
+        pagina={pagina}
+        onPaginaChange={setPagina}
+      />
+
+      <p className="mt-4 px-1 text-[12px] leading-relaxed text-muted-foreground">
+        {activos > 0
+          ? `${formatEntero(filtrados.length)} de ${formatEntero(registros.length)} registros cumplen los filtros.`
+          : `${formatEntero(registros.length)} registros de notas de corte de ${meta.nombre}. Fuente oficial: `}
+        {activos === 0 && (
+          <a
+            href={meta.portalAdmision.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+          >
+            {meta.portalAdmision.nombre}
+          </a>
+        )}
+        {activos === 0 && ". "}{" "}
+        {filtros.usarNota
+          ? `Comparando con tu nota ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario}.`
+          : "Activa «Mi nota» para ver en qué ciclos entrarías."}
+      </p>
+
+      {/* Filtros en hoja lateral (escritorio) o inferior (móvil) */}
+      <Sheet open={filtrosSheetOpen} onOpenChange={setFiltrosSheetOpen}>
+        <SheetContent
+          side={esPantallaMedia ? "right" : "bottom"}
+          className={
+            esPantallaMedia
+              ? "gap-0 p-0 sm:max-w-[440px]"
+              : "gap-0 p-0 sm:max-w-none"
+          }
+        >
+          <SheetHeader className="shrink-0 border-b border-border pr-14 pb-4 text-left">
+            <SheetTitle className="text-[20px] tracking-[-0.025em]">
+              {activos > 0 ? `Filtros · ${activos} ${activos === 1 ? "activo" : "activos"}` : "Filtros"}
+            </SheetTitle>
+            <SheetDescription>
+              Afina por familia, provincia, vía de acceso, modalidad o turno. También puedes
+              comparar los cortes con tu nota.
+            </SheetDescription>
+          </SheetHeader>
+          <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <FilterBar
+              filtros={filtros}
+              onChange={onChangeFiltros}
+              onReset={onReset}
+              opciones={opciones}
+              modo="sheet"
+              escala={escalaUsuario}
+              resultados={filtrados.length}
+              total={registros.length}
+            />
+          </div>
+          <SheetFooter className="flex-row items-center justify-between gap-2 border-t border-border bg-card px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
+            <SheetClose asChild>
+              <Button variant="ghost" className="h-10 px-4 text-[13px]">
+                Cerrar
+              </Button>
+            </SheetClose>
+            <Button
+              type="button"
+              onClick={() => setFiltrosSheetOpen(false)}
+              className="h-10 flex-1 px-5 text-[13px] font-semibold sm:flex-none"
+            >
+              Ver {formatEntero(filtrados.length)} {filtrados.length === 1 ? "resultado" : "resultados"}
+            </Button>
+          </SheetFooter>
+        </SheetContent>
+      </Sheet>
+
+      {/* Ficha lateral de detalle */}
+      <DetailSheet
+        open={detalleOpen}
+        onOpenChange={setDetalleOpen}
+        registro={registroDetalle}
+        registrosComunidad={registros}
+        meta={meta}
+        onSelectRegistro={seleccionarEnDetalle}
+        selectedCompareIds={compareIds}
+        compareFull={compareFull}
+        onToggleCompare={onToggleCompare}
+        usarNota={filtros.usarNota}
+        notaUsuario={filtros.notaUsuario}
+        escalaUsuario={escalaUsuario}
+      />
+    </>
+  );
+}

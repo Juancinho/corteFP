@@ -1,0 +1,216 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { getCcaaMeta } from "@/data/ccaa-metadata";
+import { buildRegistroId } from "@/lib/fp-utils";
+import {
+  RegistroAdmisionSchema,
+  type CompareItem,
+  type CompareNotice,
+  type RegistroFP,
+} from "@/types/fp";
+
+export const MAX_COMPARE = 4;
+const STORAGE_KEY = "cortefp-compare-v1";
+
+interface CompareContextValue {
+  items: CompareItem[];
+  hydrated: boolean;
+  notice: CompareNotice | null;
+  isSelected: (id: string) => boolean;
+  isFull: boolean;
+  toggleItem: (registro: RegistroFP, comunidadNombre: string) => void;
+  removeItem: (id: string) => void;
+  clear: () => void;
+  undo: () => void;
+  dismissNotice: () => void;
+}
+
+const CompareContext = createContext<CompareContextValue | null>(null);
+
+function leerGuardado(): CompareItem[] {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    const items: CompareItem[] = [];
+    for (const bruto of parsed.slice(0, MAX_COMPARE)) {
+      if (typeof bruto !== "object" || bruto === null) continue;
+      const candidato = bruto as { id?: unknown; registro?: unknown; comunidadNombre?: unknown };
+      const validado = RegistroAdmisionSchema.safeParse(candidato.registro);
+      if (!validado.success) continue;
+      const registro = validado.data;
+      const meta = getCcaaMeta(registro.comunidadId);
+      if (!meta) continue;
+      const id =
+        typeof candidato.id === "string" && candidato.id.length > 0
+          ? candidato.id
+          : buildRegistroId(registro);
+      if (items.some((i) => i.id === id)) continue;
+      items.push({
+        id,
+        comunidadId: registro.comunidadId,
+        comunidadNombre:
+          typeof candidato.comunidadNombre === "string" && candidato.comunidadNombre.length > 0
+            ? candidato.comunidadNombre
+            : meta.nombre,
+        registro: {
+          ...registro,
+          id,
+          isSampleData:
+            typeof (candidato.registro as { isSampleData?: unknown }).isSampleData === "boolean"
+              ? ((candidato.registro as { isSampleData: boolean }).isSampleData)
+              : false,
+        },
+      });
+    }
+    return items;
+  } catch {
+    return [];
+  }
+}
+
+export function CompareProvider({ children }: { children: ReactNode }) {
+  const [items, setItems] = useState<CompareItem[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+  const [notice, setNotice] = useState<CompareNotice | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const ultimoRetiradoRef = useRef<CompareItem[] | null>(null);
+
+  // Sincronización inicial con localStorage tras hidratar. El primer render debe
+  // coincidir con el del servidor (comparador vacío) para evitar desajustes.
+  useEffect(() => {
+    const guardados = leerGuardado();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setItems(guardados);
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // Sin persistencia: el comparador sigue funcionando en memoria.
+    }
+  }, [items, hydrated]);
+
+  useEffect(
+    () => () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    },
+    [],
+  );
+
+  const mostrarAviso = useCallback((aviso: CompareNotice) => {
+    setNotice(aviso);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setNotice(null), 5000);
+  }, []);
+
+  const dismissNotice = useCallback(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setNotice(null);
+  }, []);
+
+  const isSelected = useCallback((id: string) => items.some((i) => i.id === id), [items]);
+  const isFull = items.length >= MAX_COMPARE;
+
+  const removeItem = useCallback(
+    (id: string) => {
+      setItems((prev) => {
+        const existe = prev.some((i) => i.id === id);
+        if (existe) {
+          ultimoRetiradoRef.current = prev;
+          mostrarAviso({ tipo: "removed", mensaje: "Eliminado del comparador" });
+        }
+        return prev.filter((i) => i.id !== id);
+      });
+    },
+    [mostrarAviso],
+  );
+
+  const clear = useCallback(() => {
+    setItems((prev) => {
+      if (prev.length === 0) return prev;
+      ultimoRetiradoRef.current = prev;
+      mostrarAviso({ tipo: "cleared", mensaje: "Comparador vaciado" });
+      return [];
+    });
+  }, [mostrarAviso]);
+
+  /** Deshace la última eliminación o vaciado (ventana de 5 segundos). */
+  const undo = useCallback(() => {
+    const previo = ultimoRetiradoRef.current;
+    if (!previo) return;
+    ultimoRetiradoRef.current = null;
+    setItems(previo.slice(0, MAX_COMPARE));
+    mostrarAviso({ tipo: "undone", mensaje: "Cambio deshecho" });
+  }, [mostrarAviso]);
+
+  const toggleItem = useCallback(
+    (registro: RegistroFP, comunidadNombre: string) => {
+      setItems((prev) => {
+        if (prev.some((i) => i.id === registro.id)) {
+          ultimoRetiradoRef.current = prev;
+          mostrarAviso({ tipo: "removed", mensaje: "Eliminado del comparador" });
+          return prev.filter((i) => i.id !== registro.id);
+        }
+        if (prev.length >= MAX_COMPARE) {
+          mostrarAviso({
+            tipo: "full",
+            mensaje: `El comparador admite ${MAX_COMPARE} elementos. Quita uno para añadir otro.`,
+          });
+          return prev;
+        }
+        const nuevo: CompareItem = {
+          id: registro.id,
+          comunidadId: registro.comunidadId,
+          comunidadNombre,
+          registro,
+        };
+        mostrarAviso({
+          tipo: "added",
+          mensaje: `Añadido al comparador (${prev.length + 1}/${MAX_COMPARE})`,
+        });
+        return [...prev, nuevo];
+      });
+    },
+    [mostrarAviso],
+  );
+
+  const value = useMemo<CompareContextValue>(
+    () => ({
+      items,
+      hydrated,
+      notice,
+      isSelected,
+      isFull,
+      toggleItem,
+      removeItem,
+      clear,
+      undo,
+      dismissNotice,
+    }),
+    [items, hydrated, notice, isSelected, isFull, toggleItem, removeItem, clear, undo, dismissNotice],
+  );
+
+  return <CompareContext.Provider value={value}>{children}</CompareContext.Provider>;
+}
+
+export function useCompare(): CompareContextValue {
+  const ctx = useContext(CompareContext);
+  if (!ctx) throw new Error("useCompare debe usarse dentro de CompareProvider");
+  return ctx;
+}

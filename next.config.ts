@@ -1,0 +1,14 @@
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  reactStrictMode: true,
+  devIndicators: false,
+  // Los JSON de data/ccaa se leen en tiempo de ejecución: asegúrate de incluirlos
+  // si despliegas en un entorno serverless.
+  outputFileTracingIncludes: {
+    "/*": ["./data/ccaa/**/*.json", "./data/catalogo-ciclos.json"],
+  },
+};
+
+export default nextConfig;

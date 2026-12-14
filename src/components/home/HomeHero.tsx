@@ -1,0 +1,125 @@
+"use client";
+
+import { motion } from "motion/react";
+import { ArrowDown } from "lucide-react";
+
+import { HeroSearchTrigger } from "@/components/search/GlobalSearch";
+import { formatEntero } from "@/lib/format";
+
+const SPRING = { type: "spring" as const, stiffness: 320, damping: 30 };
+
+export interface CoberturaHome {
+  comunidadesConDatos: number;
+  totalComunidades: number;
+  registros: number;
+  ciclos: number;
+  centros: number;
+  hayDatosEjemplo: boolean;
+  hayDatosReales: boolean;
+  catalogoTotal: number;
+}
+
+const INDICE = [
+  { href: "#explorador", numero: "01", label: "Comunidades" },
+  { href: "#familias", numero: "02", label: "Familias profesionales" },
+  { href: "#ciclos", numero: "03", label: "Ciclos con más oferta" },
+  { href: "/ciclos", numero: "04", label: "Catálogo de ciclos" },
+] as const;
+
+export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
+  return (
+    <section className="relative pt-28 pb-2 sm:pt-32 lg:pt-36">
+      <div className="shell grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
+        <div className="min-w-0">
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={SPRING}
+            className="flex items-center gap-2.5 text-[13px] font-medium text-[var(--ink-soft)]"
+          >
+            <span className="relative flex size-1.5">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-40" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+            </span>
+            Notas de corte de Formación Profesional en España
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...SPRING, delay: 0.03 }}
+            className="display-title mt-4 text-[clamp(3.2rem,8.6vw,6.1rem)] text-foreground sm:mt-5"
+          >
+            ¿Te da la nota?
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...SPRING, delay: 0.08 }}
+            className="mt-4 max-w-[560px] text-[16px] leading-[1.6] text-muted-foreground sm:mt-5 sm:text-[17px]"
+          >
+            Los {cobertura.catalogoTotal} ciclos oficiales de FP, con notas de corte reales donde
+            están publicadas. Elige una comunidad, encuentra tu ciclo y compara con tu nota.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ ...SPRING, delay: 0.13 }}
+            className="mt-6 flex max-w-[620px] flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center"
+          >
+            <div className="min-w-0 flex-1">
+              <HeroSearchTrigger />
+            </div>
+            <a href="#explorador" className="cta-button cta-ghost shrink-0 self-start sm:self-auto">
+              Ver el mapa
+              <ArrowDown className="size-4" />
+            </a>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ ...SPRING, delay: 0.2 }}
+            className="mt-3.5 text-[12.5px] leading-relaxed text-muted-foreground"
+          >
+            {cobertura.comunidadesConDatos} comunidades con datos ·{" "}
+            {formatEntero(cobertura.registros)} registros
+            <span className="hidden sm:inline">
+              {" "}
+              · pulsa{" "}
+              <kbd className="rounded border border-border bg-[var(--surface-solid)] px-1.5 py-0.5 font-sans text-[10.5px] font-semibold whitespace-nowrap text-[var(--ink-soft)]">
+                ⌘K
+              </kbd>{" "}
+              o{" "}
+              <kbd className="rounded border border-border bg-[var(--surface-solid)] px-1.5 py-0.5 font-sans text-[10.5px] font-semibold whitespace-nowrap text-[var(--ink-soft)]">
+                Ctrl K
+              </kbd>{" "}
+              para buscar
+            </span>
+          </motion.p>
+        </div>
+
+        <motion.nav
+          aria-label="En esta página"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ ...SPRING, delay: 0.22 }}
+          className="hidden flex-col items-end gap-1 lg:flex"
+        >
+          {INDICE.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="group flex items-baseline gap-3 rounded-lg px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <span className="tnum text-[11px] font-medium text-[var(--ink-faint)]">{item.numero}</span>
+              <span className="font-medium">{item.label}</span>
+            </a>
+          ))}
+        </motion.nav>
+      </div>
+    </section>
+  );
+}
