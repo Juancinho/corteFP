@@ -470,16 +470,16 @@ export function CommunityExplorer({
               total={registros.length}
             />
           </div>
-          <SheetFooter className="flex-row items-center justify-between gap-2 border-t border-border bg-card px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
+          <SheetFooter className="flex-row items-center justify-between gap-2 bg-card px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6">
             <SheetClose asChild>
-              <Button variant="ghost" className="h-10 px-4 text-[13px]">
+              <Button variant="ghost" className="h-11 rounded-full px-5 text-[13px]">
                 Cerrar
               </Button>
             </SheetClose>
             <Button
               type="button"
               onClick={() => setFiltrosSheetOpen(false)}
-              className="h-10 flex-1 px-5 text-[13px] font-semibold sm:flex-none"
+              className="h-11 flex-1 rounded-full px-5 text-[13px] font-semibold sm:flex-none"
             >
               Ver {formatEntero(filtrados.length)} {filtrados.length === 1 ? "resultado" : "resultados"}
             </Button>

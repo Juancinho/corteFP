@@ -30,7 +30,7 @@ function FilaComunidad({
     <li className={mostrarSeparador ? "border-b border-border/75 last:border-b-0" : ""}>
       <PrefetchLink
         href={`/comunidades/${resumen.id}`}
-        className="group flex min-h-[64px] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-secondary/45 sm:gap-5 sm:px-6"
+        className="group flex min-h-[60px] items-center gap-3 px-4 py-3 transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] sm:gap-5 sm:px-6"
       >
         <span
           className="size-2 shrink-0 rounded-full"
@@ -43,9 +43,7 @@ function FilaComunidad({
               {resumen.nombre}
             </span>
             {resumen.isSampleData && (
-              <span className="rounded-md border border-[var(--warning-border)] bg-[var(--warning-bg)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--warning)]">
-                Ejemplo
-              </span>
+              <span className="text-[11px] font-medium text-[var(--warning)]">Ejemplo</span>
             )}
           </span>
           <span className="mt-0.5 hidden truncate text-[12.5px] text-muted-foreground sm:block">

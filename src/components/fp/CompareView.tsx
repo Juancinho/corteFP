@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   ExternalLink,
@@ -18,14 +17,14 @@ import {
   X,
 } from "lucide-react";
 
-import { EscalaBadge, EstadoBadge, GradoBadge, TitularidadBadge } from "@/components/fp/Badges";
+import { EstadoBadge, TitularidadTexto } from "@/components/fp/Badges";
 import { Sparkline } from "@/components/fp/Sparkline";
 import { useCompare } from "@/components/providers/CompareProvider";
 import { useSearch } from "@/components/search/GlobalSearch";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
 import {
+  esAdjudicacionExcepcion,
   ESTADO_DESCRIPCION,
   GRADO_LABEL,
   MODALIDAD_LABEL,
@@ -43,14 +42,14 @@ export function CompareView() {
 
   if (!hydrated) {
     return (
-      <div className="panel p-6">
+      <div className="panel p-5">
         <div className="grid gap-4 sm:grid-cols-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="space-y-3 rounded-2xl border border-border p-4">
-              <Skeleton className="h-4 w-24 rounded-full" />
-              <Skeleton className="h-6 w-3/4" />
-              <Skeleton className="h-4 w-1/2" />
-              <Skeleton className="mt-5 h-10 w-28" />
+            <div key={i} className="space-y-2.5 border-r border-border pr-4 last:border-0">
+              <Skeleton className="h-3 w-20" />
+              <Skeleton className="h-5 w-3/4" />
+              <Skeleton className="h-3.5 w-1/2" />
+              <Skeleton className="mt-4 h-8 w-24" />
             </div>
           ))}
         </div>
@@ -61,13 +60,13 @@ export function CompareView() {
   if (items.length === 0) {
     return (
       <div className="panel flex flex-col items-center px-5 py-14 text-center sm:px-10 sm:py-16">
-        <div className="flex size-14 items-center justify-center rounded-[20px] bg-[color-mix(in_srgb,var(--accent-strong)_11%,transparent)] text-[var(--accent-strong)]">
-          <GitCompareArrows className="size-6" />
+        <div className="flex size-12 items-center justify-center rounded-full border border-border text-muted-foreground">
+          <GitCompareArrows className="size-5" />
         </div>
-        <h2 className="mt-5 text-[24px] font-bold tracking-[-0.03em] text-foreground">
+        <h2 className="mt-4 text-[22px] font-semibold tracking-[-0.025em] text-foreground">
           Tu comparador está vacío
         </h2>
-        <p className="mt-2 max-w-[460px] text-[14px] leading-relaxed text-muted-foreground">
+        <p className="mt-2 max-w-[460px] text-[13.5px] leading-relaxed text-muted-foreground">
           Añade hasta 4 ciclos y centros desde cualquier tabla de resultados. Los guardamos en este
           dispositivo para que puedas compararlos cuando quieras.
         </p>
@@ -115,7 +114,9 @@ export function CompareView() {
     .filter((index) => index >= 0);
   const indiceCorteMasBajo = indicesMinimos.length === 1 ? indicesMinimos[0] : null;
 
-  const columnas = `164px repeat(${items.length}, minmax(232px, 1fr))`;
+  // La columna de etiquetas se estrecha en móvil/tablet para que la primera
+  // opción se lea completa y asome la siguiente al deslizar.
+  const columnas = `clamp(112px, 15vw, 164px) repeat(${items.length}, minmax(220px, 1fr))`;
 
   return (
     <motion.div
@@ -131,11 +132,11 @@ export function CompareView() {
           </span>
           <span>opciones seleccionadas</span>
         </div>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           {items.length < 4 && (
             <Link
               href="/"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-[var(--surface-solid)] px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-secondary"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium text-[var(--accent-strong)] transition-colors hover:bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)]"
             >
               <Plus className="size-3.5" />
               Añadir otra
@@ -144,7 +145,7 @@ export function CompareView() {
           <button
             type="button"
             onClick={clear}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <Trash2 className="size-3.5" />
             Vaciar comparador
@@ -180,7 +181,7 @@ export function CompareView() {
       )}
 
       {/* Rejilla comparativa con columna de etiquetas fija al hacer scroll horizontal */}
-      <div className="thin-scrollbar mt-4 overflow-x-auto rounded-[26px] border border-border bg-[var(--surface-solid)] shadow-[var(--surface-shadow)]">
+      <div className="thin-scrollbar mt-4 overflow-x-auto rounded-[18px] border border-border bg-[var(--surface-solid)] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
         <div
           role="table"
           aria-label="Comparación de ciclos y centros"
@@ -191,22 +192,15 @@ export function CompareView() {
           {/* Cabecera */}
           <div
             role="columnheader"
-            className="sticky left-0 z-20 border-r border-b border-border bg-secondary/45 p-4 sm:p-5"
+            className="sticky left-0 z-20 border-r border-b border-border bg-[var(--surface-soft)] px-3.5 py-3 sm:px-4 sm:py-3.5"
           >
-            <p className="text-[11px] font-semibold text-muted-foreground">Comparando</p>
-            <p className="mt-1.5 text-[15px] font-bold tracking-[-0.02em] text-foreground">
+            <p className="text-[11px] font-medium text-muted-foreground">Comparando</p>
+            <p className="tnum mt-1 text-[14px] font-semibold tracking-[-0.015em] text-foreground">
               {items.length} {items.length === 1 ? "opción" : "opciones"}
             </p>
             <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground">
-              Desliza en horizontal para ver todas las columnas.
+              Desliza para ver el resto.
             </p>
-            <Link
-              href="/"
-              className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
-            >
-              <ArrowLeft className="size-3.5" />
-              Seguir explorando
-            </Link>
           </div>
 
           {items.map((item, index) => {
@@ -215,17 +209,10 @@ export function CompareView() {
               <div
                 key={item.id}
                 role="columnheader"
-                className="relative border-r border-b border-border bg-secondary/45 p-4 last:border-r-0 sm:p-5"
+                className="relative border-r border-b border-border bg-[var(--surface-soft)] px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5"
               >
-                <div
-                  className="absolute inset-x-0 top-0 h-1"
-                  style={{
-                    background: `linear-gradient(90deg, ${meta?.color ?? "var(--accent-strong)"}, ${meta?.colorSecundario ?? "var(--accent-secondary, #06b6d4)"})`,
-                  }}
-                  aria-hidden="true"
-                />
                 <div className="flex items-start justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-[var(--ink-soft)]">
+                  <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--ink-soft)]">
                     <span
                       className="size-2 rounded-full"
                       style={{ background: meta?.color ?? "var(--accent-strong)" }}
@@ -238,28 +225,26 @@ export function CompareView() {
                     onClick={() => removeItem(item.id)}
                     aria-label={`Quitar ${item.registro.ciclo.nombre} de ${item.registro.centro.nombre} de la comparación`}
                     title="Quitar de la comparación"
-                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-[var(--surface-solid)] hover:text-foreground"
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                   >
                     <X className="size-4" />
                   </button>
                 </div>
-                <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <GradoBadge grado={item.registro.ciclo.grado} />
+                <p className="mt-2 text-[11.5px] text-muted-foreground">
+                  {GRADO_LABEL[item.registro.ciclo.grado]}
                   {item.registro.isSampleData && (
-                    <span className="rounded-full border border-[var(--warning-border)] bg-[var(--warning-bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--warning)]">
-                      Ejemplo
-                    </span>
+                    <span className="text-[var(--warning)]"> · Ejemplo</span>
                   )}
-                </div>
-                <h2 className="mt-2.5 text-[17px] leading-[1.18] font-bold tracking-[-0.025em] text-foreground">
+                </p>
+                <h2 className="mt-1 text-[16px] leading-[1.2] font-semibold tracking-[-0.02em] text-foreground">
                   {item.registro.ciclo.nombre}
                 </h2>
-                <p className="mt-1.5 text-[12px] leading-snug text-muted-foreground">
+                <p className="mt-1 text-[12px] leading-snug text-muted-foreground">
                   {item.registro.centro.nombre}
                 </p>
                 <Link
                   href={`/comunidades/${item.comunidadId}?registro=${item.id}`}
-                  className="mt-3 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                  className="mt-2.5 inline-flex items-center gap-1 text-[11.5px] font-medium text-[var(--accent-strong)] underline-offset-4 hover:underline"
                 >
                   Abrir ficha
                   <ArrowUpRight className="size-3.5" />
@@ -272,38 +257,45 @@ export function CompareView() {
           </div>
           <div role="row" className="contents">
           {/* Nota de corte */}
-          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
             Nota de corte
           </div>
           {items.map((item, index) => {
             const a = item.registro.admision;
             const tieneCorte = a.estado === "con_corte" && a.notaCorte !== null;
             return (
-              <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+              <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
                 {tieneCorte ? (
-                  <p className="tnum text-[34px] leading-none font-bold tracking-[-0.04em] text-foreground">
+                  <p
+                    className={cn(
+                      "tnum leading-none font-semibold tracking-[-0.035em] text-foreground",
+                      a.escalaMaxima !== 10 ? "text-[30px]" : "text-[32px]",
+                    )}
+                  >
                     {formatNota(a.notaCorte)}
-                    <span className="ml-1 text-[13px] font-semibold text-muted-foreground">
-                      /{a.escalaMaxima}
-                    </span>
+                    {a.escalaMaxima !== 10 && (
+                      <span className="ml-1 text-[12px] font-medium text-muted-foreground">
+                        /{a.escalaMaxima}
+                      </span>
+                    )}
                   </p>
                 ) : (
-                  <p className="text-[32px] leading-none font-bold text-muted-foreground/70">—</p>
+                  <p className="text-[30px] leading-none font-semibold text-muted-foreground/60">—</p>
                 )}
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                   {tieneCorte ? (
-                    <>
-                      <EscalaBadge escalaMaxima={a.escalaMaxima} />
-                      {indiceCorteMasBajo === index && (
-                        <Badge variant="success">Corte más bajo</Badge>
-                      )}
-                    </>
+                    indiceCorteMasBajo === index && (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--success)]">
+                        <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
+                        Corte más bajo
+                      </span>
+                    )
                   ) : (
                     <EstadoBadge estado={a.estado} />
                   )}
                 </div>
                 {tieneCorte && a.escalaMaxima !== 10 && (
-                  <p className="mt-1.5 text-[11px] text-muted-foreground">
+                  <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
                     Equivale a {formatNota((a.notaCorte as number) * 10 / a.escalaMaxima)} sobre 10.
                   </p>
                 )}
@@ -319,45 +311,46 @@ export function CompareView() {
           </div>
           <div role="row" className="contents">
           {/* Centro */}
-          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
             Centro y ubicación
           </div>
           {items.map((item) => (
-            <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
-              <p className="text-[13px] leading-snug font-semibold text-foreground">
+            <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
+              <p className="text-[12.5px] leading-snug font-medium text-foreground">
                 {item.registro.centro.nombre}
               </p>
-              <p className="mt-1.5 flex items-start gap-1.5 text-[12px] leading-snug text-muted-foreground">
-                <MapPin className="mt-0.5 size-3.5 shrink-0" />
+              <p className="mt-1 flex items-start gap-1.5 text-[11.5px] leading-snug text-muted-foreground">
+                <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
                 {item.registro.localidad}, {item.registro.provincia}
               </p>
-              <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <TitularidadBadge titularidad={item.registro.centro.titularidad} />
+              <p className="mt-1 text-[11.5px] leading-snug">
+                <TitularidadTexto titularidad={item.registro.centro.titularidad} />
                 {!item.registro.centro.codigoCentro.startsWith("EDU-") && (
-                  <span className="text-[11px] text-muted-foreground">
-                    Cód. {item.registro.centro.codigoCentro}
+                  <span className="text-muted-foreground">
+                    {" "}
+                    · Cód. {item.registro.centro.codigoCentro}
                   </span>
                 )}
-              </div>
+              </p>
             </div>
           ))}
 
           </div>
           <div role="row" className="contents">
           {/* Ciclo */}
-          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
             Grado y familia
           </div>
           {items.map((item) => (
-            <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
-              <p className="text-[13px] font-semibold text-foreground">
+            <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
+              <p className="text-[12.5px] font-medium text-foreground">
                 {GRADO_LABEL[item.registro.ciclo.grado]}
               </p>
-              <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground">
                 {item.registro.ciclo.familiaProfesional}
               </p>
               {!item.registro.ciclo.codigoCiclo.startsWith("EDU-") && (
-                <p className="mt-1.5 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-[11px] text-muted-foreground">
                   Código {item.registro.ciclo.codigoCiclo}
                 </p>
               )}
@@ -367,15 +360,15 @@ export function CompareView() {
           </div>
           <div role="row" className="contents">
           {/* Modalidad y turno */}
-          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
             Modalidad y turno
           </div>
           {items.map((item) => (
-            <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
-              <p className="text-[13px] font-semibold text-foreground">
+            <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
+              <p className="text-[12.5px] font-medium text-foreground">
                 {MODALIDAD_LABEL[item.registro.ciclo.modalidad]}
               </p>
-              <p className="mt-1 text-[12px] text-muted-foreground">
+              <p className="mt-1 text-[11.5px] text-muted-foreground">
                 Turno de {TURNO_LABEL[item.registro.ciclo.turno].toLowerCase()}
               </p>
             </div>
@@ -384,32 +377,36 @@ export function CompareView() {
           </div>
           <div role="row" className="contents">
           {/* Vía de acceso */}
-          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
-            Vía de acceso y adjudicación
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
+            Vía de acceso y curso
           </div>
-          {items.map((item) => (
-            <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
-              <p className="text-[13px] font-semibold text-foreground">
-                {item.registro.admision.viaAcceso}
-              </p>
-              <p className="mt-1 text-[12px] text-muted-foreground">
-                {item.registro.admision.adjudicacion} · curso {item.registro.admision.curso}
-              </p>
-            </div>
-          ))}
+          {items.map((item) => {
+            const excepcion = esAdjudicacionExcepcion(item.registro.admision.adjudicacion);
+            return (
+              <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
+                <p className="text-[12.5px] font-medium text-foreground">
+                  {item.registro.admision.viaAcceso}
+                </p>
+                <p className="tnum mt-1 text-[11.5px] text-muted-foreground">
+                  Curso {item.registro.admision.curso}
+                  {excepcion ? ` · ${item.registro.admision.adjudicacion}` : ""}
+                </p>
+              </div>
+            );
+          })}
 
           </div>
           {/* Tendencia e histórico: solo si alguna opción tiene serie publicada */}
           {hayHistorico && (
             <>
           <div role="row" className="contents">
-          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
             Tendencia
           </div>
           {items.map((item) => {
             const tendencia = getTendencia(item.registro.admision.historico);
             return (
-              <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+              <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
                 <Sparkline
                   historico={item.registro.admision.historico}
                   width={112}
@@ -419,18 +416,18 @@ export function CompareView() {
                   {tendencia ? (
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold",
+                        "tnum inline-flex items-center gap-1 text-[11.5px] font-medium",
                         tendencia.delta > 0
-                          ? "score-ambar"
+                          ? "text-[var(--warning)]"
                           : tendencia.delta < 0
-                            ? "score-verde"
-                            : "score-neutro",
+                            ? "text-[var(--success)]"
+                            : "text-muted-foreground",
                       )}
                     >
                       {tendencia.delta > 0 ? (
-                        <TrendingUp className="size-3.5" />
+                        <TrendingUp className="size-3.5" aria-hidden="true" />
                       ) : tendencia.delta < 0 ? (
-                        <TrendingDown className="size-3.5" />
+                        <TrendingDown className="size-3.5" aria-hidden="true" />
                       ) : null}
                       {tendencia.delta === 0
                         ? "Sin cambios"
@@ -449,13 +446,14 @@ export function CompareView() {
           </div>
           <div role="row" className="contents">
           {/* Histórico */}
-          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
             Histórico publicado
           </div>
           {items.map((item) => {
             const historico = item.registro.admision.historico ?? [];
+            const mostrarEscala = item.registro.admision.escalaMaxima !== 10;
             return (
-              <div key={item.id} role="cell" className="border-r border-b border-border p-4 last:border-r-0 sm:p-5">
+              <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
                 {historico.length > 0 ? (
                   <ul className="space-y-1.5">
                     {historico.map((punto) => (
@@ -464,10 +462,10 @@ export function CompareView() {
                         className="flex items-center justify-between gap-3 text-[12px]"
                       >
                         <span className="text-muted-foreground">{punto.curso}</span>
-                        <span className="tnum font-semibold text-foreground">
+                        <span className="tnum font-medium text-foreground">
                           {punto.notaCorte === null ? "—" : formatNotaCompacta(punto.notaCorte)}
-                          {punto.notaCorte !== null && (
-                            <span className="ml-0.5 text-[10.5px] font-medium text-muted-foreground">
+                          {punto.notaCorte !== null && mostrarEscala && (
+                            <span className="ml-0.5 text-[10.5px] font-normal text-muted-foreground">
                               /{item.registro.admision.escalaMaxima}
                             </span>
                           )}
@@ -487,25 +485,25 @@ export function CompareView() {
 
           <div role="row" className="contents">
           {/* Fuente */}
-          <div role="rowheader" className="sticky left-0 z-10 border-r border-border bg-[var(--surface-solid)] px-4 py-4 text-[12px] leading-snug font-medium text-[var(--ink-soft)] sm:px-5">
+          <div role="rowheader" className="sticky left-0 z-10 border-r border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
             Fuente oficial
           </div>
           {items.map((item) => (
-            <div key={item.id} role="cell" className="border-r border-border p-4 last:border-r-0 sm:p-5">
-              <p className="text-[12px] leading-snug font-semibold text-foreground">
+            <div key={item.id} role="cell" className="border-r border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
+              <p className="text-[12px] leading-snug font-medium text-foreground">
                 {item.registro.admision.fuente.nombre}
               </p>
-              <p className="mt-1 text-[11.5px] text-muted-foreground">
+              <p className="tnum mt-1 text-[11.5px] text-muted-foreground">
                 Actualizado el {formatFecha(item.registro.admision.fuente.fechaActualizacion)}
               </p>
               <a
                 href={item.registro.admision.fuente.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--accent-strong)] underline-offset-4 hover:underline"
               >
                 Ver fuente oficial
-                <ExternalLink className="size-3.5" />
+                <ExternalLink className="size-3.5" aria-hidden="true" />
               </a>
             </div>
           ))}

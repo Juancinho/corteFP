@@ -62,17 +62,15 @@ export function EmptyCommunity({
         </div>
 
         <div
-          className="relative hidden aspect-[256/170] items-center justify-center overflow-hidden rounded-[24px] lg:flex"
-          style={{
-            background: `linear-gradient(145deg, color-mix(in srgb, ${meta.color} 12%, var(--surface-solid)) 0%, var(--surface-soft) 78%)`,
-          }}
+          className="relative hidden aspect-[256/170] items-center justify-center overflow-hidden rounded-[18px] border border-black/[0.06] bg-[var(--surface-soft)] lg:flex dark:border-white/[0.06]"
           aria-hidden="true"
         >
           <CommunitySilhouette
             meta={meta}
-            className="relative w-[64%] opacity-90 drop-shadow-[0_14px_18px_rgba(11,19,36,0.14)]"
+            variant="mono"
+            className="relative w-[60%] text-foreground/20"
           />
-          <span className="absolute bottom-3.5 left-4 text-[11.5px] font-medium text-[var(--ink-soft)]">
+          <span className="absolute bottom-3 left-3.5 text-[11px] font-medium text-[var(--ink-soft)]">
             {meta.codigoIso}
             <span className="mx-1.5 text-muted-foreground">·</span>
             {meta.capital}

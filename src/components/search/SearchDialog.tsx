@@ -11,7 +11,6 @@ import {
   MapPin,
   School,
   Search as SearchIcon,
-  Sparkles,
   X,
 } from "lucide-react";
 
@@ -86,21 +85,19 @@ function ItemResultado({
     <CommandItem
       value={`${item.id} ${item.titulo}`}
       onSelect={() => onSelect(item)}
-      className="group gap-3 rounded-2xl px-2.5 py-2.5 sm:rounded-xl"
+      className="group gap-2.5 rounded-lg px-2.5 py-2"
     >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-[var(--accent-strong)]">
-        <Icono className="size-4" />
-      </span>
+      <Icono className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14px] leading-snug font-semibold text-foreground sm:text-[13.5px]">
+        <span className="block truncate text-[13.5px] leading-snug font-medium text-foreground">
           {item.titulo}
         </span>
-        <span className="mt-0.5 block truncate text-[12px] text-muted-foreground">
+        <span className="mt-0.5 block truncate text-[11.5px] text-muted-foreground tabular-nums">
           {item.subtitulo}
         </span>
       </span>
       <ArrowUpRight
-        className="size-4 shrink-0 text-muted-foreground opacity-30 transition-opacity group-data-[selected=true]:opacity-100 sm:opacity-0"
+        className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-data-[selected=true]:opacity-100"
         aria-hidden="true"
       />
     </CommandItem>
@@ -109,13 +106,13 @@ function ItemResultado({
 
 function SkeletonResultados() {
   return (
-    <div className="space-y-1 px-1 pt-1" aria-hidden="true">
+    <div className="space-y-0.5 px-2 pt-2" aria-hidden="true">
       {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="flex items-center gap-3 px-2.5 py-2.5">
-          <div className="skeleton size-9 shrink-0 rounded-xl" />
-          <div className="flex-1 space-y-2">
-            <div className="skeleton h-3.5" style={{ width: `${62 - i * 6}%` }} />
-            <div className="skeleton h-3" style={{ width: `${44 - i * 4}%` }} />
+        <div key={i} className="flex items-center gap-2.5 px-2.5 py-2">
+          <div className="skeleton size-4 shrink-0 rounded" />
+          <div className="flex-1 space-y-1.5">
+            <div className="skeleton h-3.5" style={{ width: `${58 - i * 6}%` }} />
+            <div className="skeleton h-2.5" style={{ width: `${40 - i * 4}%` }} />
           </div>
         </div>
       ))}
@@ -165,7 +162,7 @@ export function SearchDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="inset-0 top-0 left-0 flex h-[100dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 bg-card p-0 shadow-none sm:inset-auto sm:top-[9dvh] sm:bottom-auto sm:left-1/2 sm:h-auto sm:max-h-[82dvh] sm:w-[calc(100%-2rem)] sm:max-w-[660px] sm:-translate-x-1/2 sm:translate-y-0 sm:rounded-[26px] sm:border sm:border-border sm:bg-popover sm:shadow-2xl"
+        className="inset-0 top-0 left-0 flex h-[100dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 bg-card p-0 shadow-none sm:inset-auto sm:top-[9dvh] sm:bottom-auto sm:left-1/2 sm:h-auto sm:max-h-[82dvh] sm:w-[calc(100%-2rem)] sm:max-w-[660px] sm:-translate-x-1/2 sm:translate-y-0 sm:rounded-[20px] sm:border sm:border-border sm:bg-popover sm:shadow-2xl"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>Buscador global de FP</DialogTitle>
@@ -240,113 +237,111 @@ export function SearchDialog({
                   : `${formatEntero(total)} ${total === 1 ? "resultado" : "resultados"}`}
           </p>
 
-          <CommandList className="thin-scrollbar relative min-h-0 max-h-none flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-0">
-            {mostrarError ? (
-              <div role="alert" className="flex flex-col items-center gap-2 px-6 py-12 text-center">
-                <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-muted-foreground">
-                  <SearchIcon className="size-5" aria-hidden="true" />
-                </span>
-                <p className="text-[15px] font-semibold text-foreground">
-                  No se pudo completar la búsqueda
-                </p>
-                <p className="max-w-xs text-[12.5px] leading-relaxed text-muted-foreground">
-                  Comprueba tu conexión e inténtalo de nuevo.
-                </p>
-                <button
-                  type="button"
-                  onClick={onRetry}
-                  className="mt-2 inline-flex h-10 items-center rounded-full border border-border bg-card px-4 text-[13px] font-semibold text-foreground transition-colors hover:bg-secondary"
-                >
-                  Reintentar
-                </button>
-              </div>
-            ) : mostrarCargando ? (
-              <div role="status" aria-live="polite" className="px-2">
-                <span className="sr-only">Cargando el buscador…</span>
-                <SkeletonResultados />
-              </div>
-            ) : (
-              <>
-                {mostrarLista && esSugerencias && (
-                  <div className="px-4 pt-3.5 sm:px-4 sm:pt-3">
-                    <p className="flex items-center gap-1.5 px-1 text-[11.5px] font-medium text-muted-foreground">
-                      <Sparkles className="size-3.5" aria-hidden="true" />
-                      Prueba con
-                    </p>
-                    <div className="no-scrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-1">
-                      {SUGERENCIAS.map((sugerencia) => (
-                        <button
-                          key={sugerencia}
-                          type="button"
-                          onMouseDown={(event) => event.preventDefault()}
-                          onClick={() => onQueryChange(sugerencia)}
-                          className="shrink-0 rounded-full border border-border bg-secondary/55 px-3 py-1.5 text-[12.5px] font-medium text-foreground transition-colors active:bg-secondary sm:py-1 sm:text-[12px] sm:hover:bg-secondary"
-                        >
-                          {sugerencia}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
+          {mostrarError && (
+            <div role="alert" className="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-12 text-center">
+              <span className="flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground">
+                <SearchIcon className="size-4" aria-hidden="true" />
+              </span>
+              <p className="text-[14.5px] font-medium text-foreground">
+                No se pudo completar la búsqueda
+              </p>
+              <p className="max-w-xs text-[12.5px] leading-relaxed text-muted-foreground">
+                Comprueba tu conexión e inténtalo de nuevo.
+              </p>
+              <button
+                type="button"
+                onClick={onRetry}
+                className="mt-2 inline-flex h-10 items-center rounded-lg border border-border bg-transparent px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-secondary"
+              >
+                Reintentar
+              </button>
+            </div>
+          )}
 
-                {mostrarLista && items.length === 0 && !esSugerencias && (
-                  <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
-                    <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-muted-foreground">
-                      <SearchIcon className="size-5" aria-hidden="true" />
-                    </span>
-                    <p className="text-[15px] font-semibold text-foreground">
-                      Sin resultados para «{q}»
-                    </p>
-                    <p className="max-w-xs text-[12.5px] leading-relaxed text-muted-foreground">
-                      Prueba con el nombre oficial del ciclo, una familia profesional, una ciudad o
-                      un centro.
-                    </p>
-                    <button
-                      type="button"
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => onQueryChange("")}
-                      className="mt-2 inline-flex h-10 items-center rounded-full border border-border bg-card px-4 text-[13px] font-semibold text-foreground transition-colors hover:bg-secondary"
-                    >
-                      Limpiar búsqueda
-                    </button>
-                  </div>
-                )}
+          {mostrarCargando && (
+            <div role="status" aria-live="polite" className="thin-scrollbar min-h-0 flex-1 overflow-y-auto px-2">
+              <span className="sr-only">Cargando el buscador…</span>
+              <SkeletonResultados />
+            </div>
+          )}
 
-                {mostrarLista && grupos.length > 0 && (
-                  <div
-                    className={cn(
-                      "px-2 pb-[max(1rem,env(safe-area-inset-bottom))] transition-opacity sm:px-2.5 sm:pb-3",
-                      cargandoEnSegundoPlano && "opacity-55",
-                    )}
-                    aria-busy={cargandoEnSegundoPlano || undefined}
+          {mostrarLista && esSugerencias && (
+            <div className="shrink-0 border-b border-border/70 px-4 pt-3 pb-2.5">
+              <p className="px-1 text-[11px] font-medium text-muted-foreground">Prueba con</p>
+              <div className="no-scrollbar -mx-4 mt-1.5 flex gap-1.5 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-1">
+                {SUGERENCIAS.map((sugerencia) => (
+                  <button
+                    key={sugerencia}
+                    type="button"
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => onQueryChange(sugerencia)}
+                    className="shrink-0 rounded-lg border border-border bg-transparent px-2.5 py-1 text-[12px] font-medium text-[var(--ink-soft)] transition-colors hover:bg-secondary hover:text-foreground active:bg-secondary"
                   >
-                    {error && items.length > 0 && (
-                      <div className="mx-1 mt-2 flex items-center justify-between gap-3 rounded-xl border border-border bg-secondary/50 px-3 py-2 text-[12px] text-muted-foreground">
-                        <span>No se actualizaron los resultados.</span>
-                        <button
-                          type="button"
-                          onClick={onRetry}
-                          className="shrink-0 font-semibold text-[var(--accent-strong)]"
-                        >
-                          Reintentar
-                        </button>
-                      </div>
-                    )}
-                    {grupos.map((grupo) => (
-                      <CommandGroup
-                        key={grupo.tipo}
-                        heading={grupo.label}
-                        className="p-0 pt-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-heading]]:pb-1.5"
-                      >
-                        {grupo.items.map((item) => (
-                          <ItemResultado key={item.id} item={item} onSelect={seleccionar} />
-                        ))}
-                      </CommandGroup>
-                    ))}
-                  </div>
-                )}
-              </>
+                    {sugerencia}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {mostrarLista && items.length === 0 && !esSugerencias && (
+            <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-12 text-center">
+              <span className="flex size-10 items-center justify-center rounded-full border border-border text-muted-foreground">
+                <SearchIcon className="size-4" aria-hidden="true" />
+              </span>
+              <p className="text-[14.5px] font-medium text-foreground">
+                Sin resultados para «{q}»
+              </p>
+              <p className="max-w-xs text-[12.5px] leading-relaxed text-muted-foreground">
+                Prueba con el nombre oficial del ciclo, una familia profesional, una ciudad o un
+                centro.
+              </p>
+              <button
+                type="button"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => onQueryChange("")}
+                className="mt-2 inline-flex h-10 items-center rounded-lg border border-border bg-transparent px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-secondary"
+              >
+                Limpiar búsqueda
+              </button>
+            </div>
+          )}
+
+          {mostrarLista && error && items.length > 0 && (
+            <div className="mx-3 mt-2 flex shrink-0 items-center justify-between gap-3 rounded-xl border border-border bg-secondary/50 px-3 py-2 text-[12px] text-muted-foreground">
+              <span>No se actualizaron los resultados.</span>
+              <button
+                type="button"
+                onClick={onRetry}
+                className="shrink-0 font-semibold text-[var(--accent-strong)]"
+              >
+                Reintentar
+              </button>
+            </div>
+          )}
+
+          {/* La lista de cmdk siempre está en el DOM para que el input conserve un
+              aria-controls válido; se oculta cuando no hay grupos que mostrar. */}
+          <CommandList
+            className={cn(
+              "thin-scrollbar relative min-h-0 max-h-none flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-2 pt-0 pb-[max(1rem,env(safe-area-inset-bottom))] transition-opacity sm:px-2.5 sm:pb-3",
+              (!mostrarLista || grupos.length === 0) && "hidden",
+              cargandoEnSegundoPlano && "opacity-55",
             )}
+            aria-busy={cargandoEnSegundoPlano || undefined}
+          >
+            {mostrarLista &&
+              grupos.map((grupo) => (
+                <CommandGroup
+                  key={grupo.tipo}
+                  heading={grupo.label}
+                  className="p-0 pt-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-heading]]:pb-1.5"
+                >
+                  {grupo.items.map((item) => (
+                    <ItemResultado key={item.id} item={item} onSelect={seleccionar} />
+                  ))}
+                </CommandGroup>
+              ))}
           </CommandList>
 
           {/* Pie solo en escritorio: en móvil la lista aprovecha toda la pantalla */}

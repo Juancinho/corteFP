@@ -14,7 +14,7 @@ Explorador y comparador de **notas de corte reales de Formación Profesional en 
 
 - **Next.js 16.5** (App Router, Turbopack) + **React 19.3** + **TypeScript 5.9** en modo `strict`.
 - **Tailwind CSS v4** + **shadcn/ui** (Radix UI: Dialog, Sheet, Popover, Tooltip, ToggleGroup, Command/`cmdk`, Table, Badge, Select…).
-- **[Glisse](https://glisse.kelvinzhang.ca) 1.0.2** (`glisse/styles.css`) para la capa funcional de Liquid Glass: navbar flotante, controles del mapa, barra de filtros fija, slider/switch de «Mi nota» y dock del comparador.
+- **[Glisse](https://glisse.kelvinzhang.ca) 1.0.2** (`glisse/styles.css`) reservado a la capa flotante: navbar, controles del mapa, buscador del hero y dock del comparador. La barra de filtros usa cristal CSS ligero y controles propios (`light-controls.tsx`) para no montar lentes WebGL en cada navegación.
 - **Motion** (`motion/react`) con física de muelle `stiffness: 320, damping: 30` y `MotionConfig reducedMotion="user"`.
 - **d3-geo + topojson-client** para proyectar un TopoJSON simplificado propio (32 KB) con península, Baleares, Ceuta, Melilla y recuadro de Canarias.
 - **Zod 4** para validar datos; **tsx** + `csv-parse` para la ingesta; **Vitest** para pruebas.
@@ -371,8 +371,8 @@ npm run data:validate:all
 
 La dirección visual, tokens y referencias están en [`DESIGN.md`](./DESIGN.md). En resumen:
 
-- **Instrument Sans + Inter**, cifras tabulares, jerarquía por tamaño y peso (sin texto en degradado ni «kickers» decorativos).
-- **Liquid Glass con criterio**: Glisse en navbar, controles del mapa y dock; barra de filtros con cristal CSS ligero y controles propios; el resto son superficies limpias con separadores finos.
+- **Instrument Sans + Inter**, cifras tabulares, jerarquía por tamaño y peso (sin texto en degradado ni «kickers» decorativos). Las filas usan metadatos tipográficos (`Grado Medio · Familia`, `Localidad, Provincia · Público`) en lugar de cápsulas repetidas; el color se reserva a excepciones (`Concertado`, escala distinta de 10, estados especiales).
+- **Grises neutros + acento cobalto**: superficies limpias con filetes hairline (`black/[0.06]` / `white/[0.06]`), fondo ambiental suave y un único acento de acción; **Glisse** solo en navbar, controles del mapa, buscador del hero y dock del comparador, y cristal CSS ligero en la barra de filtros fija.
 - **Mapa como protagonista**: TopoJSON simplificado, coropleta por número de ciclos (no por dificultad), tooltip interactivo, lista alternativa, Canarias en recuadro y Ceuta/Melilla con marcadores accesibles.
 - **Referencias**: Apple Human Interface Guidelines y WWDC25 «Meet Liquid Glass» (claridad, deferencia, profundidad; el cristal como capa funcional), la disciplina tipográfica de Linear/Raycast y la claridad de datos de Flighty/Apple Weather.
 

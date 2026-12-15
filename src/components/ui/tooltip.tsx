@@ -38,13 +38,13 @@ function TooltipContent({
         data-slot="tooltip-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-fit max-w-[260px] origin-(--radix-tooltip-content-transform-origin) rounded-xl bg-slate-950 px-3 py-2 text-xs leading-relaxed text-balance text-white shadow-xl animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 dark:bg-white dark:text-slate-950",
+          "z-50 w-fit max-w-[260px] origin-(--radix-tooltip-content-transform-origin) rounded-lg bg-neutral-950 px-3 py-2 text-xs leading-relaxed text-balance text-white shadow-xl animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 dark:bg-white dark:text-neutral-950",
           className,
         )}
         {...props}
       >
         {children}
-        <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%_-_1px)] rotate-45 rounded-[2px] bg-slate-950 fill-slate-950 dark:bg-white dark:fill-white" />
+        <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%_-_1px)] rotate-45 rounded-[2px] bg-neutral-950 fill-neutral-950 dark:bg-white dark:fill-white" />
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   );

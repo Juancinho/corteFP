@@ -76,12 +76,14 @@ function FamiliaCombobox({
   onChange,
   disponibles,
   inline = false,
+  toolbar = false,
 }: {
   familias: FamiliaProfesional[];
   value: FamiliaProfesional | null;
   onChange: (familia: FamiliaProfesional | null) => void;
   disponibles?: Set<FamiliaProfesional>;
   inline?: boolean;
+  toolbar?: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
   const [busqueda, setBusqueda] = React.useState("");
@@ -199,7 +201,10 @@ function FamiliaCombobox({
           aria-haspopup="listbox"
           aria-label={`Familia profesional: ${value ?? "Todas las familias"}`}
           className={cn(
-            "flex h-10 w-full items-center justify-between gap-2 rounded-xl border border-input bg-card px-3 text-left text-[13px] font-medium text-foreground transition-colors outline-none hover:border-[color-mix(in_srgb,var(--foreground)_24%,transparent)] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25",
+            "flex h-10 w-full items-center justify-between gap-2 rounded-lg border px-3 text-left text-[13px] font-medium text-foreground transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25",
+            toolbar
+              ? "border-transparent bg-transparent hover:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)]"
+              : "border-input bg-card hover:border-[color-mix(in_srgb,var(--foreground)_24%,transparent)]",
             !value && "text-muted-foreground",
           )}
         >
@@ -314,7 +319,7 @@ function BloqueMiNota({
 }) {
   if (compacto) {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-secondary/45 px-3.5 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border px-3.5 py-3">
         <div className="flex items-center gap-2.5">
           <Switch
             aria-label="Comparar los cortes con mi nota"
@@ -322,30 +327,30 @@ function BloqueMiNota({
             onCheckedChange={(checked) => onChange({ usarNota: checked })}
           />
           <div>
-            <p className="text-[13px] font-semibold text-foreground">Comparar con mi nota</p>
+            <p className="text-[13px] font-medium text-foreground">Comparar con mi nota</p>
             <p className="text-[11.5px] text-muted-foreground">Escala de esta selección: sobre {escala}</p>
           </div>
         </div>
         <div className="flex items-baseline gap-1.5">
           <span
             className={cn(
-              "tnum text-[26px] leading-none font-semibold tracking-[-0.03em]",
-              filtros.usarNota ? "text-foreground" : "text-muted-foreground/60",
+              "tnum text-[24px] leading-none font-semibold tracking-[-0.03em]",
+              filtros.usarNota ? "text-foreground" : "text-muted-foreground/55",
             )}
           >
             {etiquetaNota(filtros.notaUsuario)}
           </span>
-          <span className="text-[12px] font-medium text-muted-foreground">/ {escala}</span>
+          <span className="tnum text-[12px] font-medium text-muted-foreground">/ {escala}</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-secondary/45 p-4">
+    <div className="rounded-xl border border-border p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[13px] font-semibold text-foreground">Mi nota</p>
+          <p className="text-[13px] font-medium text-foreground">Mi nota</p>
           <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">
             Se compara con los cortes de la escala activa (sobre {escala}).
           </p>
@@ -357,12 +362,12 @@ function BloqueMiNota({
         />
       </div>
 
-      <div className={cn("mt-4 transition-opacity duration-200", !filtros.usarNota && "opacity-55")}>
+      <div className={cn("mt-4 transition-opacity duration-200", !filtros.usarNota && "opacity-50")}>
         <div className="flex items-end justify-between gap-2">
           <span className="text-[12px] font-medium text-muted-foreground">
             {filtros.usarNota ? "Tu nota" : "Actívala para comparar"}
           </span>
-          <span className="tnum text-[28px] leading-none font-semibold tracking-[-0.035em] text-foreground">
+          <span className="tnum text-[26px] leading-none font-semibold tracking-[-0.03em] text-foreground">
             {etiquetaNota(filtros.notaUsuario)}
             <span className="ml-1 text-[12px] font-medium text-muted-foreground">/ {escala}</span>
           </span>
@@ -382,22 +387,22 @@ function BloqueMiNota({
           }
           className="mt-3 w-full"
         />
-        <div className="mt-0.5 flex justify-between text-[10.5px] font-medium text-muted-foreground">
+        <div className="tnum mt-0.5 flex justify-between text-[10.5px] font-medium text-muted-foreground">
           <span>0</span>
           <span>{escala}</span>
         </div>
 
         <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] font-medium">
           <span className="inline-flex items-center gap-1.5 text-[var(--success)]">
-            <span className="size-1.5 rounded-full bg-current" />
+            <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
             Entras
           </span>
           <span className="inline-flex items-center gap-1.5 text-[var(--warning)]">
-            <span className="size-1.5 rounded-full bg-current" />
+            <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
             Al límite (±0,5)
           </span>
           <span className="inline-flex items-center gap-1.5 text-[var(--danger)]">
-            <span className="size-1.5 rounded-full bg-current" />
+            <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
             Por encima
           </span>
         </div>
@@ -434,7 +439,7 @@ function FilterControls({
     : [];
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="relative">
         <Search
           className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -449,7 +454,7 @@ function FilterControls({
           onChange={(event) => onChange({ q: event.target.value })}
           placeholder="Ciclo, centro, código o ciudad…"
           aria-label="Buscar dentro de esta comunidad"
-          className="h-10 pr-9 pl-9 text-[13px] [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 pr-9 pl-9 text-[13px] [&::-webkit-search-cancel-button]:hidden"
         />
         {filtros.q && (
           <button
@@ -471,7 +476,10 @@ function FilterControls({
           aria-label="Filtrar por grado"
           value={filtros.grado ?? ""}
           onValueChange={(valor) => onChange({ grado: (valor || null) as Grado | null })}
-          className="grid w-full grid-cols-2 gap-1"
+          className={cn(
+            "grid w-full gap-0.5",
+            opciones.grados.length === 3 ? "grid-cols-3" : "grid-cols-2",
+          )}
         >
           {opciones.grados.map((grado) => (
             <ToggleGroupItem
@@ -479,7 +487,7 @@ function FilterControls({
               value={grado}
               disabled={filtros.grado !== grado && !disponibilidad.grados.has(grado)}
               aria-label={GRADO_LABEL[grado]}
-              className={cn("justify-center rounded-lg px-2 text-[12.5px]", compacto ? "h-10" : "h-8")}
+              className={cn("justify-center rounded-lg px-2 text-[12.5px]", compacto ? "h-11" : "h-8")}
             >
               {GRADO_CORTO[grado]}
             </ToggleGroupItem>
@@ -559,7 +567,7 @@ function FilterControls({
                 disabled={
                   filtros.modalidad !== modalidad && !disponibilidad.modalidades.has(modalidad)
                 }
-                className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-10" : "h-8")}
+                className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-11" : "h-8")}
               >
                 {MODALIDAD_LABEL[modalidad]}
               </ToggleGroupItem>
@@ -582,7 +590,7 @@ function FilterControls({
                 key={turno}
                 value={turno}
                 disabled={filtros.turno !== turno && !disponibilidad.turnos.has(turno)}
-                className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-10" : "h-8")}
+                className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-11" : "h-8")}
               >
                 {TURNO_LABEL[turno]}
               </ToggleGroupItem>
@@ -597,7 +605,7 @@ function FilterControls({
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-secondary"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-transparent px-4 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:bg-secondary"
         >
           <RotateCcw className="size-3.5" />
           Limpiar filtros ({activos})
@@ -660,7 +668,7 @@ export function FilterBar({
 
   if (modo === "toolbar") {
     return (
-      <div className="glass-panel flex flex-wrap items-center gap-2 rounded-[22px] p-2">
+      <div className="glass-panel flex flex-wrap items-center gap-1.5 rounded-[20px] p-1.5">
         <div className="relative min-w-[180px] flex-1 lg:max-w-[250px]">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -673,9 +681,9 @@ export function FilterBar({
             spellCheck={false}
             value={filtros.q}
             onChange={(event) => onChange({ q: event.target.value })}
-            placeholder="Buscar ciclo, centro, ciudad…"
+            placeholder="Buscar ciclo o centro…"
             aria-label="Buscar dentro de esta comunidad"
-            className="h-10 rounded-xl border-transparent bg-card/80 pr-8 pl-9 text-[13px] shadow-none focus-visible:border-ring [&::-webkit-search-cancel-button]:hidden"
+            className="h-10 rounded-lg border-transparent bg-transparent pr-8 pl-9 text-[13px] shadow-none hover:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] focus-visible:border-ring focus-visible:bg-[var(--surface-soft)] [&::-webkit-search-cancel-button]:hidden"
           />
           {filtros.q && (
             <button
@@ -696,7 +704,7 @@ export function FilterBar({
           aria-label="Filtrar por grado"
           value={filtros.grado ?? ""}
           onValueChange={(valor) => onChange({ grado: (valor || null) as Grado | null })}
-          className="h-10 gap-0.5 rounded-xl border-transparent bg-card/80 p-1"
+          className="h-10 gap-0.5 rounded-[10px] border-transparent bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] p-0.5"
         >
           {opciones.grados.map((grado) => (
             <ToggleGroupItem
@@ -704,7 +712,7 @@ export function FilterBar({
               value={grado}
               disabled={filtros.grado !== grado && !disponibilidad.grados.has(grado)}
               aria-label={GRADO_LABEL[grado]}
-              className="h-8 rounded-lg px-3 text-[12.5px]"
+              className="h-9 rounded-lg px-3 text-[12.5px]"
             >
               {GRADO_CORTO[grado]}
             </ToggleGroupItem>
@@ -717,32 +725,33 @@ export function FilterBar({
             value={filtros.familia}
             disponibles={disponibilidad.familias}
             onChange={(familia) => onChange({ familia })}
+            toolbar
           />
         </div>
 
         <button
           type="button"
           onClick={onOpenSheet}
-          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-input bg-card px-3.5 text-[13px] font-medium text-foreground transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_24%,transparent)]"
+          className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg px-3 text-[13px] font-medium text-[var(--ink-soft)] transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] hover:text-foreground"
           aria-label={`Más filtros: provincia, localidad, vía, modalidad, turno y mi nota${activosSecundarios > 0 ? ` (${activosSecundarios} activos)` : ""}`}
         >
           <SlidersHorizontal className="size-4 text-muted-foreground" />
           Más filtros
           {activosSecundarios > 0 && (
-            <span className="tnum inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--accent-strong)] px-1.5 text-[10.5px] font-semibold text-white dark:text-slate-950">
-              {activosSecundarios}
+            <span className="tnum text-[11px] font-medium text-muted-foreground">
+              · {activosSecundarios}
             </span>
           )}
         </button>
 
         <div className="ml-auto flex items-center gap-2.5">
-          <div className="flex items-center gap-2 rounded-xl bg-card/80 py-1 pr-2.5 pl-2.5">
+          <div className="flex items-center gap-2 rounded-lg border-l border-border py-1 pr-1 pl-3">
             <Switch
               aria-label="Comparar los cortes con mi nota"
               checked={filtros.usarNota}
               onCheckedChange={(checked) => onChange({ usarNota: checked })}
             />
-            <span className="text-[12px] font-semibold whitespace-nowrap text-foreground">Mi nota</span>
+            <span className="text-[12px] font-medium whitespace-nowrap text-foreground">Mi nota</span>
             <Slider
               aria-label={`Mi nota sobre ${escala}`}
               min={0}
@@ -760,7 +769,7 @@ export function FilterBar({
             />
             <span
               className={cn(
-                "tnum w-9 text-right text-[12.5px] font-semibold",
+                "tnum w-9 text-right text-[12.5px] font-medium",
                 filtros.usarNota ? "text-foreground" : "text-muted-foreground",
               )}
             >
@@ -777,25 +786,26 @@ export function FilterBar({
 
   // Barra fija compacta para móvil y tablet
   return (
-    <div className="glass-panel flex items-center gap-2 rounded-full p-1.5 pr-3">
+    <div className="glass-panel flex items-center gap-1.5 rounded-full p-1.5 pr-3">
       <button
         type="button"
         onClick={onOpenSheet}
         aria-label={`Abrir filtros${activos > 0 ? ` (${activos} activos)` : ""}`}
         className={cn(
-          "inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] font-semibold transition-colors",
-          activos > 0
-            ? "bg-[var(--accent-strong)] text-white dark:text-slate-950"
-            : "bg-[color-mix(in_srgb,var(--surface-solid)_75%,transparent)] text-foreground",
+          "inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]",
+          activos > 0 ? "text-foreground" : "text-[var(--ink-soft)]",
         )}
       >
         <SlidersHorizontal className="size-4" />
-        Filtros{activos > 0 ? ` · ${activos}` : ""}
+        Filtros
+        {activos > 0 && (
+          <span className="tnum text-[11.5px] font-medium text-muted-foreground">· {activos}</span>
+        )}
       </button>
 
       {filtros.usarNota ? (
-        <div className="flex min-w-0 flex-1 items-center gap-2 px-1">
-          <span className="hidden shrink-0 text-[11.5px] font-semibold text-[var(--ink-soft)] min-[380px]:inline">
+        <div className="flex min-w-0 flex-1 items-center gap-2 border-l border-border px-2">
+          <span className="hidden shrink-0 text-[11.5px] font-medium text-[var(--ink-soft)] min-[380px]:inline">
             Mi nota
           </span>
           <Slider
@@ -812,7 +822,7 @@ export function FilterBar({
             }
             className="min-w-0 flex-1"
           />
-          <span className="tnum w-9 shrink-0 text-right text-[12px] font-semibold text-foreground">
+          <span className="tnum w-9 shrink-0 text-right text-[12px] font-medium text-foreground">
             {etiquetaNota(filtros.notaUsuario)}
           </span>
         </div>
@@ -830,7 +840,7 @@ export function FilterBar({
       )}
 
       <span
-        className="tnum inline-flex h-7 shrink-0 items-center rounded-full bg-[color-mix(in_srgb,var(--accent-strong)_10%,transparent)] px-2.5 text-[11.5px] font-semibold text-[var(--accent-strong)]"
+        className="tnum shrink-0 border-l border-border pl-3 text-[12px] font-medium text-[var(--ink-soft)]"
         aria-label={`${resultados} resultados de ${total}`}
       >
         {formatEntero(resultados)}

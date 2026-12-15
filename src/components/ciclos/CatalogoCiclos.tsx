@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { Switch } from "@/components/ui/light-controls";
 
-import { GradoBadge } from "@/components/fp/Badges";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -23,7 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { FAMILIAS_META, getFamiliaMeta } from "@/data/familias";
+import { FAMILIAS_META } from "@/data/familias";
 import { GRADO_CORTO, GRADO_LABEL, GRADO_ORDEN } from "@/lib/constants";
 import { formatEntero, pluralize } from "@/lib/format";
 import { normalizarTexto } from "@/lib/fp-utils";
@@ -180,7 +179,7 @@ export function CatalogoCiclos({
                 setQ(event.target.value);
                 setLimite(POR_PAGINA);
               }}
-              placeholder="Busca un ciclo o una familia: «Inteligencia Artificial», «Higiene Bucodental»…"
+              placeholder="Busca un ciclo o familia…"
               aria-label="Buscar en el catálogo oficial de ciclos"
               className="h-11 rounded-xl pr-10 pl-10 text-[14px] [&::-webkit-search-cancel-button]:hidden"
             />
@@ -241,9 +240,9 @@ export function CatalogoCiclos({
               setGrado((valor || "todos") as FiltroGrado);
               setLimite(POR_PAGINA);
             }}
-            className="flex w-fit flex-wrap gap-1 rounded-xl border border-border bg-secondary/60 p-1"
+            className="flex w-fit flex-wrap gap-0.5 rounded-[10px] border-transparent bg-secondary/70 p-0.5"
           >
-            <ToggleGroupItem value="todos" className="h-9 rounded-lg px-3 text-[12.5px]">
+            <ToggleGroupItem value="todos" className="h-8 rounded-lg px-3 text-[12.5px]">
               Todos
             </ToggleGroupItem>
             {GRADO_ORDEN.map((g) => (
@@ -251,7 +250,7 @@ export function CatalogoCiclos({
                 key={g}
                 value={g}
                 aria-label={`${GRADO_LABEL[g]}: ${resumen.porGrado[g].total} ciclos`}
-                className="h-9 rounded-lg px-3 text-[12.5px]"
+                className="h-8 rounded-lg px-3 text-[12.5px]"
               >
                 {GRADO_CORTO[g]}
                 <span className="tnum ml-0.5 text-[11px] text-muted-foreground">
@@ -316,37 +315,31 @@ export function CatalogoCiclos({
           <div className="data-sheet">
             <ul className="divide-y divide-border">
               {visibles.map((ciclo) => {
-                const familia = getFamiliaMeta(ciclo.familiaProfesional);
-                const IconoFamilia = familia.icono;
                 const otras = ciclo.comunidades.slice(1);
                 return (
                   <li
                     key={ciclo.id}
-                    className="grid gap-4 px-4 py-5 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8"
+                    className="grid gap-3 px-4 py-3.5 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8"
                   >
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                        <GradoBadge grado={ciclo.grado} />
-                        <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-muted-foreground">
-                          <IconoFamilia
-                            className="size-3.5 shrink-0"
-                            style={{ color: familia.color }}
-                            aria-hidden="true"
-                          />
-                          <span className="truncate">{ciclo.familiaProfesional}</span>
-                        </span>
+                      <p className="truncate text-[11px] leading-snug text-muted-foreground">
+                        <span className="font-medium text-[var(--ink-soft)]">
+                          {GRADO_LABEL[ciclo.grado]}
+                        </span>{" "}
+                        · {ciclo.familiaProfesional}
                         {!ciclo.disponible && (
-                          <span className="rounded-md border border-border bg-secondary/70 px-1.5 py-0.5 text-[10.5px] font-medium text-muted-foreground">
-                            Sin notas publicadas
+                          <span className="font-medium text-[var(--warning)]">
+                            {" "}
+                            · Sin notas publicadas
                           </span>
                         )}
-                      </div>
+                      </p>
 
-                      <h2 className="mt-2 font-display text-[18px] leading-[1.2] font-semibold tracking-[-0.025em] text-foreground sm:text-[20px]">
+                      <h2 className="mt-1 font-display text-[17px] leading-[1.22] font-semibold tracking-[-0.02em] text-foreground sm:text-[19px]">
                         {ciclo.nombreMostrar}
                       </h2>
 
-                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
+                      <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground tabular-nums">
                         {ciclo.disponible ? (
                           <>
                             Con notas en{" "}
@@ -365,19 +358,19 @@ export function CatalogoCiclos({
                       </p>
                     </div>
 
-                    <div className="flex flex-col items-start gap-2 md:items-end">
+                    <div className="flex flex-col items-start gap-1 md:items-end">
                       {ciclo.disponible && ciclo.comunidadPrincipal && ciclo.consulta ? (
                         <>
                           <Link
                             href={`/comunidades/${ciclo.comunidadPrincipal}?grado=${ciclo.grado}&q=${encodeURIComponent(ciclo.consulta)}`}
-                            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--accent-strong)] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[color-mix(in_srgb,var(--accent-strong)_88%,#000)] dark:text-slate-950 dark:hover:bg-[#a5c9ff]"
+                            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--accent-strong)] transition-colors hover:bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)] md:-mr-2.5"
                           >
                             Ver notas en{" "}
                             {primerNombreComunidad(ciclo.comunidades[0]?.nombre ?? "")}
-                            <ArrowRight className="size-4" />
+                            <ArrowRight className="size-3.5" aria-hidden="true" />
                           </Link>
                           {otras.length > 0 && (
-                            <p className="max-w-[300px] text-[12px] leading-relaxed text-muted-foreground md:text-right">
+                            <p className="max-w-[300px] px-2.5 text-[11.5px] leading-relaxed text-muted-foreground md:-mr-2.5 md:pr-0 md:text-right">
                               También en{" "}
                               {otras
                                 .slice(0, 3)
@@ -420,18 +413,18 @@ export function CatalogoCiclos({
 
           {filtrados.length > limite && (
             <div className="mt-4 flex items-center justify-between gap-3 px-1">
-              <p className="tnum text-[12.5px] text-muted-foreground">
+              <p className="tnum text-[12px] text-muted-foreground">
                 Mostrando {formatEntero(visibles.length)} de {formatEntero(filtrados.length)}
               </p>
               <button
                 type="button"
                 onClick={() => setLimite((prev) => prev + POR_PAGINA)}
                 className={cn(
-                  "inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-[var(--surface-solid)] px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-secondary",
+                  "inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-transparent px-4 text-[12.5px] font-medium text-foreground transition-colors hover:bg-secondary",
                 )}
               >
                 Mostrar más ciclos
-                <ChevronDown className="size-4" />
+                <ChevronDown className="size-4" aria-hidden="true" />
               </button>
             </div>
           )}

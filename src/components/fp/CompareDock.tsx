@@ -36,13 +36,13 @@ export function CompareDock() {
           <div
             role="status"
             aria-live="polite"
-            className="pointer-events-auto flex max-w-full items-center gap-3 rounded-full bg-slate-950 py-2 pr-1.5 pl-4 text-xs font-medium text-white shadow-xl dark:bg-white dark:text-slate-950"
+            className="pointer-events-auto flex max-w-full items-center gap-3 rounded-full bg-neutral-950 py-2 pr-1.5 pl-4 text-xs font-medium text-white shadow-xl dark:bg-white dark:text-neutral-950"
           >
             <span className="truncate">Comparador vaciado</span>
             <button
               type="button"
               onClick={undo}
-              className="shrink-0 rounded-full bg-white/15 px-3 py-1.5 text-[11.5px] font-semibold transition-colors hover:bg-white/25 dark:bg-slate-950/10 dark:hover:bg-slate-950/20"
+              className="shrink-0 rounded-full bg-white/15 px-3 py-1.5 text-[11.5px] font-semibold transition-colors hover:bg-white/25 dark:bg-neutral-950/10 dark:hover:bg-neutral-950/20"
             >
               Deshacer
             </button>
@@ -69,14 +69,14 @@ export function CompareDock() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 6, scale: 0.96 }}
                   transition={SPRING}
-                  className="pointer-events-auto absolute -top-12 left-1/2 z-10 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2.5 rounded-full bg-slate-950 py-1.5 pr-1.5 pl-4 text-xs font-medium text-white shadow-xl dark:bg-white dark:text-slate-950"
+                  className="pointer-events-auto absolute -top-12 left-1/2 z-10 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2.5 rounded-full bg-neutral-950 py-1.5 pr-1.5 pl-4 text-xs font-medium text-white shadow-xl dark:bg-white dark:text-neutral-950"
                 >
                   <span className="truncate">{notice.mensaje}</span>
                   {(notice.tipo === "removed" || notice.tipo === "cleared") && (
                     <button
                       type="button"
                       onClick={undo}
-                      className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold transition-colors hover:bg-white/25 dark:bg-slate-950/10 dark:hover:bg-slate-950/20"
+                      className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold transition-colors hover:bg-white/25 dark:bg-neutral-950/10 dark:hover:bg-neutral-950/20"
                     >
                       Deshacer
                     </button>
@@ -122,10 +122,11 @@ export function CompareDock() {
                             <span className="block truncate text-[11.5px] leading-tight font-semibold text-foreground">
                               {item.registro.ciclo.nombre}
                             </span>
-                            <span className="mt-0.5 block truncate text-[10px] leading-tight text-muted-foreground">
+                            <span className="tnum mt-0.5 block truncate text-[10px] leading-tight text-muted-foreground">
                               {GRADO_CORTO[item.registro.ciclo.grado]} · {item.registro.centro.nombre} ·{" "}
                               {formatNota(item.registro.admision.notaCorte)}
-                              {item.registro.admision.notaCorte !== null
+                              {item.registro.admision.notaCorte !== null &&
+                              item.registro.admision.escalaMaxima !== 10
                                 ? `/${item.registro.admision.escalaMaxima}`
                                 : ""}
                             </span>
@@ -157,10 +158,10 @@ export function CompareDock() {
                 </button>
                 <Link
                   href="/comparar"
-                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-strong)] px-5 text-[13px] font-bold text-white shadow-[0_10px_22px_-12px_color-mix(in_srgb,var(--accent-strong)_80%,transparent)] transition-transform active:scale-[0.97] sm:flex-none dark:bg-blue-400 dark:text-slate-950"
+                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-strong)] px-5 text-[13px] font-semibold text-white shadow-[0_8px_18px_-12px_color-mix(in_srgb,var(--accent-strong)_80%,transparent)] transition-transform active:scale-[0.97] sm:flex-none dark:text-neutral-950"
                 >
                   Comparar
-                  <span className="tnum inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white/20 px-1 text-[11px] dark:bg-slate-950/15">
+                  <span className="tnum inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-black/15 px-1 text-[11px] dark:bg-black/15">
                     {items.length}
                   </span>
                   <ArrowRight className="size-4" />

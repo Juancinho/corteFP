@@ -28,7 +28,7 @@ const INDICE = [
 
 export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
   return (
-    <section className="relative pt-24 pb-2 sm:pt-32 lg:pt-36">
+    <section className="relative pt-28 pb-2 sm:pt-32 lg:pt-36">
       <div className="shell grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
         <div className="min-w-0">
           <motion.p
@@ -37,10 +37,7 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             transition={SPRING}
             className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--ink-soft)] sm:gap-2.5 sm:text-[13px]"
           >
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-40" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
-            </span>
+            <span className="size-1.5 rounded-full bg-[var(--accent-strong)]" aria-hidden="true" />
             Notas de corte de Formación Profesional en España
           </motion.p>
 
@@ -91,15 +88,15 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             className="mt-3 text-[12px] leading-relaxed text-muted-foreground sm:mt-3.5 sm:text-[12.5px]"
           >
             {cobertura.comunidadesConDatos} comunidades con datos ·{" "}
-            {formatEntero(cobertura.registros)} registros
+            <span className="tnum">{formatEntero(cobertura.registros)}</span> registros
             <span className="hidden sm:inline">
               {" "}
-              · pulsa{" "}
-              <kbd className="rounded border border-border bg-[var(--surface-solid)] px-1.5 py-0.5 font-sans text-[10.5px] font-semibold whitespace-nowrap text-[var(--ink-soft)]">
+              ·{" "}
+              <kbd className="rounded border border-border bg-transparent px-1.5 py-0.5 font-sans text-[10.5px] font-medium whitespace-nowrap text-[var(--ink-soft)]">
                 ⌘K
               </kbd>{" "}
-              o{" "}
-              <kbd className="rounded border border-border bg-[var(--surface-solid)] px-1.5 py-0.5 font-sans text-[10.5px] font-semibold whitespace-nowrap text-[var(--ink-soft)]">
+              /{" "}
+              <kbd className="rounded border border-border bg-transparent px-1.5 py-0.5 font-sans text-[10.5px] font-medium whitespace-nowrap text-[var(--ink-soft)]">
                 Ctrl K
               </kbd>{" "}
               para buscar

@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import { motion } from "motion/react";
 import { Check } from "lucide-react";
 
@@ -56,10 +55,9 @@ export function FamilyGrid({
               onClick={() => onSelect(seleccionada ? null : familia.id)}
               data-selected={seleccionada ? "true" : "false"}
               className="family-row"
-              style={{ "--family-color": familia.color } as CSSProperties}
             >
               <span className="family-tile">
-                <Icono className="size-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                <Icono className="size-[17px]" strokeWidth={1.8} aria-hidden="true" />
               </span>
 
               <span className="min-w-0 text-[13px] leading-[1.3] font-medium tracking-[-0.005em] text-foreground">
@@ -68,7 +66,7 @@ export function FamilyGrid({
 
               <span className="flex shrink-0 items-center gap-2">
                 {!familia.consolidada && (
-                  <span className="rounded-md bg-[color-mix(in_srgb,var(--family-color)_11%,transparent)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--family-color)]">
+                  <span className="rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium text-[var(--ink-soft)]">
                     Nueva
                   </span>
                 )}

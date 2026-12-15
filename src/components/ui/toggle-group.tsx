@@ -7,13 +7,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 rounded-full text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,border-color,box-shadow,transform,opacity] outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-sm [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,border-color,box-shadow,transform,opacity] outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40 data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:data-[state=on]:bg-[var(--surface-soft)] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "bg-transparent",
         outline:
-          "border border-border bg-card/50 hover:bg-secondary data-[state=on]:border-primary/30 data-[state=on]:bg-card",
+          "border border-transparent bg-transparent hover:text-foreground data-[state=on]:border-transparent",
       },
       size: {
         default: "h-9 min-w-9 px-3",
@@ -42,7 +42,7 @@ function ToggleGroup({
       data-variant={variant}
       data-size={size}
       className={cn(
-        "group/toggle-group flex w-fit flex-wrap items-center gap-1 rounded-full data-[variant=outline]:border data-[variant=outline]:border-border data-[variant=outline]:bg-secondary/60 data-[variant=outline]:p-1",
+        "group/toggle-group flex w-fit flex-wrap items-center gap-0.5 rounded-[10px] data-[variant=outline]:border data-[variant=outline]:border-transparent data-[variant=outline]:bg-secondary/70 data-[variant=outline]:p-0.5",
         className,
       )}
       {...props}

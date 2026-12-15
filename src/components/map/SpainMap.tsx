@@ -129,7 +129,7 @@ function TooltipComunidad({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className="rounded-2xl border border-border bg-[var(--surface-solid)] p-4 shadow-[0_16px_40px_-20px_rgba(11,19,36,0.35)]">
+      <div className="rounded-[14px] border border-border bg-[var(--surface-solid)] p-3.5 shadow-[0_14px_34px_-20px_rgba(0,0,0,0.28)]">
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <span
@@ -357,7 +357,7 @@ function VistaLista({
                   type="button"
                   onClick={() => onSelect(resumen.id)}
                   aria-pressed={activo}
-                  className="flex min-h-[58px] min-w-0 flex-1 items-center gap-3 py-2.5 text-left outline-none focus-visible:text-[var(--accent-strong)]"
+                  className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 py-2.5 text-left outline-none focus-visible:text-[var(--accent-strong)]"
                 >
                   <span
                     className="size-2 shrink-0 rounded-full"
@@ -547,7 +547,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
         <div
           role="radiogroup"
           aria-label="Métrica visualizada en el mapa"
-          className="relative flex h-11 min-w-0 flex-1 items-center rounded-full border border-border bg-[color-mix(in_srgb,var(--surface-solid)_78%,transparent)] p-1 shadow-[0_1px_2px_rgba(11,19,36,0.05)]"
+          className="relative flex h-11 min-w-0 flex-1 items-center rounded-full border border-border bg-[color-mix(in_srgb,var(--surface-solid)_82%,transparent)] p-1 shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
         >
           {OPCIONES_METRICA.map((opcion) => {
             const activo = metrica === opcion.value;
@@ -566,7 +566,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
                 {activo && (
                   <motion.span
                     layoutId="map-metric-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-[var(--surface-solid)] shadow-[0_1px_3px_rgba(11,19,36,0.12)]"
+                    className="absolute inset-0 -z-10 rounded-full bg-[var(--surface-solid)] shadow-[0_1px_3px_rgba(0,0,0,0.1)]"
                     transition={SPRING}
                   />
                 )}
@@ -583,7 +583,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
               ? "Cambiar a vista de lista de comunidades"
               : "Cambiar a vista de mapa de comunidades"
           }
-          className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-border bg-[color-mix(in_srgb,var(--surface-solid)_78%,transparent)] px-3.5 text-[12.5px] font-semibold text-foreground shadow-[0_1px_2px_rgba(11,19,36,0.05)] transition-colors active:bg-secondary"
+          className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border border-border bg-[color-mix(in_srgb,var(--surface-solid)_82%,transparent)] px-3.5 text-[12.5px] font-medium text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-secondary active:bg-secondary"
         >
           {vista === "mapa" ? (
             <ListIcon className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -594,8 +594,16 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
         </button>
       </div>
 
-      {/* Controles flotantes de escritorio (Glisse) */}
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-20 hidden items-center justify-between gap-2 md:flex">
+      {/* Controles de escritorio (Glisse): flotan sobre el mapa; en la vista de
+          lista van en flujo encima de la hoja para no tapar su cabecera. */}
+      <div
+        className={cn(
+          "z-20 hidden items-center justify-between gap-2 md:flex",
+          vista === "mapa"
+            ? "pointer-events-none absolute inset-x-3 top-3"
+            : "relative px-3 pt-3 pb-3 sm:px-4",
+        )}
+      >
         <div className="pointer-events-auto">
           <SegmentedControl
             aria-label="Métrica visualizada en el mapa"
@@ -813,7 +821,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={SPRING}
-            className="relative z-10 px-3 pb-3 sm:px-4 sm:pb-4"
+            className="relative z-10 px-3 pt-3 pb-3 sm:px-4 sm:pb-4 md:pt-0"
           >
             <VistaLista
               resumenes={resumenes}

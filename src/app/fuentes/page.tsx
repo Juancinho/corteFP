@@ -91,16 +91,16 @@ export default function FuentesPage() {
               return (
                 <li
                   key={meta.id}
-                  className="grid gap-3 px-4 py-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8"
+                  className="grid gap-2.5 px-4 py-3.5 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8"
                 >
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                       <span
                         className="size-2 shrink-0 rounded-full"
                         style={{ background: meta.color }}
                         aria-hidden="true"
                       />
-                      <h3 className="font-display text-[17px] leading-tight font-semibold tracking-[-0.025em] text-foreground">
+                      <h3 className="font-display text-[16.5px] leading-tight font-semibold tracking-[-0.02em] text-foreground">
                         {meta.nombre}
                       </h3>
                       {tieneDatos && resumen ? (
@@ -110,32 +110,33 @@ export default function FuentesPage() {
                           {pluralize(resumen.totalCentros, "centro", "centros")}
                         </span>
                       ) : (
-                        <span className="rounded-md border border-border bg-secondary/70 px-1.5 py-0.5 text-[10.5px] font-medium text-muted-foreground">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--warning)]">
+                          <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
                           Sin listado público de cortes
                         </span>
                       )}
                     </div>
-                    {tieneDatos ? (
-                      <p className="mt-1.5 max-w-[700px] text-[12.5px] leading-relaxed text-muted-foreground">
-                        {meta.portalAdmision.nombre}. La fuente oficial de cada registro enlaza a
-                        esta página.
-                      </p>
-                    ) : (
-                      <p className="mt-1.5 max-w-[700px] text-[12.5px] leading-relaxed text-muted-foreground">
-                        {meta.motivoSinNotas}
-                      </p>
-                    )}
+                    <p className="mt-1 max-w-[700px] text-[12px] leading-relaxed text-muted-foreground">
+                      {tieneDatos ? (
+                        <>
+                          {meta.portalAdmision.nombre}. La fuente oficial de cada registro enlaza a
+                          esta página.
+                        </>
+                      ) : (
+                        meta.motivoSinNotas
+                      )}
+                    </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:justify-end">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 md:justify-end">
                     <a
                       href={meta.portalAdmision.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-[var(--accent-strong)] px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-[color-mix(in_srgb,var(--accent-strong)_88%,#000)] dark:text-slate-950 dark:hover:bg-[#a5c9ff]"
+                      className="inline-flex min-h-10 items-center gap-1.5 text-[12.5px] font-medium text-[var(--accent-strong)] underline-offset-4 transition-colors hover:underline"
                     >
                       {tieneDatos ? "Admisión y notas" : "Admisión oficial"}
-                      <ExternalLink className="size-3.5" />
+                      <ExternalLink className="size-3.5" aria-hidden="true" />
                     </a>
                     <a
                       href={meta.portalOficial.url}
@@ -144,15 +145,15 @@ export default function FuentesPage() {
                       className="inline-flex min-h-10 items-center gap-1 text-[12.5px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
                     >
                       Portal de FP
-                      <ArrowUpRight className="size-3.5" />
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
                     </a>
                     {tieneDatos && (
                       <Link
                         href={`/comunidades/${meta.id}`}
-                        className="inline-flex min-h-10 items-center gap-1 text-[12.5px] font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                        className="inline-flex min-h-10 items-center gap-1 text-[12.5px] font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
                       >
                         Ver ficha
-                        <ArrowRight className="size-3.5" />
+                        <ArrowRight className="size-3.5" aria-hidden="true" />
                       </Link>
                     )}
                   </div>
@@ -203,7 +204,7 @@ export default function FuentesPage() {
           </div>
         </div>
 
-        <div className="mt-7 flex items-start gap-3 rounded-2xl border border-border bg-[var(--surface-soft)] px-4 py-4 text-[12px] leading-relaxed text-muted-foreground sm:px-5">
+        <div className="mt-7 flex items-start gap-3 rounded-[14px] border border-border bg-[var(--surface-soft)] px-4 py-3.5 text-[12px] leading-relaxed text-muted-foreground sm:px-5">
           <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <p>
             <strong className="font-semibold text-foreground">Procedencia y transparencia.</strong>{" "}

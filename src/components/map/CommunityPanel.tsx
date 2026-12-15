@@ -1,20 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, ChevronRight, ExternalLink, X } from "lucide-react";
 
-import { CommunitySilhouette } from "@/components/map/CommunitySilhouette";
-import { Badge } from "@/components/ui/badge";
+import { SampleBadge } from "@/components/fp/Badges";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
 import { GRADO_CORTO, GRADO_ORDEN } from "@/lib/constants";
 import { etiquetaEscalaRango, formatEntero, formatNota } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { ResumenComunidad } from "@/types/fp";
-
-const COLOR_GRADO: Record<string, string> = {
-  basico: "#10b981",
-  medio: "#0ea5e9",
-  superior: "#1f5bff",
-  especializacion: "#7c5cff",
-};
 
 export function CommunityPanel({
   resumen,
@@ -36,38 +28,29 @@ export function CommunityPanel({
 
   return (
     <div className={cn("relative flex h-full flex-col overflow-hidden", className)}>
-      {/* Cabecera con silueta */}
-      <div
-        className="relative shrink-0 overflow-hidden px-4 pt-4 pb-3.5 sm:px-6 sm:pt-5"
-        style={{
-          background: `linear-gradient(140deg, color-mix(in srgb, ${meta.color} 14%, var(--surface-solid)) 0%, var(--surface-solid) 62%)`,
-        }}
-      >
-        <div
-          className="pointer-events-none absolute -top-3 -right-4 w-[150px] opacity-[0.16]"
-          style={{ color: meta.color }}
-        >
-          <CommunitySilhouette meta={meta} variant="mono" />
-        </div>
-
-        <div className="relative flex items-start justify-between gap-3">
-          <p className="text-[11.5px] font-medium text-muted-foreground">{meta.nombreOficial}</p>
-          <div className="flex items-center gap-1.5">
-            {resumen.isSampleData && <Badge variant="warning">Datos de ejemplo</Badge>}
+      {/* Cabecera limpia: sin degradados ni adornos tras el cierre */}
+      <div className="shrink-0 px-4 pt-4 pb-3 sm:px-6 sm:pt-5">
+        <div className="flex items-start justify-between gap-3">
+          <p className="min-w-0 flex-1 truncate pt-1.5 text-[11.5px] font-medium text-muted-foreground">
+            {meta.nombreOficial}
+          </p>
+          <div className="flex shrink-0 items-center gap-2">
+            {resumen.isSampleData && <SampleBadge />}
             {onClose && (
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar panel de comunidad"
-                className="relative z-10 -mt-1 -mr-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                title="Cerrar"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-black/[0.06] bg-[var(--surface-soft)] text-[var(--ink-soft)] transition-[background-color,color,transform] outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 dark:border-white/[0.06]"
               >
-                <X className="size-4" />
+                <X className="size-4" strokeWidth={2} aria-hidden="true" />
               </button>
             )}
           </div>
         </div>
 
-        <h2 className="relative mt-1.5 font-display text-[26px] leading-[1.04] font-semibold tracking-[-0.035em] text-foreground sm:text-[30px]">
+        <h2 className="mt-1 font-display text-[26px] leading-[1.04] font-semibold tracking-[-0.035em] text-foreground sm:text-[28px]">
           {resumen.nombre}
         </h2>
       </div>
@@ -121,7 +104,7 @@ export function CommunityPanel({
                 { label: "Registros", value: resumen.totalRegistros },
               ].map((item, index) => (
                 <div key={item.label} className={cn("py-3", index === 0 ? "pr-2.5" : "px-2.5")}>
-                  <dd className="tnum text-[22px] leading-none font-semibold tracking-[-0.035em] text-foreground">
+                  <dd className="tnum text-[21px] leading-none font-semibold tracking-[-0.03em] text-foreground">
                     {formatEntero(item.value)}
                   </dd>
                   <dt className="mt-1 text-[11.5px] text-muted-foreground">{item.label}</dt>
@@ -136,13 +119,13 @@ export function CommunityPanel({
                   Rango de notas de corte
                 </p>
                 {rango && (
-                  <span className="text-[11px] font-medium text-muted-foreground">
+                  <span className="tnum text-[11px] font-medium text-muted-foreground">
                     {etiquetaEscalaRango(rango)}
                   </span>
                 )}
               </div>
               {rango ? (
-                <p className="tnum mt-1 text-[28px] leading-none font-semibold tracking-[-0.04em] text-foreground">
+                <p className="tnum mt-1 text-[26px] leading-none font-semibold tracking-[-0.035em] text-foreground">
                   {formatNota(rango.min)}
                   <span className="mx-1.5 font-light text-muted-foreground">–</span>
                   {formatNota(rango.max)}
@@ -172,10 +155,10 @@ export function CommunityPanel({
                             : " · sin corte"}
                         </span>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--foreground)_7%,transparent)]">
                         <div
-                          className="h-full rounded-full"
-                          style={{ width: `${ancho}%`, background: COLOR_GRADO[grado] }}
+                          className="h-full rounded-full bg-[var(--accent-strong)]"
+                          style={{ width: `${ancho}%` }}
                         />
                       </div>
                     </li>
@@ -199,13 +182,13 @@ export function CommunityPanel({
                       <Link
                         href={`/comunidades/${resumen.id}?grado=${ciclo.grado}&q=${encodeURIComponent(ciclo.codigoCiclo)}`}
                         onClick={onNavigate}
-                        className="group flex items-center gap-2.5 rounded-lg px-1.5 py-2 transition-colors hover:bg-secondary/60"
+                        className="group flex items-center gap-2.5 rounded-lg px-1.5 py-2 transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)]"
                       >
                         <div className="min-w-0 flex-1">
                           <p className="line-clamp-2 text-[12.5px] leading-snug font-semibold tracking-[-0.01em] text-foreground transition-colors group-hover:text-[var(--accent-strong)]">
                             {ciclo.nombre}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-muted-foreground">
+                          <p className="tnum mt-0.5 text-[11px] text-muted-foreground">
                             {GRADO_CORTO[ciclo.grado]} · {ciclo.centros}{" "}
                             {ciclo.centros === 1 ? "centro" : "centros"}
                           </p>

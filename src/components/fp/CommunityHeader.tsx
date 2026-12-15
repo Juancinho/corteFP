@@ -39,7 +39,7 @@ export function CommunityHeader({
   resumen: ResumenComunidad;
 }) {
   return (
-    <section className="shell pt-24 sm:pt-32 lg:pt-36">
+    <section className="shell pt-28 sm:pt-32 lg:pt-36">
       <BreadcrumbComunidad nombre={meta.nombre} />
 
       <div className="mt-3.5 grid items-center gap-6 sm:mt-5 sm:gap-7 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-12">
@@ -78,19 +78,17 @@ export function CommunityHeader({
           </div>
         </div>
 
-        {/* Silueta vectorial de la comunidad */}
+        {/* Silueta vectorial de la comunidad, en superficie neutra */}
         <div
-          className="relative hidden aspect-[256/170] items-center justify-center overflow-hidden rounded-[24px] lg:flex"
-          style={{
-            background: `linear-gradient(145deg, color-mix(in srgb, ${meta.color} 11%, var(--surface-solid)) 0%, var(--surface-soft) 78%)`,
-          }}
+          className="relative hidden aspect-[256/170] items-center justify-center overflow-hidden rounded-[18px] border border-black/[0.06] bg-[var(--surface-soft)] lg:flex dark:border-white/[0.06]"
           aria-hidden="true"
         >
           <CommunitySilhouette
             meta={meta}
-            className="relative w-[62%] drop-shadow-[0_14px_18px_rgba(11,19,36,0.14)]"
+            variant="mono"
+            className="relative w-[58%] text-foreground/20"
           />
-          <span className="absolute bottom-3.5 left-4 text-[11.5px] font-medium text-[var(--ink-soft)]">
+          <span className="absolute bottom-3 left-3.5 text-[11px] font-medium text-[var(--ink-soft)]">
             {meta.codigoIso}
             <span className="mx-1.5 text-muted-foreground">·</span>
             {meta.capital}
@@ -99,7 +97,7 @@ export function CommunityHeader({
       </div>
 
       {/* Nota informativa del baremo autonómico: desplegable en móvil, visible en escritorio */}
-      <details className="group mt-5 rounded-2xl border border-border bg-[color-mix(in_srgb,var(--surface-solid)_62%,transparent)] px-3.5 py-2.5 lg:hidden">
+      <details className="group mt-5 rounded-xl border border-black/[0.06] bg-[var(--surface-soft)] px-3.5 py-2.5 lg:hidden dark:border-white/[0.06]">
         <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-[12.5px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
           <span>
             Cómo funciona la escala

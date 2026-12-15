@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Search } from "lucide-react";
-import { Button as GlassButton, Glass } from "glisse";
+import { Glass } from "glisse";
 
 import { BrandMark, BrandWordmark } from "@/components/layout/Brand";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -38,7 +38,7 @@ export function FloatingNavbar() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4">
       <Glass
         variant="regular"
-        className="pointer-events-auto flex w-full max-w-[1060px] items-center gap-0.5 rounded-full p-1.5 pr-2.5 pl-2 sm:gap-2 sm:p-2"
+        className="pointer-events-auto flex w-full max-w-[1060px] items-center gap-1 rounded-full p-1.5 pr-2 pl-1.5 sm:gap-2 sm:p-2"
         style={{ borderRadius: 999 }}
       >
         <Link
@@ -61,7 +61,7 @@ export function FloatingNavbar() {
                 prefetch={!activo}
                 aria-current={activo ? "page" : undefined}
                 className={cn(
-                  "relative flex items-center gap-1 rounded-full px-1.5 py-2 text-[11.5px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 min-[380px]:px-2 min-[380px]:text-[12px] sm:gap-1.5 sm:px-3.5 sm:text-[13px]",
+                  "relative flex items-center gap-1 rounded-full px-1.5 py-2 text-[11.5px] font-medium tracking-[-0.01em] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 min-[380px]:px-2 min-[380px]:text-[12px] sm:gap-1.5 sm:px-3.5 sm:text-[13px]",
                   activo ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -75,7 +75,7 @@ export function FloatingNavbar() {
                 <span>{enlace.label}</span>
                 {enlace.href === "/comparar" && hydrated && compareItems.length > 0 && (
                   <span
-                    className="tnum absolute -top-0.5 -right-0.5 z-10 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent-strong)] px-0.5 text-[9.5px] font-bold text-white sm:static sm:h-[18px] sm:min-w-[18px] sm:px-1 sm:text-[10px] dark:text-slate-950"
+                    className="tnum absolute -top-0.5 -right-0.5 z-10 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent-strong)] px-0.5 text-[9.5px] font-bold text-white sm:static sm:h-[18px] sm:min-w-[18px] sm:px-1 sm:text-[10px] dark:text-neutral-950"
                     aria-label={`${compareItems.length} elementos en el comparador`}
                   >
                     {compareItems.length}
@@ -86,19 +86,21 @@ export function FloatingNavbar() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
-          <GlassButton
-            icon={<Search />}
-            size="lg"
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
             aria-label="Abrir búsqueda global (Cmd o Ctrl + K)"
             title="Buscar · ⌘K / Ctrl K"
             onClick={() => openSearch()}
             onPointerEnter={prefetchSearch}
             onPointerDown={prefetchSearch}
-          />
-          <div className="hidden min-[360px]:block">
+            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors outline-none hover:bg-[color-mix(in_srgb,var(--foreground)_7%,transparent)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95"
+          >
+            <Search className="size-[18px]" strokeWidth={1.9} aria-hidden="true" />
+          </button>
+          <span className="hidden min-[360px]:block">
             <ThemeToggle />
-          </div>
+          </span>
         </div>
       </Glass>
     </header>

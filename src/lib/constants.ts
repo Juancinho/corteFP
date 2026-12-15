@@ -52,6 +52,13 @@ export const ESTADO_LABEL: Record<EstadoAdmision, string> = {
   sin_datos_publicados: "Sin datos publicados",
 };
 
+/** Valor habitual en los archivos oficiales; se omite en filas y tarjetas. */
+export const ADJUDICACION_HABITUAL = "Adjudicación publicada";
+
+export function esAdjudicacionExcepcion(adjudicacion: string): boolean {
+  return adjudicacion.trim().toLowerCase() !== ADJUDICACION_HABITUAL.toLowerCase();
+}
+
 export const ESTADO_DESCRIPCION: Record<EstadoAdmision, string> = {
   con_corte: "Última nota con la que se adjudicó plaza en esta vía.",
   sin_corte_vacantes: "Hubo vacantes: todas las solicitudes de esta vía obtuvieron plaza.",

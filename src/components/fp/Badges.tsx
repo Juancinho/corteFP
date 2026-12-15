@@ -2,13 +2,15 @@
 
 import { Info } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { ESTADO_LABEL, GRADO_CORTO, TITULARIDAD_LABEL } from "@/lib/constants";
+import { ESTADO_LABEL, TITULARIDAD_LABEL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import type { EstadoAdmision, Grado, Titularidad } from "@/types/fp";
+import type { EstadoAdmision, Titularidad } from "@/types/fp";
 
-/** Badge explicativo que SIEMPRE se muestra cuando la escala no es 10. */
+/**
+ * Aviso tipográfico para escalas distintas de 10. Se muestra como excepción,
+ * no como insignia repetida en cada fila: la escala común vive en la cabecera.
+ */
 export function EscalaBadge({
   escalaMaxima,
   className,
@@ -20,14 +22,16 @@ export function EscalaBadge({
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Badge
-          variant="warning"
-          className={cn("cursor-help gap-1", className)}
+        <span
+          className={cn(
+            "inline-flex cursor-help items-center gap-1 text-[11px] font-medium whitespace-nowrap text-[var(--warning)] underline decoration-dotted underline-offset-2",
+            className,
+          )}
           aria-label={`Nota expresada sobre ${escalaMaxima}. Pulsa o enfoca para más información`}
         >
-          <Info className="size-3" />
+          <Info className="size-3" aria-hidden="true" />
           Sobre {escalaMaxima}
-        </Badge>
+        </span>
       </TooltipTrigger>
       <TooltipContent>
         La nota de corte se expresa sobre {escalaMaxima} según el baremo de esta comunidad. Se
@@ -37,59 +41,68 @@ export function EscalaBadge({
   );
 }
 
-export function TitularidadBadge({ titularidad }: { titularidad: Titularidad }) {
+/**
+ * Titularidad en línea de texto. «Público» es el caso habitual y no necesita
+ * color; «Concertado» es la excepción que sí se destaca.
+ */
+export function TitularidadTexto({
+  titularidad,
+  className,
+}: {
+  titularidad: Titularidad;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-md border px-1.5 py-[2px] text-[10.5px] font-semibold leading-[1.25]",
-        titularidad === "publico"
-          ? "border-[var(--success-border)] bg-[var(--success-bg)] text-[var(--success)]"
-          : "border-[color-mix(in_srgb,#7c3aed_24%,transparent)] bg-[color-mix(in_srgb,#7c3aed_10%,transparent)] text-[#6d28d9] dark:text-[#c4b5fd]",
+        titularidad === "concertado"
+          ? "font-medium text-[var(--warning)]"
+          : "text-muted-foreground",
+        className,
       )}
     >
-      <span
-        className={cn(
-          "size-1.5 rounded-full",
-          titularidad === "publico" ? "bg-[var(--success)]" : "bg-[#7c3aed] dark:bg-[#c4b5fd]",
-        )}
-      />
       {TITULARIDAD_LABEL[titularidad]}
     </span>
   );
 }
 
-const CLASE_GRADO: Record<Grado, string> = {
-  basico:
-    "border-transparent bg-[color-mix(in_srgb,#10b981_14%,transparent)] text-[#047857] dark:text-[#6ee7b7]",
-  medio:
-    "border-transparent bg-[color-mix(in_srgb,#0ea5e9_14%,transparent)] text-[#0369a1] dark:text-[#7dd3fc]",
-  superior:
-    "border-transparent bg-[color-mix(in_srgb,#3b82f6_14%,transparent)] text-[#1d4ed8] dark:text-[#93c5fd]",
-  especializacion:
-    "border-transparent bg-[color-mix(in_srgb,#8b5cf6_14%,transparent)] text-[#6d28d9] dark:text-[#c4b5fd]",
-};
-
-export function GradoBadge({ grado, className }: { grado: Grado; className?: string }) {
-  return (
-    <Badge className={cn(CLASE_GRADO[grado], className)}>{GRADO_CORTO[grado]}</Badge>
-  );
-}
-
-export function EstadoBadge({ estado }: { estado: EstadoAdmision }) {
+/**
+ * Estado no numérico de una admisión. Solo aparece cuando no hay corte; usa
+ * punto + texto para no llenar la tabla de cápsulas de color.
+ */
+export function EstadoBadge({
+  estado,
+  className,
+}: {
+  estado: EstadoAdmision;
+  className?: string;
+}) {
   if (estado === "con_corte") return null;
-  const variant =
-    estado === "sin_corte_vacantes"
-      ? "success"
-      : estado === "por_prioridad"
-        ? "warning"
-        : "soft";
-  return <Badge variant={variant}>{ESTADO_LABEL[estado]}</Badge>;
+  const atencion = estado === "por_prioridad" || estado === "sin_datos_publicados";
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 text-[11px] leading-snug font-medium",
+        atencion ? "text-[var(--warning)]" : "text-muted-foreground",
+        className,
+      )}
+    >
+      <span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+      {ESTADO_LABEL[estado]}
+    </span>
+  );
 }
 
 export function SampleBadge({ className }: { className?: string }) {
   return (
-    <Badge variant="warning" className={className}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--warning)]",
+        className,
+      )}
+    >
+      <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
       Datos de ejemplo
-    </Badge>
+    </span>
   );
 }

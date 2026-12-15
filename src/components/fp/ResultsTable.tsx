@@ -14,7 +14,7 @@ import {
   SearchX,
 } from "lucide-react";
 
-import { EscalaBadge, EstadoBadge, GradoBadge, TitularidadBadge } from "@/components/fp/Badges";
+import { EscalaBadge, EstadoBadge, TitularidadTexto } from "@/components/fp/Badges";
 import { Sparkline } from "@/components/fp/Sparkline";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,6 +35,8 @@ import {
 } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
+  esAdjudicacionExcepcion,
+  GRADO_LABEL,
   MODALIDAD_LABEL,
   SORT_LABEL,
   TURNO_LABEL,
@@ -48,12 +50,12 @@ import type { ComparacionNota, RegistroFP } from "@/types/fp";
 
 const POR_PAGINA = 10;
 
-const CLASE_SCORE: Record<ComparacionNota["estado"], string> = {
-  verde: "score-verde",
-  ambar: "score-ambar",
-  rojo: "score-rojo",
-  sin_corte: "score-neutro",
-  inactivo: "score-neutro",
+const CLASE_SCORE_TEXTO: Record<ComparacionNota["estado"], string> = {
+  verde: "text-[var(--success)]",
+  ambar: "text-[var(--warning)]",
+  rojo: "text-[var(--danger)]",
+  sin_corte: "text-muted-foreground",
+  inactivo: "text-muted-foreground",
 };
 
 function paginasVisibles(actual: number, total: number): (number | "ellipsis")[] {
@@ -86,12 +88,14 @@ function CabeceraOrdenable({
   sortKey,
   sortDir,
   onSortChange,
+  align = "left",
 }: {
   columna: SortKey;
   etiqueta: string;
   sortKey: SortKey;
   sortDir: SortDir;
   onSortChange: (key: SortKey, dir?: SortDir) => void;
+  align?: "left" | "right";
 }) {
   const activa = sortKey === columna;
   const Icono = !activa ? ArrowUpDown : sortDir === "asc" ? ArrowUp : ArrowDown;
@@ -100,13 +104,14 @@ function CabeceraOrdenable({
       type="button"
       onClick={() => onSortChange(columna)}
       className={cn(
-        "-mx-1 inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-[12px] font-medium transition-colors hover:text-foreground",
+        "-mx-1 inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-[11.5px] font-medium transition-colors hover:text-foreground",
+        align === "right" && "flex-row-reverse",
         activa ? "text-foreground" : "text-muted-foreground",
       )}
       title={`Ordenar por ${etiqueta.toLowerCase()}`}
     >
       {etiqueta}
-      <Icono className={cn("size-3.5", activa ? "opacity-100" : "opacity-45")} />
+      <Icono className={cn("size-3", activa ? "opacity-100" : "opacity-40")} />
     </button>
   );
 }
@@ -118,19 +123,17 @@ function SkeletonResultados() {
       <div className="hidden lg:block">
         <div className="border-b border-border px-4 py-3">
           <div className="flex gap-6">
-            <Skeleton className="h-3.5 w-16" />
-            <Skeleton className="h-3.5 w-16" />
-            <Skeleton className="h-3.5 w-24" />
-            <Skeleton className="h-3.5 w-16" />
-            <Skeleton className="ml-auto h-3.5 w-16" />
+            <Skeleton className="h-3 w-16" />
+            <Skeleton className="h-3 w-16" />
+            <Skeleton className="h-3 w-24" />
+            <Skeleton className="ml-auto h-3 w-12" />
           </div>
         </div>
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="flex items-center gap-5 border-b border-border/70 px-4 py-4 last:border-0">
+          <div key={i} className="flex items-center gap-6 border-b border-border/70 px-4 py-3.5 last:border-0">
             <div className="min-w-0 flex-1 space-y-2">
-              <Skeleton className="h-3.5 w-20" />
+              <Skeleton className="h-3 w-16" />
               <Skeleton className="h-4 w-3/4" />
-              <Skeleton className="h-3 w-1/2" />
             </div>
             <div className="w-40 space-y-2">
               <Skeleton className="h-4 w-full" />
@@ -140,37 +143,31 @@ function SkeletonResultados() {
               <Skeleton className="h-3.5 w-full" />
               <Skeleton className="h-3 w-1/2" />
             </div>
-            <div className="w-24 space-y-2">
-              <Skeleton className="h-6 w-16" />
-              <Skeleton className="h-4 w-12" />
+            <div className="flex w-16 flex-col items-end gap-2">
+              <Skeleton className="h-5 w-12" />
+              <Skeleton className="h-3 w-16" />
             </div>
-            <Skeleton className="h-7 w-16" />
-            <Skeleton className="size-8 rounded-full" />
+            <Skeleton className="size-8 rounded-lg" />
           </div>
         ))}
       </div>
-      {/* Tarjetas móvil */}
-      <div className="space-y-3 p-3 lg:hidden">
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className="rounded-[20px] border border-border p-4">
+      {/* Filas móvil */}
+      <div className="divide-y divide-border lg:hidden">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="px-4 py-3.5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex-1 space-y-2">
-                <Skeleton className="h-4 w-20 rounded-full" />
-                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-4 w-3/4" />
                 <Skeleton className="h-3 w-1/2" />
               </div>
-              <Skeleton className="size-10 rounded-full" />
+              <Skeleton className="size-9 rounded-lg" />
             </div>
-            <div className="mt-4 flex items-end justify-between gap-4 border-t border-border pt-3">
+            <div className="mt-3 flex items-end justify-between gap-4">
               <div className="flex-1 space-y-2">
-                <Skeleton className="h-4 w-2/3" />
+                <Skeleton className="h-3.5 w-2/3" />
                 <Skeleton className="h-3 w-1/2" />
-                <Skeleton className="h-3 w-3/4" />
               </div>
-              <div className="space-y-2">
-                <Skeleton className="h-7 w-20" />
-                <Skeleton className="h-4 w-16 rounded-full" />
-              </div>
+              <Skeleton className="h-7 w-16" />
             </div>
           </div>
         ))}
@@ -272,7 +269,7 @@ export function ResultsTable({
       {/* Barra de resultados y orden */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
         <div className="flex items-baseline gap-2" role="status" aria-live="polite">
-          <p className="tnum text-[15px] font-bold tracking-[-0.02em] text-foreground">
+          <p className="tnum text-[14px] font-semibold tracking-[-0.015em] text-foreground">
             {formatEntero(registros.length)}{" "}
             {registros.length === 1 ? "resultado" : "resultados"}
           </p>
@@ -314,7 +311,7 @@ export function ResultsTable({
           >
             <SelectTrigger
               aria-label="Ordenar resultados por"
-              className="h-9 w-[142px] rounded-lg bg-[var(--surface-solid)] px-2.5 text-[12.5px] font-medium sm:w-[164px] sm:px-3"
+              className="h-9 w-[142px] rounded-lg bg-[var(--surface-solid)] px-2.5 text-[12.5px] font-medium shadow-none sm:w-[160px] sm:px-3"
             >
               <SelectValue placeholder="Ordenar por" />
             </SelectTrigger>
@@ -333,7 +330,7 @@ export function ResultsTable({
             onClick={() => onSortChange(sortKey, sortDir === "asc" ? "desc" : "asc")}
             aria-label={`Cambiar dirección del orden. Ahora: ${sortDir === "asc" ? "ascendente" : "descendente"}`}
             title={sortDir === "asc" ? "Orden ascendente" : "Orden descendente"}
-            className="size-9 rounded-lg bg-[var(--surface-solid)]"
+            className="size-9 rounded-lg bg-[var(--surface-solid)] shadow-none"
           >
             {sortDir === "asc" ? <ArrowUp className="size-4" /> : <ArrowDown className="size-4" />}
           </Button>
@@ -341,24 +338,24 @@ export function ResultsTable({
       </div>
 
       {resumenNota && (
-        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border bg-[var(--surface-solid)] px-3.5 py-2.5 text-[12px]">
-          <span className="font-medium text-foreground">
-            Con tu nota {formatNota(notaUsuario)} / {escalaUsuario}
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-border py-2.5 text-[12px]">
+          <span className="tnum font-medium text-foreground">
+            Con tu nota {formatNota(notaUsuario)} <span className="text-muted-foreground">/ {escalaUsuario}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--success)]">
-            <span className="size-1.5 rounded-full bg-current" />
-            {resumenNota.verde} {resumenNota.verde === 1 ? "entras" : "entras"}
+          <span className="tnum inline-flex items-center gap-1.5 font-medium text-[var(--success)]">
+            <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
+            {resumenNota.verde} entras
           </span>
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--warning)]">
-            <span className="size-1.5 rounded-full bg-current" />
+          <span className="tnum inline-flex items-center gap-1.5 font-medium text-[var(--warning)]">
+            <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
             {resumenNota.ambar} al límite
           </span>
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--danger)]">
-            <span className="size-1.5 rounded-full bg-current" />
+          <span className="tnum inline-flex items-center gap-1.5 font-medium text-[var(--danger)]">
+            <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
             {resumenNota.rojo} por encima
           </span>
           {resumenNota.sinCorte > 0 && (
-            <span className="text-muted-foreground">{resumenNota.sinCorte} sin corte numérico</span>
+            <span className="tnum text-muted-foreground">{resumenNota.sinCorte} sin corte numérico</span>
           )}
         </div>
       )}
@@ -368,10 +365,10 @@ export function ResultsTable({
           <SkeletonResultados />
         ) : registros.length === 0 ? (
           <div className="flex flex-col items-center px-5 py-14 text-center sm:px-8">
-            <div className="flex size-12 items-center justify-center rounded-2xl bg-secondary text-muted-foreground">
-              <SearchX className="size-5" />
+            <div className="flex size-11 items-center justify-center rounded-full border border-border text-muted-foreground">
+              <SearchX className="size-4" />
             </div>
-            <h3 className="mt-4 text-[17px] font-bold tracking-[-0.02em] text-foreground">
+            <h3 className="mt-4 text-[16px] font-semibold tracking-[-0.015em] text-foreground">
               Ningún registro coincide con estos filtros
             </h3>
             <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted-foreground">
@@ -395,29 +392,33 @@ export function ResultsTable({
                 <TableHeader>
                   <TableRow className="border-b border-border bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)]">
                     <TableHead
-                      className={cn("pl-4", hayHistorico ? "w-[31%]" : "w-[35%]")}
+                      className={cn("h-10 pl-4 text-[11.5px] font-medium", hayHistorico ? "w-[32%]" : "w-[36%]")}
                       aria-sort={sortKey === "ciclo" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
                     >
                       <CabeceraOrdenable columna="ciclo" etiqueta="Ciclo" sortKey={sortKey} sortDir={sortDir} onSortChange={onSortChange} />
                     </TableHead>
                     <TableHead
-                      className={cn(hayHistorico ? "w-[23%]" : "w-[25%]")}
+                      className={cn("h-10 text-[11.5px] font-medium", hayHistorico ? "w-[23%]" : "w-[25%]")}
                       aria-sort={sortKey === "centro" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
                     >
                       <CabeceraOrdenable columna="centro" etiqueta="Centro" sortKey={sortKey} sortDir={sortDir} onSortChange={onSortChange} />
                     </TableHead>
-                    <TableHead className={cn(hayHistorico ? "w-[16%]" : "w-[18%]")}>Vía y modalidad</TableHead>
+                    <TableHead className={cn("h-10 text-[11.5px] font-medium", hayHistorico ? "w-[17%]" : "w-[18%]")}>
+                      Vía y modalidad
+                    </TableHead>
                     <TableHead
-                      className={cn(hayHistorico ? "w-[15%]" : "w-[16%]")}
+                      className={cn("h-10 text-right text-[11.5px] font-medium", hayHistorico ? "w-[14%]" : "w-[15%]")}
                       aria-sort={sortKey === "nota" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
                     >
-                      <span className="inline-flex flex-wrap items-center gap-1.5">
-                        <CabeceraOrdenable columna="nota" etiqueta="Corte" sortKey={sortKey} sortDir={sortDir} onSortChange={onSortChange} />
+                      <span className="inline-flex flex-wrap items-center justify-end gap-x-2 gap-y-0.5">
+                        <CabeceraOrdenable columna="nota" etiqueta="Corte" sortKey={sortKey} sortDir={sortDir} onSortChange={onSortChange} align="right" />
                         {escalaUnica !== null && <EscalaBadge escalaMaxima={escalaUnica} />}
                       </span>
                     </TableHead>
-                    {hayHistorico && <TableHead className="w-[9%]">Histórico</TableHead>}
-                    <TableHead className="w-[6%] pr-4 text-right">
+                    {hayHistorico && (
+                      <TableHead className="h-10 w-[8%] text-right text-[11.5px] font-medium">Histórico</TableHead>
+                    )}
+                    <TableHead className="h-10 w-[6%] pr-4 text-right">
                       <span className="sr-only">Comparar</span>
                     </TableHead>
                   </TableRow>
@@ -429,81 +430,84 @@ export function ResultsTable({
                     const seleccionado = compareIds.has(registro.id);
                     const nota = registro.admision.notaCorte;
                     const esCorte = registro.admision.estado === "con_corte" && nota !== null;
+                    const escalaEnFila =
+                      registro.admision.escalaMaxima !== 10 &&
+                      escalaUnica !== registro.admision.escalaMaxima;
+                    const mostrarAdjudicacion = esAdjudicacionExcepcion(registro.admision.adjudicacion);
                     return (
                       <TableRow
                         key={registro.id}
                         data-score={activoScore ? comparacion.estado : undefined}
-                        className="result-row table-row-focus cursor-pointer align-top"
+                        className="result-row table-row-focus cursor-pointer"
                         onClick={() => onOpen(registro)}
                       >
-                        <TableCell className="py-3.5 pl-4">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <GradoBadge grado={registro.ciclo.grado} />
-                            {!registro.ciclo.codigoCiclo.startsWith("EDU-") && (
-                              <span className="text-[10.5px] font-medium text-muted-foreground">
-                                {registro.ciclo.codigoCiclo}
-                              </span>
-                            )}
-                          </div>
+                        <TableCell className="py-2.5 pl-4 align-middle">
+                          <p className="truncate text-[11px] leading-snug text-muted-foreground">
+                            <span className="font-medium text-[var(--ink-soft)]">
+                              {GRADO_LABEL[registro.ciclo.grado]}
+                            </span>{" "}
+                            · {registro.ciclo.familiaProfesional}
+                          </p>
                           <button
                             type="button"
                             onClick={(event) => {
                               event.stopPropagation();
                               onOpen(registro);
                             }}
-                            className="mt-1.5 line-clamp-2 text-left text-[13.5px] leading-[1.3] font-semibold tracking-[-0.01em] text-foreground underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:underline"
+                            title={registro.ciclo.nombre}
+                            className="mt-0.5 line-clamp-2 text-left text-[13px] leading-[1.32] font-semibold tracking-[-0.01em] text-foreground underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:underline"
                           >
                             {registro.ciclo.nombre}
                           </button>
-                          <p className="mt-1 truncate text-[11px] text-muted-foreground">
-                            {registro.ciclo.familiaProfesional}
-                          </p>
                         </TableCell>
 
-                        <TableCell className="py-3.5">
-                          <p className="line-clamp-2 text-[12.5px] leading-snug font-semibold text-foreground">
+                        <TableCell className="py-2.5 align-middle">
+                          <p
+                            className="line-clamp-2 text-[12.5px] leading-snug font-medium text-foreground"
+                            title={registro.centro.nombre}
+                          >
                             {registro.centro.nombre}
                           </p>
-                          <p className="mt-1 truncate text-[11px] text-muted-foreground">
-                            {registro.localidad}, {registro.provincia}
+                          <p className="mt-0.5 truncate text-[11px] leading-snug text-muted-foreground">
+                            {registro.localidad}, {registro.provincia} ·{" "}
+                            <TitularidadTexto titularidad={registro.centro.titularidad} />
                           </p>
-                          <div className="mt-1.5">
-                            <TitularidadBadge titularidad={registro.centro.titularidad} />
-                          </div>
                         </TableCell>
 
-                        <TableCell className="py-3.5">
-                          <p className="line-clamp-2 text-[12px] leading-snug font-medium text-foreground">
+                        <TableCell className="py-2.5 align-middle">
+                          <p
+                            className="truncate text-[12px] leading-snug font-medium text-foreground"
+                            title={registro.admision.viaAcceso}
+                          >
                             {registro.admision.viaAcceso}
                           </p>
-                          <p className="mt-1 text-[11px] leading-snug text-muted-foreground">
-                            {MODALIDAD_LABEL[registro.ciclo.modalidad]} ·{" "}
-                            {TURNO_LABEL[registro.ciclo.turno]}
-                          </p>
-                          <p className="mt-0.5 truncate text-[10.5px] text-muted-foreground">
-                            {registro.admision.adjudicacion}
+                          <p className="mt-0.5 truncate text-[11px] leading-snug text-muted-foreground">
+                            {MODALIDAD_LABEL[registro.ciclo.modalidad]} · {TURNO_LABEL[registro.ciclo.turno]}
+                            {mostrarAdjudicacion ? ` · ${registro.admision.adjudicacion}` : ""}
                           </p>
                         </TableCell>
 
-                        <TableCell className="py-3.5">
+                        <TableCell className="py-2.5 text-right align-middle">
                           {esCorte ? (
                             <>
-                              <p className="tnum text-[21px] leading-none font-bold tracking-[-0.03em] text-foreground">
+                              <p className="tnum text-[19px] leading-none font-semibold tracking-[-0.03em] text-foreground">
                                 {formatNota(nota)}
-                                <span className="ml-1 text-[11px] font-semibold text-muted-foreground">
-                                  /{registro.admision.escalaMaxima}
-                                </span>
+                                {escalaEnFila && (
+                                  <span className="ml-0.5 text-[10.5px] font-medium text-muted-foreground">
+                                    /{registro.admision.escalaMaxima}
+                                  </span>
+                                )}
                               </p>
-                              <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                              <div className="mt-1 flex justify-end">
                                 {usarNota && comparacion.estado !== "inactivo" && (
                                   <span
                                     title={comparacion.detalle}
                                     className={cn(
-                                      "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold",
-                                      CLASE_SCORE[comparacion.estado],
+                                      "inline-flex items-center gap-1 text-[10.5px] font-medium",
+                                      CLASE_SCORE_TEXTO[comparacion.estado],
                                     )}
                                   >
-                                    <span className="size-1.5 rounded-full bg-current" />
+                                    <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
                                     {comparacion.etiqueta}
                                   </span>
                                 )}
@@ -511,17 +515,17 @@ export function ResultsTable({
                             </>
                           ) : (
                             <>
-                              <p className="text-[20px] leading-none font-bold text-muted-foreground/70">
+                              <p className="text-[19px] leading-none font-semibold text-muted-foreground/60">
                                 —
                               </p>
-                              <div className="mt-1.5 flex flex-col items-start gap-1">
+                              <div className="mt-1 flex flex-col items-end gap-0.5">
                                 <EstadoBadge estado={registro.admision.estado} />
                                 {usarNota && comparacion.estado !== "inactivo" && (
                                   <span
                                     title={comparacion.detalle}
                                     className={cn(
-                                      "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold",
-                                      CLASE_SCORE[comparacion.estado],
+                                      "inline-flex items-center gap-1 text-[10.5px] font-medium",
+                                      CLASE_SCORE_TEXTO[comparacion.estado],
                                     )}
                                   >
                                     {comparacion.etiqueta}
@@ -533,12 +537,12 @@ export function ResultsTable({
                         </TableCell>
 
                         {hayHistorico && (
-                          <TableCell className="py-3.5">
-                            <Sparkline historico={registro.admision.historico} width={64} height={26} />
+                          <TableCell className="py-2.5 pr-2 text-right align-middle">
+                            <Sparkline historico={registro.admision.historico} width={60} height={24} />
                           </TableCell>
                         )}
 
-                        <TableCell className="py-3.5 pr-4 text-right">
+                        <TableCell className="py-2.5 pr-4 text-right align-middle">
                           <button
                             type="button"
                             onClick={(event) => {
@@ -560,13 +564,13 @@ export function ResultsTable({
                                   : "Añadir al comparador"
                             }
                             className={cn(
-                              "inline-flex size-9 items-center justify-center rounded-full border transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95 disabled:cursor-not-allowed disabled:opacity-35",
+                              "inline-flex size-8 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
                               seleccionado
-                                ? "border-transparent bg-[var(--accent-strong)] text-white shadow-[0_8px_16px_-8px_color-mix(in_srgb,var(--accent-strong)_80%,transparent)] dark:text-slate-950"
-                                : "border-border bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:border-[color-mix(in_srgb,var(--accent-strong)_40%,var(--border))] hover:text-[var(--accent-strong)]",
+                                ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
+                                : "text-muted-foreground/60 hover:bg-secondary hover:text-foreground",
                             )}
                           >
-                            {seleccionado ? <Check className="size-4" /> : <Plus className="size-4" />}
+                            {seleccionado ? <Check className="size-3.5" /> : <Plus className="size-4" />}
                           </button>
                         </TableCell>
                       </TableRow>
@@ -576,41 +580,39 @@ export function ResultsTable({
               </Table>
             </div>
 
-            {/* Tarjetas móvil / tablet */}
-            <div className="space-y-3 p-3 lg:hidden">
+            {/* Filas móvil / tablet: lista plana con divisores, sin tarjetas apiladas */}
+            <div className="divide-y divide-black/[0.06] lg:hidden dark:divide-white/[0.06]">
               {visibles.map((registro) => {
                 const comparacion = evaluar(registro);
                 const activoScore = comparacion.estado !== "inactivo";
                 const seleccionado = compareIds.has(registro.id);
                 const nota = registro.admision.notaCorte;
                 const esCorte = registro.admision.estado === "con_corte" && nota !== null;
+                const escalaEnFila =
+                  registro.admision.escalaMaxima !== 10 &&
+                  escalaUnica !== registro.admision.escalaMaxima;
+                const mostrarAdjudicacion = esAdjudicacionExcepcion(registro.admision.adjudicacion);
                 return (
                   <article
                     key={registro.id}
                     data-score={activoScore ? comparacion.estado : undefined}
-                    className="result-card surface-card p-4"
+                    className="result-card px-4 py-3.5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <GradoBadge grado={registro.ciclo.grado} />
-                          {!registro.ciclo.codigoCiclo.startsWith("EDU-") && (
-                            <span className="text-[10.5px] font-medium text-muted-foreground">
-                              {registro.ciclo.codigoCiclo}
-                            </span>
-                          )}
-                          {!esCorte && <EstadoBadge estado={registro.admision.estado} />}
-                        </div>
+                        <p className="truncate text-[11px] leading-snug text-muted-foreground">
+                          <span className="font-medium text-[var(--ink-soft)]">
+                            {GRADO_LABEL[registro.ciclo.grado]}
+                          </span>{" "}
+                          · {registro.ciclo.familiaProfesional}
+                        </p>
                         <button
                           type="button"
                           onClick={() => onOpen(registro)}
-                          className="mt-2 block text-left text-[15.5px] leading-[1.22] font-bold tracking-[-0.025em] text-foreground underline-offset-4 hover:text-[var(--accent-strong)] hover:underline"
+                          className="mt-0.5 line-clamp-2 text-left text-[14.5px] leading-[1.25] font-semibold tracking-[-0.02em] text-foreground underline-offset-4 hover:text-[var(--accent-strong)] hover:underline"
                         >
                           {registro.ciclo.nombre}
                         </button>
-                        <p className="mt-1 text-[11.5px] text-muted-foreground">
-                          {registro.ciclo.familiaProfesional}
-                        </p>
                       </div>
                       <button
                         type="button"
@@ -626,73 +628,73 @@ export function ResultsTable({
                             : `Añadir ${registro.ciclo.nombre} de ${registro.centro.nombre} al comparador`
                         }
                         className={cn(
-                          "inline-flex size-10 shrink-0 items-center justify-center rounded-full border transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95 disabled:cursor-not-allowed disabled:opacity-35",
+                          "inline-flex size-9 shrink-0 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
                           seleccionado
-                            ? "border-transparent bg-[var(--accent-strong)] text-white shadow-[0_8px_16px_-8px_color-mix(in_srgb,var(--accent-strong)_80%,transparent)] dark:text-slate-950"
-                            : "border-border bg-[var(--surface-soft)] text-[var(--ink-soft)]",
+                            ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
+                            : "text-muted-foreground/65 hover:bg-secondary hover:text-foreground",
                         )}
                       >
                         {seleccionado ? <Check className="size-4" /> : <Plus className="size-4" />}
                       </button>
                     </div>
 
-                    <div className="mt-3.5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border/80 pt-3">
+                    <div className="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
                       <div className="min-w-0">
-                        <p className="text-[12.5px] leading-snug font-semibold text-foreground">
+                        <p className="line-clamp-1 text-[12.5px] leading-snug font-medium text-foreground">
                           {registro.centro.nombre}
                         </p>
-                        <p className="mt-0.5 text-[11.5px] leading-snug text-muted-foreground">
-                          {registro.localidad}, {registro.provincia}
+                        <p className="mt-0.5 truncate text-[11.5px] leading-snug text-muted-foreground">
+                          {registro.localidad}, {registro.provincia} ·{" "}
+                          <TitularidadTexto titularidad={registro.centro.titularidad} />
                         </p>
-                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                          <TitularidadBadge titularidad={registro.centro.titularidad} />
-                          <span className="rounded-md border border-border bg-secondary/60 px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--ink-soft)]">
-                            {registro.admision.viaAcceso}
-                          </span>
-                        </div>
-                        <p className="mt-2 text-[11px] leading-snug text-muted-foreground">
-                          {MODALIDAD_LABEL[registro.ciclo.modalidad]} ·{" "}
-                          {TURNO_LABEL[registro.ciclo.turno]} · {registro.admision.adjudicacion}
+                        <p className="mt-0.5 truncate text-[11.5px] leading-snug text-muted-foreground">
+                          {registro.admision.viaAcceso} · {MODALIDAD_LABEL[registro.ciclo.modalidad]} ·{" "}
+                          {TURNO_LABEL[registro.ciclo.turno]}
+                          {mostrarAdjudicacion ? ` · ${registro.admision.adjudicacion}` : ""}
                         </p>
                       </div>
 
                       <div className="text-right">
-                        <p className="text-[11px] font-medium text-muted-foreground">
-                          Nota de corte
-                        </p>
                         {esCorte ? (
-                          <p className="tnum mt-0.5 text-[27px] leading-none font-bold tracking-[-0.035em] text-foreground">
+                          <p className="tnum text-[25px] leading-none font-semibold tracking-[-0.035em] text-foreground">
                             {formatNota(nota)}
-                            <span className="ml-0.5 text-[12px] font-semibold text-muted-foreground">
-                              /{registro.admision.escalaMaxima}
-                            </span>
+                            {escalaEnFila && (
+                              <span className="ml-0.5 text-[11px] font-medium text-muted-foreground">
+                                /{registro.admision.escalaMaxima}
+                              </span>
+                            )}
                           </p>
                         ) : (
-                          <p className="mt-0.5 text-[27px] leading-none font-bold text-muted-foreground/70">
+                          <p className="text-[25px] leading-none font-semibold text-muted-foreground/60">
                             —
                           </p>
                         )}
+                        {!esCorte && (
+                          <div className="mt-1 flex justify-end">
+                            <EstadoBadge estado={registro.admision.estado} />
+                          </div>
+                        )}
                         {hayHistorico && (
-                          <div className="mt-1.5 flex justify-end">
-                            <Sparkline historico={registro.admision.historico} width={72} height={26} />
+                          <div className="mt-1 flex justify-end">
+                            <Sparkline historico={registro.admision.historico} width={68} height={24} />
                           </div>
                         )}
                       </div>
                     </div>
 
                     {usarNota && comparacion.estado !== "inactivo" && (
-                      <div
+                      <p
                         className={cn(
-                          "mt-3 flex items-center gap-2 rounded-xl border px-2.5 py-2 text-[11.5px] leading-snug font-semibold",
-                          CLASE_SCORE[comparacion.estado],
+                          "mt-2 flex items-center gap-1.5 text-[11.5px] leading-snug font-medium",
+                          CLASE_SCORE_TEXTO[comparacion.estado],
                         )}
                       >
-                        <span className="size-2 shrink-0 rounded-full bg-current" />
+                        <span className="size-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
                         <span>
                           {comparacion.etiqueta}
-                          <span className="ml-1 font-medium opacity-85">· {comparacion.detalle}</span>
+                          <span className="font-normal opacity-80"> · {comparacion.detalle}</span>
                         </span>
-                      </div>
+                      </p>
                     )}
                   </article>
                 );
@@ -700,15 +702,15 @@ export function ResultsTable({
             </div>
 
             {/* Paginación */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-secondary/25 px-3 py-3 sm:px-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-[var(--surface-soft)] px-3 py-2.5 sm:px-4">
               <p className="tnum text-[11.5px] text-muted-foreground">
-                Mostrando <span className="font-semibold text-foreground">{formatEntero(inicio + 1)}</span>–
-                <span className="font-semibold text-foreground">{formatEntero(fin)}</span> de{" "}
-                <span className="font-semibold text-foreground">{formatEntero(registros.length)}</span>
+                Mostrando <span className="font-medium text-foreground">{formatEntero(inicio + 1)}</span>–
+                <span className="font-medium text-foreground">{formatEntero(fin)}</span> de{" "}
+                <span className="font-medium text-foreground">{formatEntero(registros.length)}</span>
               </p>
 
               {totalPaginas > 1 && (
-                <nav aria-label="Paginación de resultados" className="flex items-center gap-1">
+                <nav aria-label="Paginación de resultados" className="flex items-center gap-0.5">
                   <Button
                     type="button"
                     variant="outline"
@@ -716,12 +718,12 @@ export function ResultsTable({
                     onClick={() => cambiarPagina(paginaActual - 1)}
                     disabled={paginaActual === 1}
                     aria-label="Página anterior"
-                    className="size-9 rounded-full"
+                    className="size-8 rounded-lg border-transparent bg-transparent shadow-none hover:bg-secondary"
                   >
                     <ChevronLeft className="size-4" />
                   </Button>
 
-                  <div className="hidden items-center gap-1 sm:flex">
+                  <div className="hidden items-center gap-0.5 sm:flex">
                     {paginasVisibles(paginaActual, totalPaginas).map((item, index) =>
                       item === "ellipsis" ? (
                         <span
@@ -738,10 +740,10 @@ export function ResultsTable({
                           aria-label={`Página ${item}`}
                           aria-current={item === paginaActual ? "page" : undefined}
                           className={cn(
-                            "tnum inline-flex size-9 items-center justify-center rounded-full text-[12.5px] font-semibold transition-colors",
+                            "tnum inline-flex size-8 items-center justify-center rounded-lg text-[12px] font-medium transition-colors",
                             item === paginaActual
-                              ? "bg-[var(--accent-strong)] text-white shadow-[0_6px_14px_-8px_color-mix(in_srgb,var(--accent-strong)_80%,transparent)] dark:text-slate-950"
-                              : "text-[var(--ink-soft)] hover:bg-secondary",
+                              ? "bg-[var(--accent-strong)] text-white dark:text-neutral-950"
+                              : "text-[var(--ink-soft)] hover:bg-secondary hover:text-foreground",
                           )}
                         >
                           {item}
@@ -749,7 +751,7 @@ export function ResultsTable({
                       ),
                     )}
                   </div>
-                  <span className="tnum px-2 text-[12px] font-semibold text-[var(--ink-soft)] sm:hidden">
+                  <span className="tnum px-2 text-[12px] font-medium text-[var(--ink-soft)] sm:hidden">
                     {paginaActual} / {totalPaginas}
                   </span>
 
@@ -760,7 +762,7 @@ export function ResultsTable({
                     onClick={() => cambiarPagina(paginaActual + 1)}
                     disabled={paginaActual === totalPaginas}
                     aria-label="Página siguiente"
-                    className="size-9 rounded-full"
+                    className="size-8 rounded-lg border-transparent bg-transparent shadow-none hover:bg-secondary"
                   >
                     <ChevronRight className="size-4" />
                   </Button>

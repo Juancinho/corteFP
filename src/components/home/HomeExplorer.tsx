@@ -3,10 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Map as MapIcon, Sparkles, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Map as MapIcon, Search, X } from "lucide-react";
 
 import { FamilyGrid } from "@/components/home/FamilyGrid";
-import { GradoBadge } from "@/components/fp/Badges";
 import { CommunityPanel } from "@/components/map/CommunityPanel";
 import { SpainMap } from "@/components/map/SpainMap";
 import { useSetAmbient } from "@/components/providers/AmbientProvider";
@@ -19,7 +18,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
-import { FAMILIAS_META, getFamiliaBySlug, getFamiliaMeta } from "@/data/familias";
+import { FAMILIAS_META, getFamiliaBySlug } from "@/data/familias";
+import { GRADO_LABEL } from "@/lib/constants";
 import { etiquetaEscalaRango, formatEntero, formatNota, pluralize } from "@/lib/format";
 import type {
   CicloHome,
@@ -258,10 +258,10 @@ export function HomeExplorer({
       <section id="familias" className="shell mt-16 scroll-mt-24 sm:mt-24">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div className="max-w-2xl">
-            <h2 className="font-display text-[26px] leading-tight font-semibold tracking-[-0.032em] text-foreground sm:text-[32px]">
+            <h2 className="font-display text-[24px] leading-tight font-semibold tracking-[-0.03em] text-foreground sm:text-[30px]">
               Explora por familia profesional
             </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
               Las 26 familias consolidadas de TodoFP y la nueva familia de Inteligencia Artificial y
               Data. Elige una para ver los ciclos con notas publicadas.
             </p>
@@ -305,12 +305,12 @@ export function HomeExplorer({
       <section id="ciclos" className="shell mt-16 scroll-mt-24 sm:mt-24">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div className="max-w-2xl">
-            <h2 className="font-display text-[26px] leading-tight font-semibold tracking-[-0.032em] text-foreground sm:text-[32px]">
+            <h2 className="font-display text-[24px] leading-tight font-semibold tracking-[-0.03em] text-foreground sm:text-[30px]">
               {familiaSeleccionada
                 ? familiaSeleccionada.nombre
                 : "Ciclos con más oferta registrada"}
             </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
               {familiaSeleccionada
                 ? `${pluralize(ciclosVisibles.length, "ciclo", "ciclos")} con datos publicados, ordenados por número de centros.`
                 : "Ordenados por número de centros con notas publicadas. Mide oferta publicada, no demanda."}
@@ -363,7 +363,7 @@ export function HomeExplorer({
                 }
               >
                 Abrir el buscador
-                <Sparkles className="size-4" />
+                <Search className="size-4" aria-hidden="true" />
               </button>
               <Link href="/comunidades" className="cta-button cta-ghost">
                 Ver comunidades
@@ -375,64 +375,63 @@ export function HomeExplorer({
           <div className="data-sheet">
             <ul className="divide-y divide-border">
               {ciclosVisibles.map((ciclo, index) => {
-                const familia = getFamiliaMeta(ciclo.familiaProfesional);
-                const IconoFamilia = familia.icono;
                 const rango = ciclo.rango;
                 const href = `/comunidades/${ciclo.comunidadPrincipal}?q=${encodeURIComponent(ciclo.codigoCiclo)}`;
-                const escalaTexto = rango ? etiquetaEscalaRango(rango) : null;
+                const escalaExcepcion =
+                  rango && !rango.normalizado ? etiquetaEscalaRango(rango) : null;
                 return (
                   <li key={`${ciclo.grado}|${ciclo.codigoCiclo}`}>
                     <Link
                       href={href}
                       prefetch={false}
-                      className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 transition-colors hover:bg-secondary/45 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-5 sm:px-6 sm:py-5"
+                      className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3.5 transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-5 sm:px-6"
                     >
-                      <span className="tnum hidden w-6 text-[13px] font-medium text-[var(--ink-faint)] sm:block">
+                      <span className="tnum hidden w-6 text-[12.5px] font-medium text-[var(--ink-faint)] sm:block">
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
                       <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                          <GradoBadge grado={ciclo.grado} />
-                          <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-muted-foreground">
-                            <IconoFamilia
-                              className="size-3.5 shrink-0"
-                              style={{ color: familia.color }}
-                              aria-hidden="true"
-                            />
-                            <span className="truncate">{ciclo.familiaProfesional}</span>
-                          </span>
-                        </div>
-                        <p className="mt-1.5 font-display text-[17px] leading-snug font-semibold tracking-[-0.025em] text-foreground transition-colors group-hover:text-[var(--accent-strong)] sm:text-[19px]">
+                        <p className="truncate text-[11px] leading-snug text-muted-foreground">
+                          <span className="font-medium text-[var(--ink-soft)]">
+                            {GRADO_LABEL[ciclo.grado]}
+                          </span>{" "}
+                          · {ciclo.familiaProfesional}
+                        </p>
+                        <p className="mt-0.5 font-display text-[16.5px] leading-snug font-semibold tracking-[-0.02em] text-foreground transition-colors group-hover:text-[var(--accent-strong)] sm:text-[18px]">
                           {ciclo.nombre}
                         </p>
-                        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-relaxed text-muted-foreground">
+                        <p className="tnum mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] leading-relaxed text-muted-foreground">
                           <span>
                             {pluralize(ciclo.centros, "centro", "centros")} ·{" "}
                             {pluralize(ciclo.comunidades, "comunidad", "comunidades")}
                           </span>
-                          {rango && escalaTexto && (
-                            <span className="tnum inline-flex items-center gap-1 rounded-md bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)] px-1.5 py-0.5 text-[11px] font-semibold text-foreground sm:hidden">
+                          {rango && (
+                            <span className="tnum text-[11.5px] font-medium text-foreground sm:hidden">
                               Corte {formatNota(rango.min)}–{formatNota(rango.max)}
-                              <span className="font-normal text-muted-foreground">
-                                {escalaTexto}
-                              </span>
+                              {escalaExcepcion ? (
+                                <span className="font-normal text-muted-foreground">
+                                  {" "}
+                                  {escalaExcepcion}
+                                </span>
+                              ) : null}
                             </span>
                           )}
                         </p>
                       </div>
 
                       <div className="hidden text-right sm:block">
-                        <p className="tnum text-[17px] leading-none font-semibold tracking-[-0.02em] text-foreground">
+                        <p className="tnum text-[16.5px] leading-none font-semibold tracking-[-0.02em] text-foreground">
                           {rango ? `${formatNota(rango.min)}–${formatNota(rango.max)}` : "—"}
                         </p>
-                        <p className="mt-1.5 text-[11px] text-muted-foreground">
-                          {escalaTexto ?? "sin nota de corte"}
-                        </p>
+                        {(escalaExcepcion || !rango) && (
+                          <p className="mt-1.5 text-[11px] text-muted-foreground">
+                            {escalaExcepcion ?? "sin nota de corte"}
+                          </p>
+                        )}
                       </div>
 
-                      <span className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors group-hover:bg-[color-mix(in_srgb,var(--accent-strong)_10%,transparent)] group-hover:text-[var(--accent-strong)]">
-                        <ArrowUpRight className="size-4" />
+                      <span className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors group-hover:bg-secondary group-hover:text-[var(--accent-strong)]">
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
                       </span>
                     </Link>
                   </li>
@@ -445,8 +444,9 @@ export function HomeExplorer({
         <div className="mt-3 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
           {familiasConDatos > 0 && !familiaSeleccionada ? (
             <p className="text-[12px] leading-relaxed text-muted-foreground">
-              Mostrando los 6 ciclos con más centros entre {formatEntero(ciclos.length)} ciclos con
-              datos. Elige una familia para ver el resto.
+              Mostrando los 6 ciclos con más centros entre{" "}
+              <span className="tnum">{formatEntero(ciclos.length)}</span> ciclos con datos. Elige
+              una familia para ver el resto.
             </p>
           ) : (
             <span />
