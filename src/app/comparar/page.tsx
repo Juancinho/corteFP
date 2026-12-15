@@ -4,11 +4,27 @@ import { ChevronRight } from "lucide-react";
 
 import { CompareView } from "@/components/fp/CompareView";
 
+const descripcionComparador =
+  "Compara lado a lado hasta 4 ciclos y centros de Formación Profesional: nota de corte, escala, vía de acceso, modalidad, turno, tendencia, histórico y fuente oficial. Genera un enlace para compartir tu comparativa.";
+
 export const metadata: Metadata = {
   title: "Comparar ciclos y centros",
-  description:
-    "Compara lado a lado hasta 4 ciclos y centros de Formación Profesional: nota de corte, escala, vía de acceso, modalidad, turno, tendencia, histórico y fuente oficial.",
+  description: descripcionComparador,
   alternates: { canonical: "/comparar" },
+  // Metadatos estáticos: los rastreadores no ejecutan JavaScript, así que la
+  // vista previa al compartir es siempre la genérica de /comparar.
+  openGraph: {
+    title: "Comparar ciclos y centros · CorteFP",
+    description: descripcionComparador,
+    type: "website",
+    locale: "es_ES",
+    siteName: "CorteFP",
+  },
+  twitter: {
+    card: "summary",
+    title: "Comparar ciclos y centros · CorteFP",
+    description: descripcionComparador,
+  },
 };
 
 export default function CompararPage() {
@@ -37,7 +53,8 @@ export default function CompararPage() {
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           Hasta cuatro ciclos y centros lado a lado: nota de corte en su escala original, vía de
-          acceso, modalidad, turno, tendencia, histórico y fuente. Se guardan en este dispositivo.
+          acceso, modalidad, turno, tendencia, histórico y fuente. Se guardan en este dispositivo y
+          puedes compartirlos con un enlace.
         </p>
       </div>
 

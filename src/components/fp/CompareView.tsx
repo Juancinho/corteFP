@@ -5,12 +5,15 @@ import { MotionConfig, motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
+  Check,
+  Copy,
   ExternalLink,
   GitCompareArrows,
   Info,
   MapPin,
   Plus,
   Search,
+  Share2,
   Trash2,
   TrendingDown,
   TrendingUp,
@@ -22,6 +25,11 @@ import { Sparkline } from "@/components/fp/Sparkline";
 import { useCompare } from "@/components/providers/CompareProvider";
 import { useSearch } from "@/components/search/GlobalSearch";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  useComparativaCompartida,
+  type ErrorCompartida,
+} from "@/hooks/use-comparativa-compartida";
+import { useCompartirComparativa } from "@/hooks/use-compartir-comparativa";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
 import {
   esAdjudicacionExcepcion,
@@ -36,62 +44,206 @@ import { cn } from "@/lib/utils";
 
 const SPRING = { type: "spring" as const, stiffness: 320, damping: 30 };
 
+function SkeletonComparador() {
+  return (
+    <div className="panel p-5">
+      <div className="grid gap-4 sm:grid-cols-3">
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className="space-y-2.5 border-r border-border pr-4 last:border-0">
+            <Skeleton className="h-3 w-20" />
+            <Skeleton className="h-5 w-3/4" />
+            <Skeleton className="h-3.5 w-1/2" />
+            <Skeleton className="mt-4 h-8 w-24" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function mensajeErrorCompartida(error: ErrorCompartida): string {
+  switch (error) {
+    case "red":
+      return "No se ha podido cargar la comparativa compartida. Comprueba tu conexión e inténtalo de nuevo.";
+    case "version_no_soportada":
+      return "Este enlace usa una versión de comparativa que esta web todavía no admite.";
+    case "demasiado_largo":
+      return "El enlace de la comparativa es demasiado largo para poder cargarlo.";
+    case "no_disponible":
+      return "Las opciones de esta comparativa ya no están disponibles en los datos actuales. Tu comparador no se ha modificado.";
+    case "invalido":
+    default:
+      return "El enlace de la comparativa no es válido o está incompleto. Tu comparador no se ha modificado.";
+  }
+}
+
 export function CompareView() {
-  const { items, hydrated, removeItem, clear, undo, notice } = useCompare();
+  const { items, hydrated, removeItem, clear, undo, notice, haySeleccionAnterior } = useCompare();
   const { openSearch } = useSearch();
+  const {
+    fase: faseCompartida,
+    error: errorCompartido,
+    resumen: resumenCompartido,
+    reintentar: reintentarCompartida,
+    descartarEnlace,
+    restaurarAnterior,
+    ocultarAviso,
+  } = useComparativaCompartida();
+  const {
+    puedeCompartir,
+    copiado,
+    fallback: fallbackCompartido,
+    copiar,
+    compartir,
+    cerrarFallback,
+  } = useCompartirComparativa(items);
+
+  const avisoCompartido = (
+    <>
+      {faseCompartida === "cargando" && items.length > 0 && (
+        <p role="status" aria-live="polite" className="mb-3 text-[12.5px] text-muted-foreground">
+          Cargando comparativa compartida…
+        </p>
+      )}
+      {faseCompartida === "error" && errorCompartido && (
+        <div
+          role="alert"
+          className="mb-4 flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-3 text-[12px] leading-relaxed text-[var(--danger)]"
+        >
+          <p className="flex max-w-[68ch] items-start gap-2">
+            <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            <span>{mensajeErrorCompartida(errorCompartido)}</span>
+          </p>
+          <div className="flex shrink-0 flex-wrap items-center gap-1">
+            {errorCompartido === "red" && (
+              <button
+                type="button"
+                onClick={reintentarCompartida}
+                className="rounded-md px-2 py-1 font-semibold underline-offset-4 hover:underline"
+              >
+                Reintentar
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={descartarEnlace}
+              className="rounded-md px-2 py-1 font-medium underline-offset-4 hover:underline"
+            >
+              Cerrar aviso
+            </button>
+          </div>
+        </div>
+      )}
+      {faseCompartida === "listo" && resumenCompartido && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mb-4 flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-border bg-[var(--surface-soft)] px-3.5 py-3 text-[12px] leading-relaxed text-muted-foreground"
+        >
+          <p className="max-w-[78ch]">
+            <strong className="font-semibold text-foreground">
+              {resumenCompartido.identica
+                ? "Ya tienes esta comparativa en tu comparador."
+                : "Comparativa compartida cargada."}
+            </strong>{" "}
+            {resumenCompartido.reemplazo && "Se ha sustituido tu selección anterior. "}
+            {resumenCompartido.actualizados > 0 &&
+              `${resumenCompartido.actualizados} ${
+                resumenCompartido.actualizados === 1
+                  ? "opción se ha actualizado"
+                  : "opciones se han actualizado"
+              } al curso ${resumenCompartido.cursosActualizados.join(", ")}. `}
+            {resumenCompartido.noDisponibles > 0 &&
+              `${resumenCompartido.noDisponibles} ${
+                resumenCompartido.noDisponibles === 1
+                  ? "opción ya no está disponible"
+                  : "opciones ya no están disponibles"
+              } en los datos actuales. `}
+            {resumenCompartido.descartadas > 0 &&
+              `${resumenCompartido.descartadas} ${
+                resumenCompartido.descartadas === 1
+                  ? "opción repetida o no válida del enlace se ha ignorado"
+                  : "opciones repetidas o no válidas del enlace se han ignorado"
+              }.`}
+          </p>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {resumenCompartido.reemplazo && haySeleccionAnterior && (
+              <button
+                type="button"
+                onClick={restaurarAnterior}
+                className="rounded-md px-2 py-1 font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+              >
+                Recuperar mi selección anterior
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={ocultarAviso}
+              aria-label="Ocultar aviso de comparativa compartida"
+              className="inline-flex size-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
 
   if (!hydrated) {
+    return <SkeletonComparador />;
+  }
+
+  if (faseCompartida === "cargando" && items.length === 0) {
     return (
-      <div className="panel p-5">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="space-y-2.5 border-r border-border pr-4 last:border-0">
-              <Skeleton className="h-3 w-20" />
-              <Skeleton className="h-5 w-3/4" />
-              <Skeleton className="h-3.5 w-1/2" />
-              <Skeleton className="mt-4 h-8 w-24" />
-            </div>
-          ))}
-        </div>
+      <div>
+        <p role="status" aria-live="polite" className="mb-3 text-[12.5px] text-muted-foreground">
+          Cargando comparativa compartida…
+        </p>
+        <SkeletonComparador />
       </div>
     );
   }
 
   if (items.length === 0) {
     return (
-      <div className="panel flex flex-col items-center px-5 py-14 text-center sm:px-10 sm:py-16">
-        <div className="flex size-12 items-center justify-center rounded-full border border-border text-muted-foreground">
-          <GitCompareArrows className="size-5" />
-        </div>
-        <h2 className="mt-4 text-[22px] font-semibold tracking-[-0.025em] text-foreground">
-          Tu comparador está vacío
-        </h2>
-        <p className="mt-2 max-w-[460px] text-[13.5px] leading-relaxed text-muted-foreground">
-          Añade hasta 4 ciclos y centros desde cualquier tabla de resultados. Los guardamos en este
-          dispositivo para que puedas compararlos cuando quieras.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-          <Link href="/" className="cta-button cta-primary">
-            Explorar el mapa
-            <ArrowRight className="size-4" />
-          </Link>
-          <button type="button" onClick={() => openSearch()} className="cta-button cta-ghost">
-            <Search className="size-4" />
-            Buscar un ciclo
-          </button>
-        </div>
-        {notice?.tipo === "cleared" && (
-          <p role="status" aria-live="polite" className="mt-5 flex items-center gap-2 text-[13px] text-muted-foreground">
-            {notice.mensaje}.
-            <button
-              type="button"
-              onClick={undo}
-              className="rounded-md px-2 py-1 font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
-            >
-              Deshacer
-            </button>
+      <div>
+        {avisoCompartido}
+        <div className="panel flex flex-col items-center px-5 py-14 text-center sm:px-10 sm:py-16">
+          <div className="flex size-12 items-center justify-center rounded-full border border-border text-muted-foreground">
+            <GitCompareArrows className="size-5" />
+          </div>
+          <h2 className="mt-4 text-[22px] font-semibold tracking-[-0.025em] text-foreground">
+            Tu comparador está vacío
+          </h2>
+          <p className="mt-2 max-w-[460px] text-[13.5px] leading-relaxed text-muted-foreground">
+            Añade hasta 4 ciclos y centros desde cualquier tabla de resultados. Los guardamos en este
+            dispositivo para que puedas compararlos cuando quieras, y puedes compartirlos con un
+            enlace.
           </p>
-        )}
+          <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+            <Link href="/" className="cta-button cta-primary">
+              Explorar el mapa
+              <ArrowRight className="size-4" />
+            </Link>
+            <button type="button" onClick={() => openSearch()} className="cta-button cta-ghost">
+              <Search className="size-4" />
+              Buscar un ciclo
+            </button>
+          </div>
+          {notice?.tipo === "cleared" && (
+            <p role="status" aria-live="polite" className="mt-5 flex items-center gap-2 text-[13px] text-muted-foreground">
+              {notice.mensaje}.
+              <button
+                type="button"
+                onClick={undo}
+                className="rounded-md px-2 py-1 font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+              >
+                Deshacer
+              </button>
+            </p>
+          )}
+        </div>
       </div>
     );
   }
@@ -125,6 +277,8 @@ export function CompareView() {
         animate={{ opacity: 1, y: 0 }}
         transition={SPRING}
       >
+      {avisoCompartido}
+
       {/* Barra de acciones */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
@@ -133,7 +287,34 @@ export function CompareView() {
           </span>
           <span>opciones seleccionadas</span>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={copiar}
+            title="Copia un enlace para compartir esta comparativa"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[var(--accent-strong)] px-4 text-[12.5px] font-semibold text-white shadow-[0_8px_18px_-12px_color-mix(in_srgb,var(--accent-strong)_80%,transparent)] transition-transform active:scale-[0.97] dark:text-neutral-950"
+          >
+            {copiado ? (
+              <Check className="size-3.5" aria-hidden="true" />
+            ) : (
+              <Copy className="size-3.5" aria-hidden="true" />
+            )}
+            {copiado ? "Enlace copiado" : "Copiar enlace"}
+          </button>
+          {puedeCompartir && (
+            <button
+              type="button"
+              onClick={compartir}
+              title="Compartir con el menú del sistema"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-[var(--surface-soft)] px-3.5 text-[12.5px] font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              <Share2 className="size-3.5" aria-hidden="true" />
+              Compartir
+            </button>
+          )}
+          <span role="status" aria-live="polite" className="sr-only">
+            {copiado ? "Enlace de la comparativa copiado al portapapeles." : ""}
+          </span>
           {items.length < 4 && (
             <Link
               href="/"
@@ -153,6 +334,37 @@ export function CompareView() {
           </button>
         </div>
       </div>
+
+      {fallbackCompartido && (
+        <div className="mt-4 rounded-2xl border border-[var(--warning-border)] bg-[var(--warning-bg)] px-3.5 py-3 text-[12px] leading-relaxed text-[var(--warning)]">
+          <p>
+            {fallbackCompartido.motivo === "copiar"
+              ? "No se ha podido copiar automáticamente. Selecciona el enlace y cópialo manualmente:"
+              : "No se ha podido abrir el menú de compartir. Puedes copiar el enlace manualmente:"}
+          </p>
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+            <input
+              readOnly
+              name="enlace-comparativa"
+              aria-label="Enlace de la comparativa"
+              autoComplete="off"
+              spellCheck={false}
+              value={fallbackCompartido.url}
+              autoFocus
+              onFocus={(event) => event.currentTarget.select()}
+              onClick={(event) => event.currentTarget.select()}
+              className="h-10 min-w-0 flex-1 rounded-xl border border-border bg-[var(--surface-solid)] px-3 text-[16px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:text-[12px]"
+            />
+            <button
+              type="button"
+              onClick={cerrarFallback}
+              className="h-10 shrink-0 self-end rounded-full px-4 text-[12px] font-semibold underline-offset-4 hover:underline sm:self-auto"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
 
       {notice && (notice.tipo === "removed" || notice.tipo === "cleared") && (
         <div
