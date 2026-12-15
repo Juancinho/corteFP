@@ -83,6 +83,11 @@
   --danger-bg: rgba(200, 40, 30, 0.07);
   --danger-border: rgba(200, 40, 30, 0.18);
 
+  /* Situación favorable sin corte numérico (vacantes) */
+  --info: #1d4ed8;
+  --info-bg: rgba(37, 99, 235, 0.08);
+  --info-border: rgba(37, 99, 235, 0.22);
+
   /* Mapa */
   --map-empty: #e7e7e7;
   --map-zero: #dcdcdc;
@@ -151,6 +156,10 @@
   --danger: #fb9a92;
   --danger-bg: rgba(251, 154, 146, 0.09);
   --danger-border: rgba(251, 154, 146, 0.2);
+
+  --info: #8ab4ff;
+  --info-bg: rgba(138, 180, 255, 0.1);
+  --info-border: rgba(138, 180, 255, 0.24);
 
   --map-empty: #1c1c1c;
   --map-zero: #242424;
