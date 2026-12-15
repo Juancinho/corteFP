@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "id": "castilla-y-leon-2026-2027",
+  "comunidadId": "castilla-y-leon",
+  "curso": "2026-2027",
+  "version": "2026.05.21",
+  "estado": "verificado",
+  "fechaVerificacion": "2026-12-15",
+  "normativa": [
+    {
+      "titulo": "Orden EDU/602/2022, de 31 de mayo, por la que se regula la admisión del alumnado a enseñanzas de Formación Profesional en centros docentes sostenidos con fondos públicos de Castilla y León (Anexo I), modificada por Orden EDU/464/2024, de 10 de mayo",
+      "url": "https://www.educa.jcyl.es/fp/es/admision-alumnado-87329/criterios-baremacion/criterios-baremacion-grado-medio-superior",
+      "nota": "Criterios de baremación publicados por la Junta de Castilla y León; consulta del 15 de diciembre de 2026."
+    },
+    {
+      "titulo": "Resolución de 21 de mayo de 2026, de la Dirección General de Formación Profesional y Régimen Especial, por la que se concreta la gestión del proceso de admisión para el curso escolar 2026-2027",
+      "url": "https://www.educa.jcyl.es/fp/es/admision-alumnado-acf5e",
+      "fechaPublicacion": "2026-05-21"
+    }
+  ],
+  "avisos": [
+    "Baremo orientativo para la convocatoria 2026-2027 en modalidad presencial. Modalidad virtual y enseñanzas para adultos tienen criterios propios."
+  ],
+  "grados": {
+    "medio": {
+      "escalaMaxima": 16,
+      "resumen": "Nota media de 3.º y 4.º de ESO o del Grado Básico (hasta 10) + familia numerosa (2) + preferencia del Grado Básico al Grado Medio solicitado (2, solo Técnico Básico) + título en Castilla y León (2) o provincia limítrofe (1).",
+      "avisos": [
+        "El máximo de 16 solo se alcanza con título de Técnico Básico con preferencia (Anexo II). Con ESO el máximo es 14. Las vías de prueba o de título de Técnico/Técnico Superior tienen un máximo de 14.",
+        "Las provincias limítrofes se determinan en la Orden autonómica; esta calculadora no las tabula: si no estás seguro, marca «Otra comunidad» hasta consultar la norma."
+      ],
+      "vias": [
+        {
+          "id": "eso",
+          "etiqueta": "Graduado en ESO (vía 1)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media de 3.º y 4.º de ESO",
+              "ayuda": "Media de las materias que figuran en el expediente académico de 3.º y 4.º de ESO, con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "familiaNumerosa",
+              "etiqueta": "¿Tienes la condición legal de familia numerosa?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ubicacion",
+              "etiqueta": "¿Dónde obtuviste el título?",
+              "opciones": [
+                { "valor": "cyl", "etiqueta": "En Castilla y León", "puntos": 2 },
+                { "valor": "limitrofe", "etiqueta": "En una provincia limítrofe a Castilla y León", "puntos": 1 },
+                { "valor": "otra", "etiqueta": "En otra comunidad autónoma", "puntos": 0 }
+              ],
+              "ayuda": "Solo se puntúa una circunstancia. Consulta en la Orden qué provincias se consideran limítrofes."
+            }
+          ]
+        },
+        {
+          "id": "tecnico-basico",
+          "etiqueta": "Título de Técnico Básico (vía 1)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media de los ámbitos, módulos y proyecto del Grado Básico",
+              "ayuda": "Media expresada con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "familiaNumerosa",
+              "etiqueta": "¿Tienes la condición legal de familia numerosa?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "gbPreferente",
+              "etiqueta": "¿Tu título de Grado Básico da preferencia al Grado Medio que solicitas?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Comprueba la relación de preferencias entre títulos de Grado Básico y ciclos de Grado Medio (Anexo II de la Orden).",
+              "enlace": {
+                "texto": "Ver preferencias desde Grado Básico (PDF oficial)",
+                "url": "https://www.educa.jcyl.es/fp/es/admision-alumnado-87329/criterios-baremacion/criterios-baremacion-grado-medio-superior.ficheros/1797687-Preferencias%20desde%20GB.pdf"
+              }
+            },
+            {
+              "tipo": "opcion",
+              "id": "ubicacion",
+              "etiqueta": "¿Dónde obtuviste el título?",
+              "opciones": [
+                { "valor": "cyl", "etiqueta": "En Castilla y León", "puntos": 2 },
+                { "valor": "limitrofe", "etiqueta": "En una provincia limítrofe a Castilla y León", "puntos": 1 },
+                { "valor": "otra", "etiqueta": "En otra comunidad autónoma", "puntos": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prueba",
+          "etiqueta": "Curso de formación específico o prueba de acceso (vía 2)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Calificación del curso o de la prueba de acceso",
+              "ayuda": "Nota numérica con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "familiaNumerosa",
+              "etiqueta": "¿Tienes la condición legal de familia numerosa?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ubicacion",
+              "etiqueta": "¿Dónde superaste el curso o la prueba?",
+              "opciones": [
+                { "valor": "cyl", "etiqueta": "En Castilla y León", "puntos": 2 },
+                { "valor": "limitrofe", "etiqueta": "En una provincia limítrofe a Castilla y León", "puntos": 1 },
+                { "valor": "otra", "etiqueta": "En otra comunidad autónoma", "puntos": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tecnico",
+          "etiqueta": "Título de Técnico o de Técnico Superior (vía 3)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Calificación del expediente académico",
+              "ayuda": "Nota media del título con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "familiaNumerosa",
+              "etiqueta": "¿Tienes la condición legal de familia numerosa?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ubicacion",
+              "etiqueta": "¿Dónde obtuviste el título?",
+              "opciones": [
+                { "valor": "cyl", "etiqueta": "En Castilla y León", "puntos": 2 },
+                { "valor": "limitrofe", "etiqueta": "En una provincia limítrofe a Castilla y León", "puntos": 1 },
+                { "valor": "otra", "etiqueta": "En otra comunidad autónoma", "puntos": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "superior": {
+      "escalaMaxima": 26,
+      "resumen": "Nota media del expediente (hasta 10) + modalidad de Bachillerato prioritaria (5) + materia prioritaria (2) + Grado Medio de la misma opción (5) + familia numerosa (2) + título en Castilla y León (2) o provincia limítrofe (1).",
+      "avisos": [
+        "Las modalidades y materias de Bachillerato prioritarias (Anexo III) y las opciones de familias profesionales (Anexo IV) dependen del ciclo concreto: consúltalas en los PDF oficiales antes de responder.",
+        "El máximo de 26 exige cumplir todos los criterios; las vías de prueba o de Título de Técnico Superior tienen un máximo de 14."
+      ],
+      "vias": [
+        {
+          "id": "bachiller-tecnico",
+          "etiqueta": "Bachillerato o Técnico de Formación Profesional (vía 1)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Calificación del expediente académico",
+              "ayuda": "Nota media del título de Bachiller o de Técnico de FP, con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "modalidad",
+              "etiqueta": "¿Has cursado alguna modalidad de Bachillerato prioritaria para el ciclo solicitado?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 5 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Depende del ciclo de Grado Superior solicitado (Anexo III de la Orden).",
+              "enlace": {
+                "texto": "Ver modalidades de Bachillerato prioritarias (PDF oficial)",
+                "url": "https://www.educa.jcyl.es/fp/es/admision-alumnado-87329/criterios-baremacion/criterios-baremacion-grado-medio-superior.ficheros/1797689-Modalidades%20Bachillerato.pdf"
+              }
+            },
+            {
+              "tipo": "opcion",
+              "id": "materia",
+              "etiqueta": "¿Has cursado alguna materia de Bachillerato prioritaria para el ciclo solicitado?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Solo si existe materia prioritaria para ese ciclo en el Anexo III."
+            },
+            {
+              "tipo": "opcion",
+              "id": "gm",
+              "etiqueta": "¿Has cursado un Grado Medio cuya familia esté en la misma opción que el Grado Superior solicitado?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 5 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Consulta la relación de opciones de familias profesionales (Anexo IV de la Orden).",
+              "enlace": {
+                "texto": "Ver preferencias desde Grado Medio (PDF oficial)",
+                "url": "https://www.educa.jcyl.es/fp/es/admision-alumnado-87329/criterios-baremacion/criterios-baremacion-grado-medio-superior.ficheros/1797688-Preferencias%20desde%20GM.pdf"
+              }
+            },
+            {
+              "tipo": "opcion",
+              "id": "familiaNumerosa",
+              "etiqueta": "¿Tienes la condición legal de familia numerosa?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ubicacion",
+              "etiqueta": "¿Dónde obtuviste el título?",
+              "opciones": [
+                { "valor": "cyl", "etiqueta": "En Castilla y León", "puntos": 2 },
+                { "valor": "limitrofe", "etiqueta": "En una provincia limítrofe a Castilla y León", "puntos": 1 },
+                { "valor": "otra", "etiqueta": "En otra comunidad autónoma", "puntos": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prueba",
+          "etiqueta": "Curso de formación específico o prueba de acceso (vía 2)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Calificación del curso o de la prueba de acceso",
+              "ayuda": "Nota numérica con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "familiaNumerosa",
+              "etiqueta": "¿Tienes la condición legal de familia numerosa?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ubicacion",
+              "etiqueta": "¿Dónde superaste el curso o la prueba?",
+              "opciones": [
+                { "valor": "cyl", "etiqueta": "En Castilla y León", "puntos": 2 },
+                { "valor": "limitrofe", "etiqueta": "En una provincia limítrofe a Castilla y León", "puntos": 1 },
+                { "valor": "otra", "etiqueta": "En otra comunidad autónoma", "puntos": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tecnico-superior",
+          "etiqueta": "Título de Técnico Superior (vía 3)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Calificación del expediente académico",
+              "ayuda": "Nota media del título con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "familiaNumerosa",
+              "etiqueta": "¿Tienes la condición legal de familia numerosa?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ubicacion",
+              "etiqueta": "¿Dónde obtuviste el título?",
+              "opciones": [
+                { "valor": "cyl", "etiqueta": "En Castilla y León", "puntos": 2 },
+                { "valor": "limitrofe", "etiqueta": "En una provincia limítrofe a Castilla y León", "puntos": 1 },
+                { "valor": "otra", "etiqueta": "En otra comunidad autónoma", "puntos": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

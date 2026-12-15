@@ -13,6 +13,7 @@
     "test": "vitest run",
     "data:validate": "tsx scripts/validate-data.ts",
     "data:validate:all": "tsx scripts/validate-data.ts --all",
+    "data:validate:baremo": "tsx scripts/validate-baremo.ts",
     "map:build": "node scripts/build-map.mjs",
     "data:scrape": "node scripts/scrape-educaweb.mjs && npm run data:officialize",
     "data:scrape:offline": "node scripts/scrape-educaweb.mjs --cache=.cache/educaweb --delay=0 && npm run data:officialize",

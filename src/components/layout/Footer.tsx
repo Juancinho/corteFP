@@ -60,6 +60,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link prefetch={false} href="/calculadora"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Calculadora de baremo
+                </Link>
+              </li>
+              <li>
                 <Link prefetch={false} href="/#familias"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >

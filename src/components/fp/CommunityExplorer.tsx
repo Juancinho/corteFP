@@ -161,6 +161,7 @@ export function CommunityExplorer({
   });
   const [urlLista, setUrlLista] = React.useState(false);
   const [detalleMontado, setDetalleMontado] = React.useState(false);
+  const [origenNota, setOrigenNota] = React.useState<"calculadora" | null>(null);
   const ultimoSearchRef = React.useRef<string | null>(null);
 
   // La ficha de detalle se carga como chunk aparte al primer gesto sobre los
@@ -174,6 +175,7 @@ export function CommunityExplorer({
     (search: string) => {
       const params = Object.fromEntries(new URLSearchParams(search).entries());
       setFiltros(inicialesDesdeParams(opciones, params));
+      setOrigenNota(params.origen === "calculadora" ? "calculadora" : null);
       setOrden(inicialesOrden(params));
       const n = Number(params.pagina);
       setPagina(Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1);
@@ -276,6 +278,7 @@ export function CommunityExplorer({
     if (filtros.modalidad) params.set("modalidad", filtros.modalidad);
     if (filtros.turno) params.set("turno", filtros.turno);
     if (filtros.usarNota) params.set("nota", String(filtros.notaUsuario));
+    if (filtros.usarNota && origenNota) params.set("origen", origenNota);
     if (sortKey !== "nota") params.set("sort", sortKey);
     if (sortDir !== (sortKey === "nota" ? "desc" : "asc")) params.set("dir", sortDir);
     if (pagina > 1) params.set("pagina", String(pagina));
@@ -284,11 +287,12 @@ export function CommunityExplorer({
     ultimoSearchRef.current = qs;
     const url = `/comunidades/${meta.id}${qs ? `?${qs}` : ""}`;
     window.history.replaceState(null, "", url);
-  }, [urlLista, filtros, sortKey, sortDir, pagina, detalleOpen, detalleId, meta.id]);
+  }, [urlLista, filtros, origenNota, sortKey, sortDir, pagina, detalleOpen, detalleId, meta.id]);
 
   const onChangeFiltros = React.useCallback(
     (patch: Partial<FiltrosUI>) => {
       setPagina(1);
+      if (patch.notaUsuario !== undefined) setOrigenNota(null);
       setFiltros((prev) => {
         const siguienteGrado = patch.grado !== undefined ? patch.grado : prev.grado;
         const escala = getEscalaParaGrado(opciones, siguienteGrado);
@@ -311,6 +315,7 @@ export function CommunityExplorer({
 
   const onReset = React.useCallback(() => {
     setPagina(1);
+    setOrigenNota(null);
     setFiltros((prev) => {
       const escalaGeneral = getEscalaParaGrado(opciones, null);
       return {
@@ -434,7 +439,9 @@ export function CommunityExplorer({
         )}
         {activos === 0 && ". "}{" "}
         {filtros.usarNota
-          ? `Comparando con tu nota ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario}.`
+          ? `Comparando con tu nota ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario}.${
+              origenNota === "calculadora" ? " Nota importada de la calculadora de baremo." : ""
+            }`
           : "Activa «Mi nota» para ver en qué ciclos entrarías."}
       </p>
 

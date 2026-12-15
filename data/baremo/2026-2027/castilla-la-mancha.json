@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "castilla-la-mancha-2026-2027",
+  "comunidadId": "castilla-la-mancha",
+  "curso": "2026-2027",
+  "version": "2026.04.22",
+  "estado": "verificado",
+  "fechaVerificacion": "2026-12-15",
+  "normativa": [
+    {
+      "titulo": "Resolución de 22/04/2026, de la Dirección General de Formación Profesional, por la que se convoca el procedimiento de admisión para el curso 2026/2027 en ciclos formativos de Grado Medio y Grado Superior en modalidad presencial (DOCM 29/04/2026; Anexo III)",
+      "url": "https://docm.jccm.es/docm/verArchivoHtml.do?ruta=2026%2F04%2F29%2Fhtml%2F2026_3122.html&tipo=rutaDocm",
+      "fechaPublicacion": "2026-04-22"
+    },
+    {
+      "titulo": "Resolución de 25/05/2026, de la Dirección General de Formación Profesional, por la que se convoca el procedimiento de admisión para el curso 2026/2027 en cursos de especialización de Formación Profesional (Grados E) (Anexo I)",
+      "url": "https://educacion.castillalamancha.es/sites/default/files/2026-06/Resoluci%C3%B3n%2025-05-2026%20DG%20FP%20procedimiento%20admisi%C3%B3n%20curso%2026-27%20cursos%20especializaci%C3%B3n%20FP%20%28grados%20E%29.pdf",
+      "fechaPublicacion": "2026-05-25"
+    },
+    {
+      "titulo": "Preguntas frecuentes de admisión: Grado Básico, Grado Medio y Grado Superior (baremo, Anexo IV)",
+      "url": "https://educacion.castillalamancha.es/fp/preguntas-frecuentes-ciclos-formativos-de-grado-basico-grado-medio-y-grado-superior",
+      "nota": "Consulta del 15 de diciembre de 2026."
+    }
+  ],
+  "avisos": [
+    "La convocatoria 2025-2026 ya aplicaba el mismo baremo de 22 puntos (nota media + 12 en Castilla-La Mancha o 2 fuera)."
+  ],
+  "grados": {
+    "medio": {
+      "escalaMaxima": 22,
+      "resumen": "Nota media del título, estudios o prueba (hasta 10) + 12 puntos si se obtuvo en Castilla-La Mancha o 2 si fue fuera de la comunidad.",
+      "avisos": [
+        "El baremo suma 12 puntos por obtener el título, estudios o superar la prueba o curso en centros de Castilla-La Mancha, o 2 puntos si fue fuera. No es un baremo sobre 10.",
+        "Antes de la nota hay prioridades de cupo y de finalización en los últimos tres cursos que no suman puntos."
+      ],
+      "integracionNota": {
+        "permitida": false,
+        "motivo": "Las notas de corte de Grado Medio de Castilla-La Mancha cargadas en el explorador están a escala 10 (curso 2025-2026) y no son comparables con el baremo 22 de la convocatoria 2026-2027. Pendiente de auditar los datos de corte oficiales antes de usar el resultado como «Mi nota»."
+      },
+      "vias": [
+        {
+          "id": "titulacion",
+          "etiqueta": "Título de ESO, Técnico Básico u otros estudios que dan acceso (vía de titulación)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título o estudios que dan acceso",
+              "ayuda": "Para la ESO, media aritmética de 3.º y 4.º sin Religión (dos decimales). Para Técnico Básico, media de ámbitos, módulos y proyecto."
+            },
+            {
+              "tipo": "opcion",
+              "id": "clm",
+              "etiqueta": "¿Obtuviste el título o estudios en centros docentes de Castilla-La Mancha?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí, en Castilla-La Mancha", "puntos": 12 },
+                { "valor": "no", "etiqueta": "No, fuera de Castilla-La Mancha", "puntos": 2 }
+              ],
+              "ayuda": "Se puntúa el centro donde se obtuvo el título o se realizaron los estudios."
+            }
+          ]
+        },
+        {
+          "id": "prueba",
+          "etiqueta": "Prueba de acceso o curso de formación específico",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota de la prueba o del curso de acceso",
+              "ayuda": "Calificación numérica de la prueba o del curso, con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "clm",
+              "etiqueta": "¿Superaste la prueba o curso en centros docentes de Castilla-La Mancha?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí, en Castilla-La Mancha", "puntos": 12 },
+                { "valor": "no", "etiqueta": "No, fuera de Castilla-La Mancha", "puntos": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "superior": {
+      "escalaMaxima": 22,
+      "resumen": "Nota media del título, estudios o prueba (hasta 10) + 12 puntos si se obtuvo en Castilla-La Mancha o 2 si fue fuera de la comunidad.",
+      "avisos": [
+        "El baremo suma 12 puntos por obtener el título, estudios o superar la prueba o curso en centros de Castilla-La Mancha, o 2 puntos si fue fuera. No es un baremo sobre 10.",
+        "Antes de la nota hay prioridades de cupo y de finalización en los últimos tres cursos que no suman puntos."
+      ],
+      "integracionNota": {
+        "permitida": false,
+        "motivo": "Las notas de corte de Grado Superior de Castilla-La Mancha cargadas en el explorador están a escala 10 (curso 2025-2026) y no son comparables con el baremo 22 de la convocatoria 2026-2027. Pendiente de auditar los datos de corte oficiales antes de usar el resultado como «Mi nota»."
+      },
+      "vias": [
+        {
+          "id": "titulacion",
+          "etiqueta": "Bachillerato, Técnico de Grado Medio u otros estudios que dan acceso",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título o estudios que dan acceso",
+              "ayuda": "Media aritmética de las materias o módulos del título que da acceso, con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "clm",
+              "etiqueta": "¿Obtuviste el título o estudios en centros docentes de Castilla-La Mancha?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí, en Castilla-La Mancha", "puntos": 12 },
+                { "valor": "no", "etiqueta": "No, fuera de Castilla-La Mancha", "puntos": 2 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prueba",
+          "etiqueta": "Prueba de acceso o curso de formación específico",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota de la prueba o del curso de acceso",
+              "ayuda": "Calificación numérica de la prueba o del curso, con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "clm",
+              "etiqueta": "¿Superaste la prueba o curso en centros docentes de Castilla-La Mancha?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí, en Castilla-La Mancha", "puntos": 12 },
+                { "valor": "no", "etiqueta": "No, fuera de Castilla-La Mancha", "puntos": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "especializacion": {
+      "escalaMaxima": 22,
+      "resumen": "Cursos de Especialización: nota media del título que da acceso (hasta 10) + 12 puntos si el título se obtuvo en Castilla-La Mancha o 2 si fue fuera.",
+      "avisos": [
+        "Solo pueden acceder quienes estén en posesión de los títulos de Técnico o Técnico Superior que dan acceso al curso de especialización concreto."
+      ],
+      "vias": [
+        {
+          "id": "titulacion",
+          "etiqueta": "Título de Técnico o Técnico Superior que da acceso al curso",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título que da acceso",
+              "ayuda": "Media aritmética de las materias, áreas o módulos de los estudios aportados, con dos decimales."
+            },
+            {
+              "tipo": "opcion",
+              "id": "clm",
+              "etiqueta": "¿Obtuviste el título en centros docentes de Castilla-La Mancha?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí, en Castilla-La Mancha", "puntos": 12 },
+                { "valor": "no", "etiqueta": "No, fuera de Castilla-La Mancha", "puntos": 2 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

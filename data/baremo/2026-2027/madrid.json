@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "madrid-2026-2027",
+  "comunidadId": "madrid",
+  "curso": "2026-2027",
+  "version": "2026.05.22",
+  "estado": "verificado",
+  "fechaVerificacion": "2026-12-15",
+  "normativa": [
+    {
+      "titulo": "Instrucciones de admisión a ciclos formativos de Grado Medio, curso 2026-2027 (Anexo II)",
+      "url": "https://www.comunidad.madrid/docs/2026-05/instrucciones_admision_cfgm_26_27_sello.pdf",
+      "fechaPublicacion": "2026-05-22"
+    },
+    {
+      "titulo": "Instrucciones de admisión a ciclos formativos de Grado Superior, curso 2026-2027 (Anexos II-A, II-B y II-C)",
+      "url": "https://www.comunidad.madrid/docs/2026-05/instrucciones_admision_cfgs_26_27_vf_sello.pdf",
+      "fechaPublicacion": "2026-05-22"
+    },
+    {
+      "titulo": "Instrucciones de admisión a ciclos formativos de Grado Básico, curso 2026-2027 (Anexo I)",
+      "url": "https://www.comunidad.madrid/docs/2026-05/instrucciones_admision_gb_26_27_vf_sello.pdf",
+      "fechaPublicacion": "2026-05-22"
+    },
+    {
+      "titulo": "Portal de admisión en Formación Profesional de la Comunidad de Madrid",
+      "url": "https://www.comunidad.madrid/educacion/admision-formacion-profesional",
+      "nota": "Página actualizada el 11 de septiembre de 2026; consultada el 15 de diciembre de 2026."
+    }
+  ],
+  "avisos": [
+    "Baremo orientativo para la convocatoria 2026-2027. La nota de corte depende de la oferta y la demanda de cada curso."
+  ],
+  "grados": {
+    "basico": {
+      "escalaMaxima": 16,
+      "resumen": "En Grado Básico no se usa la nota media: puntúan el curso de ESO cursado (10 o 5) y la edad en el año de la solicitud (hasta 6).",
+      "avisos": [
+        "El baremo de Grado Básico no utiliza la nota media del expediente.",
+        "Se aplica a la oferta ordinaria de Grado Básico en centros sostenidos con fondos públicos."
+      ],
+      "vias": [
+        {
+          "id": "gb",
+          "etiqueta": "Grado Básico (currículo ordinario)",
+          "componentes": [
+            {
+              "tipo": "opcion",
+              "id": "cursoEso",
+              "etiqueta": "¿Qué curso de ESO has cursado?",
+              "opciones": [
+                { "valor": "3eso", "etiqueta": "Tercer curso de ESO", "puntos": 10 },
+                { "valor": "2eso", "etiqueta": "Segundo curso de ESO (excepcionalmente)", "puntos": 5 }
+              ],
+              "ayuda": "Haber cursado 3.º de ESO suma 10 puntos; 2.º de ESO, 5 puntos."
+            },
+            {
+              "tipo": "opcion",
+              "id": "edad",
+              "etiqueta": "Edad que cumples en 2026 y semestre en que la cumples",
+              "opciones": [
+                { "valor": "17-1", "etiqueta": "17 años entre el 1 de enero y el 30 de junio", "puntos": 6 },
+                { "valor": "17-2", "etiqueta": "17 años entre el 1 de julio y el 31 de diciembre", "puntos": 5 },
+                { "valor": "16-1", "etiqueta": "16 años entre el 1 de enero y el 30 de junio", "puntos": 4 },
+                { "valor": "16-2", "etiqueta": "16 años entre el 1 de julio y el 31 de diciembre", "puntos": 3 },
+                { "valor": "15-1", "etiqueta": "15 años entre el 1 de enero y el 30 de junio", "puntos": 2 },
+                { "valor": "15-2", "etiqueta": "15 años entre el 1 de julio y el 31 de diciembre", "puntos": 1 }
+              ],
+              "ayuda": "Se refiere al año natural de la solicitud de admisión (2026)."
+            }
+          ]
+        }
+      ]
+    },
+    "medio": {
+      "escalaMaxima": 28,
+      "resumen": "Nota media del título (hasta 10) + año de obtención (5, 4 o 2) + Madrid o empadronamiento (5) + vinculación (hasta 3) + idioma en ciclos bilingües (hasta 5).",
+      "avisos": [
+        "El máximo de 28 solo se alcanza en ciclos bilingües con nivel C2 acreditado. Si el ciclo no es bilingüe, el máximo es 23.",
+        "El año de titulación no suma por cada año: 5 si es el mismo año de la solicitud, 4 si fue el año anterior y 2 si fue hace dos años o más."
+      ],
+      "vias": [
+        {
+          "id": "via-a",
+          "etiqueta": "ESO o Técnico Básico (vía A)",
+          "descripcion": "Vía A: título de Graduado en ESO o de Técnico Básico.",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del expediente académico",
+              "ayuda": "Con dos decimales. No se incluye la calificación de Religión. Para la ESO se usan las materias de 3.º y 4.º."
+            },
+            {
+              "tipo": "antiguedad",
+              "id": "anio",
+              "etiqueta": "Año de obtención del título",
+              "tramos": [
+                { "desdeAnios": 0, "hastaAnios": 0, "etiqueta": "Mismo año de la solicitud (2026)", "puntos": 5 },
+                { "desdeAnios": 1, "hastaAnios": 1, "etiqueta": "Año anterior (2025)", "puntos": 4 },
+                { "desdeAnios": 2, "hastaAnios": null, "etiqueta": "Dos o más años antes (2024 o antes)", "puntos": 2 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "madrid",
+              "etiqueta": "¿Has obtenido el título en centros de la Comunidad de Madrid o estás empadronado en Madrid?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 5 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Solo se puntúa una de las dos circunstancias: se suma 5 una sola vez aunque se cumplan ambas."
+            },
+            {
+              "tipo": "opcion",
+              "id": "tecnicoBasico",
+              "etiqueta": "¿Tienes un título de Técnico Básico de la misma familia profesional que el Grado Medio solicitado?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 3 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Solo si el título de Técnico Básico pertenece a la misma familia profesional del ciclo de Grado Medio que solicitas."
+            },
+            {
+              "tipo": "opcion",
+              "id": "bilingue",
+              "etiqueta": "Si el ciclo solicitado es bilingüe: nivel de idioma acreditado",
+              "opciones": [
+                { "valor": "no", "etiqueta": "El ciclo no es bilingüe o no acredito nivel", "puntos": 0 },
+                { "valor": "b2", "etiqueta": "Nivel B2 o equivalente", "puntos": 2 },
+                { "valor": "c1", "etiqueta": "Nivel C1 o equivalente", "puntos": 4 },
+                { "valor": "c2", "etiqueta": "Nivel C2 o equivalente", "puntos": 5 }
+              ],
+              "ayuda": "Criterio específico de ciclos bilingües (Anexo II-C de las instrucciones de Grado Superior)."
+            }
+          ]
+        },
+        {
+          "id": "via-bc",
+          "etiqueta": "Prueba de acceso, curso preparatorio o título de Técnico/Técnico Superior (vías B y C)",
+          "descripcion": "Vías B y C: prueba de acceso o curso de formación específico preparatorio; título de Técnico o Técnico Superior.",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título o calificación de la prueba de acceso",
+              "ayuda": "Con dos decimales. Si el certificado de la prueba no indica nota final, se usa 5."
+            },
+            {
+              "tipo": "antiguedad",
+              "id": "anio",
+              "etiqueta": "Año de obtención del título o de superación de la prueba",
+              "tramos": [
+                { "desdeAnios": 0, "hastaAnios": 0, "etiqueta": "Mismo año de la solicitud (2026)", "puntos": 5 },
+                { "desdeAnios": 1, "hastaAnios": 1, "etiqueta": "Año anterior (2025)", "puntos": 4 },
+                { "desdeAnios": 2, "hastaAnios": null, "etiqueta": "Dos o más años antes (2024 o antes)", "puntos": 2 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "madrid",
+              "etiqueta": "¿Has obtenido el título, realizado la prueba o el curso en centros de Madrid o estás empadronado en Madrid?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 5 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Solo se puntúa una de las dos circunstancias."
+            },
+            {
+              "tipo": "opcion",
+              "id": "tecnicoBasico",
+              "etiqueta": "¿Tienes un título de Técnico Básico de la misma familia profesional que el Grado Medio solicitado?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 3 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "bilingue",
+              "etiqueta": "Si el ciclo solicitado es bilingüe: nivel de idioma acreditado",
+              "opciones": [
+                { "valor": "no", "etiqueta": "El ciclo no es bilingüe o no acredito nivel", "puntos": 0 },
+                { "valor": "b2", "etiqueta": "Nivel B2 o equivalente", "puntos": 2 },
+                { "valor": "c1", "etiqueta": "Nivel C1 o equivalente", "puntos": 4 },
+                { "valor": "c2", "etiqueta": "Nivel C2 o equivalente", "puntos": 5 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "superior": {
+      "escalaMaxima": 28,
+      "resumen": "Nota media del título o prueba (hasta 10) + año de obtención (5, 4 o 2) + Madrid o empadronamiento (5) + vinculación con el ciclo (3) + idioma en ciclos bilingües (hasta 5).",
+      "avisos": [
+        "El máximo de 28 solo se alcanza en ciclos bilingües con nivel C2 acreditado. Si el ciclo no es bilingüe, el máximo es 23.",
+        "De los tres criterios de vinculación (Técnico de GM de la misma familia, modalidad de Bachillerato vinculada o prueba de acceso vinculada) solo se puntúa uno: 3 puntos."
+      ],
+      "vias": [
+        {
+          "id": "via-a-b-c",
+          "etiqueta": "Bachillerato, Técnico de Grado Medio, prueba de acceso o título superior (vías A, B y C)",
+          "descripcion": "Baremo del Anexo II-A de las instrucciones de Grado Superior.",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del expediente académico del título o calificación de la prueba",
+              "ayuda": "Con dos decimales. No se incluye Religión. Si la prueba de acceso no tiene nota final, se usa 5."
+            },
+            {
+              "tipo": "antiguedad",
+              "id": "anio",
+              "etiqueta": "Año de obtención del título o de superación de la prueba o curso",
+              "tramos": [
+                { "desdeAnios": 0, "hastaAnios": 0, "etiqueta": "Mismo año de la solicitud (2026)", "puntos": 5 },
+                { "desdeAnios": 1, "hastaAnios": 1, "etiqueta": "Año anterior (2025)", "puntos": 4 },
+                { "desdeAnios": 2, "hastaAnios": null, "etiqueta": "Dos o más años antes (2024 o antes)", "puntos": 2 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "madrid",
+              "etiqueta": "¿Has obtenido el título, realizado la prueba o el curso en centros de Madrid o estás empadronado en Madrid?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 5 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Solo se puntúa una de las dos circunstancias."
+            },
+            {
+              "tipo": "opcion",
+              "id": "vinculo",
+              "etiqueta": "Vinculación con el ciclo solicitado (solo se puntúa una)",
+              "opciones": [
+                { "valor": "tecnico", "etiqueta": "Título de Técnico de Grado Medio de la misma familia profesional", "puntos": 3 },
+                { "valor": "modalidad", "etiqueta": "Modalidad de Bachillerato vinculada a la familia del ciclo", "puntos": 3 },
+                { "valor": "prueba", "etiqueta": "Prueba de acceso a Grado Superior vinculada al ciclo o familia", "puntos": 3 },
+                { "valor": "ninguna", "etiqueta": "Ninguna de las anteriores", "puntos": 0 }
+              ],
+              "ayuda": "La vinculación entre familia profesional y modalidad de Bachillerato figura en el Anexo II-A de las instrucciones oficiales.",
+              "enlace": {
+                "texto": "Ver Anexo II-A (instrucciones 2026-2027)",
+                "url": "https://www.comunidad.madrid/docs/2026-05/instrucciones_admision_cfgs_26_27_vf_sello.pdf"
+              }
+            },
+            {
+              "tipo": "opcion",
+              "id": "bilingue",
+              "etiqueta": "Si el ciclo solicitado es bilingüe: nivel de idioma acreditado",
+              "opciones": [
+                { "valor": "no", "etiqueta": "El ciclo no es bilingüe o no acredito nivel", "puntos": 0 },
+                { "valor": "b2", "etiqueta": "Nivel B2 o equivalente", "puntos": 2 },
+                { "valor": "c1", "etiqueta": "Nivel C1 o equivalente", "puntos": 4 },
+                { "valor": "c2", "etiqueta": "Nivel C2 o equivalente", "puntos": 5 }
+              ],
+              "ayuda": "Solo suma si el ciclo solicitado es bilingüe (Anexo II-C)."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
