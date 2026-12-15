@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": [
       "./data/ccaa/**/*.json",
+      "./data/historico/**/*.json",
       "./data/catalogo-ciclos.json",
       "./data/busqueda-indice.json",
       "./data/busqueda-sugerencias.json",

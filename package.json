@@ -19,7 +19,8 @@
     "catalog:build": "node scripts/build-catalog.mjs",
     "data:officialize": "tsx scripts/officialize-data.ts",
     "data:extra-oficial": "tsx scripts/ingest-extra-oficial.ts",
-    "data:enrich-web": "tsx scripts/enrich-centros-web.ts"
+    "data:enrich-web": "tsx scripts/enrich-centros-web.ts",
+    "data:validate:historico": "tsx scripts/validate-historico.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.4",

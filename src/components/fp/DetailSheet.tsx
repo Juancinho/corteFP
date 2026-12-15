@@ -36,12 +36,19 @@ import {
   MODALIDAD_LABEL,
   TURNO_LABEL,
 } from "@/lib/constants";
-import { formatDiferencia, formatFecha, formatNota } from "@/lib/format";
 import {
-  compararNotaConUsuario,
-  getFilasMismaOferta,
-  getTendencia,
-} from "@/lib/fp-utils";
+  formatCursoCorto,
+  formatDiferencia,
+  formatFecha,
+  formatNota,
+} from "@/lib/format";
+import { compararNotaConUsuario, getFilasMismaOferta } from "@/lib/fp-utils";
+import {
+  analizarHistorico,
+  ESTADO_PUNTO_LABEL,
+  GRANULARIDAD_LABEL,
+  resolverHistorico,
+} from "@/lib/historico";
 import {
   CLASE_SCORE_BARRA,
   CLASE_SCORE_BARRA_BASE,
@@ -49,7 +56,7 @@ import {
   porcentajeNota,
 } from "@/lib/score-styles";
 import { cn } from "@/lib/utils";
-import type { RegistroFP } from "@/types/fp";
+import type { DatasetHistorico, RegistroFP } from "@/types/fp";
 
 const CLASE_SCORE = {
   verde: "score-verde",
@@ -72,6 +79,9 @@ export interface DetailSheetProps {
   usarNota: boolean;
   notaUsuario: number;
   escalaUsuario: number;
+  /** Histórico sidecar de la comunidad (puede llegar después de abrir la ficha). */
+  historico?: DatasetHistorico | null;
+  cargandoHistorico?: boolean;
 }
 
 export function DetailSheet({
@@ -87,6 +97,8 @@ export function DetailSheet({
   usarNota,
   notaUsuario,
   escalaUsuario,
+  historico,
+  cargandoHistorico = false,
 }: DetailSheetProps) {
   if (!registro) {
     return (
@@ -106,7 +118,17 @@ export function DetailSheet({
   const seleccionadoComparador = selectedCompareIds.has(registro.id);
   const filasOferta = getFilasMismaOferta(registrosComunidad, registro);
   const comparacion = compararNotaConUsuario(registro, notaUsuario, escalaUsuario, usarNota);
-  const tendencia = getTendencia(admision.historico);
+  const historicoResuelto = resolverHistorico(registro, historico);
+  const analisisHistorico = analizarHistorico(
+    historicoResuelto?.puntos ?? admision.historico,
+    admision.escalaMaxima,
+  );
+  const tendencia = analisisHistorico.variacion;
+  const subtituloEvolucion = historicoResuelto
+    ? historicoResuelto.granularidad === "via"
+      ? "Nota de corte de esta vía en cursos anteriores."
+      : `${GRANULARIDAD_LABEL[historicoResuelto.granularidad]}.`
+    : "Nota de corte de esta vía en cursos anteriores.";
   const coords = centro.coordenadas;
   const mostrarAdjudicacion = esAdjudicacionExcepcion(admision.adjudicacion);
   const mostrarEscala = admision.escalaMaxima !== 10;
@@ -437,7 +459,7 @@ export function DetailSheet({
                   Evolución histórica
                 </h3>
                 <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
-                  Nota de corte de esta vía en cursos anteriores.
+                  {subtituloEvolucion}
                 </p>
               </div>
               {tendencia && (
@@ -450,7 +472,11 @@ export function DetailSheet({
                         ? "text-[var(--success)]"
                         : "text-muted-foreground",
                   )}
-                  title="Variación entre los dos últimos cursos publicados"
+                  title={
+                    analisisHistorico.tendencia
+                      ? `Variación entre los dos últimos cursos consecutivos de la misma escala (${analisisHistorico.tendencia.cursos} cursos publicados)`
+                      : "Variación entre los dos últimos cursos consecutivos de la misma escala"
+                  }
                 >
                   {tendencia.delta > 0 ? (
                     <TrendingUp className="size-3.5" aria-hidden="true" />
@@ -463,11 +489,128 @@ export function DetailSheet({
                 </span>
               )}
             </div>
-            <TrendChart
-              className="mt-2.5"
-              historico={admision.historico}
-              escalaMaxima={admision.escalaMaxima}
-            />
+
+            {historicoResuelto?.isSampleData && (
+              <div
+                role="note"
+                className="mt-2.5 rounded-[14px] border border-[color-mix(in_srgb,var(--warning)_35%,transparent)] bg-[color-mix(in_srgb,var(--warning)_9%,transparent)] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-foreground"
+              >
+                <SampleBadge />
+                <span className="mt-1 block text-muted-foreground">
+                  Serie de ejemplo para probar la evolución: estos cursos no proceden de una fuente
+                  oficial. No los uses para decidir tu admisión.
+                </span>
+              </div>
+            )}
+
+            {historicoResuelto && historicoResuelto.granularidad !== "via" && (
+              <p className="mt-2.5 rounded-[14px] border border-border bg-secondary/40 px-3.5 py-2.5 text-[11.5px] leading-relaxed text-muted-foreground">
+                La fuente oficial publica este histórico con menor detalle:{" "}
+                {GRANULARIDAD_LABEL[historicoResuelto.granularidad].toLowerCase()}. No es una
+                serie de esta vía concreta y puede incluir otras vías o adjudicaciones.
+              </p>
+            )}
+
+            {analisisHistorico.cambiosEscala.length > 0 && (
+              <p className="mt-2.5 rounded-[14px] border border-[color-mix(in_srgb,var(--warning)_35%,transparent)] bg-[color-mix(in_srgb,var(--warning)_7%,transparent)] px-3.5 py-2.5 text-[11.5px] leading-relaxed text-foreground">
+                <span className="font-medium">La escala cambia entre cursos:</span>{" "}
+                {analisisHistorico.cambiosEscala
+                  .map(
+                    (cambio) =>
+                      `${cambio.cursoAnterior} sobre ${cambio.escalaAnterior} → ${cambio.curso} sobre ${cambio.escala}`,
+                  )
+                  .join("; ")}
+                . No se comparan directamente ni se conectan en el gráfico.
+              </p>
+            )}
+
+            {analisisHistorico.huecos.length > 0 && (
+              <p className="mt-2.5 rounded-[14px] border border-border bg-secondary/40 px-3.5 py-2.5 text-[11.5px] leading-relaxed text-muted-foreground">
+                Faltan cursos intermedios entre{" "}
+                {analisisHistorico.huecos
+                  .map((hueco) => `${hueco.cursoAnterior} y ${hueco.curso}`)
+                  .join("; ")}
+                . No se interpolan ni se conectan los tramos.
+              </p>
+            )}
+
+            {cargandoHistorico && !historicoResuelto ? (
+              <div className="mt-2.5 rounded-[20px] border border-dashed border-border bg-secondary/25 px-5 py-8 text-center text-[12px] text-muted-foreground">
+                Cargando histórico oficial…
+              </div>
+            ) : (
+              <TrendChart
+                className="mt-2.5"
+                historico={historicoResuelto?.puntos ?? admision.historico}
+                escalaMaxima={admision.escalaMaxima}
+              />
+            )}
+
+            {historicoResuelto && historicoResuelto.puntos.length > 0 && (
+              <div className="mt-3 overflow-hidden rounded-[14px] border border-border">
+                <table className="w-full border-collapse text-left">
+                  <caption className="sr-only">
+                    Cursos publicados con su nota, escala, estado y fuente
+                  </caption>
+                  <thead className="bg-[var(--surface-soft)] text-[10.5px] font-medium text-muted-foreground">
+                    <tr>
+                      <th scope="col" className="px-3 py-2 font-medium">Curso</th>
+                      <th scope="col" className="px-3 py-2 text-right font-medium">Corte</th>
+                      <th scope="col" className="px-3 py-2 text-right font-medium">Escala</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Estado</th>
+                      <th scope="col" className="px-3 py-2 text-right font-medium">Fuente</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border text-[11.5px]">
+                    {analisisHistorico.puntos.map((punto) => {
+                      const fuentePunto =
+                        punto.fuente ??
+                        (historicoResuelto.isSampleData
+                          ? undefined
+                          : historicoResuelto.fuenteGeneral);
+                      return (
+                        <tr key={punto.curso}>
+                          <th scope="row" className="px-3 py-2 font-medium text-foreground">
+                            <span className="tnum" title={punto.curso}>
+                              {formatCursoCorto(punto.curso)}
+                            </span>
+                          </th>
+                          <td className="tnum px-3 py-2 text-right font-semibold text-foreground">
+                            {punto.notaCorte === null ? "—" : formatNota(punto.notaCorte)}
+                          </td>
+                          <td className="tnum px-3 py-2 text-right text-muted-foreground">
+                            /{punto.escalaMaxima}
+                          </td>
+                          <td className="px-3 py-2 text-muted-foreground">
+                            {punto.esNumerico
+                              ? "Con nota"
+                              : ESTADO_PUNTO_LABEL[punto.estado]}
+                          </td>
+                          <td className="px-3 py-2 text-right">
+                            {historicoResuelto.isSampleData ? (
+                              <span className="text-[var(--warning)]">Ejemplo</span>
+                            ) : fuentePunto ? (
+                              <a
+                                href={fuentePunto.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                                title={fuentePunto.nombre}
+                              >
+                                Ver
+                                <ExternalLink className="size-3" aria-hidden="true" />
+                              </a>
+                            ) : (
+                              <span className="text-muted-foreground">—</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
 
           {/* Ubicación del centro */}

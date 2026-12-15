@@ -8,7 +8,11 @@ import { EmptyCommunity } from "@/components/fp/EmptyCommunity";
 import { UrlParamsObserver } from "@/components/fp/UrlParamsObserver";
 import { COMUNIDAD_IDS } from "@/types/fp";
 import { esComunidadId, getCcaaMeta } from "@/data/ccaa-metadata";
-import { getFichaComunidad, getPayloadComunidad } from "@/data/repository";
+import {
+  getFichaComunidad,
+  getHistoricoComunidad,
+  getPayloadComunidad,
+} from "@/data/repository";
 
 interface ComunidadPageProps {
   params: Promise<{ slug: string }>;
@@ -68,7 +72,13 @@ export default async function ComunidadPage({ params }: ComunidadPageProps) {
         <Suspense fallback={null}>
           <UrlParamsObserver />
         </Suspense>
-        <CommunityExplorer key={slug} meta={meta} resumen={resumen} payload={payload} />
+        <CommunityExplorer
+          key={slug}
+          meta={meta}
+          resumen={resumen}
+          payload={payload}
+          tieneHistorico={getHistoricoComunidad(slug) !== null}
+        />
       </section>
     </>
   );

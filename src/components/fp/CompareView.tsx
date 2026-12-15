@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
 import {
@@ -31,14 +32,50 @@ import {
   TURNO_LABEL,
 } from "@/lib/constants";
 import { formatDiferencia, formatFecha, formatNota, formatNotaCompacta } from "@/lib/format";
-import { getTendencia } from "@/lib/fp-utils";
+import {
+  analizarHistorico,
+  ESTADO_PUNTO_LABEL,
+  GRANULARIDAD_LABEL,
+  resolverHistorico,
+} from "@/lib/historico";
+import { cargarHistoricoComunidad } from "@/lib/historico-client";
 import { cn } from "@/lib/utils";
+import type { ComunidadId, DatasetHistorico } from "@/types/fp";
 
 const SPRING = { type: "spring" as const, stiffness: 320, damping: 30 };
 
 export function CompareView() {
   const { items, hydrated, removeItem, clear, undo, notice } = useCompare();
   const { openSearch } = useSearch();
+  const [historicos, setHistoricos] = useState<
+    Partial<Record<ComunidadId, DatasetHistorico | null>>
+  >({});
+
+  const comunidadesComparadas = useMemo(
+    () => [...new Set(items.map((item) => item.comunidadId))].sort(),
+    [items],
+  );
+
+  // El histórico no se guarda en localStorage (solo los registros actuales):
+  // se pide al vuelo para las comunidades presentes en el comparador.
+  useEffect(() => {
+    const pendientes = comunidadesComparadas.filter((id) => !(id in historicos));
+    if (pendientes.length === 0) return;
+    let cancelado = false;
+    void Promise.all(
+      pendientes.map(async (id) => [id, await cargarHistoricoComunidad(id)] as const),
+    ).then((resultados) => {
+      if (cancelado) return;
+      setHistoricos((previos) => {
+        const siguiente = { ...previos };
+        for (const [id, dataset] of resultados) siguiente[id] = dataset;
+        return siguiente;
+      });
+    });
+    return () => {
+      cancelado = true;
+    };
+  }, [comunidadesComparadas, historicos]);
 
   if (!hydrated) {
     return (
@@ -97,8 +134,12 @@ export function CompareView() {
   }
 
   const hayEjemplo = items.some((item) => item.registro.isSampleData);
+  const historicoDeItem = (item: (typeof items)[number]) =>
+    resolverHistorico(item.registro, historicos[item.comunidadId]);
   const hayHistorico = items.some((item) =>
-    (item.registro.admision.historico ?? []).some((punto) => punto.notaCorte !== null),
+    (historicoDeItem(item)?.puntos ?? item.registro.admision.historico ?? []).some(
+      (punto) => punto.notaCorte !== null,
+    ),
   );
 
   // Corte más bajo del grupo, comparando siempre en base 10.
@@ -406,11 +447,18 @@ export function CompareView() {
             Tendencia
           </div>
           {items.map((item) => {
-            const tendencia = getTendencia(item.registro.admision.historico);
+            const resuelto = historicoDeItem(item);
+            const analisis = analizarHistorico(
+              resuelto?.puntos ?? item.registro.admision.historico,
+              item.registro.admision.escalaMaxima,
+            );
+            const tendencia = analisis.variacion;
+            const cargando = !(item.comunidadId in historicos);
             return (
               <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
                 <Sparkline
-                  historico={item.registro.admision.historico}
+                  historico={resuelto?.puntos ?? item.registro.admision.historico}
+                  escalaMaxima={item.registro.admision.escalaMaxima}
                   width={112}
                   height={34}
                 />
@@ -437,7 +485,18 @@ export function CompareView() {
                     </span>
                   ) : (
                     <span className="text-[11.5px] text-muted-foreground">
-                      Sin serie histórica suficiente
+                      {cargando
+                        ? "Cargando histórico…"
+                        : analisis.numericos.length === 1
+                          ? "Un solo curso publicado"
+                          : analisis.numericos.length > 1
+                            ? "Sin cursos consecutivos en la misma escala"
+                            : "Sin serie histórica suficiente"}
+                    </span>
+                  )}
+                  {resuelto?.isSampleData && (
+                    <span className="mt-1 block text-[10.5px] font-medium text-[var(--warning)]">
+                      Serie de ejemplo
                     </span>
                   )}
                 </div>
@@ -452,29 +511,48 @@ export function CompareView() {
             Histórico publicado
           </div>
           {items.map((item) => {
-            const historico = item.registro.admision.historico ?? [];
-            const mostrarEscala = item.registro.admision.escalaMaxima !== 10;
+            const resuelto = historicoDeItem(item);
+            const historico = resuelto?.puntos ?? item.registro.admision.historico ?? [];
+            const cargando = !(item.comunidadId in historicos);
+            const analisis = analizarHistorico(
+              historico,
+              item.registro.admision.escalaMaxima,
+            );
             return (
               <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
                 {historico.length > 0 ? (
-                  <ul className="space-y-1.5">
-                    {historico.map((punto) => (
-                      <li
-                        key={punto.curso}
-                        className="flex items-center justify-between gap-3 text-[12px]"
-                      >
-                        <span className="text-muted-foreground">{punto.curso}</span>
-                        <span className="tnum font-medium text-foreground">
-                          {punto.notaCorte === null ? "—" : formatNotaCompacta(punto.notaCorte)}
-                          {punto.notaCorte !== null && mostrarEscala && (
-                            <span className="ml-0.5 text-[10.5px] font-normal text-muted-foreground">
-                              /{item.registro.admision.escalaMaxima}
+                  <>
+                    <ul className="space-y-1.5">
+                      {analisis.puntos.map((punto) => {
+                        const mostrarEscala = punto.escalaMaxima !== 10;
+                        return (
+                          <li
+                            key={punto.curso}
+                            className="flex items-center justify-between gap-3 text-[12px]"
+                          >
+                            <span className="text-muted-foreground">{punto.curso}</span>
+                            <span className="tnum font-medium text-foreground">
+                              {punto.notaCorte === null
+                                ? ESTADO_PUNTO_LABEL[punto.estado]
+                                : formatNotaCompacta(punto.notaCorte)}
+                              {punto.notaCorte !== null && mostrarEscala && (
+                                <span className="ml-0.5 text-[10.5px] font-normal text-muted-foreground">
+                                  /{punto.escalaMaxima}
+                                </span>
+                              )}
                             </span>
-                          )}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    {resuelto && resuelto.granularidad !== "via" && (
+                      <p className="mt-2 text-[10.5px] leading-relaxed text-muted-foreground">
+                        {GRANULARIDAD_LABEL[resuelto.granularidad]}.
+                      </p>
+                    )}
+                  </>
+                ) : cargando ? (
+                  <p className="text-[12px] text-muted-foreground">Cargando histórico…</p>
                 ) : (
                   <p className="text-[12px] text-muted-foreground">Sin cursos anteriores publicados.</p>
                 )}

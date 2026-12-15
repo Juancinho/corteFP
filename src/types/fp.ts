@@ -4,9 +4,11 @@ import {
   COMUNIDAD_IDS,
   CURSO_REGEX,
   ESTADOS_ADMISION,
+  ESTADOS_PUNTO_HISTORICO,
   FAMILIAS_PROFESIONALES,
   FECHA_ISO_REGEX,
   GRADOS,
+  GRANULARIDADES_HISTORICAS,
   MODALIDADES,
   TITULARIDADES,
   TURNOS,
@@ -16,10 +18,12 @@ export {
   COMUNIDAD_IDS,
   CURSO_REGEX,
   ESTADOS_ADMISION,
+  ESTADOS_PUNTO_HISTORICO,
   FAMILIA_EMERGENTE,
   FAMILIAS_PROFESIONALES,
   FECHA_ISO_REGEX,
   GRADOS,
+  GRANULARIDADES_HISTORICAS,
   MODALIDADES,
   TITULARIDADES,
   TURNOS,
@@ -102,11 +106,55 @@ export const CicloSchema = z.object({
 });
 export type Ciclo = z.infer<typeof CicloSchema>;
 
+export const EstadoPuntoHistoricoSchema = z.enum(ESTADOS_PUNTO_HISTORICO);
+export type EstadoPuntoHistorico = z.infer<typeof EstadoPuntoHistoricoSchema>;
+
+export const GranularidadHistoricaSchema = z.enum(GRANULARIDADES_HISTORICAS);
+export type GranularidadHistorica = z.infer<typeof GranularidadHistoricaSchema>;
+
+/**
+ * Un punto de la serie histórica. `escalaMaxima` es la escala del curso de ese
+ * punto (puede cambiar entre cursos); si falta, se usa la escala del registro
+ * como valor de compatibilidad con datos antiguos.
+ */
 export const HistoricoItemSchema = z.object({
   curso: z.string().regex(CURSO_REGEX, "Curso con formato AAAA-AAAA (ej. 2024-2025)"),
   notaCorte: z.number().finite().min(0).max(100).nullable(),
+  escalaMaxima: z.number().finite().min(1).max(100).optional(),
+  estado: EstadoPuntoHistoricoSchema.optional(),
+  fuente: FuenteSchema.optional(),
 });
 export type HistoricoItem = z.infer<typeof HistoricoItemSchema>;
+
+function validarPuntoHistorico(
+  item: HistoricoItem,
+  ctx: z.RefinementCtx,
+  path: (string | number)[],
+  escalaFallback: number,
+) {
+  const escala = item.escalaMaxima ?? escalaFallback;
+  if (item.notaCorte !== null && item.notaCorte > escala) {
+    ctx.addIssue({
+      code: "custom",
+      path: [...path, "notaCorte"],
+      message: `La nota histórica supera la escala máxima del curso (${escala})`,
+    });
+  }
+  if (item.notaCorte !== null && item.estado && item.estado !== "con_corte") {
+    ctx.addIssue({
+      code: "custom",
+      path: [...path, "estado"],
+      message: `El estado «${item.estado}» no puede llevar nota numérica`,
+    });
+  }
+  if (item.notaCorte === null && item.estado === "con_corte") {
+    ctx.addIssue({
+      code: "custom",
+      path: [...path, "estado"],
+      message: "El estado «con_corte» exige una nota numérica",
+    });
+  }
+}
 
 export const AdmisionSchema = z.object({
   curso: z.string().regex(CURSO_REGEX, "Curso con formato AAAA-AAAA (ej. 2025-2026)"),
@@ -160,13 +208,12 @@ export const RegistroAdmisionSchema = z
     }
 
     admision.historico?.forEach((item, index) => {
-      if (item.notaCorte !== null && item.notaCorte > admision.escalaMaxima) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["admision", "historico", index, "notaCorte"],
-          message: `La nota histórica supera la escala máxima (${admision.escalaMaxima})`,
-        });
-      }
+      validarPuntoHistorico(
+        item,
+        ctx,
+        ["admision", "historico", index],
+        admision.escalaMaxima,
+      );
     });
 
     if (admision.historico && new Set(admision.historico.map((h) => h.curso)).size !== admision.historico.length) {
@@ -179,6 +226,93 @@ export const RegistroAdmisionSchema = z
   });
 
 export type RegistroAdmision = z.infer<typeof RegistroAdmisionSchema>;
+
+/* ───────────────────────── Series históricas (sidecar) ───────────────────────── */
+
+/**
+ * Serie histórica normalizada. Vive en `data/historico/<slug>.json`, separada
+ * de los registros de la convocatoria actual para no duplicar la serie en cada
+ * fila ni mezclar cursos pasados en la tabla de resultados.
+ *
+ * `centro.codigo`/`ciclo.codigo` usan los mismos códigos que los registros
+ * actuales; `viaAcceso`/`adjudicacion` son `null` cuando la fuente solo publica
+ * un agregado de menor granularidad.
+ */
+export const SerieHistoricaSchema = z
+  .object({
+    id: z.string().trim().min(3).max(160),
+    centroCodigo: z.string().trim().min(1).max(40).nullable(),
+    centroNombre: z.string().trim().min(2).max(180).optional(),
+    cicloCodigo: z.string().trim().min(1).max(40),
+    cicloNombre: z.string().trim().min(4).max(200).optional(),
+    grado: GradoSchema.optional(),
+    modalidad: ModalidadSchema,
+    turno: TurnoSchema,
+    viaAcceso: z.string().trim().min(1).max(100).nullable(),
+    adjudicacion: z.string().trim().min(1).max(80).nullable(),
+    granularidad: GranularidadHistoricaSchema,
+    puntos: z.array(HistoricoItemSchema).min(1).max(12),
+  })
+  .superRefine((serie, ctx) => {
+    const vistos = new Set<string>();
+    serie.puntos.forEach((punto, index) => {
+      if (vistos.has(punto.curso)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["puntos", index, "curso"],
+          message: `Curso duplicado en la serie: ${punto.curso}`,
+        });
+      }
+      vistos.add(punto.curso);
+      validarPuntoHistorico(punto, ctx, ["puntos", index], 10);
+    });
+  });
+export type SerieHistorica = z.infer<typeof SerieHistoricaSchema>;
+
+export const DatasetHistoricoSchema = z
+  .object({
+    schemaVersion: z.literal(1).default(1),
+    comunidadId: ComunidadIdSchema,
+    isSampleData: z.boolean().default(false),
+    fechaRecopilacion: fechaISO.optional(),
+    fuenteGeneral: FuenteSchema.optional(),
+    series: z.array(SerieHistoricaSchema).min(1, "El histórico no contiene series"),
+  })
+  .superRefine((dataset, ctx) => {
+    const ids = new Set<string>();
+    const claves = new Set<string>();
+    dataset.series.forEach((serie, index) => {
+      if (ids.has(serie.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["series", index, "id"],
+          message: `id de serie duplicado: ${serie.id}`,
+        });
+      }
+      ids.add(serie.id);
+      const clave = [
+        serie.centroCodigo ?? "*",
+        serie.cicloCodigo,
+        serie.modalidad,
+        serie.turno,
+        serie.viaAcceso ?? "*",
+        serie.adjudicacion ?? "*",
+        serie.granularidad,
+      ]
+        .map((parte) => parte.toLowerCase())
+        .join("|");
+      if (claves.has(clave)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["series", index],
+          message: "Hay dos series con la misma clave de identidad",
+        });
+      }
+      claves.add(clave);
+    });
+  });
+export type DatasetHistorico = z.infer<typeof DatasetHistoricoSchema>;
+export type DatasetHistoricoInput = z.input<typeof DatasetHistoricoSchema>;
 
 /**
  * Archivo normalizado por comunidad: `data/ccaa/<slug>.json`.

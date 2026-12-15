@@ -31,7 +31,9 @@ import {
   ordenarRegistros,
 } from "@/lib/fp-utils";
 import { descomprimirRegistros, type PayloadComunidad } from "@/lib/payload";
+import { cargarHistoricoComunidad, historicoEnCache } from "@/lib/historico-client";
 import type {
+  DatasetHistorico,
   FiltrosComunidad,
   Grado,
   Modalidad,
@@ -129,16 +131,38 @@ export function CommunityExplorer({
   meta,
   resumen,
   payload,
+  tieneHistorico = false,
 }: {
   meta: CcaaMetadata;
   resumen: ResumenComunidad;
   payload: PayloadComunidad;
+  /** true si existe `data/historico/<slug>.json`; activa la carga diferida. */
+  tieneHistorico?: boolean;
 }) {
   const initialParams: InitialCommunityParams = {};
   const registros = React.useMemo(
     () => descomprimirRegistros(payload, meta.id, resumen.isSampleData),
     [payload, meta.id, resumen.isSampleData],
   );
+  const [historico, setHistorico] = React.useState<DatasetHistorico | null | undefined>(() =>
+    historicoEnCache(meta.id),
+  );
+  const historicoDataset = historico ?? null;
+  const cargandoHistorico = tieneHistorico && historico === undefined;
+
+  // El histórico vive en un JSON estático aparte para no engordar el payload
+  // principal ni el HTML inicial. Solo se pide si la comunidad tiene histórico.
+  React.useEffect(() => {
+    if (!tieneHistorico || historico !== undefined) return;
+    let cancelado = false;
+    void cargarHistoricoComunidad(meta.id).then((dataset) => {
+      if (!cancelado) setHistorico(dataset);
+    });
+    return () => {
+      cancelado = true;
+    };
+  }, [meta.id, tieneHistorico, historico]);
+
   const opciones = React.useMemo(() => getOpcionesFiltro(registros), [registros]);
   const [filtros, setFiltros] = React.useState<FiltrosUI>(() =>
     inicialesDesdeParams(opciones, initialParams),
@@ -415,6 +439,7 @@ export function CommunityExplorer({
           onReset={onReset}
           pagina={pagina}
           onPaginaChange={setPagina}
+          historico={historicoDataset}
         />
       </div>
 
@@ -502,6 +527,8 @@ export function CommunityExplorer({
           usarNota={filtros.usarNota}
           notaUsuario={filtros.notaUsuario}
           escalaUsuario={escalaUsuario}
+          historico={historicoDataset}
+          cargandoHistorico={cargandoHistorico}
         />
       )}
     </>

@@ -45,6 +45,7 @@ import {
 } from "@/lib/constants";
 import { formatEntero, formatNota } from "@/lib/format";
 import { compararNotaConUsuario } from "@/lib/fp-utils";
+import { resolverHistorico } from "@/lib/historico";
 import {
   CLASE_SCORE_BARRA,
   CLASE_SCORE_BARRA_BASE,
@@ -52,7 +53,7 @@ import {
   porcentajeNota,
 } from "@/lib/score-styles";
 import { cn } from "@/lib/utils";
-import type { ComparacionNota, RegistroFP } from "@/types/fp";
+import type { ComparacionNota, DatasetHistorico, RegistroFP } from "@/types/fp";
 
 const POR_PAGINA = 10;
 
@@ -193,6 +194,8 @@ export interface ResultsTableProps {
   /** Página actual (1-indexada), controlada desde la URL. */
   pagina: number;
   onPaginaChange: (pagina: number) => void;
+  /** Histórico sidecar de la comunidad, si ya se ha cargado. */
+  historico?: DatasetHistorico | null;
 }
 
 export function ResultsTable({
@@ -212,6 +215,7 @@ export function ResultsTable({
   onReset,
   pagina,
   onPaginaChange,
+  historico = null,
 }: ResultsTableProps) {
   const totalPaginas = Math.max(1, Math.ceil(registros.length / POR_PAGINA));
   const paginaActual = Math.min(Math.max(1, pagina), totalPaginas);
@@ -237,8 +241,11 @@ export function ResultsTable({
     compararNotaConUsuario(registro, notaUsuario, escalaUsuario, usarNota);
 
   const hayHistorico = registros.some((r) =>
-    (r.admision.historico ?? []).some((punto) => punto.notaCorte !== null),
+    (resolverHistorico(r, historico)?.puntos ?? r.admision.historico ?? []).some(
+      (punto) => punto.notaCorte !== null,
+    ),
   );
+  const historicoEsEjemplo = historico?.isSampleData ?? false;
 
   const escalasCorte = Array.from(
     new Set(
@@ -414,7 +421,14 @@ export function ResultsTable({
                       </span>
                     </TableHead>
                     {hayHistorico && (
-                      <TableHead className="h-10 w-[8%] text-right text-[11.5px] font-medium">Histórico</TableHead>
+                      <TableHead className="h-10 w-[8%] text-right text-[11.5px] font-medium">
+                        Histórico
+                        {historicoEsEjemplo && (
+                          <span className="ml-1 text-[10px] font-medium text-[var(--warning)]">
+                            ej.
+                          </span>
+                        )}
+                      </TableHead>
                     )}
                     <TableHead className="h-10 w-[6%] pr-4 text-right">
                       <span className="sr-only">Comparar</span>
@@ -562,7 +576,12 @@ export function ResultsTable({
 
                         {hayHistorico && (
                           <TableCell className="py-2.5 pr-2 text-right align-middle">
-                            <Sparkline historico={registro.admision.historico} width={60} height={24} />
+                            <Sparkline
+                              historico={resolverHistorico(registro, historico)?.puntos}
+                              escalaMaxima={registro.admision.escalaMaxima}
+                              width={60}
+                              height={24}
+                            />
                           </TableCell>
                         )}
 
@@ -728,7 +747,12 @@ export function ResultsTable({
                         )}
                         {hayHistorico && (
                           <div className="mt-1 flex justify-end">
-                            <Sparkline historico={registro.admision.historico} width={68} height={24} />
+                            <Sparkline
+                              historico={resolverHistorico(registro, historico)?.puntos}
+                              escalaMaxima={registro.admision.escalaMaxima}
+                              width={68}
+                              height={24}
+                            />
                           </div>
                         )}
                       </div>

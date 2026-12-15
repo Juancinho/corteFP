@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "comunidadId": "ceuta",
+  "isSampleData": true,
+  "fechaRecopilacion": "2026-12-15",
+  "fuenteGeneral": {
+    "nombre": "Datos de ejemplo (no oficiales) para probar la evolución histórica",
+    "url": "https://example.invalid/cortefp/ejemplo-historico",
+    "fechaActualizacion": "2026-12-15"
+  },
+  "series": [
+    {
+      "id": "ejemplo-ceuta-cifp1-administracion-finanzas-bachillerato",
+      "centroCodigo": "EDU-D5D77AC",
+      "centroNombre": "CIFP Nº1 de Ceuta",
+      "cicloCodigo": "EDU-640194B",
+      "cicloNombre": "Administración y Finanzas",
+      "grado": "superior",
+      "modalidad": "presencial",
+      "turno": "manana",
+      "viaAcceso": "Bachillerato",
+      "adjudicacion": "Adjudicación publicada",
+      "granularidad": "via",
+      "puntos": [
+        { "curso": "2022-2023", "notaCorte": 17.5, "escalaMaxima": 22, "estado": "con_corte" },
+        { "curso": "2023-2024", "notaCorte": 18.2, "escalaMaxima": 22, "estado": "con_corte" },
+        { "curso": "2024-2025", "notaCorte": 18.55, "escalaMaxima": 22, "estado": "con_corte" },
+        { "curso": "2025-2026", "notaCorte": 18.81, "escalaMaxima": 22, "estado": "con_corte" }
+      ]
+    },
+    {
+      "id": "ejemplo-ceuta-cifp1-gestion-administrativa-eso",
+      "centroCodigo": "EDU-D5D77AC",
+      "centroNombre": "CIFP Nº1 de Ceuta",
+      "cicloCodigo": "EDU-02A63DF",
+      "cicloNombre": "Gestión Administrativa",
+      "grado": "medio",
+      "modalidad": "presencial",
+      "turno": "manana",
+      "viaAcceso": "ESO",
+      "adjudicacion": "Adjudicación publicada",
+      "granularidad": "via",
+      "puntos": [
+        { "curso": "2023-2024", "notaCorte": null, "escalaMaxima": 22, "estado": "sin_corte_vacantes" },
+        { "curso": "2024-2025", "notaCorte": 14.8, "escalaMaxima": 22, "estado": "con_corte" },
+        { "curso": "2025-2026", "notaCorte": 14.5, "escalaMaxima": 22, "estado": "con_corte" }
+      ]
+    }
+  ]
+}

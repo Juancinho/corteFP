@@ -170,7 +170,7 @@ Reglas que valida Zod (y que el repositorio vuelve a comprobar al cargar):
 - `escalaMaxima` es configurable por registro (1–100): la app soporta 10, 17, 22, 26, 28, 70, 80…
 - `comunidadId` del registro debe coincidir con el del archivo.
 - Las claves funcionales duplicadas (mismo centro, ciclo, modalidad, turno, curso, adjudicación y vía) se rechazan.
-- `historico` es opcional; si existe, se valida contra la escala y pinta sparklines y gráficos de evolución. **Los datos actuales no traen histórico** porque la fuente no lo publica: la interfaz oculta la columna vacía en la tabla y muestra un estado vacío honesto en la ficha.
+- `historico` es opcional; si existe, se valida contra la escala de cada punto y pinta sparklines y gráficos de evolución. **Los datos actuales no traen histórico real** porque la fuente no lo publica: la interfaz oculta la columna vacía en la tabla y muestra un estado vacío honesto en la ficha. Los históricos normalizados viven aparte en `data/historico/<slug>.json` (series por oferta y vía, con escala y estado por curso) y se sirven como JSON estático en `/historico/<slug>`; `npm run data:validate:historico` los valida. Solo hay un histórico de **ejemplo** en `data/historico/ceuta.json` (`isSampleData: true`), marcado como tal en la interfaz. Propuesta completa en `docs/propuestas/06-evolucion-notas-corte.md`.
 - `isSampleData` marca de forma inequívoca datos de ejemplo (la UI muestra badges y avisos). Los 16 archivos actuales tienen `isSampleData: false`.
 
 ### Escalas autonómicas soportadas
