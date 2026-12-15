@@ -5,18 +5,26 @@ import { ChevronRight, ExternalLink } from "lucide-react";
 
 import { CatalogoCiclos } from "@/components/ciclos/CatalogoCiclos";
 import { UrlParamsObserver } from "@/components/fp/UrlParamsObserver";
-import { getCatalogoCiclos, getResumenCatalogo } from "@/data/repository";
+import {
+  getCatalogoCiclos,
+  getFechaCatalogo,
+  getResumenCatalogo,
+  getResumenesComunidades,
+} from "@/data/repository";
+import { formatFecha } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Todos los ciclos oficiales de FP",
   description:
-    "Catálogo oficial completo de Formación Profesional en España: 224 ciclos de 27 familias en Grado Básico, Grado Medio, Grado Superior y Cursos de Especialización, con indicación de cuáles tienen notas de corte cargadas.",
+    "Catálogo oficial completo de Formación Profesional en España: 224 ciclos de 27 familias en Grado Básico, Grado Medio, Grado Superior y Cursos de Especialización, con indicación de cuáles tienen cortes publicados.",
   alternates: { canonical: "/ciclos" },
 };
 
 export default function CiclosPage() {
   const ciclos = getCatalogoCiclos();
   const resumen = getResumenCatalogo();
+  const fechaCatalogo = getFechaCatalogo();
+  const comunidadesConDatos = getResumenesComunidades().filter((r) => r.tieneDatos).length;
   const fuente = {
     nombre: "TodoFP · Ministerio de Educación, Formación Profesional y Deportes",
     url: "https://www.todofp.es/que-estudiar/familias-profesionales.html",
@@ -49,8 +57,8 @@ export default function CiclosPage() {
           <p className="mt-4 text-[16px] leading-[1.6] text-muted-foreground">
             El catálogo oficial completo de TodoFP: los {resumen.total} ciclos de las{" "}
             {resumen.familias} familias profesionales en Grado Básico, Grado Medio, Grado Superior y
-            Cursos de Especialización. Te indicamos en cuáles tenemos notas de corte cargadas y en
-            cuáles todavía no hay datos publicados.
+            Cursos de Especialización. Te indicamos en cuáles tenemos últimos cortes publicados y
+            en cuáles todavía no hay datos publicados.
           </p>
         </div>
         <a
@@ -68,20 +76,25 @@ export default function CiclosPage() {
         <Suspense fallback={null}>
           <UrlParamsObserver />
         </Suspense>
-        <CatalogoCiclos ciclos={ciclos} resumen={resumen} />
+        <CatalogoCiclos
+          ciclos={ciclos}
+          resumen={resumen}
+          comunidadesConDatos={comunidadesConDatos}
+        />
       </section>
 
       <p className="mt-6 max-w-[820px] px-1 text-[12px] leading-relaxed text-muted-foreground">
-        Cobertura: {resumen.total} de {resumen.total} ciclos oficiales listados por TodoFP el 14 de
-        diciembre de 2026. De ellos, {resumen.conNotas} tienen notas de corte cargadas en alguna de
-        las 16 comunidades con datos y {resumen.sinNotas} todavía no tienen notas públicas cargadas
-        en las fuentes consultadas ({resumen.porGrado.basico.conNotas} de{" "}
-        {resumen.porGrado.basico.total} en Grado Básico, {resumen.porGrado.medio.conNotas} de{" "}
+        Cobertura: {resumen.total} de {resumen.total} ciclos oficiales listados por TodoFP
+        {fechaCatalogo ? ` (consulta: ${formatFecha(fechaCatalogo)})` : ""}. De ellos,{" "}
+        {resumen.conNotas} tienen últimos cortes publicados en alguna de las{" "}
+        {comunidadesConDatos} comunidades con datos cargados y {resumen.sinNotas} todavía no tienen
+        datos publicados localizados en las fuentes consultadas ({resumen.porGrado.basico.conNotas}{" "}
+        de {resumen.porGrado.basico.total} en Grado Básico, {resumen.porGrado.medio.conNotas} de{" "}
         {resumen.porGrado.medio.total} en Grado Medio, {resumen.porGrado.superior.conNotas} de{" "}
         {resumen.porGrado.superior.total} en Grado Superior y{" "}
         {resumen.porGrado.especializacion.conNotas} de {resumen.porGrado.especializacion.total} en
-        Cursos de Especialización). Los ciclos sin notas enlazan a su ficha oficial para que ninguna
-        titulación quede fuera.{" "}
+        Cursos de Especialización). Los ciclos sin datos publicados enlazan a su ficha oficial para
+        que ninguna titulación quede fuera. Los cortes son orientativos y cambian cada curso.{" "}
         <Link
           href="/fuentes"
           className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"

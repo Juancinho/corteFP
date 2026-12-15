@@ -11,7 +11,7 @@ import type { ResumenComunidad } from "@/types/fp";
 export const metadata: Metadata = {
   title: "Comunidades autónomas",
   description:
-    "Las 17 comunidades autónomas y las ciudades autónomas de Ceuta y Melilla. Consulta en cuáles hay notas de corte de FP cargadas y accede a su ficha o a su portal oficial.",
+    "Las 17 comunidades autónomas y las ciudades autónomas de Ceuta y Melilla. Consulta en cuáles hay cortes publicados de FP cargados y accede a su ficha o a su portal oficial. Datos orientativos con curso de referencia.",
   alternates: { canonical: "/comunidades" },
 };
 
@@ -56,7 +56,7 @@ function FilaComunidad({
             </span>
           ) : (
             <span className="mt-0.5 block text-[12px] text-muted-foreground sm:hidden">
-              Sin notas cargadas
+              Sin datos publicados
             </span>
           )}
         </span>
@@ -79,16 +79,16 @@ function FilaComunidad({
               <span className="tnum block font-semibold text-foreground">
                 {rango
                   ? `${formatNota(rango.min)}–${formatNota(rango.max)}`
-                  : "Sin corte"}
+                  : "Sin corte numérico"}
               </span>
               <span className="mt-0.5 block text-[11.5px] text-muted-foreground">
-                {rango ? etiquetaEscalaRango(rango) : "nota numérica"}
+                {rango ? etiquetaEscalaRango(rango) : "publicado"}
               </span>
             </span>
           </>
         ) : (
           <span className="hidden shrink-0 text-[12.5px] text-muted-foreground sm:block">
-            Sin notas cargadas
+            Sin datos publicados
           </span>
         )}
 
@@ -127,8 +127,9 @@ export default function ComunidadesPage() {
             Comunidades
           </h1>
           <p className="mt-4 text-[16px] leading-[1.6] text-muted-foreground">
-            Las 17 comunidades autónomas y las dos ciudades autónomas. Solo mostramos notas donde
-            existe un archivo validado; en el resto, te llevamos al portal oficial.
+            Las 17 comunidades autónomas y las dos ciudades autónomas. Solo mostramos últimos cortes
+            publicados donde existe un archivo validado con referencia oficial; en el resto, te
+            llevamos al portal oficial. Los datos son orientativos y cambian cada curso.
           </p>
         </div>
         <Link href="/" className="cta-button cta-ghost self-start lg:self-auto">
@@ -143,7 +144,7 @@ export default function ComunidadesPage() {
             id="con-datos"
             className="font-display text-[22px] font-semibold tracking-[-0.03em] text-foreground"
           >
-            Con notas cargadas
+            Con cortes publicados
           </h2>
           <span className="tnum text-[12.5px] text-muted-foreground">
             {formatEntero(conDatos.length)} de {formatEntero(resumenes.length)}
@@ -163,8 +164,14 @@ export default function ComunidadesPage() {
           </div>
         ) : (
           <div className="data-sheet p-8 text-center text-sm text-muted-foreground">
-            Todavía no hay ningún archivo en <code>data/ccaa/</code>. Añade el primero con{" "}
-            <code>npm run data:validate</code>.
+            Todavía no hay comunidades con cortes publicados cargados. Consulta las{" "}
+            <Link
+              href="/fuentes"
+              className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-[var(--accent-strong)]"
+            >
+              fuentes oficiales
+            </Link>{" "}
+            mientras tanto.
           </div>
         )}
       </section>
@@ -175,7 +182,7 @@ export default function ComunidadesPage() {
             id="sin-datos"
             className="font-display text-[22px] font-semibold tracking-[-0.03em] text-foreground"
           >
-            Aún sin notas cargadas
+            Aún sin datos publicados
           </h2>
           <span className="tnum text-[12.5px] text-muted-foreground">
             {formatEntero(sinDatos.length)} {sinDatos.length === 1 ? "territorio" : "territorios"}
@@ -193,8 +200,8 @@ export default function ComunidadesPage() {
           </ul>
         </div>
         <p className="mt-3 px-1 text-[12px] leading-relaxed text-muted-foreground">
-          Cada ficha sin notas enlaza a su portal oficial de FP y a la página oficial de admisión.
-          Puedes consultar todos los enlaces en{" "}
+          Cada ficha sin datos publicados enlaza a su portal oficial de FP y a la página oficial de
+          admisión. Puedes consultar todos los enlaces en{" "}
           <Link
             href="/fuentes"
             className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"

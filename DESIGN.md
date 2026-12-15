@@ -77,7 +77,7 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 
 ### Home
 
-1. **Hero compacto:** titular «¿Te da la nota?» en Instrument Sans, una frase de apoyo, buscador Glisse y botón «Ver el mapa». Sin tarjeta de métricas ni insignias decorativas. Debajo, una línea factual: comunidades con datos, registros y atajo de teclado.
+1. **Hero compacto:** titular «¿Te acercas al último corte?» en Instrument Sans, una frase de apoyo, buscador Glisse y botón «Ver el mapa». Sin tarjeta de métricas ni insignias decorativas. Debajo, una línea factual: comunidades con datos, registros y atajo de teclado.
 2. **Mapa directo:** mapa a la izquierda y, a la derecha, una ayuda ligera con accesos directos a las comunidades con datos. Pulsar una comunidad en el mapa o en la lista navega directamente a su página completa, sin panel ni hoja intermedia; las estadísticas de la comunidad viven ya en su ficha.
 3. **Familias:** hoja de datos única con 27 filas (26 familias consolidadas + IA y Data) en una cuadrícula de 1/2/3 columnas. Sin tarjetas individuales: icono plano, nombre y contador.
 4. **Ciclos:** lista editorial ordenada por número de centros, con rango de corte a la derecha. No es una estadística de demanda.
@@ -86,20 +86,20 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 
 - Cabecera con migas, titular, resumen, metadatos útiles (curso, actualización, portal oficial) y silueta en un campo tintado sin marco pesado. Debajo, una franja compacta de estadísticas de la comunidad: ciclos, centros, registros, rango de corte, desglose por nivel con micro-barras y enlaces a los ciclos con más centros. La explicación del baremo vive en una franja entre dos filetes, no en una tarjeta más.
 - **Barra de filtros fija** con `Glass` de Glisse: búsqueda, grado, familia, «Más filtros» y control «Mi nota» (`Switch` y `Slider` de Glisse). En móvil se compacta en una cápsula de cristal con «Filtros», slider de nota cuando está activo y contador de resultados. La hoja de filtros (lateral en escritorio, inferior en móvil) contiene todos los criterios a 44 px de alto táctil y el bloque de nota con su leyenda. Los filtros solo listan opciones con resultados (o la ya seleccionada): las opciones incompatibles se eliminan en lugar de mostrarse deshabilitadas, y los campos sin alternativas se ocultan (Localidad hasta elegir provincia, etc.).
-- **Tabla tipo libro mayor:** sin tarjeta contenedora con sombra; cabecera sutil con ordenación, filas densas de dos bloques por celda, título arriba y metadato debajo en Ciclo, Centro y Vía, metadatos tipográficos (`Grado Superior · Sanidad`, `Localidad, Provincia · Público`), nota alineada a la derecha en cifras tabulares con micro-barra de 2 px proporcional a la escala y cabecera `Corte` alineada al mismo borde. La escala común vive en la cabecera de la columna y `/10` o `Adjudicación publicada` se omiten salvo excepción. El botón de comparar es ghost y solo se rellena al estar activo. En móvil las filas son una lista plana con divisores, toda la tarjeta es tocable (salvo el botón `+`) y el nombre del ciclo sigue siendo el control accesible. Al activar «Mi nota», la cifra, la micro-barra y la fila se tiñen suavemente y aparece un resumen de cuántos ciclos entras / estás al límite / quedas por encima.
+- **Tabla tipo libro mayor:** sin tarjeta contenedora con sombra; cabecera sutil con ordenación, filas densas de dos bloques por celda, título arriba y metadato debajo en Ciclo, Centro y Vía, metadatos tipográficos (`Grado Superior · Sanidad`, `Localidad, Provincia · Público`), nota alineada a la derecha en cifras tabulares con micro-barra de 2 px proporcional a la escala y cabecera `Último corte` alineada al mismo borde. La escala común vive en la cabecera de la columna y `/10` o `Adjudicación publicada` se omiten salvo excepción. El botón de comparar es ghost y solo se rellena al estar activo. En móvil las filas son una lista plana con divisores, toda la tarjeta es tocable (salvo el botón `+`) y el nombre del ciclo sigue siendo el control accesible. Al activar «Mi nota», la cifra, la micro-barra y la fila se tiñen suavemente y aparece un resumen de cuántos ciclos superan el último corte / quedan cerca del corte (±0,5) / quedan por debajo del último corte. El copy evita promesas de plaza y muestra curso de referencia, escala y carácter orientativo.
 - **Ficha lateral:** resumen de la oferta en tarjeta sobria, desglose por vía/cupo en lista con divisores, evolución histórica (o estado vacío explicando que la fuente no la publica), ubicación con búsqueda limpia en OpenStreetMap, accesos a «Cómo llegar» y «Ver en Google Maps», y trazabilidad de la fuente. Si el registro oficial incluye la web del centro o una página concreta del ciclo se enlaza directamente en la ficha; si no consta una URL verificada, no se muestra enlace ni se genera una búsqueda de Google. CTA fija al pie con `Button` de Glisse.
 
 ### Catálogo oficial (`/ciclos`)
 
-- Mismo lenguaje editorial que el resto: titular, cuatro cifras de cobertura entre filetes, filtros en una fila (buscador, familia, grado y switch «Solo con notas cargadas») y lista en `data-sheet`.
-- Cada fila muestra grado, familia, nombre oficial, disponibilidad y CTA: «Ver notas en…» si hay cortes, o «Ficha oficial en TodoFP» + «Dónde estudiarlo» si aún no los hay. Los ciclos con notas aparecen primero.
+- Mismo lenguaje editorial que el resto: titular, cuatro cifras de cobertura entre filetes, filtros en una fila (buscador, familia, grado y switch «Solo con cortes publicados») y lista en `data-sheet`.
+- Cada fila muestra grado, familia, nombre oficial, disponibilidad y CTA: «Ver cortes en…» si hay último corte publicado, o «Ficha oficial en TodoFP» + «Dónde estudiarlo» si aún no hay datos publicados. Los ciclos con cortes publicados aparecen primero.
 
 ### Fuentes oficiales (`/fuentes`)
 
-- Misma cabecera editorial y cuatro cifras de cobertura; lista tipo libro mayor con los 19 territorios, su referencia oficial de admisión o notas de corte, estado (con notas o consulta individual) y CTA principal a la web oficial.
+- Misma cabecera editorial y cuatro cifras de cobertura; lista tipo libro mayor con los 19 territorios, su referencia oficial de admisión o cortes publicados, estado (con cortes publicados o sin listado público) y CTA principal a la web oficial.
 - En los territorios sin listado público se explica el motivo en la propia fila (sin cifras inventadas) y se ofrecen enlaces al canal oficial y al portal de FP.
 - Cierra con tres bloques de metodología y una nota de procedencia y transparencia.
-- Las fichas de comunidad sin notas usan el mismo tono: motivo concreto + CTA a la web oficial, nunca un enlace a un agregador.
+- Las fichas de comunidad sin datos publicados usan el mismo tono: motivo concreto + CTA a la web oficial, nunca un enlace a un agregador.
 
 ### Móvil y comportamiento nativo
 
@@ -115,7 +115,7 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 
 ### Comparador
 
-- Rejilla con columna de etiquetas fija al hacer scroll horizontal; hasta cuatro columnas. La columna de etiquetas se estrecha en móvil/tablet (`clamp(112px, 15vw, 164px)`) para que la primera opción se lea completa y asome la siguiente. Solo se muestran las filas de tendencia e histórico si alguna opción tiene serie publicada. El «corte más bajo» se marca solo cuando hay un mínimo único, comparando en base 10.
+- Rejilla con columna de etiquetas fija al hacer scroll horizontal; hasta cuatro columnas. La columna de etiquetas se estrecha en móvil/tablet (`clamp(112px, 15vw, 164px)`) para que la primera opción se lea completa y asome la siguiente. Solo se muestran las filas de tendencia e histórico si alguna opción tiene serie publicada. El «último corte más bajo» se marca solo cuando hay un mínimo único, comparando en base 10 (normalización orientativa).
 - El dock inferior es una superficie Glisse que aparece al añadir elementos, con chips, CTA y acción de vaciado con ventana de «Deshacer» de 5 s.
 
 ## Movimiento

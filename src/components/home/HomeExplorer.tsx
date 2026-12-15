@@ -133,7 +133,7 @@ export function HomeExplorer({
 
             <div className="mt-6 border-t border-border">
               <p className="pt-3 text-[12px] font-medium text-[var(--ink-faint)]">
-                {comunidadesConDatos.length > 0 ? "Con notas cargadas ahora" : "Comunidades"}
+                {comunidadesConDatos.length > 0 ? "Con cortes publicados" : "Comunidades"}
               </p>
               <ul className="mt-1">
                 {(comunidadesConDatos.length > 0
@@ -158,7 +158,9 @@ export function HomeExplorer({
                           </span>
                         </span>
                         <span className="tnum flex shrink-0 items-center gap-1.5 text-[12px] text-muted-foreground">
-                          {resumen.tieneDatos ? pluralize(resumen.totalCiclos, "ciclo", "ciclos") : "Sin datos"}
+                          {resumen.tieneDatos
+                            ? pluralize(resumen.totalCiclos, "ciclo", "ciclos")
+                            : "Sin datos publicados"}
                           <ArrowUpRight className="size-3.5 opacity-50 transition-opacity group-hover:opacity-100" />
                         </span>
                       </PrefetchLink>
@@ -169,8 +171,9 @@ export function HomeExplorer({
             </div>
 
             <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
-              Notas de corte de las comunidades que publican sus adjudicaciones. Cada ficha enlaza
-              a la web oficial; donde no hay listado público, te llevamos al canal oficial.{" "}
+              Últimos cortes publicados de las comunidades que publican resultados de adjudicación.
+              Cada registro y cada ficha enlazan a la web oficial; donde no hay listado público, te
+              llevamos al canal oficial. Los datos son orientativos y cambian cada curso.{" "}
               <Link
                 href="/fuentes"
                 prefetch={false}
@@ -193,7 +196,7 @@ export function HomeExplorer({
             </h2>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
               Las 26 familias consolidadas de TodoFP y la nueva familia de Inteligencia Artificial y
-              Data. Elige una para ver los ciclos con notas publicadas.
+              Data. Elige una para ver los ciclos con cortes publicados.
             </p>
             <Link
               href="/ciclos"
@@ -216,7 +219,7 @@ export function HomeExplorer({
               </button>
             )}
             <span className="hidden text-[12px] text-muted-foreground sm:inline">
-              {familiasConDatos} de {FAMILIAS_META.length} con notas cargadas
+              {familiasConDatos} de {FAMILIAS_META.length} con cortes publicados
             </span>
           </div>
         </div>
@@ -242,8 +245,8 @@ export function HomeExplorer({
             </h2>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
               {familiaSeleccionada
-                ? `${pluralize(ciclosVisibles.length, "ciclo", "ciclos")} con datos publicados, ordenados por número de centros.`
-                : "Ordenados por número de centros con notas publicadas. Mide oferta publicada, no demanda."}
+                ? `${pluralize(ciclosVisibles.length, "ciclo", "ciclos")} con cortes publicados, ordenados por número de centros.`
+                : "Ordenados por número de centros con cortes publicados. Mide oferta publicada, no demanda."}
             </p>
           </div>
           {familiaSeleccionada && (
@@ -269,7 +272,7 @@ export function HomeExplorer({
                 : "Aún no hay ciclos cargados"}
             </h3>
             <p className="mt-1.5 max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
-              No inventamos oferta ni notas. Busca en los datos disponibles o consulta las fuentes
+              No inventamos oferta ni cortes. Busca en los datos disponibles o consulta las fuentes
               oficiales mientras se añaden archivos de esta familia.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -337,7 +340,7 @@ export function HomeExplorer({
                           </span>
                           {rango && (
                             <span className="tnum text-[11.5px] font-medium text-foreground sm:hidden">
-                              Corte {formatNota(rango.min)}–{formatNota(rango.max)}
+                              Último corte {formatNota(rango.min)}–{formatNota(rango.max)}
                               {escalaExcepcion ? (
                                 <span className="font-normal text-muted-foreground">
                                   {" "}
@@ -355,7 +358,7 @@ export function HomeExplorer({
                         </p>
                         {(escalaExcepcion || !rango) && (
                           <p className="mt-1.5 text-[11px] text-muted-foreground">
-                            {escalaExcepcion ?? "sin nota de corte"}
+                            {escalaExcepcion ?? "sin corte numérico publicado"}
                           </p>
                         )}
                       </div>
@@ -375,8 +378,8 @@ export function HomeExplorer({
           {familiasConDatos > 0 && !familiaSeleccionada ? (
             <p className="text-[12px] leading-relaxed text-muted-foreground">
               Mostrando los 6 ciclos con más centros entre{" "}
-              <span className="tnum">{formatEntero(ciclos.length)}</span> ciclos con datos. Elige
-              una familia para ver el resto.
+              <span className="tnum">{formatEntero(ciclos.length)}</span> ciclos con cortes
+              publicados. Elige una familia para ver el resto.
             </p>
           ) : (
             <span />

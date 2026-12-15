@@ -258,9 +258,9 @@ export function CompareView() {
 
           </div>
           <div role="row" className="contents">
-          {/* Nota de corte */}
+          {/* Último corte publicado */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
-            Nota de corte
+            Último corte publicado
           </div>
           {items.map((item, index) => {
             const a = item.registro.admision;
@@ -289,7 +289,7 @@ export function CompareView() {
                     indiceCorteMasBajo === index && (
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--success)]">
                         <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-                        Corte más bajo
+                        Último corte más bajo
                       </span>
                     )
                   ) : (
@@ -298,7 +298,8 @@ export function CompareView() {
                 </div>
                 {tieneCorte && a.escalaMaxima !== 10 && (
                   <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
-                    Equivale a {formatNota((a.notaCorte as number) * 10 / a.escalaMaxima)} sobre 10.
+                    Equivale a {formatNota((a.notaCorte as number) * 10 / a.escalaMaxima)} sobre 10
+                    (normalización proporcional orientativa).
                   </p>
                 )}
                 {!tieneCorte && (
@@ -380,7 +381,7 @@ export function CompareView() {
           <div role="row" className="contents">
           {/* Vía de acceso */}
           <div role="rowheader" className="sticky left-0 z-10 border-r border-b border-border bg-[var(--surface-solid)] px-3.5 py-3 text-[11.5px] leading-snug font-medium text-[var(--ink-soft)] sm:px-4 sm:py-3.5 sm:text-[12px]">
-            Vía de acceso y curso
+            Vía de acceso y curso de referencia
           </div>
           {items.map((item) => {
             const excepcion = esAdjudicacionExcepcion(item.registro.admision.adjudicacion);
@@ -390,7 +391,7 @@ export function CompareView() {
                   {item.registro.admision.viaAcceso}
                 </p>
                 <p className="tnum mt-1 text-[11.5px] text-muted-foreground">
-                  Curso {item.registro.admision.curso}
+                  Curso de referencia {item.registro.admision.curso}
                   {excepcion ? ` · ${item.registro.admision.adjudicacion}` : ""}
                 </p>
               </div>
@@ -411,6 +412,7 @@ export function CompareView() {
               <div key={item.id} role="cell" className="border-r border-b border-border px-3.5 py-3 last:border-r-0 sm:px-4 sm:py-3.5">
                 <Sparkline
                   historico={item.registro.admision.historico}
+                  escalaMaxima={item.registro.admision.escalaMaxima}
                   width={112}
                   height={34}
                 />
@@ -437,7 +439,7 @@ export function CompareView() {
                     </span>
                   ) : (
                     <span className="text-[11.5px] text-muted-foreground">
-                      Sin serie histórica suficiente
+                      Sin dos cursos publicados para calcular tendencia
                     </span>
                   )}
                 </div>
@@ -476,7 +478,9 @@ export function CompareView() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-[12px] text-muted-foreground">Sin cursos anteriores publicados.</p>
+                  <p className="text-[12px] text-muted-foreground">
+                    Sin datos publicados de cursos anteriores.
+                  </p>
                 )}
               </div>
             );
@@ -496,7 +500,8 @@ export function CompareView() {
                 {item.registro.admision.fuente.nombre}
               </p>
               <p className="tnum mt-1 text-[11.5px] text-muted-foreground">
-                Actualizado el {formatFecha(item.registro.admision.fuente.fechaActualizacion)}
+                Fecha de la referencia:{" "}
+                {formatFecha(item.registro.admision.fuente.fechaActualizacion)}
               </p>
               <a
                 href={item.registro.admision.fuente.url}
@@ -515,9 +520,12 @@ export function CompareView() {
 
       <p className="mt-4 flex items-start gap-2 px-1 text-[11.5px] leading-relaxed text-muted-foreground">
         <Info className="mt-0.5 size-3.5 shrink-0" />
-        «Corte más bajo» compara las notas normalizadas a base 10 y solo se marca cuando hay un único
-        mínimo. Un corte más bajo no significa mejor centro: depende de la demanda, las plazas y la
-        vía de acceso de cada curso.
+        «Último corte más bajo» compara los cortes normalizados a base 10 y solo se marca cuando hay
+        un único mínimo. Un corte más bajo no significa mejor centro ni mayor facilidad de
+        admisión: depende de la demanda, las plazas, la vía de acceso, el cupo y el curso. La
+        normalización es orientativa porque los baremos no son equivalentes. La fecha de la
+        referencia corresponde al documento o a la recopilación; el curso de referencia es el
+        indicado en cada columna.
       </p>
       </motion.div>
     </MotionConfig>

@@ -36,6 +36,11 @@ import {
   MODALIDAD_LABEL,
   TURNO_LABEL,
 } from "@/lib/constants";
+import {
+  AVISO_ESCALA_CONVERTIDA,
+  AVISO_ORIENTATIVO,
+  AVISO_ORIENTATIVO_CORTO,
+} from "@/lib/copy";
 import { formatDiferencia, formatFecha, formatNota } from "@/lib/format";
 import {
   compararNotaConUsuario,
@@ -134,6 +139,9 @@ export function DetailSheet({
   const webCentro = centro.web ?? null;
   const webCiclo = ciclo.webCiclo ?? null;
   const notaActiva = usarNota && comparacion.estado !== "inactivo";
+  const esDocumentoOficial = admision.fuente.url !== meta.portalAdmision.url;
+  const mostrarEscalaConvertida =
+    notaActiva && comparacion.escalaConvertida && comparacion.notaEnEscala !== null;
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -193,7 +201,7 @@ export function DetailSheet({
             <div className="grid gap-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-start sm:gap-6">
               <div>
                 <p className="text-[11.5px] font-medium text-muted-foreground">
-                  Nota de corte
+                  Último corte publicado
                   {mostrarAdjudicacion ? ` · ${admision.adjudicacion}` : ""}
                 </p>
                 {esCorte ? (
@@ -237,6 +245,11 @@ export function DetailSheet({
                   <div className="mt-2">
                     <EstadoBadge estado={admision.estado} />
                   </div>
+                )}
+                {esCorte && (
+                  <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">
+                    Curso de referencia {admision.curso} · sobre {admision.escalaMaxima}
+                  </p>
                 )}
               </div>
 
@@ -310,7 +323,7 @@ export function DetailSheet({
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] text-muted-foreground">Curso</dt>
+                <dt className="text-[11px] text-muted-foreground">Curso de referencia</dt>
                 <dd className="tnum mt-0.5 inline-flex items-center gap-1 font-medium text-foreground">
                   <CalendarDays className="size-3.5 text-muted-foreground" aria-hidden="true" />
                   {admision.curso}
@@ -336,14 +349,19 @@ export function DetailSheet({
               >
                 <span className="mt-1 size-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
                 <p>
-                  <strong className="font-semibold">Con tu nota {formatNota(notaUsuario)}:</strong>{" "}
-                  {comparacion.detalle}
-                  {comparacion.diferencia !== null && (
-                    <span className="tnum ml-1 font-medium">
-                      ({formatDiferencia(comparacion.diferencia)} en la escala del registro)
+                  <strong className="font-semibold">
+                    Con tu nota {formatNota(notaUsuario)} sobre {escalaUsuario}:
+                  </strong>{" "}
+                  {comparacion.detalle}.
+                  {mostrarEscalaConvertida && (
+                    <span className="mt-1 block text-[11.5px] opacity-90">
+                      Equivale a {formatNota(comparacion.notaEnEscala)} sobre {admision.escalaMaxima}.{" "}
+                      {AVISO_ESCALA_CONVERTIDA}
                     </span>
                   )}
-                  .
+                  <span className="mt-1 block text-[11px] leading-relaxed opacity-85">
+                    {AVISO_ORIENTATIVO_CORTO}
+                  </span>
                 </p>
               </div>
             )}
@@ -437,7 +455,8 @@ export function DetailSheet({
                   Evolución histórica
                 </h3>
                 <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
-                  Nota de corte de esta vía en cursos anteriores.
+                  Últimos cortes publicados de esta vía en cursos anteriores, si la fuente los
+                  incluye.
                 </p>
               </div>
               {tendencia && (
@@ -555,18 +574,24 @@ export function DetailSheet({
             <div className="mt-2.5 rounded-[14px] border border-border p-4">
               <dl className="grid gap-3 text-[12px] sm:grid-cols-2">
                 <div>
-                  <dt className="text-[11px] text-muted-foreground">Fuente oficial</dt>
+                  <dt className="text-[11px] text-muted-foreground">
+                    {esDocumentoOficial ? "Documento oficial de origen" : "Referencia oficial"}
+                  </dt>
                   <dd className="mt-0.5 font-medium text-foreground">{admision.fuente.nombre}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-muted-foreground">Última actualización</dt>
+                  <dt className="text-[11px] text-muted-foreground">
+                    Fecha de la referencia
+                  </dt>
                   <dd className="tnum mt-0.5 font-medium text-foreground">
                     {formatFecha(admision.fuente.fechaActualizacion)}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-[11px] text-muted-foreground">
-                    {mostrarAdjudicacion ? "Curso y adjudicación" : "Curso"}
+                    {mostrarAdjudicacion
+                      ? "Curso de referencia y adjudicación"
+                      : "Curso de referencia"}
                   </dt>
                   <dd className="mt-0.5 font-medium text-foreground">
                     {admision.curso}
@@ -574,10 +599,10 @@ export function DetailSheet({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] text-muted-foreground">Escala de la nota</dt>
+                  <dt className="text-[11px] text-muted-foreground">Escala del corte</dt>
                   <dd className="mt-0.5 font-medium text-foreground">
                     Sobre {admision.escalaMaxima}
-                    {admision.escalaMaxima !== 10 ? " (baremo autonómico)" : ""}
+                    {admision.escalaMaxima !== 10 ? " (baremo de la convocatoria)" : ""}
                   </dd>
                 </div>
               </dl>
@@ -602,9 +627,21 @@ export function DetailSheet({
                 </a>
               </div>
               <p className="mt-2.5 text-[11px] leading-relaxed text-muted-foreground">
-                Dato de la convocatoria oficial de tu comunidad, recopilado y normalizado por
-                CorteFP. Esta ficha reproduce la nota publicada para una vía y adjudicación
-                concretas; es orientativa y no sustituye a las bases oficiales.
+                {esDocumentoOficial
+                  ? "Dato tomado del documento oficial enlazado y normalizado por CorteFP."
+                  : "Dato recopilado y normalizado por CorteFP a partir de fuentes públicas; la referencia enlaza a la página oficial de admisión de la comunidad."}{" "}
+                Reproduce el último corte publicado para un curso, vía y adjudicación concretos;
+                es orientativo, puede cambiar cada curso y no garantiza plaza ni sustituye a las
+                bases oficiales. La fecha indicada corresponde al documento o a la recopilación en
+                CorteFP.{" "}
+                <Link
+                  href="/fuentes"
+                  prefetch={false}
+                  className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-[var(--accent-strong)] hover:decoration-current"
+                >
+                  Metodología y fuentes
+                </Link>
+                . {AVISO_ORIENTATIVO}
               </p>
             </div>
           </section>

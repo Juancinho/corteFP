@@ -2,9 +2,10 @@ import Link from "next/link";
 import { ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
 
 import { CommunitySilhouette } from "@/components/map/CommunitySilhouette";
-import { EscalaBadge, SampleBadge } from "@/components/fp/Badges";
+import { EscalaBadge, SampleBadge, VariasEscalasBadge } from "@/components/fp/Badges";
 import type { CcaaMetadata } from "@/data/ccaa-metadata";
 import { GRADO_CORTO, GRADO_ORDEN } from "@/lib/constants";
+import { AVISO_BAREMO } from "@/lib/copy";
 import {
   etiquetaEscalaRango,
   formatEntero,
@@ -54,6 +55,15 @@ export function CommunityHeader({
     1,
     ...GRADO_ORDEN.map((grado) => resumen.porGrado[grado].ciclos),
   );
+  const escalasUsadas = new Set<number>();
+  for (const grado of GRADO_ORDEN) {
+    const rangoGrado = resumen.porGrado[grado].rango;
+    if (rangoGrado) {
+      escalasUsadas.add(rangoGrado.normalizado ? 10 : rangoGrado.escalaMaxima);
+    }
+  }
+  const escalaUnica = escalasUsadas.size === 1 ? [...escalasUsadas][0] : null;
+  const variasEscalas = escalasUsadas.size > 1;
 
   return (
     <section className="shell pt-28 sm:pt-32 lg:pt-36">
@@ -67,21 +77,29 @@ export function CommunityHeader({
 
           <p className="mt-2.5 max-w-[620px] text-[15px] leading-[1.55] text-muted-foreground sm:mt-4 sm:text-[16px] sm:leading-[1.6]">
             <span className="sm:hidden">
-              Notas de corte de FP en {meta.nombre}. Filtra por grado, familia o centro y compara
-              con tu nota.
+              Últimos cortes publicados de FP en {meta.nombre}. Filtra por grado, familia o centro y
+              compara tu nota con el corte de cada curso.
             </span>
             <span className="hidden sm:inline">
-              Notas de corte de Formación Profesional en {meta.nombre}. Filtra por grado, familia,
-              centro o vía de acceso y compara cada corte con tu nota.
+              Últimos cortes publicados de Formación Profesional en {meta.nombre}: consulta cada
+              oferta con su curso y escala y compara tu nota con el último corte publicado.
             </span>
           </p>
 
           <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-muted-foreground sm:mt-5 sm:gap-x-4 sm:gap-y-2 sm:text-[12.5px]">
             {resumen.isSampleData && <SampleBadge />}
-            {meta.escalaHabitual !== 10 && <EscalaBadge escalaMaxima={meta.escalaHabitual} />}
+            {variasEscalas ? (
+              <VariasEscalasBadge />
+            ) : (
+              escalaUnica !== null &&
+              escalaUnica !== 10 && <EscalaBadge escalaMaxima={escalaUnica} />
+            )}
             <span>
-              {resumen.curso?.includes("·") ? "Cursos" : "Curso"} {resumen.curso ?? "-"}
-              {resumen.fechaActualizacion ? ` · actualizado el ${formatFecha(resumen.fechaActualizacion)}` : ""}
+              {resumen.curso?.includes("·") ? "Cursos de referencia" : "Curso de referencia"}{" "}
+              {resumen.curso ?? "-"}
+              {resumen.fechaActualizacion
+                ? ` · fecha de la referencia: ${formatFecha(resumen.fechaActualizacion)}`
+                : ""}
             </span>
             <a
               href={meta.portalOficial.url}
@@ -136,11 +154,11 @@ export function CommunityHeader({
             </dd>
           </div>
           <div>
-            <dt className="text-[11.5px] text-muted-foreground">Rango de corte</dt>
+            <dt className="text-[11.5px] text-muted-foreground">Rango de cortes publicados</dt>
             <dd className="tnum mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-[20px] leading-none font-semibold tracking-[-0.03em] text-foreground">
               {rango
                 ? `${formatNota(rango.min)}–${formatNota(rango.max)}`
-                : "Sin corte"}
+                : "Sin corte numérico publicado"}
               {rango && (
                 <span className="text-[11.5px] font-medium tracking-normal text-muted-foreground">
                   {etiquetaEscalaRango(rango)}
@@ -162,8 +180,8 @@ export function CommunityHeader({
                   <span className="tnum text-muted-foreground">
                     {datos.ciclos} {datos.ciclos === 1 ? "ciclo" : "ciclos"}
                     {datos.rango
-                      ? ` · ${formatNota(datos.rango.min)}–${formatNota(datos.rango.max)}`
-                      : " · sin corte"}
+                      ? ` · ${formatNota(datos.rango.min)}–${formatNota(datos.rango.max)} (${etiquetaEscalaRango(datos.rango)})`
+                      : " · sin corte numérico publicado"}
                   </span>
                 </div>
                 <div className="mt-1.5 h-[2px] w-full overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]">
@@ -199,6 +217,11 @@ export function CommunityHeader({
             ))}
           </div>
         )}
+        <p className="border-t border-border py-2.5 text-[11px] leading-relaxed text-muted-foreground">
+          El rango resume los últimos cortes publicados y es orientativo; cada registro indica su
+          curso de referencia y su escala. Si convive más de una escala, el rango se normaliza a
+          base 10 solo para resumir.
+        </p>
       </section>
 
       {/* Nota informativa del baremo autonómico: desplegable en móvil, visible en escritorio */}
@@ -216,7 +239,8 @@ export function CommunityHeader({
           />
         </summary>
         <p className="mt-2 border-t border-border pt-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
-          {meta.sistemaBaremo}
+          {meta.sistemaBaremo}{" "}
+          <span className="block text-[11.5px] text-muted-foreground">{AVISO_BAREMO}</span>
         </p>
       </details>
 
@@ -225,7 +249,8 @@ export function CommunityHeader({
           Cómo funciona la escala
         </p>
         <p className="mt-1.5 max-w-[900px] text-[13px] leading-relaxed text-muted-foreground sm:mt-0">
-          {meta.sistemaBaremo}
+          {meta.sistemaBaremo}{" "}
+          <span className="block text-[11.5px] text-muted-foreground">{AVISO_BAREMO}</span>
         </p>
       </div>
     </section>

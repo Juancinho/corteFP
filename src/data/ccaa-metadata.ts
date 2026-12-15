@@ -44,7 +44,7 @@ export interface CcaaMetadata {
 const siluetas = siluetasJson as Record<ComunidadId, SiluetaCcaa>;
 
 const BAREMO_GENERAL =
-  "Las notas de corte se publican sobre 10. La plaza se adjudica según la vía de acceso, el cupo reservado y los criterios de desempate que fija la convocatoria de cada curso.";
+  "El último corte publicado se expresa sobre 10. La admisión se resuelve según la vía de acceso, el cupo reservado y los criterios de desempate que fija la convocatoria de cada curso; el baremo puede cambiar, consulta la convocatoria oficial.";
 const BAREMO_MINISTERIO =
   "La admisión se gestiona desde el Ministerio de Educación, Formación Profesional y Deportes. El baremo llega a 22 puntos: nota media (hasta 10) + hasta 8 por año de titulación y residencia + hasta 4 por modalidad o título preferente.";
 const BAREMO_MADRID =
@@ -132,7 +132,7 @@ export const CCAA_METADATA: readonly CcaaMetadata[] = [
     },
     notasPublicas: false,
     motivoSinNotas:
-      "Educastur publica el baremo definitivo y la adjudicación mediante consulta individual con DNI y código SMS. No existe un listado público de notas de corte por ciclo, así que no cargamos cifras que no podamos verificar.",
+      "Educastur publica el baremo definitivo y la adjudicación mediante consulta individual con DNI y código SMS. No consta un listado público de cortes por ciclo, así que no cargamos cifras que no podamos verificar.",
     silueta: siluetas.asturias,
   },
   {
@@ -318,7 +318,7 @@ export const CCAA_METADATA: readonly CcaaMetadata[] = [
     },
     notasPublicas: false,
     motivoSinNotas:
-      "Educarex publica los listados de admisión en Rayuela, de acceso restringido, y no ofrece un listado público de notas de corte por ciclo. Consulta tu adjudicación en el canal oficial.",
+      "Educarex publica los listados de admisión en Rayuela, de acceso restringido, y no ofrece un listado público de cortes por ciclo. Consulta tu adjudicación en el canal oficial.",
     silueta: siluetas.extremadura,
   },
   {
@@ -435,7 +435,7 @@ export const CCAA_METADATA: readonly CcaaMetadata[] = [
     },
     notasPublicas: false,
     motivoSinNotas:
-      "La adjudicación de plazas de FP en Euskadi se consulta individualmente en Ikasgunea. La web oficial no publica notas de corte por ciclo, así que no inventamos cifras.",
+      "La adjudicación de plazas de FP en Euskadi se consulta individualmente en Ikasgunea. La web oficial no publica listados abiertos de cortes por ciclo, así que no inventamos cifras.",
     silueta: siluetas["pais-vasco"],
   },
   {

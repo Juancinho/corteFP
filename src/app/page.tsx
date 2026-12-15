@@ -15,9 +15,9 @@ import {
 import type { CicloHome } from "@/types/fp";
 
 export const metadata: Metadata = {
-  title: "Notas de corte de FP en España · Mapa interactivo",
+  title: "Últimos cortes publicados de FP en España · Mapa interactivo",
   description:
-    "Explora las notas de corte de Formación Profesional por comunidad autónoma en un mapa interactivo. Filtra por grado, familia profesional, provincia, vía de acceso y compara hasta 4 opciones.",
+    "Explora el último corte publicado de Formación Profesional por comunidad autónoma en un mapa interactivo. Filtra por grado, familia, provincia y vía de acceso, y compara tu nota con el corte de cada curso.",
   alternates: { canonical: "/" },
 };
 

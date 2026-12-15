@@ -33,11 +33,11 @@ const instrumentSans = Instrument_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "CorteFP · Notas de corte de FP en España",
+    default: "CorteFP · Notas de corte de FP en España (orientativas)",
     template: "%s · CorteFP",
   },
   description:
-    "Consulta, explora y compara notas de corte de Formación Profesional en España: Grado Básico, Grado Medio, Grado Superior y Cursos de Especialización. Mapa interactivo por comunidad autónoma, filtros por familia, vía de acceso y comparador.",
+    "Consulta y compara el último corte publicado de Formación Profesional en España por comunidad, grado, familia y escala. Datos orientativos con curso de referencia y enlace a la fuente oficial.",
   applicationName: "CorteFP",
   keywords: [
     "notas de corte FP",
@@ -59,18 +59,18 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "CorteFP · Notas de corte de FP en España",
+    title: "CorteFP · Últimos cortes publicados de FP en España",
     description:
-      "Mapa interactivo, filtros combinables y comparador de notas de corte de FP. Sin carreras universitarias y sin cifras inventadas.",
+      "Mapa interactivo, filtros y comparador de los últimos cortes publicados de FP. Datos orientativos, con curso y escala, y enlace a la fuente oficial. Sin cifras inventadas.",
     type: "website",
     locale: "es_ES",
     siteName: "CorteFP",
   },
   twitter: {
     card: "summary",
-    title: "CorteFP · Notas de corte de FP en España",
+    title: "CorteFP · Últimos cortes publicados de FP en España",
     description:
-      "Explora y compara notas de corte de FP por comunidad, familia profesional, centro y vía de acceso.",
+      "Explora y compara el último corte publicado de FP por comunidad, familia, centro y vía de acceso. Datos orientativos con enlace a la fuente oficial.",
   },
   robots: { index: true, follow: true },
   formatDetection: { telephone: false, date: false, email: false, address: false },

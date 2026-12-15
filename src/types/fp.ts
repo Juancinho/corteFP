@@ -317,10 +317,14 @@ export type EstadoComparacionNota = "verde" | "ambar" | "rojo" | "sin_corte" | "
 
 export interface ComparacionNota {
   estado: EstadoComparacionNota;
-  /** Diferencia (nota del usuario − nota de corte) en la escala del registro. */
+  /** Diferencia (nota del usuario − último corte publicado) en la escala del registro. */
   diferencia: number | null;
   etiqueta: string;
   detalle: string;
+  /** true cuando la nota del usuario venía de otra escala y se convirtió proporcionalmente. */
+  escalaConvertida: boolean;
+  /** Nota del usuario expresada en la escala del registro (si hay corte numérico). */
+  notaEnEscala: number | null;
 }
 
 export interface OpcionesFiltro {

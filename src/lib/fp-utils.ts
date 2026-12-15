@@ -21,6 +21,7 @@ import type {
   Turno,
 } from "@/types/fp";
 import { GRADO_ORDEN, type SortDir, type SortKey } from "@/lib/constants";
+import { ETIQUETAS_COMPARACION } from "@/lib/copy";
 import { formatNota, formatDiferencia } from "@/lib/format";
 
 const collator = new Intl.Collator("es", { sensitivity: "base", numeric: true });
@@ -147,10 +148,13 @@ export function getResumenGrado(
 }
 
 /**
- * Compara la nota del usuario con el corte de un registro.
- * - Verde: la supera en 0,5 puntos o más.
- * - Ámbar: a menos de 0,5 por arriba o por debajo (±0,5).
- * - Rojo: el corte queda más de 0,5 puntos por encima.
+ * Compara la nota del usuario con el último corte publicado de un registro.
+ * El resultado es orientativo: no predice la admisión del próximo curso.
+ * - Verde: supera el último corte en 0,5 puntos o más (escala del registro).
+ * - Ámbar: diferencia menor de 0,5 puntos, por arriba o por debajo (±0,5).
+ * - Rojo: queda más de 0,5 puntos por debajo del último corte.
+ * Si la nota del usuario viene de otra escala se convierte proporcionalmente
+ * y se marca `escalaConvertida` para avisar de que los baremos no son equivalentes.
  */
 export function compararNotaConUsuario(
   registro: Pick<RegistroFP, "admision">,
@@ -163,62 +167,82 @@ export function compararNotaConUsuario(
       estado: "inactivo",
       diferencia: null,
       etiqueta: "—",
-      detalle: "Activa «Mi nota» para comparar",
+      detalle: "Activa «Mi nota» para comparar tu nota con el último corte publicado",
+      escalaConvertida: false,
+      notaEnEscala: null,
     };
   }
 
   const { estado, notaCorte, escalaMaxima } = registro.admision;
   if (estado !== "con_corte" || notaCorte === null) {
     const etiquetas: Record<typeof estado, { etiqueta: string; detalle: string }> = {
-      con_corte: { etiqueta: "Con corte", detalle: "" },
+      con_corte: { etiqueta: "Con último corte publicado", detalle: "" },
       sin_corte_vacantes: {
-        etiqueta: "Vacantes",
-        detalle: "Sin nota de corte: hubo vacantes en esta vía",
+        etiqueta: "Plazas vacantes",
+        detalle: "Sin corte publicado: hubo plazas vacantes en esta vía en el curso de referencia",
       },
       por_prioridad: {
         etiqueta: "Por prioridad",
-        detalle: "La plaza se asigna por criterios de prioridad",
+        detalle: "Admisión por prioridad: sin nota numérica de corte publicada en esta vía",
       },
       sin_datos_publicados: {
-        etiqueta: "Sin datos",
-        detalle: "La administración no publicó la nota de esta vía",
+        etiqueta: "Sin datos publicados",
+        detalle:
+          "La administración no publicó un corte para esta vía en el curso de referencia",
       },
     };
     return {
       estado: "sin_corte",
       diferencia: null,
       ...etiquetas[estado],
+      escalaConvertida: false,
+      notaEnEscala: null,
     };
   }
 
-  const notaEnEscala =
-    escalaUsuario === escalaMaxima ? notaUsuario : (notaUsuario * escalaMaxima) / escalaUsuario;
+  const escalaConvertida = escalaUsuario !== escalaMaxima;
+  const notaEnEscala = escalaConvertida
+    ? (notaUsuario * escalaMaxima) / escalaUsuario
+    : notaUsuario;
+  const notaEnEscalaRedondeada = Math.round(notaEnEscala * 100) / 100;
   const diferencia = Math.round((notaEnEscala - notaCorte) * 100) / 100;
 
   if (diferencia >= 0.5) {
     return {
       estado: "verde",
       diferencia,
-      etiqueta: "Entras",
-      detalle: `Tu nota supera el corte ${formatDiferencia(diferencia)}`,
+      etiqueta: ETIQUETAS_COMPARACION.verde,
+      detalle: `Tu nota supera el último corte publicado: ${formatDiferencia(diferencia)} en la escala del registro`,
+      escalaConvertida,
+      notaEnEscala: notaEnEscalaRedondeada,
     };
   }
   if (diferencia >= -0.5) {
+    let detalle: string;
+    if (diferencia === 0) {
+      detalle =
+        "Tu nota coincide con el último corte publicado (0,00; margen menor de 0,5 en la escala del registro)";
+    } else if (diferencia > 0) {
+      detalle = `Tu nota está ${formatNota(diferencia)} por encima del último corte publicado (margen menor de 0,5 en la escala del registro)`;
+    } else {
+      detalle = `Tu nota está ${formatNota(Math.abs(diferencia))} por debajo del último corte publicado (margen menor de 0,5 en la escala del registro)`;
+    }
     return {
       estado: "ambar",
       diferencia,
-      etiqueta: "Al límite",
-      detalle:
-        diferencia >= 0
-          ? `Solo ${formatNota(diferencia)} por encima del corte`
-          : `Te faltan ${formatNota(Math.abs(diferencia))} para el corte`,
+      etiqueta: ETIQUETAS_COMPARACION.ambar,
+      detalle,
+      escalaConvertida,
+      notaEnEscala: notaEnEscalaRedondeada,
     };
   }
   return {
     estado: "rojo",
     diferencia,
-    etiqueta: "Por encima",
-    detalle: `El corte queda ${formatNota(Math.abs(diferencia))} por encima`,
+    etiqueta: ETIQUETAS_COMPARACION.rojo,
+    detalle: `Tu nota queda ${formatNota(Math.abs(diferencia))} por debajo del último corte publicado (escala del registro)`,
+    escalaConvertida,
+    notaEnEscala: notaEnEscalaRedondeada,
   };
 }
 

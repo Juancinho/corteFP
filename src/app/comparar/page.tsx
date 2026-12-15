@@ -7,7 +7,7 @@ import { CompareView } from "@/components/fp/CompareView";
 export const metadata: Metadata = {
   title: "Comparar ciclos y centros",
   description:
-    "Compara lado a lado hasta 4 ciclos y centros de Formación Profesional: nota de corte, escala, vía de acceso, modalidad, turno, tendencia, histórico y fuente oficial.",
+    "Compara lado a lado hasta 4 ciclos y centros de Formación Profesional: último corte publicado, escala, curso de referencia, vía de acceso, modalidad, turno, tendencia e histórico cuando la fuente los publica, y enlace oficial.",
   alternates: { canonical: "/comparar" },
 };
 
@@ -36,8 +36,9 @@ export default function CompararPage() {
           Comparar opciones
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-          Hasta cuatro ciclos y centros lado a lado: nota de corte en su escala original, vía de
-          acceso, modalidad, turno, tendencia, histórico y fuente. Se guardan en este dispositivo.
+          Hasta cuatro ciclos y centros lado a lado: último corte publicado en su escala original y
+          con su curso de referencia, vía de acceso, modalidad, turno, tendencia e histórico cuando
+          constan, y fuente oficial. Datos orientativos; se guardan solo en este dispositivo.
         </p>
       </div>
 
