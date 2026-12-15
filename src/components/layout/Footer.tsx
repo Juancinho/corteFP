@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Coffee } from "lucide-react";
 
 import { BrandMark, BrandWordmark } from "@/components/layout/Brand";
 
@@ -16,6 +16,17 @@ export function Footer() {
             Notas de corte de Formación Profesional en España, comunidad a comunidad. Datos reales,
             escala original y enlace a la web oficial en cada registro.
           </p>
+          <a
+            href="https://ko-fi.com/juancinh0"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Invítame a un café en Ko-fi (se abre en una pestaña nueva)"
+            className="mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-[var(--surface-solid)] px-3.5 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:bg-secondary"
+          >
+            <Coffee className="size-4 text-[var(--accent-strong)]" aria-hidden="true" />
+            Invítame a un café
+            <ArrowUpRight className="size-3.5 text-muted-foreground" aria-hidden="true" />
+          </a>
         </div>
 
         <div className="flex gap-12 sm:gap-20">
