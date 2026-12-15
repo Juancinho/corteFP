@@ -43,6 +43,7 @@ export function FloatingNavbar() {
       >
         <Link
           href="/"
+          prefetch={pathname !== "/"}
           aria-label="CorteFP · Inicio"
           className="flex shrink-0 items-center gap-1.5 rounded-full p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:gap-2 sm:p-1"
         >
@@ -57,6 +58,7 @@ export function FloatingNavbar() {
               <Link
                 key={enlace.href}
                 href={enlace.href}
+                prefetch={!activo}
                 aria-current={activo ? "page" : undefined}
                 className={cn(
                   "relative flex items-center gap-1 rounded-full px-1.5 py-2 text-[11.5px] font-semibold tracking-[-0.01em] whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50 min-[380px]:px-2 min-[380px]:text-[12px] sm:gap-1.5 sm:px-3.5 sm:text-[13px]",

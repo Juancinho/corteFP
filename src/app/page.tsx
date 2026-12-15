@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { HomeExplorer } from "@/components/home/HomeExplorer";
+import { UrlParamsObserver } from "@/components/fp/UrlParamsObserver";
 import { HomeHero, type CoberturaHome } from "@/components/home/HomeHero";
-import { FAMILIAS_META, getFamiliaBySlug } from "@/data/familias";
+import { FAMILIAS_META } from "@/data/familias";
 import {
   getCatalogoCiclos,
   getCiclosDestacados,
@@ -12,8 +14,6 @@ import {
 } from "@/data/repository";
 import type { CicloHome } from "@/types/fp";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Notas de corte de FP en España · Mapa interactivo",
   description:
@@ -21,15 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-interface HomePageProps {
-  searchParams: Promise<{ familia?: string | string[] }>;
-}
-
-export default async function HomePage({ searchParams }: HomePageProps) {
-  const params = await searchParams;
-  const familiaParam = typeof params.familia === "string" ? params.familia : undefined;
-  const initialFamilySlug = familiaParam && getFamiliaBySlug(familiaParam) ? familiaParam : null;
-
+export default function HomePage() {
   const resumenes = getResumenesComunidades();
   const resumenFamilias = getResumenFamilias();
   // Solo los campos que pinta la home: evita enviar cientos de KB de nombres de
@@ -67,14 +59,15 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   return (
     <>
       <HomeHero cobertura={cobertura} />
+      <Suspense fallback={null}>
+        <UrlParamsObserver />
+      </Suspense>
       <HomeExplorer
-        key={initialFamilySlug ?? "todas"}
         resumenes={resumenes}
         resumenFamilias={resumenFamilias}
         ciclos={ciclos}
         catalogoPorFamilia={catalogoPorFamilia}
         resumenCatalogo={resumenCatalogo}
-        initialFamilySlug={initialFamilySlug}
       />
     </>
   );

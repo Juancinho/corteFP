@@ -5,6 +5,7 @@
   "description": "Explorador y comparador de notas de corte de Formación Profesional en España.",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "tsx scripts/build-search-cache.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

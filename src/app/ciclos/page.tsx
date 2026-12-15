@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ChevronRight, ExternalLink } from "lucide-react";
 
 import { CatalogoCiclos } from "@/components/ciclos/CatalogoCiclos";
+import { UrlParamsObserver } from "@/components/fp/UrlParamsObserver";
 import { getCatalogoCiclos, getResumenCatalogo } from "@/data/repository";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Todos los ciclos oficiales de FP",
@@ -14,13 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ciclos" },
 };
 
-interface CiclosPageProps {
-  searchParams: Promise<{ q?: string | string[] }>;
-}
-
-export default async function CiclosPage({ searchParams }: CiclosPageProps) {
-  const params = await searchParams;
-  const initialQuery = typeof params.q === "string" ? params.q : "";
+export default function CiclosPage() {
   const ciclos = getCatalogoCiclos();
   const resumen = getResumenCatalogo();
   const fuente = {
@@ -67,12 +61,10 @@ export default async function CiclosPage({ searchParams }: CiclosPageProps) {
       </div>
 
       <section className="mt-8 sm:mt-10" aria-label="Catálogo oficial de ciclos de FP">
-        <CatalogoCiclos
-          key={initialQuery}
-          ciclos={ciclos}
-          resumen={resumen}
-          initialQuery={initialQuery}
-        />
+        <Suspense fallback={null}>
+          <UrlParamsObserver />
+        </Suspense>
+        <CatalogoCiclos ciclos={ciclos} resumen={resumen} />
       </section>
 
       <p className="mt-6 max-w-[820px] px-1 text-[12px] leading-relaxed text-muted-foreground">

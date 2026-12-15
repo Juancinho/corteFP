@@ -43,9 +43,10 @@ export function useSetAmbient(id: string | null | undefined) {
 }
 
 /**
- * Fondo ambiental global. Está marcado con `data-glisse-backdrop` para que la
- * refracción de Glisse funcione también en Safari y Firefox. La paleta cambia
- * con la comunidad seleccionada (o vuelve a la de marca).
+ * Fondo ambiental global. La paleta cambia con la comunidad seleccionada (o
+ * vuelve a la de marca). No se marca como `data-glisse-backdrop` para evitar
+ * que Glisse cree lentes de refracción y un bucle de medición en cada ruta;
+ * las superficies de cristal usan desenfoque CSS ligero.
  */
 export function AmbientBackground() {
   const { activeId } = useAmbient();
@@ -56,7 +57,7 @@ export function AmbientBackground() {
   } as CSSProperties;
 
   return (
-    <div className="ambient" style={style} data-glisse-backdrop="" aria-hidden="true">
+    <div className="ambient" style={style} aria-hidden="true">
       <div className="ambient-blob ambient-blob-a" />
       <div className="ambient-blob ambient-blob-b" />
       <div className="ambient-blob ambient-blob-c" />

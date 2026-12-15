@@ -1,5 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { getSearchIndex, getSugerenciasBusqueda } from "@/data/repository";
 import { buscarEnIndiceConTotal } from "@/lib/search";
+import type { SearchIndexItem } from "@/types/fp";
 
 export const dynamic = "force-dynamic";
 
@@ -11,10 +15,60 @@ const CABECERAS_SUGERENCIAS = {
   "cache-control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
 };
 
+const DATA_DIR = path.join(process.cwd(), "data");
+
+let cacheIndice: SearchIndexItem[] | null = null;
+let cacheSugerencias: { items: SearchIndexItem[]; total: number } | null = null;
+
+function mtimeMasRecienteDatos(): number {
+  let max = 0;
+  try {
+    for (const nombre of fs.readdirSync(path.join(DATA_DIR, "ccaa"))) {
+      if (!nombre.endsWith(".json")) continue;
+      max = Math.max(max, fs.statSync(path.join(DATA_DIR, "ccaa", nombre)).mtimeMs);
+    }
+    max = Math.max(max, fs.statSync(path.join(DATA_DIR, "catalogo-ciclos.json")).mtimeMs);
+  } catch {
+    // Si no se puede comprobar, se usa el caché disponible.
+  }
+  return max;
+}
+
+function leerCachePrecalculado<T>(archivo: string): T | null {
+  const ruta = path.join(DATA_DIR, archivo);
+  try {
+    // En desarrollo el caché de build puede quedar obsoleto tras editar datos.
+    if (fs.statSync(ruta).mtimeMs < mtimeMasRecienteDatos()) return null;
+    return JSON.parse(fs.readFileSync(ruta, "utf8")) as T;
+  } catch {
+    return null;
+  }
+}
+
+function obtenerIndice(): SearchIndexItem[] {
+  if (!cacheIndice) {
+    cacheIndice = leerCachePrecalculado<SearchIndexItem[]>("busqueda-indice.json") ?? getSearchIndex();
+  }
+  return cacheIndice;
+}
+
+function obtenerSugerencias(): { items: SearchIndexItem[]; total: number } {
+  if (!cacheSugerencias) {
+    const precalculadas = leerCachePrecalculado<{ items?: SearchIndexItem[]; total?: number }>(
+      "busqueda-sugerencias.json",
+    );
+    cacheSugerencias =
+      precalculadas && Array.isArray(precalculadas.items) && typeof precalculadas.total === "number"
+        ? { items: precalculadas.items, total: precalculadas.total }
+        : getSugerenciasBusqueda();
+  }
+  return cacheSugerencias;
+}
+
 /**
  * Búsqueda global bajo demanda.
  * - Sin `q`: devuelve un puñado de sugerencias curadas (~pocos KB), no el índice
- *   completo de 5.700+ destinos.
+ *   completo de 5.800+ destinos.
  * - Con `q`: filtra en servidor (índice y textos normalizados memorizados) y
  *   devuelve solo los mejores resultados y el total de coincidencias.
  */
@@ -23,14 +77,14 @@ export async function GET(request: Request) {
   const q = (searchParams.get("q") ?? "").trim().slice(0, 80);
 
   if (!q) {
-    const { items, total } = getSugerenciasBusqueda();
+    const { items, total } = obtenerSugerencias();
     return Response.json(
       { items, total, modo: "sugerencias" },
       { headers: CABECERAS_SUGERENCIAS },
     );
   }
 
-  const { items, total } = buscarEnIndiceConTotal(getSearchIndex(), q, 40);
+  const { items, total } = buscarEnIndiceConTotal(obtenerIndice(), q, 40);
   return Response.json(
     { items, total, modo: "busqueda" },
     { headers: CABECERAS_BUSQUEDA },

@@ -31,7 +31,7 @@ npm run dev            # http://localhost:3000
 npm run typecheck      # TypeScript estricto
 npm run lint           # ESLint (Next core-web-vitals + TypeScript)
 npm test               # 36 pruebas de esquema, filtros, escalas, payload, búsqueda, datos reales, catálogo, fuentes oficiales y facetas
-npm run build          # build de producción
+npm run build          # build de producción (prebuild regenera el caché del buscador)
 npm run start          # servidor de producción
 
 npm run data:validate:all   # valida los 16 JSON de data/ccaa con Zod
@@ -278,7 +278,7 @@ El catálogo se genera con `scripts/build-catalog.mjs` leyendo las 27 familias d
    npm run data:validate:all
    ```
 
-3. Reinicia `npm run dev` (o reconstruye/reinicia en producción). El repositorio memoriza los archivos por proceso; la UI, el mapa, los filtros, el buscador y el comparador se actualizan solos.
+3. En desarrollo, reinicia `npm run dev` (o espera a que recompile). En producción las páginas son estáticas/SSG: ejecuta `npm run build && npm run start` para regenerar las 26 páginas y el caché del buscador (`prebuild` crea `data/busqueda-indice.json` y `data/busqueda-sugerencias.json`, ignorados por git; si faltan o están obsoletos, `/api/busqueda` los recalcula).
 
 ### Opción B — CSV oficial descargado (Xunta, Junta, Gencat, Madrid, TodoFP…)
 
@@ -335,12 +335,18 @@ npm run data:validate:all
 ## 7. Arquitectura y rendimiento
 
 - **Capa de datos desacoplada:** `src/data/repository.ts` lee, valida con Zod, detecta duplicados y calcula resúmenes por comunidad, grado y familia; la UI nunca lee archivos directamente.
+- **Páginas estáticas y navegación instantánea:**
+  - `/`, `/comunidades`, las 19 fichas `/comunidades/[slug]` (`generateStaticParams`), `/ciclos`, `/fuentes` y `/comparar` se prerrenderizan en el build (26 páginas estáticas/SSG con `Cache-Control: s-maxage=31536000`). El único endpoint dinámico es `/api/busqueda`. El servidor responde en ~5–20 ms en caliente y puede servirse desde CDN; ya no se ejecuta Zod ni se serializan payloads en cada visita.
+  - La URL sigue siendo el estado: los parámetros de filtros, orden, página y `registro` se leen en cliente tras hidratar (`CommunityExplorer`, `CatalogoCiclos`, `HomeExplorer`) y `UrlParamsObserver` sincroniza cambios de query del router dentro de la misma ruta (p. ej. desde el buscador). `loading.tsx` muestra esqueletos inmediatos en `/comunidades` y en la ficha de comunidad si la red tarda.
+  - La navbar (Inicio, Comunidades, Comparar) usa prefetch automático de Next al ser estática; en la lista de comunidades los enlaces usan `PrefetchLink` (prefetch al pasar el puntero, enfocar o tocar) para no descargar 19 payloads al entrar; el footer y los enlaces pesados a `/ciclos` y `/fuentes` llevan `prefetch={false}`. Medido en local con Chromium: el cambio de título de página al navegar entre Inicio, Comunidades y una comunidad ocurre en ~15–145 ms (antes 200–1.500 ms).
+- **Buscador bajo demanda y precocinado:**
+  - El índice global (~5.880 destinos, ~1,8 MB, incluidos los 34 ciclos oficiales sin notas) **nunca sale del servidor**: `scripts/build-search-cache.ts` lo precalcula en `prebuild` junto con las sugerencias (`data/busqueda-*.json`, ignorados por git) y `/api/busqueda` los lee con comprobación de frescura por `mtime`. Si faltan, recalcula desde el repositorio. La primera llamada en frío baja de ~850 ms a ~70 ms (sugerencias) y ~45 ms (primera consulta); las siguientes rondan 4–8 ms.
+  - Sin `q` devuelve unas sugerencias curadas de ~4,6 KB; con `q` filtra en servidor con el índice normalizado memorizado en un `WeakMap` y devuelve como máximo 40 resultados agrupados y el total. El diálogo (`SearchDialog`) se carga con `next/dynamic()` como chunk aparte y cancela peticiones obsoletas con `AbortController`.
 - **Carga ligera en móvil:**
-  - El índice global (~5.800 destinos, ~1,8 MB, incluidos los 34 ciclos oficiales sin notas) **nunca sale del servidor**: viaja memorizado en el proceso y se consulta con `/api/busqueda`. Sin `q` devuelve unas sugerencias curadas de pocos KB; con `q` filtra en servidor y devuelve solo los mejores resultados agrupados y el total. El diálogo (`SearchDialog`) se carga con `next/dynamic()` como chunk aparte y cancela peticiones obsoletas con `AbortController`.
-  - Los registros de una comunidad se envían comprimidos en formato columnar v2 con diccionarios (`src/lib/payload.ts`): Andalucía pasa de ~4,5 MB a menos de 350 KB de HTML; la home y los paneles usan además payloads reducidos y memorizados.
+  - Los registros de una comunidad se envían comprimidos en formato columnar v2 con diccionarios (`src/lib/payload.ts`): Andalucía pasa de ~4,5 MB a menos de 350 KB de HTML (~62 KB gzip); la home y los paneles usan además payloads reducidos y memorizados.
   - En las fichas, los enlaces a OpenStreetMap usan una consulta limpia (centro, localidad y «España», sin duplicar provincia) y se acompañan de «Cómo llegar» y «Ver en Google Maps». Si el registro oficial trae `web` del centro o `webCiclo`, se enlazan directamente; si no, se ofrece una búsqueda acotada del ciclo en la web del centro.
-  - La tabla pagina de 10 en 10; el filtrado usa `useDeferredValue` y muestra esqueletos mientras trabaja.
-  - El cristal solo se usa en capas funcionales (navbar, controles del mapa, barra de filtros, controles de nota, dock); las filas y tarjetas repetidas usan superficies sólidas adaptativas.
+  - La tabla pagina de 10 en 10; el filtrado usa `useDeferredValue` y muestra esqueletos mientras trabaja. `DetailSheet` (ficha lateral con `TrendChart`, `Sheet` y enlaces OSM) se carga con `next/dynamic()` y se precarga en tiempo libre tras montar la comunidad, para que entrar en la comunidad no espere ese chunk.
+  - **Cristal sin coste por navegación:** la navbar mantiene Glisse; la barra de filtros usa una superficie `.glass-panel` CSS (`backdrop-filter` + borde + sombra) y controles ligeros propios (`light-controls.tsx`) para `Switch` y `Slider` en lugar de montar lentes/WebGL de Glisse en cada cambio de ruta. El fondo ambiental ya no lleva `data-glisse-backdrop`, evitando el bucle de refracción y medición de Glisse. Las filas y tarjetas repetidas usan superficies sólidas adaptativas.
 - **URL como estado:** comunidad, búsqueda, grado, familia, provincia, localidad, vía, modalidad, turno, nota, orden, página y registro abierto se reflejan en la query string y son compartibles/recargables.
 - **Sensación nativa en móvil:** viewport sin zoom (`maximum-scale=1, user-scalable=no`), `touch-action: manipulation`, `overscroll-behavior-y: none`, campos a 16 px para evitar el zoom automático de iOS, `safe-area-inset` en navbar, barra de filtros fija y hojas; blobs ambientales sin animación y tooltip del mapa desactivado en táctil; controles del mapa en una sola fila; selectores temáticos (Radix) en lugar de `<select>` nativo.
 - **Filtros inteligentes:** las opciones que dejarían 0 resultados con el resto de filtros activos se desactivan dinámicamente (`getDisponibilidadFiltros`), tanto en grados, modalidades y turnos como en familia, provincia, localidad y vía.
@@ -356,6 +362,7 @@ npm run data:validate:all
 - **Formularios:** inputs con `aria-label`, `name`, `autoComplete="off"` y `spellCheck={false}` en búsquedas; selects nativos con fondo y color explícitos; toggles con `aria-pressed`.
 - **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
 - **Motion:** muelles 320/30, `layoutId` en la pestaña activa, entrada escalonada de familias, `AnimatePresence` en panel de comunidad y tooltip; `prefers-reduced-motion` desactiva animaciones y `MotionConfig reducedMotion="user"` respeta la preferencia del sistema.
+- **Carga y navegación:** páginas estáticas/SSG, prefetch selectivo, esqueletos de carga, ficha de detalle diferida y buscador precocinado en `prebuild` (ver sección 7).
 - **Pruebas:** 36 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios y escalas propias del Grado Básico y los Cursos de Especialización).
 
 ---
@@ -365,7 +372,7 @@ npm run data:validate:all
 La dirección visual, tokens y referencias están en [`DESIGN.md`](./DESIGN.md). En resumen:
 
 - **Instrument Sans + Inter**, cifras tabulares, jerarquía por tamaño y peso (sin texto en degradado ni «kickers» decorativos).
-- **Liquid Glass con criterio**: Glisse en navbar, controles del mapa, barra de filtros, slider/switch de nota y dock; el resto son superficies limpias con separadores finos.
+- **Liquid Glass con criterio**: Glisse en navbar, controles del mapa y dock; barra de filtros con cristal CSS ligero y controles propios; el resto son superficies limpias con separadores finos.
 - **Mapa como protagonista**: TopoJSON simplificado, coropleta por número de ciclos (no por dificultad), tooltip interactivo, lista alternativa, Canarias en recuadro y Ceuta/Melilla con marcadores accesibles.
 - **Referencias**: Apple Human Interface Guidelines y WWDC25 «Meet Liquid Glass» (claridad, deferencia, profundidad; el cristal como capa funcional), la disciplina tipográfica de Linear/Raycast y la claridad de datos de Flighty/Apple Weather.
 

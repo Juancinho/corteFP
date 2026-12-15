@@ -11,7 +11,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { Switch } from "glisse";
+import { Switch } from "@/components/ui/light-controls";
 
 import { GradoBadge } from "@/components/fp/Badges";
 import { Input } from "@/components/ui/input";
@@ -42,35 +42,79 @@ function primerNombreComunidad(nombre: string): string {
 export function CatalogoCiclos({
   ciclos,
   resumen,
-  initialQuery = "",
 }: {
   ciclos: CicloCatalogo[];
   resumen: ResumenCatalogo;
-  initialQuery?: string;
 }) {
-  const [q, setQ] = React.useState(initialQuery);
+  const [q, setQ] = React.useState("");
   const [grado, setGrado] = React.useState<FiltroGrado>("todos");
   const [familia, setFamilia] = React.useState<FiltroFamilia>("todas");
   const [soloConNotas, setSoloConNotas] = React.useState(false);
   const [limite, setLimite] = React.useState(POR_PAGINA);
+  const [urlLista, setUrlLista] = React.useState(false);
+  const ultimoSearchRef = React.useRef<string | null>(null);
 
   const familiasDisponibles = React.useMemo(
     () => FAMILIAS_META.map((f) => f.nombre).filter((nombre) => ciclos.some((c) => c.familiaProfesional === nombre)),
     [ciclos],
   );
 
+  const aplicarParamsUrl = React.useCallback(
+    (qs: string) => {
+      const params = new URLSearchParams(qs);
+      const qInicial = params.get("q");
+      const gradoInicial = params.get("grado");
+      const familiaInicial = params.get("familia");
+      setQ(qInicial ?? "");
+      setGrado(
+        gradoInicial && (gradoInicial === "todos" || (GRADO_ORDEN as readonly string[]).includes(gradoInicial))
+          ? (gradoInicial as FiltroGrado)
+          : "todos",
+      );
+      setFamilia(
+        familiaInicial && familiasDisponibles.includes(familiaInicial as FamiliaProfesional)
+          ? (familiaInicial as FiltroFamilia)
+          : "todas",
+      );
+      setSoloConNotas(params.get("con-notas") === "1");
+      setLimite(POR_PAGINA);
+    },
+    [familiasDisponibles],
+  );
+
+  // El catálogo es estático: lee los filtros de la URL al montar en cliente y
+  // escucha cambios de query del router (p. ej. resultados del buscador global).
+  React.useEffect(() => {
+    const search = window.location.search.replace(/^\?/, "");
+    const qs = new URLSearchParams(search).toString();
+    ultimoSearchRef.current = qs;
+    /* eslint-disable react-hooks/set-state-in-effect */
+    if (qs) aplicarParamsUrl(qs);
+    setUrlLista(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    const onParams = (event: Event) => {
+      const siguiente = (event as CustomEvent<string>).detail ?? "";
+      if (siguiente === ultimoSearchRef.current) return;
+      ultimoSearchRef.current = siguiente;
+      aplicarParamsUrl(siguiente);
+    };
+    window.addEventListener("cortefp:urlparams", onParams);
+    return () => window.removeEventListener("cortefp:urlparams", onParams);
+  }, [aplicarParamsUrl]);
+
   // Sincroniza los filtros del catálogo con la URL (enlaces compartibles).
   React.useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!urlLista || typeof window === "undefined") return;
     const params = new URLSearchParams();
     if (q.trim()) params.set("q", q.trim());
     if (grado !== "todos") params.set("grado", grado);
     if (familia !== "todas") params.set("familia", familia);
     if (soloConNotas) params.set("con-notas", "1");
     const qs = params.toString();
+    ultimoSearchRef.current = qs;
     const url = `/ciclos${qs ? `?${qs}` : ""}${window.location.hash}`;
     window.history.replaceState(null, "", url);
-  }, [q, grado, familia, soloConNotas]);
+  }, [urlLista, q, grado, familia, soloConNotas]);
 
   const filtrados = React.useMemo(() => {
     const terminos = normalizarTexto(q).split(" ").filter(Boolean);

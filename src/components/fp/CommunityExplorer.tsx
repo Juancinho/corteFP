@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { useDeferredValue } from "react";
+import dynamic from "next/dynamic";
 
-import { DetailSheet } from "@/components/fp/DetailSheet";
 import { FilterBar, filtrosIniciales, type FiltrosUI } from "@/components/fp/FilterBar";
 import { ResultsTable } from "@/components/fp/ResultsTable";
 import { useSetAmbient } from "@/components/providers/AmbientProvider";
@@ -40,6 +40,11 @@ import type {
   ResumenComunidad,
   Turno,
 } from "@/types/fp";
+
+const DetailSheet = dynamic(
+  () => import("@/components/fp/DetailSheet").then((mod) => mod.DetailSheet),
+  { ssr: false },
+);
 
 export type InitialCommunityParams = Record<string, string | undefined>;
 
@@ -124,13 +129,12 @@ export function CommunityExplorer({
   meta,
   resumen,
   payload,
-  initialParams,
 }: {
   meta: CcaaMetadata;
   resumen: ResumenComunidad;
   payload: PayloadComunidad;
-  initialParams: InitialCommunityParams;
 }) {
+  const initialParams: InitialCommunityParams = {};
   const registros = React.useMemo(
     () => descomprimirRegistros(payload, meta.id, resumen.isSampleData),
     [payload, meta.id, resumen.isSampleData],
@@ -155,6 +159,66 @@ export function CommunityExplorer({
     const id = initialParams.registro;
     return Boolean(id && registros.some((r) => r.id === id));
   });
+  const [urlLista, setUrlLista] = React.useState(false);
+  const [detalleMontado, setDetalleMontado] = React.useState(false);
+  const ultimoSearchRef = React.useRef<string | null>(null);
+
+  // La ficha de detalle se carga como chunk aparte en cuanto el navegador está
+  // libre; así la entrada en la comunidad no espera a TrendChart/Sheet/OSM.
+  React.useEffect(() => {
+    const cargar = () => {
+      void import("@/components/fp/DetailSheet");
+    };
+    const w = window as typeof window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(cargar, { timeout: 1200 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(cargar, 400);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  const aplicarParamsUrl = React.useCallback(
+    (search: string) => {
+      const params = Object.fromEntries(new URLSearchParams(search).entries());
+      setFiltros(inicialesDesdeParams(opciones, params));
+      setOrden(inicialesOrden(params));
+      const n = Number(params.pagina);
+      setPagina(Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1);
+      const id = params.registro;
+      if (id && registros.some((r) => r.id === id)) {
+        setDetalleId(id);
+        setDetalleOpen(true);
+        setDetalleMontado(true);
+      } else {
+        setDetalleOpen(false);
+      }
+    },
+    [opciones, registros],
+  );
+
+  // La ficha de comunidad se prerrenderiza: los filtros y el registro abierto
+  // de la URL se aplican en cliente tras montar, sin bloquear la navegación.
+  React.useEffect(() => {
+    const search = window.location.search.replace(/^\?/, "");
+    ultimoSearchRef.current = new URLSearchParams(search).toString();
+    // Sincronización única con la URL tras hidratar una página estática.
+    /* eslint-disable react-hooks/set-state-in-effect */
+    if (search) aplicarParamsUrl(search);
+    setUrlLista(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    const onParams = (event: Event) => {
+      const qs = (event as CustomEvent<string>).detail ?? "";
+      if (qs === ultimoSearchRef.current) return;
+      ultimoSearchRef.current = qs;
+      aplicarParamsUrl(qs);
+    };
+    window.addEventListener("cortefp:urlparams", onParams);
+    return () => window.removeEventListener("cortefp:urlparams", onParams);
+  }, [aplicarParamsUrl]);
 
   const { items: compareItems, toggleItem } = useCompare();
   const compareIds = React.useMemo(
@@ -212,7 +276,7 @@ export function CommunityExplorer({
 
   // Sincroniza el estado con la URL sin navegación (compartible y recargable).
   React.useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!urlLista || typeof window === "undefined") return;
     const params = new URLSearchParams();
     if (filtros.q) params.set("q", filtros.q);
     if (filtros.grado) params.set("grado", filtros.grado);
@@ -228,9 +292,10 @@ export function CommunityExplorer({
     if (pagina > 1) params.set("pagina", String(pagina));
     if (detalleOpen && detalleId) params.set("registro", detalleId);
     const qs = params.toString();
+    ultimoSearchRef.current = qs;
     const url = `/comunidades/${meta.id}${qs ? `?${qs}` : ""}`;
     window.history.replaceState(null, "", url);
-  }, [filtros, sortKey, sortDir, pagina, detalleOpen, detalleId, meta.id]);
+  }, [urlLista, filtros, sortKey, sortDir, pagina, detalleOpen, detalleId, meta.id]);
 
   const onChangeFiltros = React.useCallback(
     (patch: Partial<FiltrosUI>) => {
@@ -290,6 +355,7 @@ export function CommunityExplorer({
   );
 
   const abrirDetalle = React.useCallback((registro: RegistroFP) => {
+    setDetalleMontado(true);
     setDetalleId(registro.id);
     setDetalleOpen(true);
   }, []);
@@ -422,20 +488,22 @@ export function CommunityExplorer({
       </Sheet>
 
       {/* Ficha lateral de detalle */}
-      <DetailSheet
-        open={detalleOpen}
-        onOpenChange={setDetalleOpen}
-        registro={registroDetalle}
-        registrosComunidad={registros}
-        meta={meta}
-        onSelectRegistro={seleccionarEnDetalle}
-        selectedCompareIds={compareIds}
-        compareFull={compareFull}
-        onToggleCompare={onToggleCompare}
-        usarNota={filtros.usarNota}
-        notaUsuario={filtros.notaUsuario}
-        escalaUsuario={escalaUsuario}
-      />
+      {detalleMontado && (
+        <DetailSheet
+          open={detalleOpen}
+          onOpenChange={setDetalleOpen}
+          registro={registroDetalle}
+          registrosComunidad={registros}
+          meta={meta}
+          onSelectRegistro={seleccionarEnDetalle}
+          selectedCompareIds={compareIds}
+          compareFull={compareFull}
+          onToggleCompare={onToggleCompare}
+          usarNota={filtros.usarNota}
+          notaUsuario={filtros.notaUsuario}
+          escalaUsuario={escalaUsuario}
+        />
+      )}
     </>
   );
 }

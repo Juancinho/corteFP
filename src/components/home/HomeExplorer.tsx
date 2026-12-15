@@ -37,19 +37,38 @@ export function HomeExplorer({
   ciclos,
   catalogoPorFamilia,
   resumenCatalogo,
-  initialFamilySlug = null,
 }: {
   resumenes: ResumenComunidad[];
   resumenFamilias: ResumenFamilia[];
   ciclos: CicloHome[];
   catalogoPorFamilia: Record<string, number>;
   resumenCatalogo: ResumenCatalogo;
-  initialFamilySlug?: string | null;
 }) {
   const { openSearch } = useSearch();
   const [selectedId, setSelectedId] = React.useState<ComunidadId | null>(null);
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [selectedFamily, setSelectedFamily] = React.useState<string | null>(initialFamilySlug);
+  const [selectedFamily, setSelectedFamily] = React.useState<string | null>(null);
+
+  // La home es estática: el filtro ?familia= se aplica en cliente al montar y
+  // cuando el router cambia la query (p. ej. desde el buscador global).
+  React.useEffect(() => {
+    const aplicarFamilia = (slug: string | null, desplazar: boolean) => {
+      if (!slug || !getFamiliaBySlug(slug)) return;
+      setSelectedFamily(slug);
+      if (desplazar) {
+        window.requestAnimationFrame(() => {
+          document.getElementById("ciclos")?.scrollIntoView({ block: "start" });
+        });
+      }
+    };
+    aplicarFamilia(new URLSearchParams(window.location.search).get("familia"), true);
+    const onParams = (event: Event) => {
+      const qs = (event as CustomEvent<string>).detail ?? "";
+      aplicarFamilia(new URLSearchParams(qs).get("familia"), true);
+    };
+    window.addEventListener("cortefp:urlparams", onParams);
+    return () => window.removeEventListener("cortefp:urlparams", onParams);
+  }, []);
 
   useSetAmbient(selectedId);
 
@@ -201,6 +220,7 @@ export function HomeExplorer({
                     oficial.{" "}
                     <Link
                       href="/fuentes"
+                      prefetch={false}
                       className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
                     >
                       Ver fuentes oficiales
@@ -247,6 +267,7 @@ export function HomeExplorer({
             </p>
             <Link
               href="/ciclos"
+              prefetch={false}
               className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--accent-strong)] underline-offset-4 hover:underline"
             >
               Ver los {resumenCatalogo.total} ciclos oficiales, tengan notas o no
@@ -325,6 +346,7 @@ export function HomeExplorer({
               {familiaSeleccionada && (catalogoPorFamilia[familiaSeleccionada.nombre] ?? 0) > 0 && (
                 <Link
                   href={`/ciclos?q=${encodeURIComponent(familiaSeleccionada.nombre)}#catalogo`}
+                  prefetch={false}
                   className="cta-button cta-primary"
                 >
                   Ver {catalogoPorFamilia[familiaSeleccionada.nombre]} ciclos oficiales
@@ -362,6 +384,7 @@ export function HomeExplorer({
                   <li key={`${ciclo.grado}|${ciclo.codigoCiclo}`}>
                     <Link
                       href={href}
+                      prefetch={false}
                       className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 transition-colors hover:bg-secondary/45 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-5 sm:px-6 sm:py-5"
                     >
                       <span className="tnum hidden w-6 text-[13px] font-medium text-[var(--ink-faint)] sm:block">
@@ -430,6 +453,7 @@ export function HomeExplorer({
           )}
           <Link
             href="/ciclos"
+            prefetch={false}
             className="inline-flex shrink-0 items-center gap-1.5 text-[12.5px] font-medium text-[var(--accent-strong)] underline-offset-4 hover:underline"
           >
             Catálogo oficial completo: {resumenCatalogo.total} ciclos

@@ -1,31 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
-import {
-  CommunityExplorer,
-  type InitialCommunityParams,
-} from "@/components/fp/CommunityExplorer";
+import { CommunityExplorer } from "@/components/fp/CommunityExplorer";
 import { CommunityHeader } from "@/components/fp/CommunityHeader";
 import { EmptyCommunity } from "@/components/fp/EmptyCommunity";
+import { UrlParamsObserver } from "@/components/fp/UrlParamsObserver";
+import { COMUNIDAD_IDS } from "@/types/fp";
 import { esComunidadId, getCcaaMeta } from "@/data/ccaa-metadata";
 import { getFichaComunidad, getPayloadComunidad } from "@/data/repository";
 
-export const dynamic = "force-dynamic";
-
 interface ComunidadPageProps {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-function aplanarParams(
-  params: Record<string, string | string[] | undefined>,
-): InitialCommunityParams {
-  const salida: InitialCommunityParams = {};
-  for (const [clave, valor] of Object.entries(params)) {
-    if (typeof valor === "string") salida[clave] = valor;
-    else if (Array.isArray(valor) && typeof valor[0] === "string") salida[clave] = valor[0];
-  }
-  return salida;
+export function generateStaticParams() {
+  return COMUNIDAD_IDS.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: ComunidadPageProps): Promise<Metadata> {
@@ -57,7 +47,7 @@ export async function generateMetadata({ params }: ComunidadPageProps): Promise<
   };
 }
 
-export default async function ComunidadPage({ params, searchParams }: ComunidadPageProps) {
+export default async function ComunidadPage({ params }: ComunidadPageProps) {
   const { slug } = await params;
   if (!esComunidadId(slug)) notFound();
 
@@ -66,8 +56,6 @@ export default async function ComunidadPage({ params, searchParams }: ComunidadP
 
   const { resumen, carga } = getFichaComunidad(slug);
   const payload = getPayloadComunidad(slug);
-  const rawParams = await searchParams;
-  const initialParams = aplanarParams(rawParams);
 
   if (!carga || !payload || !resumen.tieneDatos) {
     return <EmptyCommunity meta={meta} resumen={resumen} />;
@@ -77,12 +65,10 @@ export default async function ComunidadPage({ params, searchParams }: ComunidadP
     <>
       <CommunityHeader meta={meta} resumen={resumen} />
       <section className="shell mt-5 sm:mt-10" aria-label="Explorador de notas de corte">
-        <CommunityExplorer
-          meta={meta}
-          resumen={resumen}
-          payload={payload}
-          initialParams={initialParams}
-        />
+        <Suspense fallback={null}>
+          <UrlParamsObserver />
+        </Suspense>
+        <CommunityExplorer key={slug} meta={meta} resumen={resumen} payload={payload} />
       </section>
     </>
   );

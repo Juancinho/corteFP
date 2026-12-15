@@ -7,7 +7,12 @@ const nextConfig: NextConfig = {
   // Los JSON de data/ccaa se leen en tiempo de ejecución: asegúrate de incluirlos
   // si despliegas en un entorno serverless.
   outputFileTracingIncludes: {
-    "/*": ["./data/ccaa/**/*.json", "./data/catalogo-ciclos.json"],
+    "/*": [
+      "./data/ccaa/**/*.json",
+      "./data/catalogo-ciclos.json",
+      "./data/busqueda-indice.json",
+      "./data/busqueda-sugerencias.json",
+    ],
   },
 };
 

@@ -13,8 +13,6 @@ import { CCAA_METADATA } from "@/data/ccaa-metadata";
 import { getResumenCatalogo, getResumenesComunidades } from "@/data/repository";
 import { formatEntero, pluralize } from "@/lib/format";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Fuentes oficiales",
   description:

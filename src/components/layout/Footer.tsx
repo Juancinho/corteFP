@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="mt-20 border-t border-border/70 pb-28 sm:mt-28 sm:pb-24">
       <div className="shell flex flex-col gap-9 py-10 md:flex-row md:justify-between md:gap-12">
         <div className="max-w-[380px]">
-          <Link href="/" className="inline-flex items-center gap-2" aria-label="CorteFP · Inicio">
+          <Link prefetch={false} href="/" className="inline-flex items-center gap-2" aria-label="CorteFP · Inicio">
             <BrandMark className="size-8" />
             <BrandWordmark />
           </Link>
@@ -23,37 +23,33 @@ export function Footer() {
             <p className="text-[12.5px] font-semibold text-foreground">Explorar</p>
             <ul className="mt-3 space-y-2 text-[13px]">
               <li>
-                <Link href="/" className="text-muted-foreground transition-colors hover:text-foreground">
+                <Link prefetch={false} href="/" className="text-muted-foreground transition-colors hover:text-foreground">
                   Mapa de comunidades
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/comunidades"
+                <Link prefetch={false} href="/comunidades"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Todas las comunidades
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/ciclos"
+                <Link prefetch={false} href="/ciclos"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Catálogo oficial de ciclos
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/comparar"
+                <Link prefetch={false} href="/comparar"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Mi comparador
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/#familias"
+                <Link prefetch={false} href="/#familias"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Familias profesionales
@@ -66,8 +62,7 @@ export function Footer() {
             <p className="text-[12.5px] font-semibold text-foreground">Fuentes</p>
             <ul className="mt-3 space-y-2 text-[13px]">
               <li>
-                <Link
-                  href="/fuentes"
+                <Link prefetch={false} href="/fuentes"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Fuentes oficiales y metodología
@@ -110,3 +105,4 @@ export function Footer() {
     </footer>
   );
 }
+

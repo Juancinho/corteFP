@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Map as MapIcon } from "lucide-react";
 
+import { PrefetchLink } from "@/components/layout/PrefetchLink";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
 import { getResumenesComunidades } from "@/data/repository";
 import { etiquetaEscalaRango, formatEntero, formatNota, pluralize } from "@/lib/format";
 import type { ResumenComunidad } from "@/types/fp";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Comunidades autónomas",
@@ -29,7 +28,7 @@ function FilaComunidad({
 
   return (
     <li className={mostrarSeparador ? "border-b border-border/75 last:border-b-0" : ""}>
-      <Link
+      <PrefetchLink
         href={`/comunidades/${resumen.id}`}
         className="group flex min-h-[64px] items-center gap-3 px-4 py-3.5 transition-colors hover:bg-secondary/45 sm:gap-5 sm:px-6"
       >
@@ -99,7 +98,7 @@ function FilaComunidad({
           className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-[var(--accent-strong)]"
           aria-hidden="true"
         />
-      </Link>
+      </PrefetchLink>
     </li>
   );
 }
