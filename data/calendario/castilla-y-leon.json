@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "comunidadId": "castilla-y-leon",
+  "cursos": [
+    {
+      "curso": "2026-2027",
+      "estadoVerificacion": "verificado",
+      "fechaPublicacionOficial": "2026-05-28",
+      "fuente": {
+        "nombre": "Junta de Castilla y León · Calendario de admisión y matrícula (FP)",
+        "url": "https://www.educa.jcyl.es/fp/es/admision-alumnado-87329/calendario-admision-matricula",
+        "documentoUrl": "https://bocyl.jcyl.es/boletines/2026/05/28/pdf/BOCYL-D-28052026-101-29.pdf",
+        "fechaVerificacion": "2026-12-15"
+      },
+      "notas": "Calendario de la modalidad presencial para ciclos formativos y cursos de especialización (curso 2026/2027), publicado en el BOCYL el 28 de mayo de 2026. Los listados se publican en el tablón de anuncios y la web de cada centro y en el Portal de Educación; la administración envía SMS informativos.",
+      "fases": [
+        {
+          "id": "2026-2027-ordinario-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Presentación de la solicitud de admisión (fase ordinaria)",
+          "descripcion": "Solicitud única para ciclos formativos o para cursos de especialización, con hasta seis o cuatro peticiones adicionales según el caso. Se presenta en el centro docente elegido como primera opción.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-06-17",
+          "fechaFin": "2026-07-07"
+        },
+        {
+          "id": "2026-2027-ordinario-baremacion-provisional",
+          "tipo": "listado_provisional",
+          "titulo": "Publicación de los listados provisionales de baremación",
+          "descripcion": "Se publican en el tablón de anuncios y la web de cada centro. Se envía un SMS con el baremo.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-07-10",
+          "fechaFin": "2026-07-10"
+        },
+        {
+          "id": "2026-2027-ordinario-reclamaciones",
+          "tipo": "reclamacion",
+          "titulo": "Reclamaciones a los listados provisionales de baremación",
+          "descripcion": "Se presentan ante el centro docente donde se presentó la solicitud de admisión.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-07-10",
+          "fechaFin": "2026-07-14"
+        },
+        {
+          "id": "2026-2027-ordinario-adjudicacion-1",
+          "tipo": "adjudicacion",
+          "titulo": "Adjudicación de solicitudes en primera petición",
+          "descripcion": "Publicación antes de las 12:00 en los centros docentes y en el Portal de Educación. Se envía un SMS con el resultado de la primera petición.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-07-20",
+          "fechaFin": "2026-07-20",
+          "precision": "con_hora",
+          "horaFin": "12:00"
+        },
+        {
+          "id": "2026-2027-ordinario-adjudicacion-2",
+          "tipo": "adjudicacion",
+          "titulo": "Adjudicación de solicitudes en segunda y sucesivas peticiones",
+          "descripcion": "Publicación a partir de las 12:00 del 20 de julio en los centros docentes y en el Portal de Educación. Se envía un SMS a quienes no obtuvieron plaza en primera petición.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-07-20",
+          "fechaFin": "2026-07-20",
+          "precision": "con_hora",
+          "horaInicio": "12:00"
+        },
+        {
+          "id": "2026-2027-ordinario-matricula",
+          "tipo": "matricula",
+          "titulo": "Matrícula del alumnado con plaza adjudicada",
+          "descripcion": "En el centro docente asignado. Quien no formaliza la matrícula ni solicita participar en la fase de resultas pierde la plaza.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-07-20",
+          "fechaFin": "2026-07-23"
+        },
+        {
+          "id": "2026-2027-resultas-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Solicitud de participación en la fase de resultas",
+          "descripcion": "Para alumnado sin plaza o con plaza en segunda o sucesivas peticiones que quiera optar a una mejora. Se presenta en el centro donde se solicitó la admisión.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "resultas",
+          "fechaInicio": "2026-07-20",
+          "fechaFin": "2026-07-23"
+        },
+        {
+          "id": "2026-2027-resultas-adjudicacion",
+          "tipo": "adjudicacion",
+          "titulo": "Adjudicación de la fase de resultas",
+          "descripcion": "Publicación en los centros docentes y en el Portal de Educación. Se envía un SMS a todos los participantes en la fase de resultas.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "resultas",
+          "fechaInicio": "2026-07-29",
+          "fechaFin": "2026-07-29"
+        },
+        {
+          "id": "2026-2027-resultas-matricula",
+          "tipo": "matricula",
+          "titulo": "Matrícula del alumnado adjudicatario en la fase de resultas",
+          "descripcion": "En el centro docente asignado. Quien no formalice la matrícula pierde la plaza.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "resultas",
+          "fechaInicio": "2026-07-29",
+          "fechaFin": "2026-07-30"
+        },
+        {
+          "id": "2026-2027-reservas-listado-inicial",
+          "tipo": "vacantes",
+          "titulo": "Publicación del listado inicial de reservas y de plazas vacantes",
+          "descripcion": "Los centros docentes publican las plazas vacantes y el listado inicial de alumnado en reserva que no obtuvo plaza en el periodo ordinario.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "reservas",
+          "fechaInicio": "2026-09-01",
+          "fechaFin": "2026-09-01"
+        },
+        {
+          "id": "2026-2027-reservas-matricula-inicial",
+          "tipo": "matricula",
+          "titulo": "Matriculación del alumnado en reserva (listado inicial)",
+          "descripcion": "Los centros con plazas vacantes contactan con el alumnado siguiendo el orden del listado inicial de reservas.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "reservas",
+          "fechaInicio": "2026-09-03",
+          "fechaFin": "2026-09-07"
+        },
+        {
+          "id": "2026-2027-extraordinario-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Presentación de la solicitud de admisión (periodo extraordinario)",
+          "descripcion": "Para alumnado que no participó en el periodo ordinario, no obtuvo plaza o no formalizó la matrícula. Se presenta en el centro docente elegido como primera petición.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-02",
+          "fechaFin": "2026-09-04"
+        },
+        {
+          "id": "2026-2027-extraordinario-baremacion-provisional",
+          "tipo": "listado_provisional",
+          "titulo": "Publicación de los listados provisionales de baremación (periodo extraordinario)",
+          "descripcion": "Se publican en el tablón de anuncios y la web de cada centro.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-09",
+          "fechaFin": "2026-09-09"
+        },
+        {
+          "id": "2026-2027-extraordinario-reclamaciones",
+          "tipo": "reclamacion",
+          "titulo": "Reclamaciones a los listados provisionales (periodo extraordinario)",
+          "descripcion": "Se presentan ante el centro docente.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-09",
+          "fechaFin": "2026-09-10"
+        },
+        {
+          "id": "2026-2027-extraordinario-adjudicacion",
+          "tipo": "adjudicacion",
+          "titulo": "Adjudicación de solicitudes (periodo extraordinario)",
+          "descripcion": "Publicación antes de las 12:00 en los centros docentes y en el Portal de Educación.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-15",
+          "fechaFin": "2026-09-15",
+          "precision": "con_hora",
+          "horaFin": "12:00"
+        },
+        {
+          "id": "2026-2027-extraordinario-matricula",
+          "tipo": "matricula",
+          "titulo": "Matrícula del alumnado con plaza (periodo extraordinario)",
+          "descripcion": "En el centro docente asignado.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-15",
+          "fechaFin": "2026-09-18"
+        },
+        {
+          "id": "2026-2027-reservas-listado-final",
+          "tipo": "vacantes",
+          "titulo": "Publicación del listado final de reservas y de plazas vacantes",
+          "descripcion": "Finalizado el procedimiento extraordinario, los centros publican las plazas vacantes y el listado final de alumnado en reserva.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "reservas",
+          "fechaInicio": "2026-09-23",
+          "fechaFin": "2026-09-23",
+          "precision": "aproximada",
+          "notaPrecision": "Antes del 23 de septiembre de 2026: la fuente no fija un día concreto."
+        },
+        {
+          "id": "2026-2027-reservas-matricula-final",
+          "tipo": "matricula",
+          "titulo": "Matriculación del alumnado en reserva (listado final)",
+          "descripcion": "Los centros con plazas vacantes contactan con el alumnado siguiendo el orden del listado final de reservas.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "reservas",
+          "fechaInicio": "2026-09-23",
+          "fechaFin": "2026-09-25"
+        },
+        {
+          "id": "2026-2027-fuera-de-plazo-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Solicitudes fuera de plazo",
+          "descripcion": "En los centros donde sigan existiendo vacantes, desde las 9:00 del 28 de septiembre de 2026 y durante el primer trimestre del curso escolar.",
+          "colectivo": "General",
+          "niveles": [],
+          "modalidad": "presencial",
+          "proceso": "fuera_de_plazo",
+          "fechaInicio": "2026-09-28",
+          "fechaFin": null,
+          "precision": "abierta",
+          "notaPrecision": "Desde las 9:00 del 28 de septiembre de 2026 y durante el primer trimestre del curso; la fuente no fija fecha de cierre."
+        }
+      ]
+    },
+    {
+      "curso": "2027-2028",
+      "estadoVerificacion": "pendiente_publicacion_oficial",
+      "fuente": {
+        "nombre": "Junta de Castilla y León · Calendario de admisión y matrícula (FP)",
+        "url": "https://www.educa.jcyl.es/fp/es/admision-alumnado-87329/calendario-admision-matricula",
+        "fechaVerificacion": "2026-12-15"
+      },
+      "notas": "A 15 de diciembre de 2026 la Junta de Castilla y León no ha publicado el calendario de admisión del curso 2027-2028. No mostramos fechas estimadas.",
+      "fases": []
+    }
+  ]
+}

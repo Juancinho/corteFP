@@ -92,6 +92,13 @@ export function CommunityHeader({
               Portal oficial
               <ExternalLink className="size-3.5" />
             </a>
+            <Link
+              href={`/calendario/${meta.id}`}
+              prefetch={false}
+              className="inline-flex min-h-8 items-center gap-1.5 font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+            >
+              Calendario de admisión
+            </Link>
           </div>
         </div>
 

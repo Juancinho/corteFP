@@ -178,6 +178,14 @@ export function HomeExplorer({
               >
                 Ver fuentes oficiales
               </Link>
+              {" · "}
+              <Link
+                href="/calendario"
+                prefetch={false}
+                className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+              >
+                Calendario de admisión
+              </Link>
               .
             </p>
           </aside>
