@@ -163,22 +163,11 @@ export function CommunityExplorer({
   const [detalleMontado, setDetalleMontado] = React.useState(false);
   const ultimoSearchRef = React.useRef<string | null>(null);
 
-  // La ficha de detalle se carga como chunk aparte en cuanto el navegador está
-  // libre; así la entrada en la comunidad no espera a TrendChart/Sheet/OSM.
-  React.useEffect(() => {
-    const cargar = () => {
-      void import("@/components/fp/DetailSheet");
-    };
-    const w = window as typeof window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    if (typeof w.requestIdleCallback === "function") {
-      const id = w.requestIdleCallback(cargar, { timeout: 1200 });
-      return () => w.cancelIdleCallback?.(id);
-    }
-    const id = window.setTimeout(cargar, 400);
-    return () => window.clearTimeout(id);
+  // La ficha de detalle se carga como chunk aparte al primer gesto sobre los
+  // resultados (puntero, toque o foco), no en idle: así la carga inicial de la
+  // comunidad no descarga TrendChart/Sheet/OSM si no se va a abrir la ficha.
+  const precargarDetalle = React.useCallback(() => {
+    void import("@/components/fp/DetailSheet");
   }, []);
 
   const aplicarParamsUrl = React.useCallback(
@@ -354,11 +343,15 @@ export function CommunityExplorer({
     [detalleId, registros],
   );
 
-  const abrirDetalle = React.useCallback((registro: RegistroFP) => {
-    setDetalleMontado(true);
-    setDetalleId(registro.id);
-    setDetalleOpen(true);
-  }, []);
+  const abrirDetalle = React.useCallback(
+    (registro: RegistroFP) => {
+      precargarDetalle();
+      setDetalleMontado(true);
+      setDetalleId(registro.id);
+      setDetalleOpen(true);
+    },
+    [precargarDetalle],
+  );
 
   const seleccionarEnDetalle = React.useCallback((registro: RegistroFP) => {
     setDetalleId(registro.id);
@@ -398,25 +391,32 @@ export function CommunityExplorer({
         />
       </div>
 
-      <ResultsTable
-        key={claveTabla}
-        registros={ordenados}
-        totalRegistros={registros.length}
-        sortKey={sortKey}
-        sortDir={sortDir}
-        onSortChange={onSortChange}
-        usarNota={filtros.usarNota}
-        notaUsuario={filtros.notaUsuario}
-        escalaUsuario={escalaUsuario}
-        compareIds={compareIds}
-        compareFull={compareFull}
-        onToggleCompare={onToggleCompare}
-        onOpen={abrirDetalle}
-        isFiltering={isFiltering}
-        onReset={onReset}
-        pagina={pagina}
-        onPaginaChange={setPagina}
-      />
+      <div
+        onPointerEnter={precargarDetalle}
+        onPointerDown={precargarDetalle}
+        onTouchStart={precargarDetalle}
+        onFocusCapture={precargarDetalle}
+      >
+        <ResultsTable
+          key={claveTabla}
+          registros={ordenados}
+          totalRegistros={registros.length}
+          sortKey={sortKey}
+          sortDir={sortDir}
+          onSortChange={onSortChange}
+          usarNota={filtros.usarNota}
+          notaUsuario={filtros.notaUsuario}
+          escalaUsuario={escalaUsuario}
+          compareIds={compareIds}
+          compareFull={compareFull}
+          onToggleCompare={onToggleCompare}
+          onOpen={abrirDetalle}
+          isFiltering={isFiltering}
+          onReset={onReset}
+          pagina={pagina}
+          onPaginaChange={setPagina}
+        />
+      </div>
 
       <p className="mt-4 px-1 text-[12px] leading-relaxed text-muted-foreground">
         {activos > 0

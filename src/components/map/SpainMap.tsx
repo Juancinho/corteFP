@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowUpRight, ChevronRight, List as ListIcon, Map as MapIcon } from "lucide-react";
 import { SegmentedControl } from "glisse";
 
@@ -387,6 +387,7 @@ function VistaLista({
                 </button>
                 <Link
                   href={`/comunidades/${resumen.id}`}
+                  prefetch={false}
                   aria-label={`Abrir la ficha de ${resumen.nombre}`}
                   className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 >
@@ -541,7 +542,8 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
   };
 
   return (
-    <div ref={containerRef} className={cn("map-canvas", className)}>
+    <MotionConfig reducedMotion="user">
+      <div ref={containerRef} className={cn("map-canvas", className)}>
       {/* Controles compactos en móvil: métrica + cambio de vista en una sola fila */}
       <div className="relative z-20 flex items-center gap-2 px-3 pt-3 md:hidden">
         <div
@@ -869,6 +871,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
           Pasa el cursor o toca una comunidad para verla.
         </p>
       </div>
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

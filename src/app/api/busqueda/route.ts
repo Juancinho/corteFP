@@ -7,18 +7,27 @@ import type { SearchIndexItem } from "@/types/fp";
 
 export const dynamic = "force-dynamic";
 
+// El catálogo cambia solo al desplegar una nueva build (los JSON se generan en
+// prebuild), así que el CDN puede cachear agresivamente las respuestas. Se
+// declaran también las cabeceras específicas de Vercel y de CDNs estándar.
 const CABECERAS_BUSQUEDA = {
-  "cache-control": "public, max-age=30, s-maxage=120, stale-while-revalidate=600",
+  "cache-control": "public, max-age=30, s-maxage=3600, stale-while-revalidate=86400",
+  "cdn-cache-control": "public, s-maxage=3600, stale-while-revalidate=86400",
+  "vercel-cdn-cache-control": "public, s-maxage=3600, stale-while-revalidate=86400",
 };
 
 const CABECERAS_SUGERENCIAS = {
-  "cache-control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+  "cache-control": "public, max-age=300, s-maxage=86400, stale-while-revalidate=604800",
+  "cdn-cache-control": "public, s-maxage=86400, stale-while-revalidate=604800",
+  "vercel-cdn-cache-control": "public, s-maxage=86400, stale-while-revalidate=604800",
 };
 
 const DATA_DIR = path.join(process.cwd(), "data");
+const MAX_CONSULTAS_MEMORIZADAS = 200;
 
 let cacheIndice: SearchIndexItem[] | null = null;
 let cacheSugerencias: { items: SearchIndexItem[]; total: number } | null = null;
+const cacheConsultas = new Map<string, { items: SearchIndexItem[]; total: number }>();
 
 function mtimeMasRecienteDatos(): number {
   let max = 0;
@@ -74,7 +83,7 @@ function obtenerSugerencias(): { items: SearchIndexItem[]; total: number } {
  */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const q = (searchParams.get("q") ?? "").trim().slice(0, 80);
+  const q = (searchParams.get("q") ?? "").trim().replace(/\s+/g, " ").slice(0, 80);
 
   if (!q) {
     const { items, total } = obtenerSugerencias();
@@ -84,7 +93,17 @@ export async function GET(request: Request) {
     );
   }
 
-  const { items, total } = buscarEnIndiceConTotal(obtenerIndice(), q, 40);
+  const clave = q.toLocaleLowerCase("es-ES");
+  let resultado = cacheConsultas.get(clave);
+  if (!resultado) {
+    resultado = buscarEnIndiceConTotal(obtenerIndice(), q, 40);
+    if (cacheConsultas.size >= MAX_CONSULTAS_MEMORIZADAS) {
+      const primera = cacheConsultas.keys().next().value;
+      if (primera !== undefined) cacheConsultas.delete(primera);
+    }
+    cacheConsultas.set(clave, resultado);
+  }
+  const { items, total } = resultado;
   return Response.json(
     { items, total, modo: "busqueda" },
     { headers: CABECERAS_BUSQUEDA },

@@ -68,6 +68,10 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
 
   const sugerenciasRef = React.useRef<SugerenciasEstado | null>(null);
   const sugerenciasEnVueloRef = React.useRef<Promise<void> | null>(null);
+  const resultadosRef = React.useRef<
+    Map<string, { items: SearchIndexItem[]; total: number }>
+  >(new Map());
+  const MAX_RESULTADOS_CACHEADOS = 60;
 
   /**
    * Sugerencias iniciales (pocos KB) en lugar del índice completo. Se cachean
@@ -110,11 +114,18 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
    */
   React.useEffect(() => {
     if (!open) return;
-    const q = query.trim();
+    const q = query.trim().replace(/\s+/g, " ");
     if (!q) return;
+    const clave = q.toLocaleLowerCase("es-ES");
 
     const ctrl = new AbortController();
     const timer = setTimeout(async () => {
+      const cacheado = resultadosRef.current.get(clave);
+      if (cacheado) {
+        setResultado({ query: q, items: cacheado.items, total: cacheado.total });
+        setError((prev) => (prev?.ambito === "busqueda" && prev.query === q ? null : prev));
+        return;
+      }
       try {
         const res = await fetch(`/api/busqueda?q=${encodeURIComponent(q)}`, {
           signal: ctrl.signal,
@@ -123,11 +134,14 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = (await res.json()) as RespuestaBusqueda;
         if (ctrl.signal.aborted) return;
-        setResultado({
-          query: q,
-          items: Array.isArray(data.items) ? data.items : [],
-          total: typeof data.total === "number" ? data.total : 0,
-        });
+        const items = Array.isArray(data.items) ? data.items : [];
+        const total = typeof data.total === "number" ? data.total : 0;
+        if (resultadosRef.current.size >= MAX_RESULTADOS_CACHEADOS) {
+          const primera = resultadosRef.current.keys().next().value;
+          if (primera !== undefined) resultadosRef.current.delete(primera);
+        }
+        resultadosRef.current.set(clave, { items, total });
+        setResultado({ query: q, items, total });
         setError((prev) => (prev?.ambito === "busqueda" && prev.query === q ? null : prev));
       } catch {
         if (ctrl.signal.aborted) return;

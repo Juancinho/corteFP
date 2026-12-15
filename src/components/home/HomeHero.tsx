@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
 
 import { HeroSearchTrigger } from "@/components/search/GlobalSearch";
@@ -28,7 +28,8 @@ const INDICE = [
 
 export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
   return (
-    <section className="relative pt-28 pb-2 sm:pt-32 lg:pt-36">
+    <MotionConfig reducedMotion="user">
+      <section className="relative pt-28 pb-2 sm:pt-32 lg:pt-36">
       <div className="shell grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
         <div className="min-w-0">
           <motion.p
@@ -123,6 +124,7 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
           ))}
         </motion.nav>
       </div>
-    </section>
+      </section>
+    </MotionConfig>
   );
 }

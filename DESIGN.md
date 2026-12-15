@@ -120,9 +120,9 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 
 ## Movimiento
 
-- Muelles `stiffness: 320, damping: 30` en panel de comunidad, tooltip, dock y píldora activa de navegación (`layoutId`).
+- Muelles `stiffness: 320, damping: 30` en panel de comunidad, mapa, comparador y dock. La píldora activa de navegación aparece con un fade CSS para no arrastrar Motion a las páginas que no animan.
 - Entrada escalonada solo en las filas de familias y en la lista de comunidades; el resto de transiciones son de respuesta a la acción (hover, apertura, cambio de vista).
-- `prefers-reduced-motion`: `MotionConfig reducedMotion="user"` + CSS que detiene orbes ambientales, shimmer y desplazamientos.
+- `prefers-reduced-motion`: cada componente con Motion usa `MotionConfig reducedMotion="user"` + CSS que detiene orbes ambientales, shimmer y desplazamientos.
 
 ## Auditoría aplicada (resumen)
 
@@ -132,5 +132,5 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 - **URL:** filtros, orden, página, nota y registro abierto se sincronizan con la query string.
 - **Formularios:** atributos `name`, `autoComplete="off"`, `spellCheck={false}` y etiquetas accesibles en búsquedas.
 - **Táctil:** controles de la hoja móvil a 40–44 px, `overscroll-contain` en hojas y `touch-action: manipulation`.
-- **Rendimiento:** páginas estáticas/SSG con caché de CDN y navegación cliente ~15–145 ms, prefetch selectivo y esqueletos de carga; búsqueda server-side con índice y sugerencias precocinados en `prebuild` (`/api/busqueda` en ~5–70 ms), sugerencias de ~4,6 KB y como máximo 40 resultados agrupados; el índice de ~1,8 MB nunca llega al cliente; payload columnar v2 con diccionarios y webs (`web`/`webCiclo`) y cachés en repositorio; tablas paginadas y transiciones limitadas a propiedades compositivas.
+- **Rendimiento:** páginas estáticas/SSG con caché de CDN y navegación cliente ~15–145 ms; prefetch solo al interactuar (navbar, migas y listas), esqueletos de carga y `DetailSheet` diferido hasta el primer gesto sobre resultados; búsqueda server-side con índice y sugerencias precocinados en `prebuild`, caché CDN (`s-maxage` de 1 h en consultas y 24 h en sugerencias con `stale-while-revalidate`), caché en memoria de 200 consultas y 60 en cliente; JS cliente sin Zod (constantes en `fp-base.ts`), Motion limitado a rutas que animan y dock diferido. En local, Galicia pasa de 24 a 14 scripts iniciales y de ~2,05 MB a ~1,39 MB decodificados. Payload columnar v2 con diccionarios y webs (`web`/`webCiclo`) y cachés en repositorio; tablas paginadas y transiciones limitadas a propiedades compositivas.
 - **Pendiente razonable:** no se virtualiza el índice de búsqueda porque nunca se renderizan más de 40 resultados y el filtrado ocurre en servidor; el filtrado de una comunidad grande (5.221 filas) es lineal en memoria y usa `useDeferredValue`. Los centros de Galicia ya tienen web y coordenadas oficiales (762 registros) y el ciclo de Anatomía Patológica y Citodiagnóstico del IES Lamas de Abade enlaza su página verificada; el resto de comunidades se irán enriqueciendo con fuentes oficiales equivalentes y, mientras tanto, no se inventan URLs ni se cae a búsquedas de Google. En cobertura, 190 de los 224 ciclos oficiales tienen notas públicas cargadas: faltan 5 de Grado Básico, 24 Cursos de Especialización y 5 títulos de GM/GS de nueva implantación, además de Asturias, Extremadura y País Vasco, cuyas administraciones no publican listados abiertos de corte (consulta individual o acceso restringido).

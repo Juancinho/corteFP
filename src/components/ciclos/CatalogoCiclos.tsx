@@ -363,6 +363,7 @@ export function CatalogoCiclos({
                         <>
                           <Link
                             href={`/comunidades/${ciclo.comunidadPrincipal}?grado=${ciclo.grado}&q=${encodeURIComponent(ciclo.consulta)}`}
+                            prefetch={false}
                             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--accent-strong)] transition-colors hover:bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)] md:-mr-2.5"
                           >
                             Ver notas en{" "}

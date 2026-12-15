@@ -1,35 +1,52 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { MotionConfig } from "motion/react";
+import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 
-import { CompareDock } from "@/components/fp/CompareDock";
 import { AmbientBackground, AmbientProvider } from "@/components/providers/AmbientProvider";
-import { CompareProvider } from "@/components/providers/CompareProvider";
+import { CompareProvider, useCompare } from "@/components/providers/CompareProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { GlobalSearchProvider } from "@/components/search/GlobalSearch";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-const SPRING = { type: "spring" as const, stiffness: 320, damping: 30 };
+function CompareDockHost() {
+  const { hydrated, items, notice } = useCompare();
+  const debeMostrarse =
+    hydrated && (items.length > 0 || notice?.tipo === "cleared");
+  const [Dock, setDock] = useState<ComponentType | null>(null);
+
+  // El dock se importa solo cuando hay algo que mostrar en el comparador; así
+  // las páginas sin comparación no descargan su chunk (Glass + Motion) al entrar.
+  useEffect(() => {
+    if (!debeMostrarse || Dock) return;
+    let vigente = true;
+    void import("@/components/fp/CompareDock").then((mod) => {
+      if (vigente) setDock(() => mod.CompareDock);
+    });
+    return () => {
+      vigente = false;
+    };
+  }, [debeMostrarse, Dock]);
+
+  if (!debeMostrarse || !Dock) return null;
+  return <Dock />;
+}
 
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider>
-      <MotionConfig reducedMotion="user" transition={SPRING}>
-        <AmbientProvider>
-          <AmbientBackground />
-          <GlobalSearchProvider>
-            <CompareProvider>
-              <TooltipProvider>
-                {children}
-                <aside aria-label="Comparador de ciclos y centros">
-                  <CompareDock />
-                </aside>
-              </TooltipProvider>
-            </CompareProvider>
-          </GlobalSearchProvider>
-        </AmbientProvider>
-      </MotionConfig>
+      <AmbientProvider>
+        <AmbientBackground />
+        <GlobalSearchProvider>
+          <CompareProvider>
+            <TooltipProvider>
+              {children}
+              <aside aria-label="Comparador de ciclos y centros">
+                <CompareDockHost />
+              </aside>
+            </TooltipProvider>
+          </CompareProvider>
+        </GlobalSearchProvider>
+      </AmbientProvider>
     </ThemeProvider>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import { Check } from "lucide-react";
 
 import { FAMILIAS_META } from "@/data/familias";
@@ -32,13 +32,14 @@ export function FamilyGrid({
   const conteoPorNombre = new Map(resumenes.map((r) => [r.nombre, r]));
 
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.05 }}
-      className="grid gap-0.5 sm:grid-cols-2 xl:grid-cols-3"
-    >
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.05 }}
+        className="grid gap-0.5 sm:grid-cols-2 xl:grid-cols-3"
+      >
       {FAMILIAS_META.map((familia) => {
         const conteo = conteoPorNombre.get(familia.nombre);
         const ciclos = conteo?.ciclos ?? 0;
@@ -95,6 +96,7 @@ export function FamilyGrid({
           </motion.div>
         );
       })}
-    </motion.div>
+      </motion.div>
+    </MotionConfig>
   );
 }

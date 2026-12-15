@@ -29,11 +29,8 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-import {
-  FAMILIA_EMERGENTE,
-  FAMILIAS_PROFESIONALES,
-  type FamiliaProfesional,
-} from "@/types/fp";
+import { FAMILIA_EMERGENTE, FAMILIAS_PROFESIONALES } from "@/types/fp-base";
+import type { FamiliaProfesional } from "@/types/fp";
 
 export interface FamiliaMeta {
   id: string;

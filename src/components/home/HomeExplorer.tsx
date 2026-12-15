@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Map as MapIcon, Search, X } from "lucide-react";
 
 import { FamilyGrid } from "@/components/home/FamilyGrid";
@@ -119,7 +119,7 @@ export function HomeExplorer({
   const familiasConDatos = resumenFamilias.filter((f) => f.ciclos > 0).length;
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* ───────── Explorador territorial ───────── */}
       <section id="explorador" className="shell mt-7 scroll-mt-24 sm:mt-10">
         <div className="mb-3.5 flex items-end justify-between gap-4 sm:mb-4">
@@ -461,6 +461,6 @@ export function HomeExplorer({
           </Link>
         </div>
       </section>
-    </>
+    </MotionConfig>
   );
 }

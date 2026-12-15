@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -119,11 +119,12 @@ export function CompareView() {
   const columnas = `clamp(112px, 15vw, 164px) repeat(${items.length}, minmax(220px, 1fr))`;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={SPRING}
-    >
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={SPRING}
+      >
       {/* Barra de acciones */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
@@ -244,6 +245,7 @@ export function CompareView() {
                 </p>
                 <Link
                   href={`/comunidades/${item.comunidadId}?registro=${item.id}`}
+                  prefetch={false}
                   className="mt-2.5 inline-flex items-center gap-1 text-[11.5px] font-medium text-[var(--accent-strong)] underline-offset-4 hover:underline"
                 >
                   Abrir ficha
@@ -517,6 +519,7 @@ export function CompareView() {
         mínimo. Un corte más bajo no significa mejor centro: depende de la demanda, las plazas y la
         vía de acceso de cada curso.
       </p>
-    </motion.div>
+      </motion.div>
+    </MotionConfig>
   );
 }

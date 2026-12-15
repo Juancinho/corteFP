@@ -5,7 +5,7 @@ import {
   MODALIDADES,
   TITULARIDADES,
   TURNOS,
-} from "@/types/fp";
+} from "@/types/fp-base";
 import { buildRegistroId, getClaveUnicaRegistro } from "@/lib/fp-utils";
 import type {
   Centro,

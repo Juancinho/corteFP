@@ -18,7 +18,11 @@ export default function CompararPage() {
         aria-label="Migas de pan"
         className="flex items-center gap-1 text-[12px] text-muted-foreground"
       >
-        <Link href="/" className="rounded-md px-1 py-0.5 transition-colors hover:text-foreground">
+        <Link
+          href="/"
+          prefetch={false}
+          className="rounded-md px-1 py-0.5 transition-colors hover:text-foreground"
+        >
           Inicio
         </Link>
         <ChevronRight className="size-3.5 opacity-60" aria-hidden="true" />

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowRight, GitCompareArrows, Trash2, X } from "lucide-react";
 import { Glass } from "glisse";
 
@@ -23,7 +23,8 @@ export function CompareDock() {
     (items.length > 0 || notice?.tipo === "cleared");
 
   return (
-    <AnimatePresence>
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
       {visible && items.length === 0 && notice?.tipo === "cleared" && (
         <motion.div
           key="compare-undo"
@@ -158,6 +159,7 @@ export function CompareDock() {
                 </button>
                 <Link
                   href="/comparar"
+                  prefetch={false}
                   className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-strong)] px-5 text-[13px] font-semibold text-white shadow-[0_8px_18px_-12px_color-mix(in_srgb,var(--accent-strong)_80%,transparent)] transition-transform active:scale-[0.97] sm:flex-none dark:text-neutral-950"
                 >
                   Comparar
@@ -171,6 +173,7 @@ export function CompareDock() {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+    </MotionConfig>
   );
 }

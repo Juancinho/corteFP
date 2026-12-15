@@ -1,35 +1,37 @@
 import { z } from "zod";
 
+import {
+  COMUNIDAD_IDS,
+  CURSO_REGEX,
+  ESTADOS_ADMISION,
+  FAMILIAS_PROFESIONALES,
+  FECHA_ISO_REGEX,
+  GRADOS,
+  MODALIDADES,
+  TITULARIDADES,
+  TURNOS,
+} from "./fp-base";
+
+export {
+  COMUNIDAD_IDS,
+  CURSO_REGEX,
+  ESTADOS_ADMISION,
+  FAMILIA_EMERGENTE,
+  FAMILIAS_PROFESIONALES,
+  FECHA_ISO_REGEX,
+  GRADOS,
+  MODALIDADES,
+  TITULARIDADES,
+  TURNOS,
+} from "./fp-base";
+
 /**
  * Comunidades y ciudades autónomas. El slug es el identificador estable que
  * conecta metadatos, archivos de datos (`data/ccaa/<slug>.json`) y rutas web.
  */
-export const COMUNIDAD_IDS = [
-  "andalucia",
-  "aragon",
-  "asturias",
-  "baleares",
-  "canarias",
-  "cantabria",
-  "castilla-y-leon",
-  "castilla-la-mancha",
-  "cataluna",
-  "comunidad-valenciana",
-  "extremadura",
-  "galicia",
-  "madrid",
-  "murcia",
-  "navarra",
-  "pais-vasco",
-  "la-rioja",
-  "ceuta",
-  "melilla",
-] as const;
-
 export const ComunidadIdSchema = z.enum(COMUNIDAD_IDS);
 export type ComunidadId = z.infer<typeof ComunidadIdSchema>;
 
-export const GRADOS = ["basico", "medio", "superior", "especializacion"] as const;
 export const GradoSchema = z.enum(GRADOS);
 export type Grado = z.infer<typeof GradoSchema>;
 
@@ -39,64 +41,20 @@ export type Grado = z.infer<typeof GradoSchema>;
  * familia aprobada en 2025 y ya publicada por TodoFP. Se aceptan las 27 para no
  * rechazar datos oficiales reales; la interfaz las etiqueta convenientemente.
  */
-export const FAMILIAS_PROFESIONALES = [
-  "Actividades Físicas y Deportivas",
-  "Administración y Gestión",
-  "Agraria",
-  "Artes Gráficas",
-  "Artes y Artesanías",
-  "Comercio y Marketing",
-  "Edificación y Obra Civil",
-  "Electricidad y Electrónica",
-  "Energía y Agua",
-  "Fabricación Mecánica",
-  "Hostelería y Turismo",
-  "Imagen Personal",
-  "Imagen y Sonido",
-  "Industrias Alimentarias",
-  "Industrias Extractivas",
-  "Informática y Comunicaciones",
-  "Instalación y Mantenimiento",
-  "Inteligencia Artificial y Data",
-  "Madera, Mueble y Corcho",
-  "Marítimo-Pesquera",
-  "Química",
-  "Sanidad",
-  "Seguridad y Medio Ambiente",
-  "Servicios Socioculturales y a la Comunidad",
-  "Textil, Confección y Piel",
-  "Transporte y Mantenimiento de Vehículos",
-  "Vidrio y Cerámica",
-] as const;
-
 export const FamiliaProfesionalSchema = z.enum(FAMILIAS_PROFESIONALES);
 export type FamiliaProfesional = z.infer<typeof FamiliaProfesionalSchema>;
 
-export const FAMILIA_EMERGENTE: FamiliaProfesional = "Inteligencia Artificial y Data";
-
-export const MODALIDADES = ["presencial", "semipresencial", "distancia", "dual"] as const;
 export const ModalidadSchema = z.enum(MODALIDADES);
 export type Modalidad = z.infer<typeof ModalidadSchema>;
 
-export const TURNOS = ["manana", "tarde", "nocturno"] as const;
 export const TurnoSchema = z.enum(TURNOS);
 export type Turno = z.infer<typeof TurnoSchema>;
 
-export const TITULARIDADES = ["publico", "concertado"] as const;
 export const TitularidadSchema = z.enum(TITULARIDADES);
 export type Titularidad = z.infer<typeof TitularidadSchema>;
 
-export const ESTADOS_ADMISION = [
-  "con_corte",
-  "sin_corte_vacantes",
-  "por_prioridad",
-  "sin_datos_publicados",
-] as const;
 export const EstadoAdmisionSchema = z.enum(ESTADOS_ADMISION);
 export type EstadoAdmision = z.infer<typeof EstadoAdmisionSchema>;
-
-export const CURSO_REGEX = /^\d{4}-\d{4}$/;
-export const FECHA_ISO_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
 export const fechaISO = z
   .string()

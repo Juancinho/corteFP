@@ -626,7 +626,11 @@ export function DetailSheet({
                 ? "Comparador lleno (4/4)"
                 : "Añadir al comparador"}
           </GlassButton>
-          <Link href={`/comparar`} className="cta-button cta-ghost hidden h-11 sm:inline-flex">
+          <Link
+            href={`/comparar`}
+            prefetch={false}
+            className="cta-button cta-ghost hidden h-11 sm:inline-flex"
+          >
             Ver comparador
           </Link>
         </div>
