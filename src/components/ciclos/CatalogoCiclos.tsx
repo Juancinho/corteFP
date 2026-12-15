@@ -26,6 +26,7 @@ import { FAMILIAS_META } from "@/data/familias";
 import { GRADO_CORTO, GRADO_LABEL, GRADO_ORDEN } from "@/lib/constants";
 import { formatEntero, pluralize } from "@/lib/format";
 import { normalizarTexto } from "@/lib/fp-utils";
+import { analizarConsulta, coincideDocumentoConAlias } from "@/lib/search-aliases";
 import { cn } from "@/lib/utils";
 import type { CicloCatalogo, FamiliaProfesional, Grado, ResumenCatalogo } from "@/types/fp";
 
@@ -115,21 +116,30 @@ export function CatalogoCiclos({
     window.history.replaceState(null, "", url);
   }, [urlLista, q, grado, familia, soloConNotas]);
 
+  const analizada = React.useMemo(() => analizarConsulta(q), [q]);
+
   const filtrados = React.useMemo(() => {
-    const terminos = normalizarTexto(q).split(" ").filter(Boolean);
+    const filtrarTexto = analizada.usaAlias || analizada.terminos.length > 0;
     return ciclos.filter((ciclo) => {
       if (grado !== "todos" && ciclo.grado !== grado) return false;
       if (familia !== "todas" && ciclo.familiaProfesional !== familia) return false;
       if (soloConNotas && !ciclo.disponible) return false;
-      if (terminos.length > 0) {
+      if (filtrarTexto) {
         const texto = normalizarTexto(
           `${ciclo.nombre} ${ciclo.nombreCorto} ${ciclo.familiaProfesional} ${GRADO_LABEL[ciclo.grado]}`,
         );
-        return terminos.every((termino) => texto.includes(termino));
+        const tituloCiclo = analizada.usaAlias
+          ? normalizarTexto(`${ciclo.nombre} ${ciclo.nombreCorto}`)
+          : undefined;
+        return coincideDocumentoConAlias(analizada, {
+          texto,
+          tituloCiclo,
+          grado: ciclo.grado,
+        });
       }
       return true;
     });
-  }, [ciclos, q, grado, familia, soloConNotas]);
+  }, [ciclos, analizada, grado, familia, soloConNotas]);
 
   const visibles = filtrados.slice(0, limite);
   const hayFiltros = Boolean(q.trim()) || grado !== "todos" || familia !== "todas" || soloConNotas;
@@ -179,7 +189,7 @@ export function CatalogoCiclos({
                 setQ(event.target.value);
                 setLimite(POR_PAGINA);
               }}
-              placeholder="Busca un ciclo o familia…"
+              placeholder="Busca un ciclo, sigla o familia…"
               aria-label="Buscar en el catálogo oficial de ciclos"
               className="h-11 rounded-xl pr-10 pl-10 text-[14px] [&::-webkit-search-cancel-button]:hidden"
             />
@@ -228,6 +238,15 @@ export function CatalogoCiclos({
             </Select>
           </div>
         </div>
+
+        {analizada.interpretacion.length > 0 && (
+          <p className="text-[12px] leading-snug text-muted-foreground" role="status">
+            <span className="font-medium text-foreground">Interpretado como </span>
+            {analizada.interpretacion
+              .map((item) => `${item.alias} → ${item.etiqueta}`)
+              .join(" · ")}
+          </p>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <ToggleGroup
