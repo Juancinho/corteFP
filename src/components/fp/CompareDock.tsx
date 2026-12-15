@@ -160,12 +160,10 @@ export function CompareDock() {
                 <Link
                   href="/comparar"
                   prefetch={false}
+                  aria-label={`Ir al comparador (${items.length} de ${MAX_COMPARE})`}
                   className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--accent-strong)] px-5 text-[13px] font-semibold text-white shadow-[0_8px_18px_-12px_color-mix(in_srgb,var(--accent-strong)_80%,transparent)] transition-transform active:scale-[0.97] sm:flex-none dark:text-neutral-950"
                 >
                   Comparar
-                  <span className="tnum inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-black/15 px-1 text-[11px] dark:bg-black/15">
-                    {items.length}
-                  </span>
                   <ArrowRight className="size-4" />
                 </Link>
               </div>
