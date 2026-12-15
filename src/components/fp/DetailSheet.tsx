@@ -15,10 +15,10 @@ import {
   TrendingUp,
   X,
 } from "lucide-react";
+import { Button as GlassButton } from "glisse";
 
 import { EstadoBadge, SampleBadge, TitularidadTexto } from "@/components/fp/Badges";
 import { TrendChart } from "@/components/fp/TrendChart";
-import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetClose,
@@ -42,6 +42,12 @@ import {
   getFilasMismaOferta,
   getTendencia,
 } from "@/lib/fp-utils";
+import {
+  CLASE_SCORE_BARRA,
+  CLASE_SCORE_BARRA_BASE,
+  CLASE_SCORE_TEXTO,
+  porcentajeNota,
+} from "@/lib/score-styles";
 import { cn } from "@/lib/utils";
 import type { RegistroFP } from "@/types/fp";
 
@@ -123,22 +129,11 @@ export function DetailSheet({
     : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(consultaMapa)}`;
   const urlGoogleMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consultaMapa)}`;
 
-  // Enlaces al centro y al ciclo en el centro. Si el archivo oficial trae la
-  // web del centro o la página del ciclo se enlazan directamente; si no, se
-  // ofrece una búsqueda acotada para localizar esa oferta en la web del centro.
+  // Enlaces oficiales al ciclo y al centro. Solo se muestran URLs reales
+  // verificadas: nunca se manda a una búsqueda de Google.
   const webCentro = centro.web ?? null;
   const webCiclo = ciclo.webCiclo ?? null;
-  let hostCentro: string | null = null;
-  if (webCentro) {
-    try {
-      hostCentro = new URL(webCentro).hostname.replace(/^www\./i, "");
-    } catch {
-      hostCentro = null;
-    }
-  }
-  const urlBuscarCicloCentro = `https://www.google.com/search?q=${encodeURIComponent(
-    hostCentro ? `site:${hostCentro} ${ciclo.nombre}` : `${centro.nombre} ${ciclo.nombre}`,
-  )}`;
+  const notaActiva = usarNota && comparacion.estado !== "inactivo";
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -202,14 +197,37 @@ export function DetailSheet({
                   {mostrarAdjudicacion ? ` · ${admision.adjudicacion}` : ""}
                 </p>
                 {esCorte ? (
-                  <p className="tnum mt-1 text-[38px] leading-none font-semibold tracking-[-0.04em] text-foreground">
-                    {formatNota(admision.notaCorte)}
-                    {mostrarEscala && (
-                      <span className="ml-1 text-[14px] font-medium text-muted-foreground">
-                        /{admision.escalaMaxima}
-                      </span>
-                    )}
-                  </p>
+                  <>
+                    <p
+                      className={cn(
+                        "tnum mt-1 text-[38px] leading-none font-semibold tracking-[-0.04em]",
+                        notaActiva ? CLASE_SCORE_TEXTO[comparacion.estado] : "text-foreground",
+                      )}
+                    >
+                      {formatNota(admision.notaCorte)}
+                      {mostrarEscala && (
+                        <span className="ml-1 text-[14px] font-medium text-muted-foreground">
+                          /{admision.escalaMaxima}
+                        </span>
+                      )}
+                    </p>
+                    <div
+                      className={cn("mt-2.5 h-[2px] w-32 overflow-hidden rounded-full", CLASE_SCORE_BARRA_BASE)}
+                      aria-hidden="true"
+                    >
+                      <div
+                        className={cn(
+                          "h-full rounded-full",
+                          notaActiva
+                            ? CLASE_SCORE_BARRA[comparacion.estado]
+                            : CLASE_SCORE_BARRA.inactivo,
+                        )}
+                        style={{
+                          width: `${porcentajeNota(admision.notaCorte ?? 0, admision.escalaMaxima)}%`,
+                        }}
+                      />
+                    </div>
+                  </>
                 ) : (
                   <p className="mt-1 text-[34px] leading-none font-semibold text-muted-foreground/60">
                     —
@@ -239,41 +257,37 @@ export function DetailSheet({
                     <span className="text-muted-foreground"> · Cód. centro {centro.codigoCentro}</span>
                   )}
                 </p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-medium">
-                  {webCentro && (
-                    <a
-                      href={webCentro}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-8 items-center gap-1.5 text-[var(--accent-strong)] underline-offset-4 hover:underline"
-                    >
-                      Web del centro
-                      <ExternalLink className="size-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                  {webCiclo && (
-                    <a
-                      href={webCiclo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-8 items-center gap-1.5 text-[var(--accent-strong)] underline-offset-4 hover:underline"
-                    >
-                      Ciclo en la web del centro
-                      <ExternalLink className="size-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                  {!webCiclo && (
-                    <a
-                      href={urlBuscarCicloCentro}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-8 items-center gap-1.5 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                    >
-                      {webCentro ? "Buscar este ciclo en su web" : "Buscar el ciclo en la web del centro"}
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
+                {(webCiclo || webCentro) && (
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-medium">
+                    {webCiclo && (
+                      <a
+                        href={webCiclo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-8 items-center gap-1.5 text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                      >
+                        Ciclo en la web del centro
+                        <ExternalLink className="size-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    {webCentro && (
+                      <a
+                        href={webCentro}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          "inline-flex min-h-8 items-center gap-1.5 underline-offset-4 hover:underline",
+                          webCiclo
+                            ? "text-muted-foreground hover:text-foreground"
+                            : "text-[var(--accent-strong)]",
+                        )}
+                      >
+                        Web del centro
+                        <ExternalLink className="size-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -598,24 +612,20 @@ export function DetailSheet({
 
         {/* Pie fijo con acciones */}
         <div className="flex shrink-0 items-center gap-2 border-t border-border bg-card px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6">
-          <Button
-            type="button"
-            variant={seleccionadoComparador ? "outline" : "default"}
+          <GlassButton
+            variant={seleccionadoComparador ? "glass" : "filled"}
+            icon={seleccionadoComparador ? <Check /> : <Plus />}
+            size="lg"
             disabled={compareFull && !seleccionadoComparador}
             onClick={() => onToggleCompare(registro)}
-            className="h-11 flex-1 rounded-full px-4 text-[13px] font-semibold"
+            className="w-full justify-center sm:flex-1"
           >
-            {seleccionadoComparador ? (
-              <Check className="size-4" aria-hidden="true" />
-            ) : (
-              <Plus className="size-4" aria-hidden="true" />
-            )}
             {seleccionadoComparador
               ? "En el comparador · quitar"
               : compareFull
                 ? "Comparador lleno (4/4)"
                 : "Añadir al comparador"}
-          </Button>
+          </GlassButton>
           <Link href={`/comparar`} className="cta-button cta-ghost hidden h-11 sm:inline-flex">
             Ver comparador
           </Link>

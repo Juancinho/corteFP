@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Search } from "lucide-react";
-import { Glass } from "glisse";
+import { Button as GlassButton, Glass } from "glisse";
 
 import { BrandMark, BrandWordmark } from "@/components/layout/Brand";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
@@ -86,19 +86,17 @@ export function FloatingNavbar() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <GlassButton
+            icon={<Search />}
+            size="lg"
             aria-label="Abrir búsqueda global (Cmd o Ctrl + K)"
             title="Buscar · ⌘K / Ctrl K"
             onClick={() => openSearch()}
             onPointerEnter={prefetchSearch}
             onPointerDown={prefetchSearch}
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors outline-none hover:bg-[color-mix(in_srgb,var(--foreground)_7%,transparent)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95"
-          >
-            <Search className="size-[18px]" strokeWidth={1.9} aria-hidden="true" />
-          </button>
-          <span className="hidden min-[360px]:block">
+          />
+          <span className="hidden min-[390px]:block">
             <ThemeToggle />
           </span>
         </div>

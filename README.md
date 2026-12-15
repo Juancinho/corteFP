@@ -14,7 +14,7 @@ Explorador y comparador de **notas de corte reales de Formación Profesional en 
 
 - **Next.js 16.5** (App Router, Turbopack) + **React 19.3** + **TypeScript 5.9** en modo `strict`.
 - **Tailwind CSS v4** + **shadcn/ui** (Radix UI: Dialog, Sheet, Popover, Tooltip, ToggleGroup, Command/`cmdk`, Table, Badge, Select…).
-- **[Glisse](https://glisse.kelvinzhang.ca) 1.0.2** (`glisse/styles.css`) reservado a la capa flotante: navbar, controles del mapa, buscador del hero y dock del comparador. La barra de filtros usa cristal CSS ligero y controles propios (`light-controls.tsx`) para no montar lentes WebGL en cada navegación.
+- **[Glisse](https://glisse.kelvinzhang.ca) 1.0.2** (`glisse/styles.css`) para la capa Apple Liquid Glass: navbar (`Glass` + `Button`), controles del mapa (`SegmentedControl`), buscador del hero (`SearchField`), barra de filtros flotante (`Glass`, `Switch` y `Slider`), switch del catálogo, botón principal de la ficha y dock del comparador.
 - **Motion** (`motion/react`) con física de muelle `stiffness: 320, damping: 30` y `MotionConfig reducedMotion="user"`.
 - **d3-geo + topojson-client** para proyectar un TopoJSON simplificado propio (32 KB) con península, Baleares, Ceuta, Melilla y recuadro de Canarias.
 - **Zod 4** para validar datos; **tsx** + `csv-parse` para la ingesta; **Vitest** para pruebas.
@@ -37,6 +37,7 @@ npm run start          # servidor de producción
 npm run data:validate:all   # valida los 16 JSON de data/ccaa con Zod
 npm run data:officialize    # actualiza las referencias visibles a la web oficial de cada comunidad
 npm run data:extra-oficial  # incorpora Grado Básico (Aragón, Madrid, La Rioja) y Especialización (Castilla-La Mancha)
+npm run data:enrich-web     # añade webs oficiales y coordenadas de centros de Galicia y páginas de ciclo verificadas
 npm run catalog:build       # regenera el catálogo oficial de TodoFP (224 ciclos)
 ```
 
@@ -325,6 +326,7 @@ npm run data:validate:all
 
 - `npm run data:officialize` sincroniza las referencias visibles de los 16 JSON con `portalAdmision` de `src/data/ccaa-metadata.ts` sin tocar las notas y conserva los enlaces a documentos oficiales concretos incorporados con `data:extra-oficial`.
 - `npm run data:extra-oficial` descarga (con caché en `.cache/oficial/`) y lee los documentos oficiales de Grado Básico de Aragón (Excel), Madrid y La Rioja (PDF) y de Cursos de Especialización de Castilla-La Mancha (PDF), agrega las notas y las fusiona de forma idempotente en los JSON de `data/ccaa/`. Necesita `pdftotext` (Poppler) instalado para extraer el texto de los PDF; los datos personales de los listados de La Rioja y Castilla-La Mancha no se guardan.
+- `npm run data:enrich-web` recorre el buscador oficial de centros de FP de Galicia (`edu.xunta.gal/fp/centros`, con caché en `.cache/oficial/`), enlaza cada centro con su web y coordenadas oficiales y guarda en `ciclo.webCiclo` solo páginas concretas verificadas (por ejemplo, la de Anatomía Patológica y Citodiagnóstico en el IES Lamas de Abade). Si un centro o ciclo no tiene URL oficial verificada, la ficha no muestra enlace ni genera búsquedas en Google.
 - `npm run catalog:build` regenera `data/catalogo-ciclos.json` desde las 27 familias de TodoFP (224 ciclos; sin notas de corte).
 - `npm run map:build` regenera `src/data/spain-ccaa.topo.json` y `src/data/ccaa-siluetas.json` desde el GeoJSON de comunidades (incluye Ceuta y Melilla).
 - `npm run data:validate -- --help` muestra todas las opciones.
@@ -344,9 +346,9 @@ npm run data:validate:all
   - Sin `q` devuelve unas sugerencias curadas de ~4,6 KB; con `q` filtra en servidor con el índice normalizado memorizado en un `WeakMap` y devuelve como máximo 40 resultados agrupados y el total. El diálogo (`SearchDialog`) se carga con `next/dynamic()` como chunk aparte y cancela peticiones obsoletas con `AbortController`.
 - **Carga ligera en móvil:**
   - Los registros de una comunidad se envían comprimidos en formato columnar v2 con diccionarios (`src/lib/payload.ts`): Andalucía pasa de ~4,5 MB a menos de 350 KB de HTML (~62 KB gzip); la home y los paneles usan además payloads reducidos y memorizados.
-  - En las fichas, los enlaces a OpenStreetMap usan una consulta limpia (centro, localidad y «España», sin duplicar provincia) y se acompañan de «Cómo llegar» y «Ver en Google Maps». Si el registro oficial trae `web` del centro o `webCiclo`, se enlazan directamente; si no, se ofrece una búsqueda acotada del ciclo en la web del centro.
+  - En las fichas, los enlaces a OpenStreetMap usan una consulta limpia (centro, localidad y «España», sin duplicar provincia) y se acompañan de «Cómo llegar» y «Ver en Google Maps». Si el registro oficial trae `web` del centro o `webCiclo`, se enlazan directamente; si no consta una URL verificada, no se muestra enlace ni se manda a una búsqueda de Google. Galicia incluye ya la web y coordenadas oficiales de sus centros (762 registros) y la página verificada del ciclo de Anatomía Patológica y Citodiagnóstico del IES Lamas de Abade.
   - La tabla pagina de 10 en 10; el filtrado usa `useDeferredValue` y muestra esqueletos mientras trabaja. `DetailSheet` (ficha lateral con `TrendChart`, `Sheet` y enlaces OSM) se carga con `next/dynamic()` y se precarga en tiempo libre tras montar la comunidad, para que entrar en la comunidad no espere ese chunk.
-  - **Cristal sin coste por navegación:** la navbar mantiene Glisse; la barra de filtros usa una superficie `.glass-panel` CSS (`backdrop-filter` + borde + sombra) y controles ligeros propios (`light-controls.tsx`) para `Switch` y `Slider` en lugar de montar lentes/WebGL de Glisse en cada cambio de ruta. El fondo ambiental ya no lleva `data-glisse-backdrop`, evitando el bucle de refracción y medición de Glisse. Las filas y tarjetas repetidas usan superficies sólidas adaptativas.
+  - **Cristal Apple con coste controlado:** Glisse se usa en la capa flotante y controles principales (navbar, controles del mapa, buscador del hero, barra de filtros fija con `Switch`/`Slider` de «Mi nota», switch del catálogo, botón principal de la ficha y dock del comparador). El fondo ambiental no lleva `data-glisse-backdrop` y las filas y tarjetas repetidas usan superficies sólidas adaptativas para mantener la navegación en ~30–135 ms.
 - **URL como estado:** comunidad, búsqueda, grado, familia, provincia, localidad, vía, modalidad, turno, nota, orden, página y registro abierto se reflejan en la query string y son compartibles/recargables.
 - **Sensación nativa en móvil:** viewport sin zoom (`maximum-scale=1, user-scalable=no`), `touch-action: manipulation`, `overscroll-behavior-y: none`, campos a 16 px para evitar el zoom automático de iOS, `safe-area-inset` en navbar, barra de filtros fija y hojas; blobs ambientales sin animación y tooltip del mapa desactivado en táctil; controles del mapa en una sola fila; selectores temáticos (Radix) en lugar de `<select>` nativo.
 - **Filtros inteligentes:** las opciones que dejarían 0 resultados con el resto de filtros activos se desactivan dinámicamente (`getDisponibilidadFiltros`), tanto en grados, modalidades y turnos como en familia, provincia, localidad y vía.
@@ -372,7 +374,8 @@ npm run data:validate:all
 La dirección visual, tokens y referencias están en [`DESIGN.md`](./DESIGN.md). En resumen:
 
 - **Instrument Sans + Inter**, cifras tabulares, jerarquía por tamaño y peso (sin texto en degradado ni «kickers» decorativos). Las filas usan metadatos tipográficos (`Grado Medio · Familia`, `Localidad, Provincia · Público`) en lugar de cápsulas repetidas; el color se reserva a excepciones (`Concertado`, escala distinta de 10, estados especiales).
-- **Grises neutros + acento cobalto**: superficies limpias con filetes hairline (`black/[0.06]` / `white/[0.06]`), fondo ambiental suave y un único acento de acción; **Glisse** solo en navbar, controles del mapa, buscador del hero y dock del comparador, y cristal CSS ligero en la barra de filtros fija.
+- **Grises neutros + acento cobalto**: superficies limpias con filetes hairline (`black/[0.06]` / `white/[0.06]`), fondo ambiental suave y un único acento de acción; **Glisse** en navbar, controles del mapa, buscador del hero, barra de filtros fija, switch del catálogo, CTA de la ficha y dock del comparador.
+- **Tabla escaneable**: en las tres primeras columnas el título va arriba y el metadato debajo; `Corte` alineado a la derecha en cabecera y cifras, con micro-barra de 2 px proporcional a la escala que se tiñe en verde/ámbar/rojo al activar «Mi nota».
 - **Mapa como protagonista**: TopoJSON simplificado, coropleta por número de ciclos (no por dificultad), tooltip interactivo, lista alternativa, Canarias en recuadro y Ceuta/Melilla con marcadores accesibles.
 - **Referencias**: Apple Human Interface Guidelines y WWDC25 «Meet Liquid Glass» (claridad, deferencia, profundidad; el cristal como capa funcional), la disciplina tipográfica de Linear/Raycast y la claridad de datos de Flighty/Apple Weather.
 

@@ -45,18 +45,16 @@ import {
 } from "@/lib/constants";
 import { formatEntero, formatNota } from "@/lib/format";
 import { compararNotaConUsuario } from "@/lib/fp-utils";
+import {
+  CLASE_SCORE_BARRA,
+  CLASE_SCORE_BARRA_BASE,
+  CLASE_SCORE_TEXTO,
+  porcentajeNota,
+} from "@/lib/score-styles";
 import { cn } from "@/lib/utils";
 import type { ComparacionNota, RegistroFP } from "@/types/fp";
 
 const POR_PAGINA = 10;
-
-const CLASE_SCORE_TEXTO: Record<ComparacionNota["estado"], string> = {
-  verde: "text-[var(--success)]",
-  ambar: "text-[var(--warning)]",
-  rojo: "text-[var(--danger)]",
-  sin_corte: "text-muted-foreground",
-  inactivo: "text-muted-foreground",
-};
 
 function paginasVisibles(actual: number, total: number): (number | "ellipsis")[] {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
@@ -104,8 +102,8 @@ function CabeceraOrdenable({
       type="button"
       onClick={() => onSortChange(columna)}
       className={cn(
-        "-mx-1 inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-[11.5px] font-medium transition-colors hover:text-foreground",
-        align === "right" && "flex-row-reverse",
+        "inline-flex items-center gap-1.5 rounded-md py-1 text-[11.5px] font-medium transition-colors hover:text-foreground",
+        align === "right" ? "flex-row-reverse" : "-ml-1 pr-1",
         activa ? "text-foreground" : "text-muted-foreground",
       )}
       title={`Ordenar por ${etiqueta.toLowerCase()}`}
@@ -410,7 +408,7 @@ export function ResultsTable({
                       className={cn("h-10 text-right text-[11.5px] font-medium", hayHistorico ? "w-[14%]" : "w-[15%]")}
                       aria-sort={sortKey === "nota" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
                     >
-                      <span className="inline-flex flex-wrap items-center justify-end gap-x-2 gap-y-0.5">
+                      <span className="flex w-full flex-wrap items-center justify-end gap-x-2 gap-y-0.5">
                         <CabeceraOrdenable columna="nota" etiqueta="Corte" sortKey={sortKey} sortDir={sortDir} onSortChange={onSortChange} align="right" />
                         {escalaUnica !== null && <EscalaBadge escalaMaxima={escalaUnica} />}
                       </span>
@@ -434,6 +432,7 @@ export function ResultsTable({
                       registro.admision.escalaMaxima !== 10 &&
                       escalaUnica !== registro.admision.escalaMaxima;
                     const mostrarAdjudicacion = esAdjudicacionExcepcion(registro.admision.adjudicacion);
+                    const notaActiva = usarNota && comparacion.estado !== "inactivo";
                     return (
                       <TableRow
                         key={registro.id}
@@ -442,12 +441,6 @@ export function ResultsTable({
                         onClick={() => onOpen(registro)}
                       >
                         <TableCell className="py-2.5 pl-4 align-middle">
-                          <p className="truncate text-[11px] leading-snug text-muted-foreground">
-                            <span className="font-medium text-[var(--ink-soft)]">
-                              {GRADO_LABEL[registro.ciclo.grado]}
-                            </span>{" "}
-                            · {registro.ciclo.familiaProfesional}
-                          </p>
                           <button
                             type="button"
                             onClick={(event) => {
@@ -455,10 +448,16 @@ export function ResultsTable({
                               onOpen(registro);
                             }}
                             title={registro.ciclo.nombre}
-                            className="mt-0.5 line-clamp-2 text-left text-[13px] leading-[1.32] font-semibold tracking-[-0.01em] text-foreground underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:underline"
+                            className="line-clamp-2 text-left text-[13px] leading-[1.32] font-semibold tracking-[-0.01em] text-foreground underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:underline"
                           >
                             {registro.ciclo.nombre}
                           </button>
+                          <p className="mt-0.5 truncate text-[11px] leading-snug text-muted-foreground">
+                            <span className="font-medium text-[var(--ink-soft)]">
+                              {GRADO_LABEL[registro.ciclo.grado]}
+                            </span>{" "}
+                            · {registro.ciclo.familiaProfesional}
+                          </p>
                         </TableCell>
 
                         <TableCell className="py-2.5 align-middle">
@@ -490,7 +489,14 @@ export function ResultsTable({
                         <TableCell className="py-2.5 text-right align-middle">
                           {esCorte ? (
                             <>
-                              <p className="tnum text-[19px] leading-none font-semibold tracking-[-0.03em] text-foreground">
+                              <p
+                                className={cn(
+                                  "tnum text-[19px] leading-none font-semibold tracking-[-0.03em]",
+                                  notaActiva
+                                    ? CLASE_SCORE_TEXTO[comparacion.estado]
+                                    : "text-foreground",
+                                )}
+                              >
                                 {formatNota(nota)}
                                 {escalaEnFila && (
                                   <span className="ml-0.5 text-[10.5px] font-medium text-muted-foreground">
@@ -498,8 +504,26 @@ export function ResultsTable({
                                   </span>
                                 )}
                               </p>
+                              <div className="mt-1.5 flex justify-end">
+                                <div
+                                  className={cn("h-[2px] w-11 overflow-hidden rounded-full", CLASE_SCORE_BARRA_BASE)}
+                                  aria-hidden="true"
+                                >
+                                  <div
+                                    className={cn(
+                                      "h-full rounded-full",
+                                      notaActiva
+                                        ? CLASE_SCORE_BARRA[comparacion.estado]
+                                        : CLASE_SCORE_BARRA.inactivo,
+                                    )}
+                                    style={{
+                                      width: `${porcentajeNota(nota, registro.admision.escalaMaxima)}%`,
+                                    }}
+                                  />
+                                </div>
+                              </div>
                               <div className="mt-1 flex justify-end">
-                                {usarNota && comparacion.estado !== "inactivo" && (
+                                {notaActiva && (
                                   <span
                                     title={comparacion.detalle}
                                     className={cn(
@@ -592,27 +616,28 @@ export function ResultsTable({
                   registro.admision.escalaMaxima !== 10 &&
                   escalaUnica !== registro.admision.escalaMaxima;
                 const mostrarAdjudicacion = esAdjudicacionExcepcion(registro.admision.adjudicacion);
+                const notaActiva = usarNota && comparacion.estado !== "inactivo";
                 return (
                   <article
                     key={registro.id}
                     data-score={activoScore ? comparacion.estado : undefined}
-                    className="result-card px-4 py-3.5"
+                    className="result-card relative cursor-pointer px-4 py-3.5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[11px] leading-snug text-muted-foreground">
+                        <button
+                          type="button"
+                          onClick={() => onOpen(registro)}
+                          className="line-clamp-2 text-left text-[14.5px] leading-[1.25] font-semibold tracking-[-0.02em] text-foreground underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:text-[var(--accent-strong)] hover:underline"
+                        >
+                          {registro.ciclo.nombre}
+                        </button>
+                        <p className="mt-0.5 truncate text-[11px] leading-snug text-muted-foreground">
                           <span className="font-medium text-[var(--ink-soft)]">
                             {GRADO_LABEL[registro.ciclo.grado]}
                           </span>{" "}
                           · {registro.ciclo.familiaProfesional}
                         </p>
-                        <button
-                          type="button"
-                          onClick={() => onOpen(registro)}
-                          className="mt-0.5 line-clamp-2 text-left text-[14.5px] leading-[1.25] font-semibold tracking-[-0.02em] text-foreground underline-offset-4 hover:text-[var(--accent-strong)] hover:underline"
-                        >
-                          {registro.ciclo.nombre}
-                        </button>
                       </div>
                       <button
                         type="button"
@@ -628,7 +653,7 @@ export function ResultsTable({
                             : `Añadir ${registro.ciclo.nombre} de ${registro.centro.nombre} al comparador`
                         }
                         className={cn(
-                          "inline-flex size-9 shrink-0 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
+                          "relative z-10 inline-flex size-9 shrink-0 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
                           seleccionado
                             ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
                             : "text-muted-foreground/65 hover:bg-secondary hover:text-foreground",
@@ -656,14 +681,41 @@ export function ResultsTable({
 
                       <div className="text-right">
                         {esCorte ? (
-                          <p className="tnum text-[25px] leading-none font-semibold tracking-[-0.035em] text-foreground">
-                            {formatNota(nota)}
-                            {escalaEnFila && (
-                              <span className="ml-0.5 text-[11px] font-medium text-muted-foreground">
-                                /{registro.admision.escalaMaxima}
-                              </span>
-                            )}
-                          </p>
+                          <>
+                            <p
+                              className={cn(
+                                "tnum text-[25px] leading-none font-semibold tracking-[-0.035em]",
+                                notaActiva
+                                  ? CLASE_SCORE_TEXTO[comparacion.estado]
+                                  : "text-foreground",
+                              )}
+                            >
+                              {formatNota(nota)}
+                              {escalaEnFila && (
+                                <span className="ml-0.5 text-[11px] font-medium text-muted-foreground">
+                                  /{registro.admision.escalaMaxima}
+                                </span>
+                              )}
+                            </p>
+                            <div className="mt-1.5 flex justify-end">
+                              <div
+                                className={cn("h-[2px] w-12 overflow-hidden rounded-full", CLASE_SCORE_BARRA_BASE)}
+                                aria-hidden="true"
+                              >
+                                <div
+                                  className={cn(
+                                    "h-full rounded-full",
+                                    notaActiva
+                                      ? CLASE_SCORE_BARRA[comparacion.estado]
+                                      : CLASE_SCORE_BARRA.inactivo,
+                                  )}
+                                  style={{
+                                    width: `${porcentajeNota(nota, registro.admision.escalaMaxima)}%`,
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          </>
                         ) : (
                           <p className="text-[25px] leading-none font-semibold text-muted-foreground/60">
                             —
@@ -682,7 +734,7 @@ export function ResultsTable({
                       </div>
                     </div>
 
-                    {usarNota && comparacion.estado !== "inactivo" && (
+                    {notaActiva && (
                       <p
                         className={cn(
                           "mt-2 flex items-center gap-1.5 text-[11.5px] leading-snug font-medium",

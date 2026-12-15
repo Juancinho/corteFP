@@ -2,8 +2,7 @@
 
 import * as React from "react";
 import { Check, ChevronsUpDown, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
-
-import { Slider, Switch } from "@/components/ui/light-controls";
+import { Glass, Slider, Switch } from "glisse";
 
 import {
   Command,
@@ -668,7 +667,11 @@ export function FilterBar({
 
   if (modo === "toolbar") {
     return (
-      <div className="glass-panel flex flex-wrap items-center gap-1.5 rounded-[20px] p-1.5">
+      <Glass
+        variant="regular"
+        className="flex flex-wrap items-center gap-1.5 rounded-[20px] p-1.5"
+        style={{ borderRadius: 20 }}
+      >
         <div className="relative min-w-[180px] flex-1 lg:max-w-[250px]">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -780,13 +783,17 @@ export function FilterBar({
             {formatEntero(resultados)} de {formatEntero(total)}
           </span>
         </div>
-      </div>
+      </Glass>
     );
   }
 
   // Barra fija compacta para móvil y tablet
   return (
-    <div className="glass-panel flex items-center gap-1.5 rounded-full p-1.5 pr-3">
+    <Glass
+      variant="regular"
+      className="flex items-center gap-1.5 rounded-full p-1.5 pr-3"
+      style={{ borderRadius: 999 }}
+    >
       <button
         type="button"
         onClick={onOpenSheet}
@@ -845,6 +852,6 @@ export function FilterBar({
       >
         {formatEntero(resultados)}
       </span>
-    </div>
+    </Glass>
   );
 }

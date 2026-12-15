@@ -1,6 +1,7 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
+import { Button as GlassButton } from "glisse";
 
 import { useTheme, type Theme } from "@/components/providers/ThemeProvider";
 
@@ -21,14 +22,12 @@ export function ThemeToggle() {
   const Icono = !mounted ? Monitor : theme === "light" ? Sun : theme === "dark" ? Moon : Monitor;
 
   return (
-    <button
-      type="button"
+    <GlassButton
+      icon={<Icono />}
       aria-label={`Tema ${ETIQUETA[theme]}. Cambiar a tema ${ETIQUETA[SIGUIENTE[theme]]}`}
       title={`Tema ${ETIQUETA[theme]} · pulsar para cambiar`}
       onClick={cycleTheme}
-      className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors outline-none hover:bg-[color-mix(in_srgb,var(--foreground)_7%,transparent)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95"
-    >
-      <Icono className="size-[18px]" strokeWidth={1.9} aria-hidden="true" />
-    </button>
+      size="lg"
+    />
   );
 }

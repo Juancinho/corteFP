@@ -11,7 +11,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { Switch } from "@/components/ui/light-controls";
+import { Switch } from "glisse";
 
 import { Input } from "@/components/ui/input";
 import {

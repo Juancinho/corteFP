@@ -277,24 +277,8 @@
     box-shadow: var(--surface-shadow);
   }
 
-  /* Cristal ligero por CSS para capas funcionales que se montan al navegar
-     (barra de filtros). Mantiene el desenfoque sin lentes WebGL por ruta. */
-  .glass-panel {
-    background: color-mix(in srgb, var(--surface-solid) 78%, transparent);
-    border: 1px solid var(--border);
-    -webkit-backdrop-filter: blur(18px) saturate(1.35);
-    backdrop-filter: blur(18px) saturate(1.35);
-    box-shadow:
-      0 10px 30px -22px rgba(0, 0, 0, 0.22),
-      inset 0 1px 0 color-mix(in srgb, white 55%, transparent);
-  }
-
-  .dark .glass-panel {
-    background: color-mix(in srgb, var(--surface-solid) 76%, transparent);
-    box-shadow:
-      0 12px 32px -20px rgba(0, 0, 0, 0.7),
-      inset 0 1px 0 color-mix(in srgb, white 7%, transparent);
-  }
+  /* El cristal de las capas flotantes lo aporta Glisse (navbar, barra de
+     filtros, controles del mapa, dock y botón principal de la ficha). */
 
   .light-range {
     -webkit-appearance: none;
