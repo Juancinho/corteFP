@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingNavbar } from "@/components/layout/FloatingNavbar";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { themeInitScript } from "@/components/providers/ThemeProvider";
+import { getResumenCatalogo } from "@/data/repository";
 import { VIEWPORT_POLICY } from "@/lib/viewport";
 
 const inter = Inter({
@@ -98,6 +99,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // El total de ciclos oficiales (224) se calcula una vez en servidor y viaja
+  // como un único número al panel «Ciclos» de la navbar; no arrastra datos al cliente.
+  const catalogoTotal = getResumenCatalogo().total;
+
   return (
     <html
       lang="es"
@@ -115,7 +120,7 @@ export default function RootLayout({
           >
             Saltar al contenido principal
           </a>
-          <FloatingNavbar />
+          <FloatingNavbar catalogoTotal={catalogoTotal} />
           <main id="contenido" className="relative min-h-[68dvh]">
             {children}
           </main>

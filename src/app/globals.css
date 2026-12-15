@@ -288,6 +288,27 @@
   /* El cristal de las capas flotantes lo aporta Glisse (navbar, barra de
      filtros, controles del mapa, dock y botón principal de la ficha). */
 
+  /* Cápsula activa de la navbar: se desliza con transform/width en CSS, sin
+     arrastrar Motion a las páginas estáticas. El primer pintado no anima. */
+  .nav-pill {
+    transition:
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.16s ease;
+    will-change: transform;
+  }
+
+  .nav-pill[data-ready="false"] {
+    transition: none;
+  }
+
+  @media (forced-colors: active) {
+    .nav-pill {
+      border-color: ButtonText;
+      background: ButtonFace;
+    }
+  }
+
   .light-range {
     -webkit-appearance: none;
     appearance: none;
@@ -956,6 +977,10 @@
 
   .ambient-blob {
     animation: none !important;
+  }
+
+  .nav-pill {
+    transition: none !important;
   }
 
   .skeleton::after {
