@@ -69,6 +69,13 @@ function esRegistroAdmision(valor: unknown): valor is RegistroAdmision {
   );
 }
 
+export interface ResultadoImportacionCompartida {
+  /** false si la selección actual ya era idéntica a la compartida. */
+  cambio: boolean;
+  /** true si había una selección local previa que se ha sustituido. */
+  reemplazo: boolean;
+}
+
 interface CompareContextValue {
   items: CompareItem[];
   hydrated: boolean;
@@ -80,9 +87,21 @@ interface CompareContextValue {
   clear: () => void;
   undo: () => void;
   dismissNotice: () => void;
+  /** Hay una selección local anterior recuperable tras abrir un enlace compartido. */
+  haySeleccionAnterior: boolean;
+  importarCompartida: (items: CompareItem[]) => ResultadoImportacionCompartida;
+  restaurarSeleccionAnterior: () => void;
 }
 
 const CompareContext = createContext<CompareContextValue | null>(null);
+
+function mismaSeleccion(a: readonly CompareItem[], b: readonly CompareItem[]): boolean {
+  if (a.length !== b.length) return false;
+  return a.every(
+    (item, indice) =>
+      item.id === b[indice]?.id && item.comunidadId === b[indice]?.comunidadId,
+  );
+}
 
 function leerGuardado(): CompareItem[] {
   try {
@@ -133,8 +152,15 @@ export function CompareProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CompareItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [notice, setNotice] = useState<CompareNotice | null>(null);
+  const [haySeleccionAnterior, setHaySeleccionAnterior] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ultimoRetiradoRef = useRef<CompareItem[] | null>(null);
+  const seleccionAnteriorRef = useRef<CompareItem[] | null>(null);
+  const itemsRef = useRef<CompareItem[]>([]);
+
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
 
   // Sincronización inicial con localStorage tras hidratar. El primer render debe
   // coincidir con el del servidor (comparador vacío) para evitar desajustes.
@@ -207,6 +233,41 @@ export function CompareProvider({ children }: { children: ReactNode }) {
     mostrarAviso({ tipo: "undone", mensaje: "Cambio deshecho" });
   }, [mostrarAviso]);
 
+  /**
+   * Sustituye la selección por la de un enlace compartido. Si ya había una
+   * selección local distinta, se guarda en memoria para ofrecer «Recuperar mi
+   * selección anterior» mientras la persona sigue en la página.
+   */
+  const importarCompartida = useCallback(
+    (nuevos: CompareItem[]): ResultadoImportacionCompartida => {
+      const recortados = nuevos.slice(0, MAX_COMPARE);
+      const previos = itemsRef.current;
+      if (mismaSeleccion(previos, recortados)) {
+        return { cambio: false, reemplazo: false };
+      }
+      const reemplazo = previos.length > 0;
+      seleccionAnteriorRef.current = reemplazo ? previos : null;
+      setHaySeleccionAnterior(reemplazo);
+      ultimoRetiradoRef.current = null;
+      if (timerRef.current) clearTimeout(timerRef.current);
+      setNotice(null);
+      setItems(recortados);
+      return { cambio: true, reemplazo };
+    },
+    [],
+  );
+
+  const restaurarSeleccionAnterior = useCallback(() => {
+    const previa = seleccionAnteriorRef.current;
+    if (!previa) return;
+    seleccionAnteriorRef.current = null;
+    setHaySeleccionAnterior(false);
+    ultimoRetiradoRef.current = null;
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setNotice(null);
+    setItems(previa.slice(0, MAX_COMPARE));
+  }, []);
+
   const toggleItem = useCallback(
     (registro: RegistroFP, comunidadNombre: string) => {
       setItems((prev) => {
@@ -250,8 +311,25 @@ export function CompareProvider({ children }: { children: ReactNode }) {
       clear,
       undo,
       dismissNotice,
+      haySeleccionAnterior,
+      importarCompartida,
+      restaurarSeleccionAnterior,
     }),
-    [items, hydrated, notice, isSelected, isFull, toggleItem, removeItem, clear, undo, dismissNotice],
+    [
+      items,
+      hydrated,
+      notice,
+      isSelected,
+      isFull,
+      toggleItem,
+      removeItem,
+      clear,
+      undo,
+      dismissNotice,
+      haySeleccionAnterior,
+      importarCompartida,
+      restaurarSeleccionAnterior,
+    ],
   );
 
   return <CompareContext.Provider value={value}>{children}</CompareContext.Provider>;
