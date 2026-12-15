@@ -117,6 +117,16 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 
 - Rejilla con columna de etiquetas fija al hacer scroll horizontal; hasta cuatro columnas. La columna de etiquetas se estrecha en móvil/tablet (`clamp(112px, 15vw, 164px)`) para que la primera opción se lea completa y asome la siguiente. Solo se muestran las filas de tendencia e histórico si alguna opción tiene serie publicada. El «corte más bajo» se marca solo cuando hay un mínimo único, comparando en base 10.
 - El dock inferior es una superficie Glisse que aparece al añadir elementos, con chips, CTA y acción de vaciado con ventana de «Deshacer» de 5 s.
+- En la tabla y en la ficha conviven dos acciones por elemento: el comparador (`+`/check) y «Mi lista» (`ListPlus`/`ListChecks`); cuando la lista está llena (20) su botón se deshabilita con explicación, igual que el comparador. En `/comparar`, «Guardar en mi lista» pasa las opciones a la lista sin vaciar el comparador.
+
+### Mi lista de preferencias (`/mi-lista`)
+
+- Misma cabecera editorial y contenedor `.shell`: estado («8 de 20 · guardada en este dispositivo»), barra de acciones sobria (Compartir lista, Imprimir o guardar en PDF, Vaciar lista) y ayuda de una línea para el diálogo de impresión.
+- Lista ordenada dentro de `.data-sheet`, sin tarjetas apiladas: número de posición y asa de arrastre en una columna estrecha; identidad del ciclo y del centro con enlaces sutiles; corte en cifras tabulares con `/escala` siempre visible y micro-barra de 2 px; margen con el texto y color semánticos ya usados en «Mi nota» (`score-*`) o campo compacto de nota cuando falta; acciones «Subir», «Bajar» y «Quitar». En móvil la fila se apila en cuatro bloques y los botones de orden pasan a 44 px con texto visible; en escritorio se alinean en columnas y los botones muestran solo icono con `aria-label`.
+- Las notas se agrupan por escala («Tus notas por escala»), con la misma superficie `--surface-soft` y borde hairline que otros bloques secundarios; cada escala se compara consigo misma y la ayuda explica el baremo sin convertir entre escalas.
+- El estado vacío es honesto y con acciones directas (mapa, buscador y, si hay opciones en el comparador, «Pasar las N opciones de mi comparador»). Los avisos de añadir, quitar, vaciar e importar reutilizan la píldora inferior negra/blanca con «Deshacer» y `aria-live`.
+- La vista previa de una lista compartida es un panel sobrio sobre la lista local: recuento, orden recibido, elementos no disponibles marcados en texto (no solo color) y acciones «Añadir a mi lista», «Sustituir mi lista» (con confirmación) y «Descartar».
+- **Impresión:** la versión impresa `.solo-impresion.lista-impresa` solo existe con `@media print`: cabecera con título, fecha, número y notas; elementos numerados con ciclo, centro, localidad, modalidad/turno/vía, corte/escala/curso, margen y fuente con URL; pie con aviso legal y fecha. Fuerza paleta clara en tema oscuro, oculta navbar, footer, dock y controles, y evita cortar un elemento entre páginas (`break-inside: avoid`).
 
 ## Movimiento
 
@@ -128,7 +138,7 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 
 - **Limpieza visual y ritmo:** sin cápsulas de color repetidas en filas; metadatos tipográficos, acentos semánticos solo en excepciones, densidad equilibrada en tabla y móvil, notas a la derecha con cifras tabulares, una escala coherente de cabeceras (24–30 px), paddings de página unificados (`pt-28 sm:pt-32 lg:pt-36`) y controles táctiles de 44 px en hojas.
 - **Revisión de espaciado:** comprobado en 320, 360, 390, 768, 1024, 1280 y 1440 px sin desborde horizontal; navbar sin solapes, controles de lista del mapa sin tapar la cabecera, comparador móvil con una columna completa visible y cierre/scrollbar consistentes en panel y hojas.
-- **Teclado:** mapa, fichas, filtros, buscador y comparador operables sin ratón; foco visible; `Esc` cierra diálogos y hojas; `Cmd/Ctrl + K` abre el buscador; enlace «Saltar al contenido» como primer foco.
+- **Teclado:** mapa, fichas, filtros, buscador, comparador y «Mi lista de preferencias» operables sin ratón; el orden de la lista se cambia con botones «Subir»/«Bajar» además de arrastrando el asa (WCAG 2.2 SC 2.5.7), con anuncios `aria-live`; foco visible; `Esc` cierra diálogos, hojas y cancela el arrastre; `Cmd/Ctrl + K` abre el buscador; enlace «Saltar al contenido» como primer foco.
 - **URL:** filtros, orden, página, nota y registro abierto se sincronizan con la query string.
 - **Formularios:** atributos `name`, `autoComplete="off"`, `spellCheck={false}` y etiquetas accesibles en búsquedas.
 - **Táctil:** controles de la hoja móvil a 40–44 px, `overscroll-contain` en hojas y `touch-action: manipulation`.

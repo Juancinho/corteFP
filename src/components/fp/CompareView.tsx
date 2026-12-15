@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
 import {
@@ -8,6 +9,7 @@ import {
   ExternalLink,
   GitCompareArrows,
   Info,
+  ListPlus,
   MapPin,
   Plus,
   Search,
@@ -20,6 +22,7 @@ import {
 import { EstadoBadge, TitularidadTexto } from "@/components/fp/Badges";
 import { Sparkline } from "@/components/fp/Sparkline";
 import { useCompare } from "@/components/providers/CompareProvider";
+import { useLista } from "@/components/providers/ListaProvider";
 import { useSearch } from "@/components/search/GlobalSearch";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
@@ -32,13 +35,39 @@ import {
 } from "@/lib/constants";
 import { formatDiferencia, formatFecha, formatNota, formatNotaCompacta } from "@/lib/format";
 import { getTendencia } from "@/lib/fp-utils";
+import { crearPreferencia, MAX_LISTA } from "@/lib/lista-preferencias";
 import { cn } from "@/lib/utils";
 
 const SPRING = { type: "spring" as const, stiffness: 320, damping: 30 };
 
 export function CompareView() {
   const { items, hydrated, removeItem, clear, undo, notice } = useCompare();
+  const { fusionar, hydrated: listaHydrated } = useLista();
   const { openSearch } = useSearch();
+  const [mensajeLista, setMensajeLista] = React.useState<string | null>(null);
+
+  const guardarEnLista = () => {
+    if (items.length === 0) return;
+    const nuevas = items.map((item) => crearPreferencia(item.registro, item.comunidadNombre));
+    const resultado = fusionar(nuevas);
+    const partes: string[] = [];
+    if (resultado.anadidos > 0) {
+      partes.push(
+        `Se ${resultado.anadidos === 1 ? "añadió 1 opción" : `añadieron ${resultado.anadidos} opciones`} a tu lista`,
+      );
+    }
+    if (resultado.duplicados > 0) {
+      partes.push(
+        `${resultado.duplicados} ya ${resultado.duplicados === 1 ? "estaba" : "estaban"} en tu lista`,
+      );
+    }
+    if (resultado.noCaben > 0) {
+      partes.push(
+        `${resultado.noCaben} no ${resultado.noCaben === 1 ? "cupo" : "cupieron"} (máximo ${MAX_LISTA})`,
+      );
+    }
+    setMensajeLista(partes.length > 0 ? `${partes.join(" · ")}.` : "Tu lista no ha cambiado.");
+  };
 
   if (!hydrated) {
     return (
@@ -133,7 +162,17 @@ export function CompareView() {
           </span>
           <span>opciones seleccionadas</span>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
+          {listaHydrated && (
+            <button
+              type="button"
+              onClick={guardarEnLista}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-medium text-[var(--accent-strong)] transition-colors hover:bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)]"
+            >
+              <ListPlus className="size-3.5" aria-hidden="true" />
+              Guardar en mi lista
+            </button>
+          )}
           {items.length < 4 && (
             <Link
               href="/"
@@ -153,6 +192,23 @@ export function CompareView() {
           </button>
         </div>
       </div>
+
+      {mensajeLista && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-[var(--surface-soft)] px-3.5 py-2.5 text-[12.5px] text-muted-foreground"
+        >
+          <span>{mensajeLista}</span>
+          <Link
+            href="/mi-lista"
+            prefetch={false}
+            className="shrink-0 font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
+          >
+            Ver mi lista
+          </Link>
+        </div>
+      )}
 
       {notice && (notice.tipo === "removed" || notice.tipo === "cleared") && (
         <div

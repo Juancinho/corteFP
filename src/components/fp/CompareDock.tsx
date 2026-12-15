@@ -20,6 +20,7 @@ export function CompareDock() {
   const visible =
     hydrated &&
     !pathname.startsWith("/comparar") &&
+    !pathname.startsWith("/mi-lista") &&
     (items.length > 0 || notice?.tipo === "cleared");
 
   return (

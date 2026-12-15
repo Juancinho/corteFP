@@ -1,6 +1,6 @@
 # CorteFP
 
-Explorador y comparador de **notas de corte reales de Formación Profesional en España**. Mapa interactivo de las 17 comunidades autónomas + Ceuta y Melilla, filtros combinables, comparación con «Mi nota» y comparador de hasta 4 ciclos/centros.
+Explorador y comparador de **notas de corte reales de Formación Profesional en España**. Mapa interactivo de las 17 comunidades autónomas + Ceuta y Melilla, filtros combinables, comparación con «Mi nota», comparador de hasta 4 ciclos/centros y «Mi lista de preferencias» (hasta 20 opciones ordenables, con margen por escala, PDF imprimible y enlace para compartir).
 
 > **Datos reales, no inventados, y cobertura completa de ciclos.** La aplicación incluye 23.974 registros de notas de corte de 16 comunidades y **cada registro enlaza a la página o documento oficial de admisión o de notas de corte de su comunidad** (las 19 referencias oficiales están en `/fuentes`). Además, el catálogo oficial de **TodoFP** está integrado al completo: **224 de 224 ciclos** de las **27 familias** profesionales en Grado Básico, Grado Medio, Grado Superior y Cursos de Especialización. De ellos, 190 tienen notas de corte cargadas en alguna comunidad y 34 (5 de Básico, 24 de Especialización y 5 de GM/GS) se muestran en `/ciclos` y en el buscador con su ficha oficial, sin inventar notas. Las tres comunidades sin notas cargadas (Asturias, Extremadura y País Vasco) explican por qué su administración no publica listados abiertos de corte y enlazan a su canal oficial de admisión.
 
@@ -30,7 +30,7 @@ npm run dev            # http://localhost:3000
 
 npm run typecheck      # TypeScript estricto
 npm run lint           # ESLint (Next core-web-vitals + TypeScript)
-npm test               # 36 pruebas de esquema, filtros, escalas, payload, búsqueda, datos reales, catálogo, fuentes oficiales y facetas
+npm test               # 62 pruebas de esquema, filtros, escalas, payload, búsqueda, lista de preferencias, datos reales, catálogo, fuentes oficiales y facetas
 npm run build          # build de producción (prebuild regenera el caché del buscador)
 npm run start          # servidor de producción
 
@@ -73,11 +73,13 @@ No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en 
 │   │   ├── page.tsx                  # Home: hero + mapa + familias + ciclos
 │   │   ├── globals.css               # Tailwind v4 + tokens + capas Liquid Glass
 │   │   ├── api/busqueda/route.ts     # sugerencias y búsqueda global en servidor (Cmd/Ctrl + K)
+│   │   ├── api/lista/route.ts        # resuelve las claves de una lista compartida contra datos vigentes
 │   │   ├── comunidades/page.tsx      # índice de las 19 comunidades
 │   │   ├── comunidades/[slug]/page.tsx
 │   │   ├── ciclos/page.tsx           # catálogo oficial completo (224 ciclos)
 │   │   ├── fuentes/page.tsx          # 19 portales oficiales, cobertura y metodología
 │   │   ├── comparar/page.tsx
+│   │   ├── mi-lista/page.tsx         # «Mi lista de preferencias» (orden, margen, PDF, compartir)
 │   │   └── not-found.tsx
 │   ├── components/
 │   │   ├── layout/                   # FloatingNavbar, ThemeToggle, Footer, Brand
@@ -87,8 +89,10 @@ No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en 
 │   │   ├── fp/                       # FilterBar, ResultsTable, DetailSheet, CompareDock,
 │   │   │                             # CompareView, CommunityExplorer, CommunityHeader,
 │   │   │                             # EmptyCommunity, Badges, Sparkline, TrendChart
+│   │   ├── lista/                    # ListaView, ListaItemRow (arrastre + versión impresa),
+│   │   │                             # NotaCampo, CompartirListaDialog, ImportarListaBanner
 │   │   ├── search/                    # GlobalSearch (provider y carga diferida) y SearchDialog (UI)
-│   │   ├── providers/                # Theme, Ambient, Compare, AppProviders
+│   │   ├── providers/                # Theme, Ambient, Compare, Lista, AppProviders
 │   │   └── ui/                       # componentes shadcn/ui
 │   ├── data/
 │   │   ├── repository.ts             # capa de datos desacoplada (fs + Zod + resúmenes + catálogo)
@@ -100,6 +104,8 @@ No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en 
 │   │   ├── fp-utils.ts               # filtros, orden, comparación con «Mi nota», escalas
 │   │   ├── catalogo.ts               # emparejamiento de títulos oficiales con nombres de la fuente compilada
 │   │   ├── payload.ts                # compresión columnar v2 servidor→cliente de registros (incluye webs)
+│   │   ├── lista-preferencias.ts     # lógica pura de «Mi lista»: claves p-, orden, notas/margen, almacenamiento y URL
+│   │   ├── registro-validacion.ts    # validación ligera compartida de registros en localStorage (sin Zod)
 │   │   ├── geo.ts                    # proyecciones y niveles del mapa
 │   │   ├── search.ts                 # búsqueda tolerante a acentos
 │   │   └── format.ts, constants.ts, utils.ts
@@ -279,7 +285,7 @@ El catálogo se genera con `scripts/build-catalog.mjs` leyendo las 27 familias d
    npm run data:validate:all
    ```
 
-3. En desarrollo, reinicia `npm run dev` (o espera a que recompile). En producción las páginas son estáticas/SSG: ejecuta `npm run build && npm run start` para regenerar las 26 páginas y el caché del buscador (`prebuild` crea `data/busqueda-indice.json` y `data/busqueda-sugerencias.json`, ignorados por git; si faltan o están obsoletos, `/api/busqueda` los recalcula).
+3. En desarrollo, reinicia `npm run dev` (o espera a que recompile). En producción las páginas son estáticas/SSG: ejecuta `npm run build && npm run start` para regenerar las 27 páginas y el caché del buscador (`prebuild` crea `data/busqueda-indice.json` y `data/busqueda-sugerencias.json`, ignorados por git; si faltan o están obsoletos, `/api/busqueda` los recalcula).
 
 ### Opción B — CSV oficial descargado (Xunta, Junta, Gencat, Madrid, TodoFP…)
 
@@ -338,7 +344,7 @@ npm run data:validate:all
 
 - **Capa de datos desacoplada:** `src/data/repository.ts` lee, valida con Zod, detecta duplicados y calcula resúmenes por comunidad, grado y familia; la UI nunca lee archivos directamente.
 - **Páginas estáticas y navegación instantánea:**
-  - `/`, `/comunidades`, las 19 fichas `/comunidades/[slug]` (`generateStaticParams`), `/ciclos`, `/fuentes` y `/comparar` se prerrenderizan en el build (26 páginas estáticas/SSG con `Cache-Control: s-maxage=31536000`). El único endpoint dinámico es `/api/busqueda`. El servidor responde en ~5–20 ms en caliente y puede servirse desde CDN; ya no se ejecuta Zod ni se serializan payloads en cada visita.
+  - `/`, `/comunidades`, las 19 fichas `/comunidades/[slug]` (`generateStaticParams`), `/ciclos`, `/fuentes`, `/comparar` y `/mi-lista` se prerrenderizan en el build (27 páginas estáticas/SSG con `Cache-Control: s-maxage=31536000`). Los endpoints dinámicos son `/api/busqueda` y `/api/lista` (resuelve las claves de una lista compartida contra los datos vigentes con un índice memorizado por proceso). El servidor responde en ~5–20 ms en caliente y puede servirse desde CDN; ya no se ejecuta Zod ni se serializan payloads en cada visita.
   - La URL sigue siendo el estado: los parámetros de filtros, orden, página y `registro` se leen en cliente tras hidratar (`CommunityExplorer`, `CatalogoCiclos`, `HomeExplorer`) y `UrlParamsObserver` sincroniza cambios de query del router dentro de la misma ruta (p. ej. desde el buscador). `loading.tsx` muestra esqueletos inmediatos en `/comunidades` y en la ficha de comunidad si la red tarda.
   - La barra superior queda con **Inicio** y **Comparar** (`/comunidades` sigue disponible desde las migas, el pie y el directorio del mapa). La navbar, las migas y la lista de comunidades usan `PrefetchLink`: no precargan rutas al entrar en la página y lanzan el prefetch al pasar el puntero, enfocar o tocar, evitando descargar los chunks pesados de Inicio (mapa) o Comparar desde otras secciones. El footer, el catálogo, fuentes y los enlaces repetidos llevan `prefetch={false}`. Medido en local con Chromium: el cambio de título de página al navegar entre Inicio, Comunidades y una comunidad ocurre en ~15–145 ms (antes 200–1.500 ms).
 - **Buscador bajo demanda y precocinado:**
@@ -354,7 +360,8 @@ npm run data:validate:all
 - **URL como estado:** comunidad, búsqueda, grado, familia, provincia, localidad, vía, modalidad, turno, nota, orden, página y registro abierto se reflejan en la query string y son compartibles/recargables.
 - **Sensación nativa en móvil:** viewport sin zoom (`maximum-scale=1, user-scalable=no`), `touch-action: manipulation`, `overscroll-behavior-y: none`, campos a 16 px para evitar el zoom automático de iOS, `safe-area-inset` en navbar, barra de filtros fija y hojas; blobs ambientales sin animación y tooltip del mapa desactivado en táctil; controles del mapa en una sola fila; selectores temáticos (Radix) en lugar de `<select>` nativo.
 - **Filtros inteligentes:** las opciones que dejarían 0 resultados con el resto de filtros activos se eliminan de los desplegables, toggles y combobox (`getDisponibilidadFiltros`), en lugar de mostrarse apagadas; los campos que se quedan sin alternativas se ocultan (por ejemplo, Localidad hasta que hay provincia y hay localidades compatibles).
-- **Comparador:** hasta 4 elementos, persistido en `localStorage`, con ventana de «Deshacer» de 5 s al quitar o vaciar.
+- **Comparador:** hasta 4 elementos, persistido en `localStorage` (`cortefp-compare-v1`), con ventana de «Deshacer» de 5 s al quitar o vaciar. En `/comparar` incluye «Guardar en mi lista» para pasar sus opciones a «Mi lista de preferencias».
+- **Mi lista de preferencias (`/mi-lista`):** hasta 20 elementos ordenados por preferencia, persistidos en `localStorage` (`cortefp-lista-v1`) con envoltorio versionado `{ v, items, notas, actualizadoEl }`, sin registro. Cada elemento es una instantánea de oferta + vía con una clave estable `p-…` (64 bits en dos FNV-1a sobre la clave funcional sin curso ni adjudicación). Ordenación con botones «Subir»/«Bajar» (teclado, lector de pantalla y un solo puntero) y arrastre por asa con Pointer Events y auto-scroll. Margen frente al último corte solo en la escala propia del registro: nota común sobre 10 y una nota por `comunidadId:escala` para baremos compuestos (no se convierten notas entre escalas). Exportación a PDF con `@media print` + `window.print()` (0 KB de librería). Compartir con `/mi-lista?l=1.<clave>,…` (341 caracteres con 20 claves, sin notas), resuelto por `GET /api/lista?c=…`; los elementos no disponibles se marcan y el resto se importa con vista previa (añadir o sustituir con confirmación y «Deshacer»). La página es `noindex`, el dock del comparador se oculta en `/mi-lista` y el almacenamiento se sincroniza entre pestañas.
 - **Tema:** claro / oscuro / sistema, sin destello inicial (script inline + `data-theme` y `color-scheme`), con `ThemeToggle` en la navbar.
 
 ---
@@ -367,7 +374,7 @@ npm run data:validate:all
 - **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
 - **Motion:** muelles 320/30 en mapa, comparador y dock; la píldora activa de navegación usa una entrada CSS suave para no cargar Motion en páginas estáticas; `prefers-reduced-motion` desactiva animaciones y cada componente con Motion envuelve su árbol en `MotionConfig reducedMotion="user"`.
 - **Carga y navegación:** páginas estáticas/SSG, prefetch selectivo, esqueletos de carga, ficha de detalle diferida y buscador precocinado en `prebuild` (ver sección 7).
-- **Pruebas:** 36 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios y escalas propias del Grado Básico y los Cursos de Especialización).
+- **Pruebas:** 62 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios, escalas propias del Grado Básico y los Cursos de Especialización, y «Mi lista de preferencias»: claves estables, orden, notas/margen por escala, validación de almacenamiento, codec de URL y resolutor de claves).
 
 ---
 

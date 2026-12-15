@@ -12,62 +12,22 @@ import {
 } from "react";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
 import { buildRegistroId } from "@/lib/fp-utils";
+import { esObjeto, esRegistroAdmision } from "@/lib/registro-validacion";
 import type {
   CompareItem,
   CompareNotice,
-  RegistroAdmision,
   RegistroFP,
 } from "@/types/fp";
 
 export const MAX_COMPARE = 4;
 const STORAGE_KEY = "cortefp-compare-v1";
 
-function esObjeto(valor: unknown): valor is Record<string, unknown> {
-  return typeof valor === "object" && valor !== null;
-}
-
 /**
- * Validación ligera del comparador guardado en localStorage. No usamos Zod en
- * cliente para no incluir su esquema (~120 KB) en el bundle inicial de todas
- * las páginas: los registros guardados proceden siempre de la propia app.
+ * Validación ligera del comparador guardado en localStorage (compartida con
+ * «Mi lista de preferencias»). No usamos Zod en cliente para no incluir su
+ * esquema (~120 KB) en el bundle inicial de todas las páginas: los registros
+ * guardados proceden siempre de la propia app.
  */
-function esRegistroAdmision(valor: unknown): valor is RegistroAdmision {
-  if (!esObjeto(valor)) return false;
-  const { centro, ciclo, admision } = valor;
-  if (
-    typeof valor.comunidadId !== "string" ||
-    typeof valor.provincia !== "string" ||
-    typeof valor.localidad !== "string" ||
-    !esObjeto(centro) ||
-    typeof centro.nombre !== "string" ||
-    typeof centro.codigoCentro !== "string" ||
-    typeof centro.titularidad !== "string" ||
-    !esObjeto(ciclo) ||
-    typeof ciclo.nombre !== "string" ||
-    typeof ciclo.codigoCiclo !== "string" ||
-    typeof ciclo.grado !== "string" ||
-    typeof ciclo.familiaProfesional !== "string" ||
-    typeof ciclo.modalidad !== "string" ||
-    typeof ciclo.turno !== "string" ||
-    !esObjeto(admision) ||
-    typeof admision.curso !== "string" ||
-    typeof admision.adjudicacion !== "string" ||
-    typeof admision.viaAcceso !== "string" ||
-    typeof admision.estado !== "string" ||
-    typeof admision.escalaMaxima !== "number" ||
-    !esObjeto(admision.fuente) ||
-    typeof admision.fuente.nombre !== "string" ||
-    typeof admision.fuente.url !== "string" ||
-    typeof admision.fuente.fechaActualizacion !== "string"
-  ) {
-    return false;
-  }
-  return (
-    admision.notaCorte === null ||
-    admision.notaCorte === undefined ||
-    typeof admision.notaCorte === "number"
-  );
-}
 
 interface CompareContextValue {
   items: CompareItem[];
