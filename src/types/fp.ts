@@ -313,7 +313,13 @@ export interface DisponibilidadFiltros {
   turnos: Set<Turno>;
 }
 
-export type EstadoComparacionNota = "verde" | "ambar" | "rojo" | "sin_corte" | "inactivo";
+export type EstadoComparacionNota =
+  | "verde"
+  | "ambar"
+  | "rojo"
+  | "sin_corte"
+  | "no_comparable"
+  | "inactivo";
 
 export interface ComparacionNota {
   estado: EstadoComparacionNota;
@@ -332,6 +338,8 @@ export interface OpcionesFiltro {
   localidadesPorProvincia: Record<string, string[]>;
   familias: FamiliaProfesional[];
   viasAcceso: string[];
+  /** Vías de acceso o cupo disponibles para cada grado (para el perfil de «Mi nota»). */
+  viasPorGrado: Partial<Record<Grado, string[]>>;
   modalidades: Modalidad[];
   turnos: Turno[];
   grados: Grado[];

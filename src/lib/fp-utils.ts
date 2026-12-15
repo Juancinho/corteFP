@@ -147,14 +147,23 @@ export function getResumenGrado(
   return resumirGrado(registros.filter((r) => r.ciclo.grado === grado));
 }
 
+/** Vías de acceso o cupo disponibles para un grado concreto. */
+export function getViasParaGrado(
+  opciones: Pick<OpcionesFiltro, "viasPorGrado" | "viasAcceso">,
+  grado: Grado | null | undefined,
+): string[] {
+  if (grado && opciones.viasPorGrado?.[grado]) return opciones.viasPorGrado[grado] ?? [];
+  return opciones.viasAcceso;
+}
+
 /**
  * Compara la nota del usuario con el último corte publicado de un registro.
  * El resultado es orientativo: no predice la admisión del próximo curso.
  * - Verde: supera el último corte en 0,5 puntos o más (escala del registro).
  * - Ámbar: diferencia menor de 0,5 puntos, por arriba o por debajo (±0,5).
  * - Rojo: queda más de 0,5 puntos por debajo del último corte.
- * Si la nota del usuario viene de otra escala se convierte proporcionalmente
- * y se marca `escalaConvertida` para avisar de que los baremos no son equivalentes.
+ * - No comparable: el registro usa otra escala; no se convierte linealmente
+ *   porque los baremos autonómicos añaden méritos o multiplican la nota.
  */
 export function compararNotaConUsuario(
   registro: Pick<RegistroFP, "admision">,
@@ -200,12 +209,20 @@ export function compararNotaConUsuario(
     };
   }
 
-  const escalaConvertida = escalaUsuario !== escalaMaxima;
-  const notaEnEscala = escalaConvertida
-    ? (notaUsuario * escalaMaxima) / escalaUsuario
-    : notaUsuario;
-  const notaEnEscalaRedondeada = Math.round(notaEnEscala * 100) / 100;
-  const diferencia = Math.round((notaEnEscala - notaCorte) * 100) / 100;
+  if (escalaUsuario !== escalaMaxima) {
+    return {
+      estado: "no_comparable",
+      diferencia: null,
+      etiqueta: "Otra escala",
+      detalle: `Este registro usa una escala sobre ${escalaMaxima}; no se compara con tu nota sobre ${escalaUsuario}`,
+      escalaConvertida: false,
+      notaEnEscala: null,
+    };
+  }
+
+  const escalaConvertida = false;
+  const notaEnEscalaRedondeada: number | null = null;
+  const diferencia = Math.round((notaUsuario - notaCorte) * 100) / 100;
 
   if (diferencia >= 0.5) {
     return {
@@ -251,6 +268,7 @@ export function getOpcionesFiltro(registros: RegistroFP[]): OpcionesFiltro {
   const localidadesPorProvincia: Record<string, Set<string>> = {};
   const familias = new Set<string>();
   const viasAcceso = new Set<string>();
+  const viasPorGradoSets = new Map<Grado, Set<string>>();
   const modalidades = new Set<Modalidad>();
   const turnos = new Set<Turno>();
   const grados = new Set<Grado>();
@@ -264,6 +282,9 @@ export function getOpcionesFiltro(registros: RegistroFP[]): OpcionesFiltro {
     (localidadesPorProvincia[r.provincia] ??= new Set()).add(r.localidad);
     familias.add(r.ciclo.familiaProfesional);
     viasAcceso.add(r.admision.viaAcceso);
+    const viasGrado = viasPorGradoSets.get(r.ciclo.grado) ?? new Set<string>();
+    viasGrado.add(r.admision.viaAcceso);
+    viasPorGradoSets.set(r.ciclo.grado, viasGrado);
     modalidades.add(r.ciclo.modalidad);
     turnos.add(r.ciclo.turno);
     grados.add(r.ciclo.grado);
@@ -295,11 +316,17 @@ export function getOpcionesFiltro(registros: RegistroFP[]): OpcionesFiltro {
     );
   }
 
+  const viasPorGrado: Partial<Record<Grado, string[]>> = {};
+  for (const [grado, set] of viasPorGradoSets) {
+    viasPorGrado[grado] = [...set].sort(collator.compare);
+  }
+
   return {
     provincias: [...provincias].sort(collator.compare),
     localidadesPorProvincia: localidadesOrdenadas,
     familias: FAMILIAS_PROFESIONALES.filter((f) => familias.has(f)),
     viasAcceso: [...viasAcceso].sort(collator.compare),
+    viasPorGrado,
     modalidades: MODALIDADES.filter((m) => modalidades.has(m)),
     turnos: TURNOS.filter((t) => turnos.has(t)),
     grados: GRADO_ORDEN.filter((g) => grados.has(g)),

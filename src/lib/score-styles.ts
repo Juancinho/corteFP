@@ -6,6 +6,7 @@ export const CLASE_SCORE_TEXTO: Record<ComparacionNota["estado"], string> = {
   ambar: "text-[var(--warning)]",
   rojo: "text-[var(--danger)]",
   sin_corte: "text-muted-foreground",
+  no_comparable: "text-muted-foreground",
   inactivo: "text-foreground",
 };
 
@@ -15,6 +16,7 @@ export const CLASE_SCORE_BARRA: Record<ComparacionNota["estado"], string> = {
   ambar: "bg-[var(--warning)]",
   rojo: "bg-[var(--danger)]",
   sin_corte: "bg-[color-mix(in_srgb,var(--accent-strong)_60%,transparent)]",
+  no_comparable: "bg-[color-mix(in_srgb,var(--accent-strong)_60%,transparent)]",
   inactivo: "bg-[color-mix(in_srgb,var(--accent-strong)_60%,transparent)]",
 };
 

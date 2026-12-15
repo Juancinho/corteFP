@@ -255,12 +255,13 @@ export function ResultsTable({
 
   const resumenNota = React.useMemo(() => {
     if (!usarNota) return null;
-    const conteo = { verde: 0, ambar: 0, rojo: 0, sinCorte: 0 };
+    const conteo = { verde: 0, ambar: 0, rojo: 0, sinCorte: 0, noComparable: 0 };
     for (const registro of registros) {
       const estado = compararNotaConUsuario(registro, notaUsuario, escalaUsuario, true).estado;
       if (estado === "verde") conteo.verde += 1;
       else if (estado === "ambar") conteo.ambar += 1;
       else if (estado === "rojo") conteo.rojo += 1;
+      else if (estado === "no_comparable") conteo.noComparable += 1;
       else conteo.sinCorte += 1;
     }
     return conteo;
@@ -360,6 +361,11 @@ export function ResultsTable({
             <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
             {resumenNota.rojo} por debajo del último corte
           </span>
+          {resumenNota.noComparable > 0 && (
+            <span className="tnum text-muted-foreground">
+              {resumenNota.noComparable} en otra escala (sin comparar)
+            </span>
+          )}
           {resumenNota.sinCorte > 0 && (
             <span className="tnum text-muted-foreground">
               {resumenNota.sinCorte} sin corte numérico o sin datos publicados

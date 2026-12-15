@@ -41,7 +41,7 @@ npm run dev            # http://localhost:3000
 
 npm run typecheck      # TypeScript estricto
 npm run lint           # ESLint (Next core-web-vitals + TypeScript)
-npm test               # 41 pruebas de esquema, filtros, escalas, payload, búsqueda, datos reales, catálogo, fuentes oficiales, facetas y accesibilidad del zoom
+npm test               # pruebas de esquema, filtros, escalas, «Mi nota» global, payload, búsqueda, datos reales, catálogo, fuentes oficiales, facetas y accesibilidad del zoom
 npm run build          # build de producción (prebuild regenera el caché del buscador)
 npm run start          # servidor de producción
 
@@ -378,7 +378,7 @@ npm run data:validate:all
 - **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
 - **Motion:** muelles 320/30 en mapa, comparador y dock; la píldora activa de navegación usa una entrada CSS suave para no cargar Motion en páginas estáticas; `prefers-reduced-motion` desactiva animaciones y cada componente con Motion envuelve su árbol en `MotionConfig reducedMotion="user"`.
 - **Carga y navegación:** páginas estáticas/SSG, prefetch selectivo, esqueletos de carga, ficha de detalle diferida y buscador precocinado en `prebuild` (ver sección 7).
-- **Pruebas:** 41 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios, escalas propias del Grado Básico y los Cursos de Especialización y accesibilidad del zoom: viewport sin bloqueo, 16 px en campos, ausencia de `touch-action: none` e histéresis de `visualViewport`).
+- **Pruebas:** tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, perfil local de «Mi nota» y compatibilidad de baremos, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios, escalas propias del Grado Básico y los Cursos de Especialización y accesibilidad del zoom: viewport sin bloqueo, 16 px en campos, ausencia de `touch-action: none` e histéresis de `visualViewport`).
 
 ---
 

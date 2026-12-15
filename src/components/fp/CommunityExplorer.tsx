@@ -5,9 +5,11 @@ import { useDeferredValue } from "react";
 import dynamic from "next/dynamic";
 
 import { FilterBar, filtrosIniciales, type FiltrosUI } from "@/components/fp/FilterBar";
+import { MiNotaDialog } from "@/components/fp/MiNotaDialog";
 import { ResultsTable } from "@/components/fp/ResultsTable";
 import { useSetAmbient } from "@/components/providers/AmbientProvider";
 import { MAX_COMPARE, useCompare } from "@/components/providers/CompareProvider";
+import { useNota } from "@/components/providers/NotaProvider";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -18,20 +20,30 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import type { CcaaMetadata } from "@/data/ccaa-metadata";
+import { getCcaaMeta, type CcaaMetadata } from "@/data/ccaa-metadata";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { SORT_LABEL, type SortDir, type SortKey } from "@/lib/constants";
-import { formatEntero, formatNota } from "@/lib/format";
+import { GRADO_LABEL, SORT_LABEL, type SortDir, type SortKey } from "@/lib/constants";
+import { formatEntero, formatNota, formatNotaCompacta } from "@/lib/format";
 import {
   aplicarFiltros,
   contarFiltrosActivos,
   getDisponibilidadFiltros,
   getEscalaParaGrado,
   getOpcionesFiltro,
+  getViasParaGrado,
   ordenarRegistros,
 } from "@/lib/fp-utils";
+import {
+  evaluarPerfilEnContexto,
+  obtenerContextoNota,
+  resolverNotaInicial,
+  type AvisoNota,
+  type NotaFuente,
+} from "@/lib/nota-explorer";
+import { redondearNota, type DatosPerfilNota, type PerfilNota } from "@/lib/nota-perfil";
 import { descomprimirRegistros, type PayloadComunidad } from "@/lib/payload";
 import type {
+  ComunidadId,
   FiltrosComunidad,
   Grado,
   Modalidad,
@@ -48,22 +60,29 @@ const DetailSheet = dynamic(
 
 export type InitialCommunityParams = Record<string, string | undefined>;
 
-function escalarNumero(valor: string | undefined): number | null {
-  if (!valor) return null;
-  const numero = Number(valor.replace(",", "."));
-  return Number.isFinite(numero) ? numero : null;
+interface ResultadoInicialParams {
+  filtros: FiltrosUI;
+  fuente: NotaFuente;
+  aviso: AvisoNota | null;
 }
 
-function inicialesDesdeParams(
-  opciones: OpcionesFiltro,
-  params: InitialCommunityParams,
-): FiltrosUI {
-  const grado =
+function inicialesDesdeParams({
+  opciones,
+  params,
+  comunidadId,
+  perfil,
+  pausada,
+}: {
+  opciones: OpcionesFiltro;
+  params: InitialCommunityParams;
+  comunidadId: ComunidadId;
+  perfil: PerfilNota | null;
+  pausada: boolean;
+}): ResultadoInicialParams {
+  const gradoUrl =
     params.grado && (opciones.grados as readonly string[]).includes(params.grado)
       ? (params.grado as Grado)
       : null;
-  const escala = getEscalaParaGrado(opciones, grado);
-  const base = filtrosIniciales(escala);
 
   const familia =
     params.familia && (opciones.familias as readonly string[]).includes(params.familia)
@@ -80,7 +99,7 @@ function inicialesDesdeParams(
     provincia && params.localidad && localidades.includes(params.localidad)
       ? params.localidad
       : null;
-  const viaAcceso =
+  const viaUrl =
     params.via && opciones.viasAcceso.includes(params.via) ? params.via : null;
   const modalidad =
     params.modalidad && (opciones.modalidades as readonly string[]).includes(params.modalidad)
@@ -91,25 +110,45 @@ function inicialesDesdeParams(
       ? (params.turno as Turno)
       : null;
 
-  const notaParam = escalarNumero(params.nota);
-  const usarNota = notaParam !== null;
-  const notaUsuario =
-    notaParam !== null
-      ? Math.min(escala, Math.max(0, Math.round(notaParam * 10) / 10))
-      : base.notaUsuario;
+  const tieneFiltrosUrl = Boolean(
+    params.q?.trim() ||
+      params.familia ||
+      params.provincia ||
+      params.localidad ||
+      params.via ||
+      params.modalidad ||
+      params.turno,
+  );
+  const resolucion = resolverNotaInicial({
+    comunidadId,
+    opciones,
+    gradoUrl,
+    viaUrl,
+    notaRaw: params.nota,
+    perfil,
+    pausada,
+    puedeAdoptarGrado: !tieneFiltrosUrl,
+  });
+  const gradoFinal = resolucion.grado;
+  const escalaFinal = getEscalaParaGrado(opciones, gradoFinal);
+  const base = filtrosIniciales(escalaFinal);
 
   return {
-    ...base,
-    q: params.q ?? "",
-    grado,
-    familia,
-    provincia,
-    localidad,
-    viaAcceso,
-    modalidad,
-    turno,
-    usarNota,
-    notaUsuario,
+    filtros: {
+      ...base,
+      q: params.q ?? "",
+      grado: gradoFinal,
+      familia,
+      provincia,
+      localidad,
+      viaAcceso: resolucion.viaAcceso,
+      modalidad,
+      turno,
+      usarNota: resolucion.usarNota,
+      notaUsuario: resolucion.notaUsuario ?? base.notaUsuario,
+    },
+    fuente: resolucion.fuente,
+    aviso: resolucion.aviso,
   };
 }
 
@@ -134,34 +173,43 @@ export function CommunityExplorer({
   resumen: ResumenComunidad;
   payload: PayloadComunidad;
 }) {
-  const initialParams: InitialCommunityParams = {};
   const registros = React.useMemo(
     () => descomprimirRegistros(payload, meta.id, resumen.isSampleData),
     [payload, meta.id, resumen.isSampleData],
   );
   const opciones = React.useMemo(() => getOpcionesFiltro(registros), [registros]);
+  const {
+    perfil,
+    hydrated: notaHydrated,
+    pausada,
+    persistenciaDisponible,
+    guardarPerfil,
+    actualizarValor,
+    actualizarVia,
+    borrarPerfil,
+    pausar,
+    reanudar,
+  } = useNota();
   const [filtros, setFiltros] = React.useState<FiltrosUI>(() =>
-    inicialesDesdeParams(opciones, initialParams),
+    filtrosIniciales(getEscalaParaGrado(opciones, null)),
   );
-  const [{ sortKey, sortDir }, setOrden] = React.useState(() => inicialesOrden(initialParams));
-  const [pagina, setPagina] = React.useState(() => {
-    const n = Number(initialParams.pagina);
-    return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1;
-  });
+  const [{ sortKey, sortDir }, setOrden] = React.useState(() => inicialesOrden({}));
+  const [pagina, setPagina] = React.useState(1);
   const [filtrosSheetOpen, setFiltrosSheetOpen] = React.useState(false);
+  const [miNotaOpen, setMiNotaOpen] = React.useState(false);
+  const [valorInicialDialogo, setValorInicialDialogo] = React.useState<number | null>(null);
+  const [notaFuente, setNotaFuente] = React.useState<NotaFuente>(null);
+  const [avisoNota, setAvisoNota] = React.useState<AvisoNota | null>(null);
+  const [avisoPerfil, setAvisoPerfil] = React.useState<string | null>(null);
   const esPantallaMedia = useMediaQuery("(min-width: 768px)");
 
-  const [detalleId, setDetalleId] = React.useState<string | null>(() => {
-    const id = initialParams.registro;
-    return id && registros.some((r) => r.id === id) ? id : null;
-  });
-  const [detalleOpen, setDetalleOpen] = React.useState(() => {
-    const id = initialParams.registro;
-    return Boolean(id && registros.some((r) => r.id === id));
-  });
+  const [detalleId, setDetalleId] = React.useState<string | null>(null);
+  const [detalleOpen, setDetalleOpen] = React.useState(false);
   const [urlLista, setUrlLista] = React.useState(false);
   const [detalleMontado, setDetalleMontado] = React.useState(false);
   const ultimoSearchRef = React.useRef<string | null>(null);
+  const inicializadoRef = React.useRef(false);
+  const ultimoValorActivoRef = React.useRef<number | null>(null);
 
   // La ficha de detalle se carga como chunk aparte al primer gesto sobre los
   // resultados (puntero, toque o foco), no en idle: así la carga inicial de la
@@ -173,7 +221,17 @@ export function CommunityExplorer({
   const aplicarParamsUrl = React.useCallback(
     (search: string) => {
       const params = Object.fromEntries(new URLSearchParams(search).entries());
-      setFiltros(inicialesDesdeParams(opciones, params));
+      const resultado = inicialesDesdeParams({
+        opciones,
+        params,
+        comunidadId: meta.id,
+        perfil,
+        pausada,
+      });
+      setFiltros(resultado.filtros);
+      setNotaFuente(resultado.fuente);
+      setAvisoNota(resultado.aviso);
+      setAvisoPerfil(null);
       setOrden(inicialesOrden(params));
       const n = Number(params.pagina);
       setPagina(Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1);
@@ -186,19 +244,23 @@ export function CommunityExplorer({
         setDetalleOpen(false);
       }
     },
-    [opciones, registros],
+    [opciones, registros, meta.id, perfil, pausada],
   );
 
-  // La ficha de comunidad se prerrenderiza: los filtros y el registro abierto
-  // de la URL se aplican en cliente tras montar, sin bloquear la navegación.
+  // La ficha de comunidad se prerrenderiza: los filtros, la nota y el registro
+  // abierto se aplican en cliente cuando ya se conoce el perfil local.
   React.useEffect(() => {
+    if (!notaHydrated || inicializadoRef.current) return;
+    inicializadoRef.current = true;
     const search = window.location.search.replace(/^\?/, "");
     ultimoSearchRef.current = new URLSearchParams(search).toString();
-    // Sincronización única con la URL tras hidratar una página estática.
-    /* eslint-disable react-hooks/set-state-in-effect */
-    if (search) aplicarParamsUrl(search);
+    // Sincronización única con la URL y localStorage tras hidratar una página estática.
+    aplicarParamsUrl(search);
     setUrlLista(true);
-    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [notaHydrated, aplicarParamsUrl]);
+
+  // Navegaciones del router dentro de la misma comunidad (p. ej. buscador global).
+  React.useEffect(() => {
     const onParams = (event: Event) => {
       const qs = (event as CustomEvent<string>).detail ?? "";
       if (qs === ultimoSearchRef.current) return;
@@ -208,6 +270,40 @@ export function CommunityExplorer({
     window.addEventListener("cortefp:urlparams", onParams);
     return () => window.removeEventListener("cortefp:urlparams", onParams);
   }, [aplicarParamsUrl]);
+
+  // Recuerda el último valor activo para poder recuperarlo al reactivar el interruptor.
+  React.useEffect(() => {
+    if (filtros.usarNota) ultimoValorActivoRef.current = filtros.notaUsuario;
+  }, [filtros.usarNota, filtros.notaUsuario]);
+
+  // Cambios del perfil guardado en otra pestaña (evento `storage`).
+  React.useEffect(() => {
+    if (!notaHydrated || !inicializadoRef.current) return;
+    if (notaFuente !== "perfil" && notaFuente !== "manual") return;
+    /* eslint-disable react-hooks/set-state-in-effect */
+    if (!perfil) {
+      setFiltros((prev) => ({ ...prev, usarNota: false }));
+      setNotaFuente(null);
+      setAvisoPerfil(
+        "Tu nota guardada se ha borrado en otra pestaña. La comparación se ha desactivado.",
+      );
+      return;
+    }
+    const contexto = obtenerContextoNota(meta.id, opciones, filtros.grado);
+    const compat = evaluarPerfilEnContexto(perfil, contexto);
+    if (compat.estado !== "compatible") {
+      setFiltros((prev) => ({ ...prev, usarNota: false }));
+      setNotaFuente(null);
+      setAvisoPerfil(
+        "Tu nota guardada ha cambiado en otra pestaña y ya no es compatible con esta escala. La comparación se ha desactivado.",
+      );
+      return;
+    }
+    if (filtros.notaUsuario !== perfil.valor) {
+      setFiltros((prev) => ({ ...prev, notaUsuario: perfil.valor }));
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [perfil, notaHydrated, meta.id, opciones, filtros.grado, filtros.notaUsuario, notaFuente]);
 
   const { items: compareItems, toggleItem } = useCompare();
   const compareIds = React.useMemo(
@@ -286,38 +382,178 @@ export function CommunityExplorer({
     window.history.replaceState(null, "", url);
   }, [urlLista, filtros, sortKey, sortDir, pagina, detalleOpen, detalleId, meta.id]);
 
+  const abrirDialogo = React.useCallback((valorInicial: number | null = null) => {
+    setFiltrosSheetOpen(false);
+    setValorInicialDialogo(valorInicial);
+    setMiNotaOpen(true);
+  }, []);
+
+  const abrirDialogoControl = React.useCallback(() => {
+    abrirDialogo(filtros.usarNota ? filtros.notaUsuario : ultimoValorActivoRef.current);
+  }, [abrirDialogo, filtros.usarNota, filtros.notaUsuario]);
+
   const onChangeFiltros = React.useCallback(
     (patch: Partial<FiltrosUI>) => {
-      setPagina(1);
-      setFiltros((prev) => {
-        const siguienteGrado = patch.grado !== undefined ? patch.grado : prev.grado;
-        const escala = getEscalaParaGrado(opciones, siguienteGrado);
-        const cambioDeGrado = patch.grado !== undefined && patch.grado !== prev.grado;
-        // Al cambiar de grado se recoloca la nota por defecto en la escala nueva
-        // (Castilla y León, Cataluña y La Rioja usan baremos distintos por nivel).
-        const notaBase = cambioDeGrado
-          ? filtrosIniciales(escala).notaUsuario
-          : prev.notaUsuario;
-        const siguienteNota = patch.notaUsuario !== undefined ? patch.notaUsuario : notaBase;
-        return {
+      // 1. Edición directa de la nota (deslizador).
+      if (patch.notaUsuario !== undefined) {
+        const grado = patch.grado !== undefined ? patch.grado : filtros.grado;
+        const contexto = obtenerContextoNota(meta.id, opciones, grado);
+        const escala = contexto?.escala ?? getEscalaParaGrado(opciones, grado);
+        const valor = Math.min(escala, Math.max(0, redondearNota(patch.notaUsuario)));
+
+        setFiltros((prev) => ({
           ...prev,
           ...patch,
-          notaUsuario: Math.min(escala, Math.max(0, Math.round(siguienteNota * 10) / 10)),
-        };
-      });
+          grado: grado ?? null,
+          usarNota: true,
+          notaUsuario: valor,
+        }));
+        setAvisoNota(null);
+        setAvisoPerfil(null);
+
+        if (!grado || !contexto?.reglaId) {
+          // Sin grado no se puede guardar un perfil; la nota vive solo en la URL.
+          setNotaFuente("url");
+          return;
+        }
+        const compat = evaluarPerfilEnContexto(perfil, contexto);
+        if (perfil && compat.estado === "compatible") {
+          actualizarValor(valor);
+          setNotaFuente("manual");
+          reanudar();
+          return;
+        }
+        if (perfil && notaFuente === "url" && compat.estado === "incompatible") {
+          // Editar una nota de enlace en un contexto incompatible no pisa el perfil guardado.
+          setNotaFuente("url");
+          return;
+        }
+        const viaActual =
+          filtros.viaAcceso && contexto.vias.includes(filtros.viaAcceso) ? filtros.viaAcceso : null;
+        const guardado = guardarPerfil({
+          valor,
+          escala: contexto.escala,
+          grado: contexto.grado,
+          viaAcceso: viaActual,
+          comunidadId: meta.id,
+          reglaId: contexto.reglaId,
+        });
+        setNotaFuente(guardado ? "manual" : "url");
+        return;
+      }
+
+      // 2. Interruptor «Mi nota».
+      if (patch.usarNota !== undefined) {
+        if (!patch.usarNota) {
+          setFiltros((prev) => ({ ...prev, usarNota: false }));
+          setNotaFuente(null);
+          setAvisoNota(null);
+          setAvisoPerfil(null);
+          if (perfil) pausar();
+          return;
+        }
+        if (!filtros.usarNota) {
+          const gradoObjetivo =
+            filtros.grado ??
+            (perfil && (opciones.grados as readonly Grado[]).includes(perfil.grado)
+              ? perfil.grado
+              : null);
+          if (perfil && gradoObjetivo) {
+            const contexto = obtenerContextoNota(meta.id, opciones, gradoObjetivo);
+            const compat = evaluarPerfilEnContexto(perfil, contexto);
+            if (contexto && compat.estado === "compatible") {
+              const via = filtros.viaAcceso ?? compat.viaAplicable ?? null;
+              setFiltros((prev) => ({
+                ...prev,
+                grado: gradoObjetivo,
+                viaAcceso: via,
+                usarNota: true,
+                notaUsuario: perfil.valor,
+              }));
+              setNotaFuente("perfil");
+              reanudar();
+              setAvisoNota(
+                !via && perfil.viaAcceso
+                  ? { tipo: "via-no-disponible", via: perfil.viaAcceso, grado: gradoObjetivo }
+                  : null,
+              );
+              setAvisoPerfil(null);
+              return;
+            }
+          }
+          // Sin perfil compatible: pedir la nota en el panel, nunca usar el relleno del 70 %.
+          setFiltrosSheetOpen(false);
+          setValorInicialDialogo(perfil ? null : ultimoValorActivoRef.current);
+          setMiNotaOpen(true);
+          return;
+        }
+        return;
+      }
+
+      // 3. Cambio de grado: el baremo puede cambiar, así que no se arrastra la nota.
+      if (patch.grado !== undefined) {
+        setPagina(1);
+        const siguienteGrado = patch.grado;
+        const viasGrado = getViasParaGrado(opciones, siguienteGrado);
+        if (filtros.usarNota) {
+          setFiltros((prev) => ({
+            ...prev,
+            grado: siguienteGrado,
+            viaAcceso:
+              prev.viaAcceso && viasGrado.includes(prev.viaAcceso) ? prev.viaAcceso : null,
+            usarNota: false,
+            notaUsuario: filtrosIniciales(getEscalaParaGrado(opciones, siguienteGrado)).notaUsuario,
+          }));
+          setNotaFuente(null);
+          setAvisoNota(null);
+          setAvisoPerfil(null);
+          return;
+        }
+        setFiltros((prev) => ({
+          ...prev,
+          grado: siguienteGrado,
+          viaAcceso: prev.viaAcceso && viasGrado.includes(prev.viaAcceso) ? prev.viaAcceso : null,
+          notaUsuario: filtrosIniciales(getEscalaParaGrado(opciones, siguienteGrado)).notaUsuario,
+        }));
+        return;
+      }
+
+      // 4. Resto de filtros.
+      setPagina(1);
+      setFiltros((prev) => ({ ...prev, ...patch }));
+      if (patch.viaAcceso !== undefined) {
+        setAvisoNota(null);
+        if (
+          filtros.usarNota &&
+          perfil &&
+          perfil.comunidadId === meta.id &&
+          perfil.grado === filtros.grado
+        ) {
+          actualizarVia(patch.viaAcceso);
+        }
+      }
     },
-    [opciones],
+    [
+      opciones,
+      meta.id,
+      perfil,
+      notaFuente,
+      filtros,
+      actualizarValor,
+      guardarPerfil,
+      reanudar,
+      pausar,
+      actualizarVia,
+    ],
   );
 
   const onReset = React.useCallback(() => {
     setPagina(1);
-    setFiltros((prev) => {
-      const escalaGeneral = getEscalaParaGrado(opciones, null);
-      return {
-        ...filtrosIniciales(escalaGeneral),
-        usarNota: prev.usarNota,
-      };
-    });
+    const escalaGeneral = getEscalaParaGrado(opciones, null);
+    setFiltros({ ...filtrosIniciales(escalaGeneral), usarNota: false });
+    setNotaFuente(null);
+    setAvisoNota(null);
+    setAvisoPerfil(null);
   }, [opciones]);
 
   const onSortChange = React.useCallback((key: SortKey, dir?: SortDir) => {
@@ -357,6 +593,119 @@ export function CommunityExplorer({
     setDetalleId(registro.id);
   }, []);
 
+  const contextoActual = obtenerContextoNota(meta.id, opciones, filtros.grado);
+  const compatibilidadActual = evaluarPerfilEnContexto(perfil, contextoActual);
+  const perfilOrigenNombre = perfil
+    ? (getCcaaMeta(perfil.comunidadId)?.nombre ?? perfil.comunidadId)
+    : "";
+
+  const guardarMiNota = React.useCallback(
+    (datos: DatosPerfilNota) => {
+      const guardado = guardarPerfil(datos);
+      if (!guardado) return;
+      const contexto = obtenerContextoNota(meta.id, opciones, datos.grado);
+      const via =
+        datos.viaAcceso && contexto?.vias.includes(datos.viaAcceso) ? datos.viaAcceso : null;
+      setFiltros((prev) => ({
+        ...prev,
+        grado: datos.grado,
+        viaAcceso: via,
+        usarNota: true,
+        notaUsuario: guardado.valor,
+      }));
+      setNotaFuente("manual");
+      setAvisoNota(null);
+      setAvisoPerfil(null);
+      setMiNotaOpen(false);
+      setValorInicialDialogo(null);
+      setPagina(1);
+    },
+    [guardarPerfil, meta.id, opciones],
+  );
+
+  const usarSoloEnConsulta = React.useCallback(
+    (datos: DatosPerfilNota) => {
+      const contexto = obtenerContextoNota(meta.id, opciones, datos.grado);
+      const via =
+        datos.viaAcceso && contexto?.vias.includes(datos.viaAcceso) ? datos.viaAcceso : null;
+      setFiltros((prev) => ({
+        ...prev,
+        grado: datos.grado,
+        viaAcceso: via,
+        usarNota: true,
+        notaUsuario: datos.valor,
+      }));
+      setNotaFuente("url");
+      setAvisoNota(null);
+      setAvisoPerfil(null);
+      setMiNotaOpen(false);
+      setValorInicialDialogo(null);
+      setPagina(1);
+    },
+    [meta.id, opciones],
+  );
+
+  const borrarMiNota = React.useCallback(() => {
+    const dependiaDelPerfil = notaFuente === "perfil" || notaFuente === "manual";
+    borrarPerfil();
+    if (dependiaDelPerfil) {
+      const escala = getEscalaParaGrado(opciones, filtros.grado);
+      setFiltros((prev) => ({
+        ...prev,
+        usarNota: false,
+        notaUsuario: filtrosIniciales(escala).notaUsuario,
+      }));
+      setNotaFuente(null);
+      setAvisoPerfil("Has borrado tu nota guardada de este dispositivo.");
+    } else if (notaFuente === "url") {
+      setAvisoPerfil("Has borrado tu nota guardada. La nota de este enlace sigue activa.");
+    }
+    setAvisoNota(null);
+    setMiNotaOpen(false);
+    setValorInicialDialogo(null);
+  }, [borrarPerfil, notaFuente, opciones, filtros.grado]);
+
+  const usarPerfilGuardado = React.useCallback(() => {
+    if (!perfil) return;
+    const gradoObjetivo = filtros.grado ?? perfil.grado;
+    if (!(opciones.grados as readonly Grado[]).includes(gradoObjetivo)) {
+      setFiltrosSheetOpen(false);
+      setValorInicialDialogo(null);
+      setMiNotaOpen(true);
+      return;
+    }
+    const contexto = obtenerContextoNota(meta.id, opciones, gradoObjetivo);
+    const compat = evaluarPerfilEnContexto(perfil, contexto);
+    if (contexto && compat.estado === "compatible") {
+      const via =
+        filtros.viaAcceso && contexto.vias.includes(filtros.viaAcceso)
+          ? filtros.viaAcceso
+          : (compat.viaAplicable ?? null);
+      setFiltros((prev) => ({
+        ...prev,
+        grado: gradoObjetivo,
+        viaAcceso: via,
+        usarNota: true,
+        notaUsuario: perfil.valor,
+      }));
+      setNotaFuente("perfil");
+      setAvisoNota(
+        !via && perfil.viaAcceso
+          ? { tipo: "via-no-disponible", via: perfil.viaAcceso, grado: gradoObjetivo }
+          : null,
+      );
+      setAvisoPerfil(null);
+      reanudar();
+      setMiNotaOpen(false);
+      setValorInicialDialogo(null);
+      setPagina(1);
+      return;
+    }
+    setFiltrosSheetOpen(false);
+    setValorInicialDialogo(null);
+    setMiNotaOpen(true);
+  }, [perfil, filtros.grado, filtros.viaAcceso, opciones, meta.id, reanudar]);
+
   return (
     <>
       {/* Barra de filtros fija en móvil y tablet */}
@@ -372,6 +721,8 @@ export function CommunityExplorer({
           resultados={filtrados.length}
           total={registros.length}
           onOpenSheet={() => setFiltrosSheetOpen(true)}
+          notaOrigen={notaFuente}
+          onOpenMiNota={abrirDialogoControl}
         />
       </div>
 
@@ -388,8 +739,114 @@ export function CommunityExplorer({
           resultados={filtrados.length}
           total={registros.length}
           onOpenSheet={() => setFiltrosSheetOpen(true)}
+          notaOrigen={notaFuente}
+          onOpenMiNota={abrirDialogoControl}
         />
       </div>
+
+      {(avisoPerfil || avisoNota || (filtros.usarNota && notaFuente === "url")) && (
+        <div className="mb-4 space-y-2">
+          {avisoPerfil && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[14px] border border-border bg-[var(--surface-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground"
+            >
+              <span className="min-w-0 flex-1">{avisoPerfil}</span>
+              <button
+                type="button"
+                onClick={() => setAvisoPerfil(null)}
+                className="min-h-9 rounded-lg px-2 text-[12px] font-semibold text-[var(--accent-strong)] outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                Cerrar
+              </button>
+            </div>
+          )}
+
+          {filtros.usarNota && notaFuente === "url" && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[14px] border border-border bg-[var(--surface-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground"
+            >
+              <span className="min-w-0 flex-1">
+                {perfil ? (
+                  compatibilidadActual.estado === "compatible" ? (
+                    <>
+                      Esta consulta usa una nota de{" "}
+                      <strong className="font-medium text-foreground">
+                        {formatNota(filtros.notaUsuario)}
+                      </strong>{" "}
+                      sobre {escalaUsuario}, sin guardar. Tu nota guardada es {formatNota(perfil.valor)}{" "}
+                      sobre {perfil.escala} ({perfilOrigenNombre} · {GRADO_LABEL[perfil.grado]}).
+                    </>
+                  ) : (
+                    <>
+                      Esta consulta usa una nota de{" "}
+                      <strong className="font-medium text-foreground">
+                        {formatNota(filtros.notaUsuario)}
+                      </strong>{" "}
+                      sobre {escalaUsuario} y no está guardada en tu dispositivo. Tu nota guardada (
+                      {formatNota(perfil.valor)}/{perfil.escala}, {GRADO_LABEL[perfil.grado]}) no se
+                      aplica aquí porque cambia el grado o el baremo.
+                    </>
+                  )
+                ) : (
+                  <>
+                    Estás comparando con una nota de{" "}
+                    <strong className="font-medium text-foreground">
+                      {formatNota(filtros.notaUsuario)}
+                    </strong>{" "}
+                    sobre {escalaUsuario} que no está guardada en tu dispositivo.
+                  </>
+                )}
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => abrirDialogo(filtros.notaUsuario)}
+                  className="min-h-9 rounded-lg px-2.5 text-[12px] font-semibold text-[var(--accent-strong)] outline-none hover:bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)] focus-visible:ring-2 focus-visible:ring-ring/50"
+                >
+                  Guardar como mi nota
+                </button>
+                {perfil && compatibilidadActual.estado === "compatible" && (
+                  <button
+                    type="button"
+                    onClick={usarPerfilGuardado}
+                    className="min-h-9 rounded-lg border border-border px-2.5 text-[12px] font-medium text-foreground outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
+                  >
+                    Usar mi nota guardada ({formatNotaCompacta(perfil.valor)}/{perfil.escala})
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {avisoNota && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[14px] border border-border bg-[var(--surface-soft)] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground"
+            >
+              <span className="min-w-0 flex-1">
+                {avisoNota.tipo === "url-fuera-rango" &&
+                  `La nota del enlace (${formatNota(avisoNota.valor)}) no cabe en la escala de esta consulta (sobre ${avisoNota.escala}). No la aplicamos.`}
+                {avisoNota.tipo === "url-invalida" &&
+                  "La nota del enlace no es un número válido. No la aplicamos."}
+                {avisoNota.tipo === "via-no-disponible" &&
+                  `Tu vía guardada es «${avisoNota.via}», pero en ${meta.nombre} no existe con ese nombre para ${GRADO_LABEL[avisoNota.grado]}. No la aplicamos para no filtrar de más.`}
+              </span>
+              <button
+                type="button"
+                onClick={() => setAvisoNota(null)}
+                className="min-h-9 rounded-lg px-2 text-[12px] font-semibold text-[var(--accent-strong)] outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                Cerrar
+              </button>
+            </div>
+          )}
+        </div>
+      )}
 
       <div
         onPointerEnter={precargarDetalle}
@@ -434,8 +891,13 @@ export function CommunityExplorer({
         )}
         {activos === 0 && ". "}{" "}
         {filtros.usarNota
-          ? `Comparando tu nota ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario} con el último corte publicado. Resultado orientativo; no garantiza plaza.`
+          ? `${notaFuente === "perfil" || notaFuente === "manual" ? "Comparando con tu nota guardada" : "Comparando con la nota de este enlace"} ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario}${filtros.grado ? ` · ${GRADO_LABEL[filtros.grado]}` : ""} con el último corte publicado. Resultado orientativo; no garantiza plaza.`
           : "Activa «Mi nota» para comparar tu nota con el último corte publicado."}
+      </p>
+      <p className="sr-only" role="status" aria-live="polite">
+        {urlLista && notaFuente === "perfil" && filtros.usarNota
+          ? `Se ha aplicado tu nota guardada: ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario}.`
+          : ""}
       </p>
 
       {/* Filtros en hoja lateral (escritorio) o inferior (móvil) */}
@@ -468,6 +930,8 @@ export function CommunityExplorer({
               escala={escalaUsuario}
               resultados={filtrados.length}
               total={registros.length}
+              notaOrigen={notaFuente}
+              onOpenMiNota={abrirDialogoControl}
             />
           </div>
           <SheetFooter className="flex-row items-center justify-between gap-2 bg-card px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6">
@@ -486,6 +950,27 @@ export function CommunityExplorer({
           </SheetFooter>
         </SheetContent>
       </Sheet>
+
+      <MiNotaDialog
+        open={miNotaOpen}
+        onOpenChange={(abierto) => {
+          setMiNotaOpen(abierto);
+          if (!abierto) setValorInicialDialogo(null);
+        }}
+        meta={meta}
+        opciones={opciones}
+        perfil={perfil}
+        gradoActual={filtros.grado}
+        viaActual={filtros.viaAcceso}
+        notaActual={filtros.usarNota ? filtros.notaUsuario : null}
+        origenActual={notaFuente}
+        valorInicial={valorInicialDialogo}
+        persistenciaDisponible={persistenciaDisponible}
+        onGuardar={guardarMiNota}
+        onUsarSoloConsulta={usarSoloEnConsulta}
+        onBorrar={borrarMiNota}
+        onUsarPerfilGuardado={usarPerfilGuardado}
+      />
 
       {/* Ficha lateral de detalle */}
       {detalleMontado && (

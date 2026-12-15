@@ -36,11 +36,7 @@ import {
   MODALIDAD_LABEL,
   TURNO_LABEL,
 } from "@/lib/constants";
-import {
-  AVISO_ESCALA_CONVERTIDA,
-  AVISO_ORIENTATIVO,
-  AVISO_ORIENTATIVO_CORTO,
-} from "@/lib/copy";
+import { AVISO_ORIENTATIVO, AVISO_ORIENTATIVO_CORTO } from "@/lib/copy";
 import { formatDiferencia, formatFecha, formatNota } from "@/lib/format";
 import {
   compararNotaConUsuario,
@@ -61,6 +57,7 @@ const CLASE_SCORE = {
   ambar: "score-ambar",
   rojo: "score-rojo",
   sin_corte: "score-neutro",
+  no_comparable: "score-neutro",
   inactivo: "score-neutro",
 } as const;
 
@@ -140,8 +137,6 @@ export function DetailSheet({
   const webCiclo = ciclo.webCiclo ?? null;
   const notaActiva = usarNota && comparacion.estado !== "inactivo";
   const esDocumentoOficial = admision.fuente.url !== meta.portalAdmision.url;
-  const mostrarEscalaConvertida =
-    notaActiva && comparacion.escalaConvertida && comparacion.notaEnEscala !== null;
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -353,12 +348,6 @@ export function DetailSheet({
                     Con tu nota {formatNota(notaUsuario)} sobre {escalaUsuario}:
                   </strong>{" "}
                   {comparacion.detalle}.
-                  {mostrarEscalaConvertida && (
-                    <span className="mt-1 block text-[11.5px] opacity-90">
-                      Equivale a {formatNota(comparacion.notaEnEscala)} sobre {admision.escalaMaxima}.{" "}
-                      {AVISO_ESCALA_CONVERTIDA}
-                    </span>
-                  )}
                   <span className="mt-1 block text-[11px] leading-relaxed opacity-85">
                     {AVISO_ORIENTATIVO_CORTO}
                   </span>

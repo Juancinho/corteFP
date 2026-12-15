@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronsUpDown, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronsUpDown, Pencil, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { Glass, Slider, Switch } from "glisse";
 
 import {
@@ -28,7 +28,8 @@ import {
   TURNO_LABEL,
 } from "@/lib/constants";
 import { AVISO_ORIENTATIVO_CORTO, ETIQUETAS_COMPARACION } from "@/lib/copy";
-import { formatEntero } from "@/lib/format";
+import { formatEntero, formatNotaCompacta } from "@/lib/format";
+import type { NotaFuente } from "@/lib/nota-explorer";
 import {
   contarFiltrosActivos,
   FILTROS_VACIOS,
@@ -59,13 +60,14 @@ export function filtrosIniciales(escala: number): FiltrosUI {
   };
 }
 
-const nota1Formatter = new Intl.NumberFormat("es-ES", {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
-
 function etiquetaNota(valor: number): string {
-  return nota1Formatter.format(valor);
+  return formatNotaCompacta(valor);
+}
+
+function textoOrigenNota(origen: NotaFuente | undefined): string | null {
+  if (origen === "perfil" || origen === "manual") return "guardada en este dispositivo";
+  if (origen === "url") return "nota del enlace, sin guardar";
+  return null;
 }
 
 /* ───────────────────────── Combobox de familia ───────────────────────── */
@@ -293,12 +295,18 @@ function BloqueMiNota({
   onChange,
   escala,
   compacto = false,
+  notaOrigen,
+  onOpenMiNota,
 }: {
   filtros: FiltrosUI;
   onChange: (patch: Partial<FiltrosUI>) => void;
   escala: number;
   compacto?: boolean;
+  notaOrigen?: NotaFuente;
+  onOpenMiNota?: () => void;
 }) {
+  const origen = textoOrigenNota(notaOrigen);
+
   if (compacto) {
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border px-3.5 py-3">
@@ -312,7 +320,8 @@ function BloqueMiNota({
             <div className="min-w-0">
               <p className="text-[13px] font-medium text-foreground">Comparar con mi nota</p>
               <p className="text-[11.5px] leading-snug text-muted-foreground">
-                Escala activa: sobre {escala}. Escribe tu nota en esa escala.
+                Sobre {escala}
+                {origen ? ` · ${origen}` : ""}. El resultado es orientativo.
               </p>
             </div>
           </div>
@@ -320,16 +329,29 @@ function BloqueMiNota({
             {AVISO_ORIENTATIVO_CORTO} Al cambiar de grado, la escala puede cambiar y la nota se recoloca.
           </p>
         </div>
-        <div className="flex items-baseline gap-1.5">
-          <span
-            className={cn(
-              "tnum text-[24px] leading-none font-semibold tracking-[-0.03em]",
-              filtros.usarNota ? "text-foreground" : "text-muted-foreground/55",
-            )}
-          >
-            {etiquetaNota(filtros.notaUsuario)}
-          </span>
-          <span className="tnum text-[12px] font-medium text-muted-foreground">/ {escala}</span>
+        <div className="flex items-center gap-2">
+          <div className="flex items-baseline gap-1.5">
+            <span
+              className={cn(
+                "tnum text-[24px] leading-none font-semibold tracking-[-0.03em]",
+                filtros.usarNota ? "text-foreground" : "text-muted-foreground",
+              )}
+            >
+              {etiquetaNota(filtros.notaUsuario)}
+            </span>
+            <span className="tnum text-[12px] font-medium text-muted-foreground">/ {escala}</span>
+          </div>
+          {onOpenMiNota && (
+            <button
+              type="button"
+              onClick={onOpenMiNota}
+              aria-label="Editar o borrar mi nota"
+              className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-border px-3 text-[12px] font-medium text-foreground transition-colors outline-none hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              <Pencil className="size-3.5" aria-hidden="true" />
+              Editar
+            </button>
+          )}
         </div>
       </div>
     );
@@ -341,8 +363,8 @@ function BloqueMiNota({
         <div>
           <p className="text-[13px] font-medium text-foreground">Mi nota</p>
           <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">
-            Compara tu nota con el último corte publicado en la escala activa (sobre {escala}). El
-            resultado es orientativo.
+            Compara tu nota con el último corte publicado en la escala activa (sobre {escala}
+            {origen ? ` · ${origen}` : ""}). El resultado es orientativo.
           </p>
         </div>
         <Switch
@@ -352,17 +374,29 @@ function BloqueMiNota({
         />
       </div>
 
-      <div className={cn("mt-4 transition-opacity duration-200", !filtros.usarNota && "opacity-50")}>
+      <div className="mt-4 transition-opacity duration-200">
         <div className="flex items-end justify-between gap-2">
           <span className="text-[12px] font-medium text-muted-foreground">
             {filtros.usarNota
               ? `Tu nota (escala sobre ${escala})`
               : "Activa el interruptor para comparar"}
           </span>
-          <span className="tnum text-[26px] leading-none font-semibold tracking-[-0.03em] text-foreground">
-            {etiquetaNota(filtros.notaUsuario)}
-            <span className="ml-1 text-[12px] font-medium text-muted-foreground">/ {escala}</span>
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="tnum text-[26px] leading-none font-semibold tracking-[-0.03em] text-foreground">
+              {etiquetaNota(filtros.notaUsuario)}
+              <span className="ml-1 text-[12px] font-medium text-muted-foreground">/ {escala}</span>
+            </span>
+            {onOpenMiNota && (
+              <button
+                type="button"
+                onClick={onOpenMiNota}
+                aria-label="Editar o borrar mi nota"
+                className="inline-flex size-10 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                <Pencil className="size-3.5" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
         <Slider
           aria-label={`Mi nota en la escala sobre ${escala}`}
@@ -373,7 +407,7 @@ function BloqueMiNota({
           disabled={!filtros.usarNota}
           onValueChange={(valor) =>
             onChange({
-              notaUsuario: Math.min(escala, Math.max(0, Math.round(valor * 10) / 10)),
+              notaUsuario: Math.min(escala, Math.max(0, Math.round(valor * 100) / 100)),
               usarNota: true,
             })
           }
@@ -419,6 +453,8 @@ function FilterControls({
   opciones,
   disponibilidad,
   compacto = false,
+  notaOrigen,
+  onOpenMiNota,
 }: {
   filtros: FiltrosUI;
   onChange: (patch: Partial<FiltrosUI>) => void;
@@ -426,6 +462,8 @@ function FilterControls({
   opciones: OpcionesFiltro;
   disponibilidad: DisponibilidadFiltros;
   compacto?: boolean;
+  notaOrigen?: NotaFuente;
+  onOpenMiNota?: () => void;
 }) {
   const activos = contarFiltrosActivos(filtros);
   const escala = getEscalaParaGrado(opciones, filtros.grado);
@@ -620,7 +658,14 @@ function FilterControls({
         </div>
       )}
 
-      <BloqueMiNota filtros={filtros} onChange={onChange} escala={escala} compacto />
+      <BloqueMiNota
+        filtros={filtros}
+        onChange={onChange}
+        escala={escala}
+        compacto
+        notaOrigen={notaOrigen}
+        onOpenMiNota={onOpenMiNota}
+      />
 
       <p className="text-[11.5px] leading-relaxed text-muted-foreground">
         Verde: superas el último corte en 0,5 o más. Ámbar: diferencia menor de 0,5, por arriba o
@@ -655,6 +700,8 @@ export interface FilterBarProps {
   resultados: number;
   total: number;
   onOpenSheet?: () => void;
+  notaOrigen?: NotaFuente;
+  onOpenMiNota?: () => void;
 }
 
 export function FilterBar({
@@ -668,6 +715,8 @@ export function FilterBar({
   resultados,
   total,
   onOpenSheet,
+  notaOrigen,
+  onOpenMiNota,
 }: FilterBarProps) {
   const activos = contarFiltrosActivos(filtros);
   const activosSecundarios = [
@@ -694,6 +743,8 @@ export function FilterBar({
           opciones={opciones}
           disponibilidad={disponibilidad}
           compacto
+          notaOrigen={notaOrigen}
+          onOpenMiNota={onOpenMiNota}
         />
       </div>
     );
@@ -803,20 +854,25 @@ export function FilterBar({
               disabled={!filtros.usarNota}
               onValueChange={(valor) =>
                 onChange({
-                  notaUsuario: Math.min(escala, Math.max(0, Math.round(valor * 10) / 10)),
+                  notaUsuario: Math.min(escala, Math.max(0, Math.round(valor * 100) / 100)),
                   usarNota: true,
                 })
               }
               className="w-[92px]"
             />
-            <span
+            <button
+              type="button"
+              onClick={onOpenMiNota}
+              aria-label={`Editar mi nota (${etiquetaNota(filtros.notaUsuario)} sobre ${escala})`}
+              title="Editar mi nota"
               className={cn(
-                "tnum w-9 text-right text-[12.5px] font-medium",
+                "tnum inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-1.5 text-right text-[12.5px] font-medium transition-colors outline-none hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] focus-visible:ring-2 focus-visible:ring-ring/50",
                 filtros.usarNota ? "text-foreground" : "text-muted-foreground",
               )}
             >
               {etiquetaNota(filtros.notaUsuario)}
-            </span>
+              <Pencil className="size-3 opacity-55" aria-hidden="true" />
+            </button>
           </div>
           <span className="tnum hidden text-[12px] font-medium whitespace-nowrap text-muted-foreground xl:inline">
             {formatEntero(resultados)} de {formatEntero(total)}
@@ -862,15 +918,21 @@ export function FilterBar({
             value={filtros.notaUsuario}
             onValueChange={(valor) =>
               onChange({
-                notaUsuario: Math.min(escala, Math.max(0, Math.round(valor * 10) / 10)),
+                notaUsuario: Math.min(escala, Math.max(0, Math.round(valor * 100) / 100)),
                 usarNota: true,
               })
             }
             className="min-w-0 flex-1"
           />
-          <span className="tnum w-9 shrink-0 text-right text-[12px] font-medium text-foreground">
+          <button
+            type="button"
+            onClick={onOpenMiNota}
+            aria-label={`Editar mi nota (${etiquetaNota(filtros.notaUsuario)} sobre ${escala})`}
+            className="tnum inline-flex h-10 shrink-0 items-center gap-1 rounded-lg px-1.5 text-right text-[12px] font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
             {etiquetaNota(filtros.notaUsuario)}
-          </span>
+            <Pencil className="size-3 opacity-55" aria-hidden="true" />
+          </button>
         </div>
       ) : (
         <>
