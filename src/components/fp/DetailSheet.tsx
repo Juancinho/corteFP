@@ -8,6 +8,8 @@ import {
   Clock,
   ExternalLink,
   Info,
+  ListChecks,
+  ListPlus,
   MapPin,
   Navigation,
   Plus,
@@ -43,6 +45,7 @@ import {
   getFilasMismaOferta,
   getTendencia,
 } from "@/lib/fp-utils";
+import { getClavePreferencia } from "@/lib/lista-preferencias";
 import {
   CLASE_SCORE_BARRA,
   CLASE_SCORE_BARRA_BASE,
@@ -71,6 +74,9 @@ export interface DetailSheetProps {
   selectedCompareIds: Set<string>;
   compareFull: boolean;
   onToggleCompare: (registro: RegistroFP) => void;
+  selectedListIds: Set<string>;
+  listaFull: boolean;
+  onToggleList: (registro: RegistroFP) => void;
   usarNota: boolean;
   notaUsuario: number;
   escalaUsuario: number;
@@ -86,6 +92,9 @@ export function DetailSheet({
   selectedCompareIds,
   compareFull,
   onToggleCompare,
+  selectedListIds,
+  listaFull,
+  onToggleList,
   usarNota,
   notaUsuario,
   escalaUsuario,
@@ -106,6 +115,7 @@ export function DetailSheet({
   const { centro, ciclo, admision, provincia, localidad } = registro;
   const esCorte = admision.estado === "con_corte" && admision.notaCorte !== null;
   const seleccionadoComparador = selectedCompareIds.has(registro.id);
+  const enLista = selectedListIds.has(getClavePreferencia(registro));
   const filasOferta = getFilasMismaOferta(registrosComunidad, registro);
   const comparacion = compararNotaConUsuario(registro, notaUsuario, escalaUsuario, usarNota);
   const tendencia = getTendencia(admision.historico);
@@ -637,21 +647,55 @@ export function DetailSheet({
         </div>
 
         {/* Pie fijo con acciones */}
-        <div className="sheet-footer flex shrink-0 items-center gap-2 border-t border-border bg-card px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6">
-          <GlassButton
-            variant={seleccionadoComparador ? "glass" : "filled"}
-            icon={seleccionadoComparador ? <Check /> : <Plus />}
-            size="lg"
-            disabled={compareFull && !seleccionadoComparador}
-            onClick={() => onToggleCompare(registro)}
-            className="w-full justify-center sm:flex-1"
-          >
-            {seleccionadoComparador
-              ? "En el comparador · quitar"
-              : compareFull
-                ? "Comparador lleno (4/4)"
-                : "Añadir al comparador"}
-          </GlassButton>
+        <div className="sheet-footer flex shrink-0 flex-col gap-2 border-t border-border bg-card px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:px-6">
+          <div className="flex flex-col gap-2 sm:flex-1 sm:flex-row sm:items-center">
+            <GlassButton
+              variant={seleccionadoComparador ? "glass" : "filled"}
+              icon={seleccionadoComparador ? <Check /> : <Plus />}
+              size="lg"
+              disabled={compareFull && !seleccionadoComparador}
+              onClick={() => onToggleCompare(registro)}
+              className="w-full justify-center sm:flex-1"
+            >
+              {seleccionadoComparador
+                ? "En el comparador · quitar"
+                : compareFull
+                  ? "Comparador lleno (4/4)"
+                  : "Añadir al comparador"}
+            </GlassButton>
+            <button
+              type="button"
+              disabled={listaFull && !enLista}
+              aria-pressed={enLista}
+              aria-label={
+                enLista
+                  ? "Quitar de mi lista de preferencias"
+                  : listaFull
+                    ? "Tu lista está llena (máximo 20). Quita uno en Mi lista para añadir este elemento"
+                    : "Añadir a mi lista de preferencias"
+              }
+              title={
+                enLista
+                  ? "Quitar de mi lista"
+                  : listaFull
+                    ? "Tu lista está llena (máximo 20)"
+                    : "Añadir a mi lista"
+              }
+              onClick={() => onToggleList(registro)}
+              className="cta-button cta-ghost h-11 w-full justify-center px-4 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
+            >
+              {enLista ? (
+                <ListChecks className="size-4" aria-hidden="true" />
+              ) : (
+                <ListPlus className="size-4" aria-hidden="true" />
+              )}
+              {enLista
+                ? "En tu lista · quitar"
+                : listaFull
+                  ? "Lista llena (20/20)"
+                  : "Añadir a mi lista"}
+            </button>
+          </div>
           <Link
             href={`/comparar`}
             prefetch={false}

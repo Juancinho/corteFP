@@ -16,6 +16,7 @@ import {
   normalizarTexto,
   prepararRegistros,
 } from "@/lib/fp-utils";
+import { construirIndicePreferencias } from "@/lib/lista-preferencias";
 import { comprimirRegistros, type PayloadComunidad } from "@/lib/payload";
 import {
   CatalogoCiclosSchema,
@@ -77,6 +78,7 @@ const cacheResumenes = new Map<ComunidadId, ResumenComunidad>();
 const cacheCargas = new Map<ComunidadId, CargaComunidad | null>();
 const cachePayloads = new Map<ComunidadId, PayloadComunidad | null>();
 let cacheTodosRegistros: RegistroFP[] | null = null;
+let cacheIndicePreferencias: Map<string, RegistroFP> | null = null;
 let cacheResumenFamilias: ResumenFamilia[] | null = null;
 let cacheCiclosDestacados: CicloDestacado[] | null = null;
 let cacheSearchIndex: SearchIndexItem[] | null = null;
@@ -292,6 +294,23 @@ export function getAllRegistrosCargados(): RegistroFP[] {
     cacheTodosRegistros = CCAA_METADATA.flatMap((meta) => getRegistrosComunidad(meta.id));
   }
   return cacheTodosRegistros;
+}
+
+/**
+ * Resuelve claves estables de «Mi lista de preferencias» contra los datos
+ * vigentes. Devuelve un resultado por clave, en el mismo orden, con `null` si
+ * la clave ya no existe. El índice se construye una vez por proceso.
+ */
+export function getRegistrosPorClavesPreferencia(
+  claves: readonly string[],
+): { clave: string; registro: RegistroFP | null }[] {
+  if (!cacheIndicePreferencias) {
+    cacheIndicePreferencias = construirIndicePreferencias(getAllRegistrosCargados());
+  }
+  return claves.map((clave) => ({
+    clave,
+    registro: cacheIndicePreferencias?.get(clave) ?? null,
+  }));
 }
 
 export function getResumenFamilias(): ResumenFamilia[] {

@@ -10,6 +10,7 @@ import { ResultsTable } from "@/components/fp/ResultsTable";
 import { useSetAmbient } from "@/components/providers/AmbientProvider";
 import { MAX_COMPARE, useCompare } from "@/components/providers/CompareProvider";
 import { useNota } from "@/components/providers/NotaProvider";
+import { useLista } from "@/components/providers/ListaProvider";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -311,6 +312,11 @@ export function CommunityExplorer({
     [compareItems],
   );
   const compareFull = compareItems.length >= MAX_COMPARE;
+  const { items: listaItems, addItem: addToLista, isFull: listaFull } = useLista();
+  const listIds = React.useMemo(
+    () => new Set(listaItems.map((item) => item.clave)),
+    [listaItems],
+  );
 
   useSetAmbient(meta.id);
 
@@ -572,6 +578,13 @@ export function CommunityExplorer({
       toggleItem(registro, resumen.nombre);
     },
     [toggleItem, resumen.nombre],
+  );
+
+  const onToggleList = React.useCallback(
+    (registro: RegistroFP) => {
+      addToLista(registro, resumen.nombre);
+    },
+    [addToLista, resumen.nombre],
   );
 
   const registroDetalle = React.useMemo(
@@ -867,6 +880,9 @@ export function CommunityExplorer({
           compareIds={compareIds}
           compareFull={compareFull}
           onToggleCompare={onToggleCompare}
+          listIds={listIds}
+          listaFull={listaFull}
+          onToggleList={onToggleList}
           onOpen={abrirDetalle}
           isFiltering={isFiltering}
           onReset={onReset}
@@ -984,6 +1000,9 @@ export function CommunityExplorer({
           selectedCompareIds={compareIds}
           compareFull={compareFull}
           onToggleCompare={onToggleCompare}
+          selectedListIds={listIds}
+          listaFull={listaFull}
+          onToggleList={onToggleList}
           usarNota={filtros.usarNota}
           notaUsuario={filtros.notaUsuario}
           escalaUsuario={escalaUsuario}

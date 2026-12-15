@@ -1072,3 +1072,146 @@ html[data-zoom="in"] .filter-bar-sticky {
 html[data-zoom="in"] .compare-dock {
   display: none;
 }
+/* ───────── Mi lista de preferencias: documento imprimible ───────── */
+
+/* La versión impresa de la lista solo se muestra con @media print. */
+.solo-impresion {
+  display: none;
+}
+
+@media print {
+  :root,
+  .dark,
+  [data-theme="dark"] {
+    color-scheme: light;
+    --background: #ffffff;
+    --foreground: #000000;
+    --card: #ffffff;
+    --surface-solid: #ffffff;
+    --surface-soft: #ffffff;
+    --muted-foreground: #333333;
+    --ink-soft: #222222;
+    --ink-faint: #444444;
+    --border: #999999;
+    --success: #0f5c2e;
+    --warning: #7a4508;
+    --danger: #8f1f18;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  header,
+  footer,
+  aside[aria-label="Comparador de ciclos y centros"],
+  .ambient,
+  .skip-link,
+  [data-print="ocultar"] {
+    display: none !important;
+  }
+
+  .solo-impresion {
+    display: block !important;
+  }
+
+  .shell {
+    max-width: none !important;
+    padding-inline: 0 !important;
+  }
+
+  main {
+    min-height: 0 !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  .lista-impresa {
+    color: #000000;
+    font-family: var(--font-sans), sans-serif;
+    font-size: 10pt;
+    line-height: 1.42;
+  }
+
+  .lista-impresa__cabecera {
+    border-bottom: 1.2pt solid #000000;
+    padding-bottom: 6pt;
+    margin-bottom: 2pt;
+  }
+
+  .lista-impresa__titulo-doc {
+    font-family: var(--font-display), sans-serif;
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .lista-impresa__meta {
+    margin: 3pt 0 0;
+    font-size: 9pt;
+    color: #333333;
+  }
+
+  .lista-impresa__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lista-impresa__item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-bottom: 0.5pt solid #999999;
+    padding: 7pt 0;
+  }
+
+  .lista-impresa__titulo {
+    font-size: 11pt;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 1.5pt;
+  }
+
+  .lista-impresa__pos {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lista-impresa__linea {
+    margin: 1pt 0;
+    font-size: 9.5pt;
+  }
+
+  .lista-impresa__linea strong {
+    font-weight: 600;
+  }
+
+  .lista-impresa__fuente {
+    margin: 2.5pt 0 0;
+    font-size: 8pt;
+    color: #333333;
+  }
+
+  .lista-impresa__url {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+  }
+
+  .lista-impresa__pie {
+    border-top: 1.2pt solid #000000;
+    margin-top: 6pt;
+    padding-top: 5pt;
+    font-size: 8.5pt;
+    color: #222222;
+  }
+
+  .lista-impresa__pie p {
+    margin: 0 0 2pt;
+  }
+}

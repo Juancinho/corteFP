@@ -8,6 +8,7 @@ import { BrandMark, BrandWordmark } from "@/components/layout/Brand";
 import { PrefetchLink } from "@/components/layout/PrefetchLink";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { useCompare } from "@/components/providers/CompareProvider";
+import { useLista } from "@/components/providers/ListaProvider";
 import { useSearch } from "@/components/search/GlobalSearch";
 import { cn } from "@/lib/utils";
 
@@ -18,12 +19,18 @@ const ENLACES = [
     label: "Comparar",
     match: (path: string) => path.startsWith("/comparar"),
   },
+  {
+    href: "/mi-lista",
+    label: "Mi lista",
+    match: (path: string) => path.startsWith("/mi-lista"),
+  },
 ] as const;
 
 export function FloatingNavbar() {
   const pathname = usePathname();
   const { openSearch, prefetchSearch } = useSearch();
   const { items: compareItems, hydrated } = useCompare();
+  const { items: listaItems, hydrated: listaHydrated } = useLista();
 
   const rutaActiva =
     ENLACES.find((enlace) => enlace.match(pathname))?.href ?? (pathname === "/" ? "/" : null);
@@ -47,6 +54,18 @@ export function FloatingNavbar() {
         <nav aria-label="Navegación principal" className="mx-auto flex min-w-0 items-center gap-0.5 sm:gap-1">
           {ENLACES.map((enlace) => {
             const activo = rutaActiva === enlace.href;
+            const contador =
+              enlace.href === "/comparar"
+                ? hydrated
+                  ? compareItems.length
+                  : 0
+                : enlace.href === "/mi-lista"
+                  ? listaHydrated
+                    ? listaItems.length
+                    : 0
+                  : 0;
+            const etiquetaContador =
+              enlace.href === "/comparar" ? "elementos en el comparador" : "elementos en mi lista";
             return (
               <PrefetchLink
                 key={enlace.href}
@@ -61,12 +80,12 @@ export function FloatingNavbar() {
                   <span className="absolute inset-0 -z-10 rounded-full border border-border bg-[color-mix(in_srgb,var(--surface-solid)_62%,transparent)] shadow-[0_1px_2px_rgba(11,19,36,0.06)] animate-in fade-in-0 duration-150" />
                 )}
                 <span>{enlace.label}</span>
-                {enlace.href === "/comparar" && hydrated && compareItems.length > 0 && (
+                {contador > 0 && (
                   <span
                     className="tnum absolute -top-0.5 -right-0.5 z-10 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent-strong)] px-0.5 text-[9.5px] font-bold text-white sm:static sm:h-[18px] sm:min-w-[18px] sm:px-1 sm:text-[10px] dark:text-neutral-950"
-                    aria-label={`${compareItems.length} elementos en el comparador`}
+                    aria-label={`${contador} ${etiquetaContador}`}
                   >
-                    {compareItems.length}
+                    {contador}
                   </span>
                 )}
               </PrefetchLink>

@@ -4,6 +4,7 @@ import { useEffect, useState, type ComponentType, type ReactNode } from "react";
 
 import { AmbientBackground, AmbientProvider } from "@/components/providers/AmbientProvider";
 import { CompareProvider, useCompare } from "@/components/providers/CompareProvider";
+import { ListaProvider } from "@/components/providers/ListaProvider";
 import { NotaProvider } from "@/components/providers/NotaProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { GlobalSearchProvider } from "@/components/search/GlobalSearch";
@@ -42,12 +43,14 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <GlobalSearchProvider>
           <CompareProvider>
             <NotaProvider>
-              <TooltipProvider>
-                {children}
-                <aside aria-label="Comparador de ciclos y centros">
-                  <CompareDockHost />
-                </aside>
-              </TooltipProvider>
+              <ListaProvider>
+                <TooltipProvider>
+                  {children}
+                  <aside aria-label="Comparador de ciclos y centros">
+                    <CompareDockHost />
+                  </aside>
+                </TooltipProvider>
+              </ListaProvider>
             </NotaProvider>
           </CompareProvider>
         </GlobalSearchProvider>

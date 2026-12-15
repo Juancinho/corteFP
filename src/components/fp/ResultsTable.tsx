@@ -9,6 +9,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Info,
+  ListChecks,
+  ListPlus,
   Plus,
   RotateCcw,
   SearchX,
@@ -45,6 +47,7 @@ import {
 } from "@/lib/constants";
 import { formatEntero, formatNota } from "@/lib/format";
 import { compararNotaConUsuario } from "@/lib/fp-utils";
+import { getClavePreferencia } from "@/lib/lista-preferencias";
 import {
   CLASE_SCORE_BARRA,
   CLASE_SCORE_BARRA_BASE,
@@ -191,6 +194,9 @@ export interface ResultsTableProps {
   compareIds: Set<string>;
   compareFull: boolean;
   onToggleCompare: (registro: RegistroFP) => void;
+  listIds: Set<string>;
+  listaFull: boolean;
+  onToggleList: (registro: RegistroFP) => void;
   onOpen: (registro: RegistroFP) => void;
   isFiltering: boolean;
   onReset: () => void;
@@ -211,6 +217,9 @@ export function ResultsTable({
   compareIds,
   compareFull,
   onToggleCompare,
+  listIds,
+  listaFull,
+  onToggleList,
   onOpen,
   isFiltering,
   onReset,
@@ -433,8 +442,8 @@ export function ResultsTable({
                     {hayHistorico && (
                       <TableHead className="h-10 w-[8%] text-right text-[11.5px] font-medium">Histórico</TableHead>
                     )}
-                    <TableHead className="h-10 w-[6%] pr-4 text-right">
-                      <span className="sr-only">Comparar</span>
+                    <TableHead className="h-10 w-[10%] pr-4 text-right">
+                      <span className="sr-only">Comparar y guardar en mi lista</span>
                     </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -443,6 +452,7 @@ export function ResultsTable({
                     const comparacion = evaluar(registro);
                     const activoScore = comparacion.estado !== "inactivo";
                     const seleccionado = compareIds.has(registro.id);
+                    const enLista = listIds.has(getClavePreferencia(registro));
                     const nota = registro.admision.notaCorte;
                     const esCorte = registro.admision.estado === "con_corte" && nota !== null;
                     const escalaEnFila =
@@ -589,35 +599,68 @@ export function ResultsTable({
                         )}
 
                         <TableCell className="py-2.5 pr-4 text-right align-middle">
-                          <button
-                            type="button"
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              onToggleCompare(registro);
-                            }}
-                            disabled={compareFull && !seleccionado}
-                            aria-pressed={seleccionado}
-                            aria-label={
-                              seleccionado
-                                ? `Quitar ${registro.ciclo.nombre} de ${registro.centro.nombre} del comparador`
-                                : `Añadir ${registro.ciclo.nombre} de ${registro.centro.nombre} al comparador`
-                            }
-                            title={
-                              compareFull && !seleccionado
-                                ? "El comparador está lleno (máximo 4)"
-                                : seleccionado
-                                  ? "Quitar del comparador"
-                                  : "Añadir al comparador"
-                            }
-                            className={cn(
-                              "inline-flex size-8 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
-                              seleccionado
-                                ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
-                                : "text-muted-foreground/60 hover:bg-secondary hover:text-foreground",
-                            )}
-                          >
-                            {seleccionado ? <Check className="size-3.5" /> : <Plus className="size-4" />}
-                          </button>
+                          <div className="inline-flex items-center justify-end gap-1">
+                            <button
+                              type="button"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                onToggleCompare(registro);
+                              }}
+                              disabled={compareFull && !seleccionado}
+                              aria-pressed={seleccionado}
+                              aria-label={
+                                seleccionado
+                                  ? `Quitar ${registro.ciclo.nombre} de ${registro.centro.nombre} del comparador`
+                                  : `Añadir ${registro.ciclo.nombre} de ${registro.centro.nombre} al comparador`
+                              }
+                              title={
+                                compareFull && !seleccionado
+                                  ? "El comparador está lleno (máximo 4)"
+                                  : seleccionado
+                                    ? "Quitar del comparador"
+                                    : "Añadir al comparador"
+                              }
+                              className={cn(
+                                "inline-flex size-8 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
+                                seleccionado
+                                  ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
+                                  : "text-muted-foreground/60 hover:bg-secondary hover:text-foreground",
+                              )}
+                            >
+                              {seleccionado ? <Check className="size-3.5" /> : <Plus className="size-4" />}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                onToggleList(registro);
+                              }}
+                              disabled={listaFull && !enLista}
+                              aria-pressed={enLista}
+                              aria-label={
+                                enLista
+                                  ? `Quitar ${registro.ciclo.nombre} de ${registro.centro.nombre} de mi lista`
+                                  : listaFull
+                                    ? `Tu lista está llena (máximo 20). Quita uno en Mi lista para añadir ${registro.ciclo.nombre} de ${registro.centro.nombre}`
+                                    : `Añadir ${registro.ciclo.nombre} de ${registro.centro.nombre} a mi lista`
+                              }
+                              title={
+                                enLista
+                                  ? "Quitar de mi lista"
+                                  : listaFull
+                                    ? "Tu lista está llena (máximo 20)"
+                                    : "Añadir a mi lista"
+                              }
+                              className={cn(
+                                "inline-flex size-8 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
+                                enLista
+                                  ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
+                                  : "text-muted-foreground/60 hover:bg-secondary hover:text-foreground",
+                              )}
+                            >
+                              {enLista ? <ListChecks className="size-3.5" /> : <ListPlus className="size-4" />}
+                            </button>
+                          </div>
                         </TableCell>
                       </TableRow>
                     );
@@ -632,6 +675,7 @@ export function ResultsTable({
                 const comparacion = evaluar(registro);
                 const activoScore = comparacion.estado !== "inactivo";
                 const seleccionado = compareIds.has(registro.id);
+                const enLista = listIds.has(getClavePreferencia(registro));
                 const nota = registro.admision.notaCorte;
                 const esCorte = registro.admision.estado === "con_corte" && nota !== null;
                 const escalaEnFila =
@@ -661,28 +705,54 @@ export function ResultsTable({
                           · {registro.ciclo.familiaProfesional}
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          onToggleCompare(registro);
-                        }}
-                        disabled={compareFull && !seleccionado}
-                        aria-pressed={seleccionado}
-                        aria-label={
-                          seleccionado
-                            ? `Quitar ${registro.ciclo.nombre} de ${registro.centro.nombre} del comparador`
-                            : `Añadir ${registro.ciclo.nombre} de ${registro.centro.nombre} al comparador`
-                        }
-                        className={cn(
-                          "relative z-10 inline-flex size-9 shrink-0 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
-                          seleccionado
-                            ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
-                            : "text-muted-foreground/65 hover:bg-secondary hover:text-foreground",
-                        )}
-                      >
-                        {seleccionado ? <Check className="size-4" /> : <Plus className="size-4" />}
-                      </button>
+                      <div className="relative z-10 flex shrink-0 items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onToggleCompare(registro);
+                          }}
+                          disabled={compareFull && !seleccionado}
+                          aria-pressed={seleccionado}
+                          aria-label={
+                            seleccionado
+                              ? `Quitar ${registro.ciclo.nombre} de ${registro.centro.nombre} del comparador`
+                              : `Añadir ${registro.ciclo.nombre} de ${registro.centro.nombre} al comparador`
+                          }
+                          className={cn(
+                            "inline-flex size-9 shrink-0 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
+                            seleccionado
+                              ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
+                              : "text-muted-foreground/65 hover:bg-secondary hover:text-foreground",
+                          )}
+                        >
+                          {seleccionado ? <Check className="size-4" /> : <Plus className="size-4" />}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            onToggleList(registro);
+                          }}
+                          disabled={listaFull && !enLista}
+                          aria-pressed={enLista}
+                          aria-label={
+                            enLista
+                              ? `Quitar ${registro.ciclo.nombre} de ${registro.centro.nombre} de mi lista`
+                              : listaFull
+                                ? `Tu lista está llena (máximo 20). Quita uno en Mi lista para añadir ${registro.ciclo.nombre} de ${registro.centro.nombre}`
+                                : `Añadir ${registro.ciclo.nombre} de ${registro.centro.nombre} a mi lista`
+                          }
+                          className={cn(
+                            "inline-flex size-9 shrink-0 items-center justify-center rounded-lg transition-[color,background-color,transform] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 disabled:pointer-events-none disabled:opacity-30",
+                            enLista
+                              ? "bg-[var(--accent-strong)] text-white hover:bg-[var(--accent-strong)] hover:text-white dark:text-neutral-950"
+                              : "text-muted-foreground/65 hover:bg-secondary hover:text-foreground",
+                          )}
+                        >
+                          {enLista ? <ListChecks className="size-4" /> : <ListPlus className="size-4" />}
+                        </button>
+                      </div>
                     </div>
 
                     <div className="mt-2.5 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
