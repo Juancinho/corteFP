@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "cataluna-2026-2027",
+  "comunidadId": "cataluna",
+  "curso": "2026-2027",
+  "version": "2026.03.19",
+  "estado": "verificado",
+  "fechaVerificacion": "2026-12-15",
+  "normativa": [
+    {
+      "titulo": "Resolució EDF/814/2026, de 19 de març, per la qual es determinen el calendari i les condicions de la preinscripció i matrícula per al curs 2026-2027 (DOGC núm. 9630, de 23.3.2026)",
+      "url": "https://preinscripcio.gencat.cat/ca/estudis/fp-grau-superior/ajuda/normativa/",
+      "fechaPublicacion": "2026-03-19"
+    },
+    {
+      "titulo": "Criteris d'assignació de plaça · Formació professional de grau superior (actualitzat el 23.03.2026)",
+      "url": "https://preinscripcio.gencat.cat/ca/estudis/fp-grau-superior/informat/criteris-assignacio/",
+      "nota": "Consulta del 15 de diciembre de 2026."
+    },
+    {
+      "titulo": "Criteris d'assignació de plaça · Formació professional de grau mitjà (actualitzat el 20.03.2026)",
+      "url": "https://preinscripcio.gencat.cat/ca/estudis/fp-grau-mitja/informat/criteris-assignacio/",
+      "nota": "Consulta del 15 de diciembre de 2026."
+    }
+  ],
+  "avisos": [
+    "Baremo orientativo para la convocatoria 2026-2027. En Cataluña la nota no se suma a méritos: ordena dentro de la vía y de las prioridades (estudios finalizados en los tres últimos cursos por delante de los anteriores) y los empates se resuelven por sorteo."
+  ],
+  "grados": {
+    "medio": {
+      "escalaMaxima": 10,
+      "resumen": "La nota de acceso es la qualificació mitjana de l'ESO (o de la prueba o título que da acceso), sobre 10. No hay puntos adicionales por méritos.",
+      "avisos": [
+        "La nota se ordena primero por vía de acceso (80 % ESO/Técnico Básico; 15 % prueba o curso; 5 % Técnico o Técnico Superior) y por prioridad de finalización en los tres últimos cursos.",
+        "No hay multiplicador en Grado Medio: la escala es sobre 10."
+      ],
+      "vias": [
+        {
+          "id": "eso",
+          "etiqueta": "ESO o Técnico Básico (vía ordinaria, 80 % de plazas)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Qualificació mitjana de l'ESO (o del títol de Tècnic Bàsic)",
+              "ayuda": "Media de las calificaciones de la ESO con dos decimales. Consulta el cálculo oficial de la mitjana d'ESO en la web de preinscripción."
+            }
+          ]
+        },
+        {
+          "id": "prueba",
+          "etiqueta": "Prueba de acceso o curso específico (15 % de plazas)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Qualificació de la prova d'accés o del curs específic",
+              "ayuda": "La nota que consta en el certificado de la prueba o del curso."
+            }
+          ]
+        },
+        {
+          "id": "tecnico-superior",
+          "etiqueta": "Título de Técnico o Técnico Superior (5 % de plazas)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Qualificació mitjana del títol de Tècnic o Tècnic Superior",
+              "ayuda": "Nota media del título que se alega como requisito de acceso."
+            }
+          ]
+        }
+      ]
+    },
+    "superior": {
+      "escalaMaxima": 17,
+      "resumen": "Grado Superior: nota de acceso sobre 17. En las vías de Bachillerato y Técnico de Grado Medio, la nota media se multiplica por 1,7 si la modalidad o la familia profesional es preferente para el ciclo solicitado.",
+      "avisos": [
+        "La nota de acceso puede ser distinta para cada ciclo que pidas: el multiplicador por 1,7 depende de la modalidad de Bachillerato o de la familia del Grado Medio y del ciclo solicitado.",
+        "El máximo de 17 solo se alcanza si la modalidad o familia es preferente y la nota media es 10. Sin afinidad, la nota se queda en la nota media (máximo 10), pero se expresa en la escala de 17.",
+        "Las tablas oficiales de modalidades preferentes y de afinidades entre familias profesionales no están tabuladas en esta calculadora: marca «Sí» solo si lo has comprobado en la web oficial del Departament."
+      ],
+      "vias": [
+        {
+          "id": "bachillerato",
+          "etiqueta": "Bachillerato (vía 1A)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del Bachillerato",
+              "ayuda": "Calificación media de Bachillerato con dos decimales."
+            },
+            {
+              "tipo": "multiplicador",
+              "id": "preferente",
+              "baseId": "notaMedia",
+              "etiqueta": "¿La modalidad de Bachillerato cursada es preferente para el ciclo que solicitas?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí, es preferente (multiplica por 1,7)", "factor": 1.7 },
+                { "valor": "no", "etiqueta": "No es preferente (se queda en la nota media)", "factor": 1 }
+              ],
+              "ayuda": "Comprueba tu modalidad en la tabla oficial de modalidades preferentes de Bachillerato para el ciclo solicitado (web de preinscripción, curso 2026-2027).",
+              "enlace": {
+                "texto": "Consultar los criterios oficiales de Grado Superior",
+                "url": "https://preinscripcio.gencat.cat/ca/estudis/fp-grau-superior/informat/criteris-assignacio/"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tecnico-gm",
+          "etiqueta": "Técnico de Grado Medio (vía 1B)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del ciclo de Grado Medio",
+              "ayuda": "Qualificació mitjana del cicle formatiu de grau mitjà amb què accedeixes."
+            },
+            {
+              "tipo": "multiplicador",
+              "id": "preferente",
+              "baseId": "notaMedia",
+              "etiqueta": "¿La familia profesional de tu Grado Medio es afín al Grado Superior que solicitas?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí, es una familia afín (multiplica por 1,7)", "factor": 1.7 },
+                { "valor": "no", "etiqueta": "No es afín (se queda en la nota media)", "factor": 1 }
+              ],
+              "ayuda": "Comprueba la afinidad en la tabla oficial de afinidades entre familias profesionales (web de preinscripción, curso 2026-2027).",
+              "enlace": {
+                "texto": "Consultar los criterios oficiales de Grado Superior",
+                "url": "https://preinscripcio.gencat.cat/ca/estudis/fp-grau-superior/informat/criteris-assignacio/"
+              }
+            }
+          ]
+        },
+        {
+          "id": "prueba",
+          "etiqueta": "Prueba de acceso o curso específico (vía 2)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Calificación de la prueba de acceso o del curso específico",
+              "ayuda": "En esta vía no se aplica el multiplicador de 1,7."
+            }
+          ]
+        },
+        {
+          "id": "tecnico-superior",
+          "etiqueta": "Título de Técnico Superior o equivalente (vía 3)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título de Técnico Superior o equivalente",
+              "ayuda": "En esta vía no se aplica el multiplicador de 1,7."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

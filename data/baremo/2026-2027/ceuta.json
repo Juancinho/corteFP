@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "id": "ceuta-2026-2027",
+  "comunidadId": "ceuta",
+  "curso": "2026-2027",
+  "version": "2026.02.26",
+  "estado": "verificado",
+  "fechaVerificacion": "2026-12-15",
+  "normativa": [
+    {
+      "titulo": "Instrucciones sobre el proceso de admisión de alumnos en centros sostenidos con fondos públicos en estudios de Formación Profesional para el curso 2026-2027 (Anexo V: Grado Medio; Anexo VI: Grado Superior)",
+      "url": "https://www.educacionfpydeportes.gob.es/dam/jcr:337cb1b6-3477-4db5-b8e0-8ea94930b6a6/instrucciones-admision-fp-26-27.pdf",
+      "fechaPublicacion": "2026-02-26"
+    },
+    {
+      "titulo": "Admisión de alumnado a Ciclos Formativos de FP · Ceuta (Ministerio de Educación, FP y Deportes)",
+      "url": "https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/ceuta/formacionprofesional/admision-fp.html",
+      "nota": "Consulta del 15 de diciembre de 2026."
+    }
+  ],
+  "avisos": [
+    "Baremo orientativo para la convocatoria 2026-2027 en la modalidad presencial. La modalidad virtual tiene criterios propios (por ejemplo, 3 puntos por empleo activo) y no está incluida."
+  ],
+  "grados": {
+    "medio": {
+      "escalaMaxima": 22,
+      "resumen": "Nota media (hasta 10) + año de obtención del título (5 si es de 2024, 2025 o 2026; 3 si es de 2023 o antes) + título en la ciudad o empadronamiento (5) + Técnico Básico de la misma familia (2).",
+      "avisos": [
+        "El baremo de 22 puntos se aplica a la modalidad presencial. En las vías B y C no se suma el punto de Técnico Básico (máximo 20).",
+        "La ventana de años es móvil: para 2026-2027 puntúan los títulos de 2024, 2025 y 2026."
+      ],
+      "vias": [
+        {
+          "id": "via-a",
+          "etiqueta": "Título de Graduado en ESO o de Técnico Básico (vía A)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título o estudios que dan acceso",
+              "ayuda": "Con dos decimales. Para la ESO, media de 3.º y 4.º sin Religión."
+            },
+            {
+              "tipo": "antiguedad",
+              "id": "anio",
+              "etiqueta": "Año de obtención del título o estudios de acceso",
+              "tramos": [
+                { "desdeAnios": 0, "hastaAnios": 2, "etiqueta": "Obtenido en 2024, 2025 o 2026", "puntos": 5 },
+                { "desdeAnios": 3, "hastaAnios": null, "etiqueta": "Obtenido en 2023 o antes", "puntos": 3 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ciudad",
+              "etiqueta": "¿Has obtenido el título en centros docentes de tu ciudad autónoma o estás empadronado en ella?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 5 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Solo se puntúa una de las dos circunstancias: se suma 5 una sola vez aunque se cumplan ambas."
+            },
+            {
+              "tipo": "opcion",
+              "id": "tecnicoBasico",
+              "etiqueta": "¿Tienes un título de Técnico Básico de la misma familia profesional que el Grado Medio solicitado?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 2 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "via-bc",
+          "etiqueta": "Prueba de acceso, curso específico, certificado de competencias o título de Técnico/TS (vías B y C)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota del título, prueba o curso de acceso",
+              "ayuda": "Con dos decimales. Si la documentación no indica nota media, se valora con 5."
+            },
+            {
+              "tipo": "antiguedad",
+              "id": "anio",
+              "etiqueta": "Año de obtención del título o de superación de la prueba o curso",
+              "tramos": [
+                { "desdeAnios": 0, "hastaAnios": 2, "etiqueta": "Obtenido en 2024, 2025 o 2026", "puntos": 5 },
+                { "desdeAnios": 3, "hastaAnios": null, "etiqueta": "Obtenido en 2023 o antes", "puntos": 3 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ciudad",
+              "etiqueta": "¿Has obtenido el título o superado la prueba en centros de tu ciudad autónoma o estás empadronado en ella?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 5 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Solo se puntúa una de las dos circunstancias."
+            }
+          ]
+        }
+      ]
+    },
+    "superior": {
+      "escalaMaxima": 22,
+      "resumen": "Nota media (hasta 10) + año de obtención del título o prueba (5 si es de 2024, 2025 o 2026; 3 si es de 2023 o antes) + título en la ciudad o empadronamiento (5) + vinculación con el ciclo (2).",
+      "avisos": [
+        "El baremo de 22 puntos se aplica a la modalidad presencial. La modalidad virtual y el acceso mediante certificados C tienen tablas propias que no se incluyen.",
+        "La vinculación de 2 puntos (Bachillerato con modalidades o materias vinculadas, o Técnico de GM de la misma familia) no es acumulable entre sí."
+      ],
+      "vias": [
+        {
+          "id": "via-a-b-c",
+          "etiqueta": "Bachillerato, Técnico de Grado Medio, prueba de acceso o título superior (vías A, B y C)",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título, curso o prueba de acceso",
+              "ayuda": "Con dos decimales. Si la documentación no indica nota media, se valora con 5."
+            },
+            {
+              "tipo": "antiguedad",
+              "id": "anio",
+              "etiqueta": "Año de obtención del título o de superación de la prueba o curso",
+              "tramos": [
+                { "desdeAnios": 0, "hastaAnios": 2, "etiqueta": "Obtenido en 2024, 2025 o 2026", "puntos": 5 },
+                { "desdeAnios": 3, "hastaAnios": null, "etiqueta": "Obtenido en 2023 o antes", "puntos": 3 }
+              ]
+            },
+            {
+              "tipo": "opcion",
+              "id": "ciudad",
+              "etiqueta": "¿Has obtenido el título o superado la prueba en centros de tu ciudad autónoma o estás empadronado en ella?",
+              "opciones": [
+                { "valor": "si", "etiqueta": "Sí", "puntos": 5 },
+                { "valor": "no", "etiqueta": "No", "puntos": 0 }
+              ],
+              "ayuda": "Solo se puntúa una de las dos circunstancias."
+            },
+            {
+              "tipo": "opcion",
+              "id": "vinculo",
+              "etiqueta": "Vinculación con el ciclo solicitado (solo si procede)",
+              "opciones": [
+                { "valor": "bachillerato", "etiqueta": "Bachillerato con modalidades o materias vinculadas a la familia del ciclo", "puntos": 2 },
+                { "valor": "tecnico", "etiqueta": "Título de Técnico de Grado Medio de la misma familia profesional", "puntos": 2 },
+                { "valor": "ninguna", "etiqueta": "Ninguna de las anteriores", "puntos": 0 }
+              ],
+              "ayuda": "Las modalidades y materias vinculadas figuran en el Anexo XII de las instrucciones oficiales. Solo se puntúa una circunstancia.",
+              "enlace": {
+                "texto": "Ver instrucciones 2026-2027 (Anexo XII)",
+                "url": "https://www.educacionfpydeportes.gob.es/dam/jcr:337cb1b6-3477-4db5-b8e0-8ea94930b6a6/instrucciones-admision-fp-26-27.pdf"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

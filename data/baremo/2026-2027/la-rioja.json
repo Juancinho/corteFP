@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "la-rioja-2026-2027",
+  "comunidadId": "la-rioja",
+  "curso": "2026-2027",
+  "version": "2026.05.11",
+  "estado": "verificado",
+  "fechaVerificacion": "2026-12-15",
+  "normativa": [
+    {
+      "titulo": "Resolución 8/2026, de 11 de mayo, de la Dirección General de Formación Profesional: admisión y matrícula en ciclos formativos de Grado Medio, curso 2026/2027",
+      "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/tkContent?idContent=1547185&locale=es",
+      "fechaPublicacion": "2026-05-11"
+    },
+    {
+      "titulo": "Resolución 9/2026, de 11 de mayo, de la Dirección General de Formación Profesional: admisión y matrícula en ciclos formativos de Grado Superior, curso 2026/2027",
+      "url": "https://www.larioja.org/educarioja-fp/es/grado-superior/acceso-ciclos-grado-superior/admision-grado-superior",
+      "fechaPublicacion": "2026-05-11"
+    },
+    {
+      "titulo": "Acceso a ciclos formativos de Grado Medio: requisitos, vías y baremación 2026/2027 (Anexo)",
+      "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1622073",
+      "nota": "Documento oficial de la Consejería de Educación y Empleo con las tablas de baremación. Consulta del 15 de diciembre de 2026."
+    },
+    {
+      "titulo": "Acceso a ciclos formativos de Grado Básico: requisitos, tipos de acceso y baremación 2026/27",
+      "url": "https://iesvallecidacos.larioja.edu.es/wp-content/uploads/2026/05/TiposyCriteriosAccesoyBaremoGB.pdf",
+      "nota": "Copia difundida por un centro público riojano del documento oficial de la Dirección General de Formación Profesional; pendiente de enlazar el PDF original del portal larioja.org."
+    }
+  ],
+  "avisos": [
+    "Baremo orientativo para la convocatoria 2026-2027. El alumnado que accede con título de Técnico o Técnico Superior no recibe puntos por año de finalización."
+  ],
+  "grados": {
+    "basico": {
+      "escalaMaxima": 90,
+      "resumen": "Hasta 80 puntos por edad, curso de ESO y centro de origen (La Rioja u otra comunidad) + hasta 10 por la nota de 2.º o 3.º de ESO.",
+      "avisos": [
+        "La puntuación de 80/70/60/50/40/30/20/10 no se suma por separado: se asigna un único bloque según edad a 31 de diciembre, curso cursado (3.º o 2.º de ESO) y si el centro está en La Rioja o en otra comunidad.",
+        "Requiere tener entre 15 y 17 años e informe o propuesta de orientación. Los casos no escolarizados en el sistema educativo español y con informe se rigen por la convocatoria (no se calculan aquí)."
+      ],
+      "vias": [
+        {
+          "id": "gb",
+          "etiqueta": "Grado Básico (oferta ordinaria, escolarizado en España)",
+          "componentes": [
+            {
+              "tipo": "opcion",
+              "id": "perfil",
+              "etiqueta": "Edad, curso de ESO cursado y centro de origen",
+              "opciones": [
+                { "valor": "17-3-rioja", "etiqueta": "16 o 17 años · 3.º de ESO en un centro de La Rioja", "puntos": 80 },
+                { "valor": "15-3-rioja", "etiqueta": "15 años · 3.º de ESO en un centro de La Rioja", "puntos": 70 },
+                { "valor": "17-2-rioja", "etiqueta": "16 o 17 años · 2.º de ESO en un centro de La Rioja", "puntos": 60 },
+                { "valor": "15-2-rioja", "etiqueta": "15 años · 2.º de ESO en un centro de La Rioja", "puntos": 50 },
+                { "valor": "17-3-otra", "etiqueta": "16 o 17 años · 3.º de ESO en otra comunidad autónoma", "puntos": 40 },
+                { "valor": "15-3-otra", "etiqueta": "15 años · 3.º de ESO en otra comunidad autónoma", "puntos": 30 },
+                { "valor": "17-2-otra", "etiqueta": "16 o 17 años · 2.º de ESO en otra comunidad autónoma", "puntos": 20 },
+                { "valor": "15-2-otra", "etiqueta": "15 años · 2.º de ESO en otra comunidad autónoma", "puntos": 10 }
+              ],
+              "ayuda": "La edad se refiere a la cumplida a 31 de diciembre del año de referencia de la convocatoria; confirma la fecha exacta en la resolución anual.",
+              "enlace": {
+                "texto": "Ver tabla oficial de Grado Básico 2026/27",
+                "url": "https://iesvallecidacos.larioja.edu.es/wp-content/uploads/2026/05/TiposyCriteriosAccesoyBaremoGB.pdf"
+              }
+            },
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media de 2.º o 3.º de ESO",
+              "ayuda": "Media de las calificaciones de 2.º o 3.º de ESO, excluyendo Religión."
+            }
+          ]
+        }
+      ]
+    },
+    "medio": {
+      "escalaMaxima": 80,
+      "resumen": "Hasta 70 puntos según el año de finalización (solo ESO o Técnico Básico) o el tipo de prueba superada, más hasta 10 puntos de nota media.",
+      "avisos": [
+        "El año de finalización no suma por cada año: mismo año 70, año anterior 60, dos años antes 50 y tres o más años antes 40.",
+        "Si accedes con prueba de acceso o curso específico, los puntos son fijos: GM 30, GS 20 o PAU para mayores de 25 años 10. Con título de Técnico o Técnico Superior no hay puntos por año (máximo 10)."
+      ],
+      "vias": [
+        {
+          "id": "eso-basico",
+          "etiqueta": "ESO o Técnico Básico",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del expediente",
+              "ayuda": "Para la ESO, media de 3.º y 4.º sin Religión; para Técnico Básico, nota media del título. Dos decimales."
+            },
+            {
+              "tipo": "antiguedad",
+              "id": "anio",
+              "etiqueta": "Año de finalización de los estudios",
+              "tramos": [
+                { "desdeAnios": 0, "hastaAnios": 0, "etiqueta": "Mismo año de la solicitud (2026)", "puntos": 70 },
+                { "desdeAnios": 1, "hastaAnios": 1, "etiqueta": "Año anterior (2025)", "puntos": 60 },
+                { "desdeAnios": 2, "hastaAnios": 2, "etiqueta": "Dos años antes (2024)", "puntos": 50 },
+                { "desdeAnios": 3, "hastaAnios": null, "etiqueta": "Tres o más años antes (2023 o antes)", "puntos": 40 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prueba-gm",
+          "etiqueta": "Prueba de acceso o curso específico de Grado Medio",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota de la prueba o del curso",
+              "ayuda": "Calificación final de la prueba o del curso específico."
+            },
+            {
+              "tipo": "puntos_fijos",
+              "id": "puntosPruebaGm",
+              "etiqueta": "Prueba o curso de acceso a Grado Medio",
+              "puntos": 30
+            }
+          ]
+        },
+        {
+          "id": "prueba-gs",
+          "etiqueta": "Prueba de acceso o curso específico de Grado Superior",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota de la prueba o del curso",
+              "ayuda": "Calificación final de la prueba o del curso específico."
+            },
+            {
+              "tipo": "puntos_fijos",
+              "id": "puntosPruebaGs",
+              "etiqueta": "Prueba o curso de acceso a Grado Superior",
+              "puntos": 20
+            }
+          ]
+        },
+        {
+          "id": "pau25",
+          "etiqueta": "Prueba de acceso a la universidad para mayores de 25 años",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota de la prueba",
+              "ayuda": "Calificación de la prueba de acceso a la universidad para mayores de 25 años."
+            },
+            {
+              "tipo": "puntos_fijos",
+              "id": "puntosPau25",
+              "etiqueta": "Prueba de acceso a la universidad para mayores de 25 años",
+              "puntos": 10
+            }
+          ]
+        },
+        {
+          "id": "tecnico",
+          "etiqueta": "Título de Técnico o de Técnico Superior",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título",
+              "ayuda": "En esta vía no se suman puntos por el año de finalización."
+            }
+          ]
+        }
+      ]
+    },
+    "superior": {
+      "escalaMaxima": 70,
+      "resumen": "Hasta 60 puntos según el año de finalización (Bachillerato o Técnico de GM) o 20/10 por prueba, más hasta 10 puntos de nota media.",
+      "avisos": [
+        "El año de finalización no suma por cada año: mismo año 60, año anterior 50, dos años antes 40 y tres o más años antes 30.",
+        "Con título de Técnico Superior no hay puntos por año: el máximo es 10. Con prueba de acceso a GS, máximo 30; con PAU para mayores de 25 años, máximo 20.",
+        "Para Bachillerato titulado en 2022/23, 2023/24 o 2024/25 se usa la media normalizada de la modalidad indicada por la resolución."
+      ],
+      "vias": [
+        {
+          "id": "bachiller-tecnico",
+          "etiqueta": "Bachillerato o Técnico de Grado Medio",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del expediente",
+              "ayuda": "Media aritmética de las materias de Bachillerato (sin Religión) o nota media del título de Técnico. Dos decimales."
+            },
+            {
+              "tipo": "antiguedad",
+              "id": "anio",
+              "etiqueta": "Año de finalización de los estudios",
+              "tramos": [
+                { "desdeAnios": 0, "hastaAnios": 0, "etiqueta": "Mismo año de la solicitud (2026)", "puntos": 60 },
+                { "desdeAnios": 1, "hastaAnios": 1, "etiqueta": "Año anterior (2025)", "puntos": 50 },
+                { "desdeAnios": 2, "hastaAnios": 2, "etiqueta": "Dos años antes (2024)", "puntos": 40 },
+                { "desdeAnios": 3, "hastaAnios": null, "etiqueta": "Tres o más años antes (2023 o antes)", "puntos": 30 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prueba-gs",
+          "etiqueta": "Prueba de acceso o curso específico de Grado Superior",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota de la prueba o del curso",
+              "ayuda": "Calificación final de la prueba o del curso específico."
+            },
+            {
+              "tipo": "puntos_fijos",
+              "id": "puntosPruebaGs",
+              "etiqueta": "Prueba o curso de acceso a Grado Superior",
+              "puntos": 20
+            }
+          ]
+        },
+        {
+          "id": "pau25",
+          "etiqueta": "Prueba de acceso a la universidad para mayores de 25 años",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota de la prueba",
+              "ayuda": "Calificación de la prueba de acceso a la universidad para mayores de 25 años."
+            },
+            {
+              "tipo": "puntos_fijos",
+              "id": "puntosPau25",
+              "etiqueta": "Prueba de acceso a la universidad para mayores de 25 años",
+              "puntos": 10
+            }
+          ]
+        },
+        {
+          "id": "tecnico-superior",
+          "etiqueta": "Título de Técnico Superior",
+          "componentes": [
+            {
+              "tipo": "nota",
+              "id": "notaMedia",
+              "etiqueta": "Nota media del título de Técnico Superior",
+              "ayuda": "En esta vía no se suman puntos por el año de finalización."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

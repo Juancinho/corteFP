@@ -216,6 +216,7 @@ export function CommunityExplorer({
   const [urlLista, setUrlLista] = React.useState(false);
   const [detalleMontado, setDetalleMontado] = React.useState(false);
   const [avisoRegistro, setAvisoRegistro] = React.useState<string | null>(null);
+  const [origenNota, setOrigenNota] = React.useState<"calculadora" | null>(null);
   const ultimoSearchRef = React.useRef<string | null>(null);
   const inicializadoRef = React.useRef(false);
   const ultimoValorActivoRef = React.useRef<number | null>(null);
@@ -273,6 +274,7 @@ export function CommunityExplorer({
       setNotaFuente(resultado.fuente);
       setAvisoNota(resultado.aviso);
       setAvisoPerfil(null);
+      setOrigenNota(params.origen === "calculadora" ? "calculadora" : null);
       setOrden(inicialesOrden(params));
       const n = Number(params.pagina);
       setPagina(Number.isFinite(n) && n >= 1 ? Math.floor(n) : 1);
@@ -429,6 +431,7 @@ export function CommunityExplorer({
     if (filtros.modalidad) params.set("modalidad", filtros.modalidad);
     if (filtros.turno) params.set("turno", filtros.turno);
     if (filtros.usarNota) params.set("nota", String(filtros.notaUsuario));
+    if (filtros.usarNota && origenNota) params.set("origen", origenNota);
     if (sortKey !== "nota") params.set("sort", sortKey);
     if (sortDir !== (sortKey === "nota" ? "desc" : "asc")) params.set("dir", sortDir);
     if (pagina > 1) params.set("pagina", String(pagina));
@@ -437,7 +440,7 @@ export function CommunityExplorer({
     ultimoSearchRef.current = qs;
     const url = `/comunidades/${meta.id}${qs ? `?${qs}` : ""}`;
     window.history.replaceState(null, "", url);
-  }, [urlLista, filtros, sortKey, sortDir, pagina, detalleOpen, detalleId, meta.id]);
+  }, [urlLista, filtros, origenNota, sortKey, sortDir, pagina, detalleOpen, detalleId, meta.id]);
 
   const abrirDialogo = React.useCallback((valorInicial: number | null = null) => {
     setFiltrosSheetOpen(false);
@@ -453,6 +456,7 @@ export function CommunityExplorer({
     (patch: Partial<FiltrosUI>) => {
       setAvisoRegistro(null);
       setPagina(1);
+      if (patch.notaUsuario !== undefined) setOrigenNota(null);
 
       // 1. Edición directa de la nota (deslizador).
       if (patch.notaUsuario !== undefined) {
@@ -610,6 +614,7 @@ export function CommunityExplorer({
   const onReset = React.useCallback(() => {
     setAvisoRegistro(null);
     setPagina(1);
+    setOrigenNota(null);
     const escalaGeneral = getEscalaParaGrado(opciones, null);
     setFiltros({ ...filtrosIniciales(escalaGeneral), usarNota: false });
     setNotaFuente(null);
@@ -988,7 +993,7 @@ export function CommunityExplorer({
         )}
         {activos === 0 && ". "}{" "}
         {filtros.usarNota
-          ? `${notaFuente === "perfil" || notaFuente === "manual" ? "Comparando con tu nota guardada" : "Comparando con la nota de este enlace"} ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario}${filtros.grado ? ` · ${GRADO_LABEL[filtros.grado]}` : ""} con el último corte publicado. Resultado orientativo; no garantiza plaza.`
+          ? `${notaFuente === "perfil" || notaFuente === "manual" ? "Comparando con tu nota guardada" : "Comparando con la nota de este enlace"} ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario}${filtros.grado ? ` · ${GRADO_LABEL[filtros.grado]}` : ""} con el último corte publicado. Resultado orientativo; no garantiza plaza.${origenNota === "calculadora" ? " Nota importada de la calculadora de baremo." : ""}`
           : "Activa «Mi nota» para comparar tu nota con el último corte publicado."}
       </p>
       <p className="sr-only" role="status" aria-live="polite">

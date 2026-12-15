@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
 
 import { CommunitySilhouette } from "@/components/map/CommunitySilhouette";
 import { EscalaBadge, SampleBadge, VariasEscalasBadge } from "@/components/fp/Badges";
+import { getReglaBaremo } from "@/data/baremo-repository";
 import type { CcaaMetadata } from "@/data/ccaa-metadata";
 import { GRADO_CORTO, GRADO_ORDEN } from "@/lib/constants";
 import { AVISO_BAREMO } from "@/lib/copy";
@@ -64,6 +65,7 @@ export function CommunityHeader({
   }
   const escalaUnica = escalasUsadas.size === 1 ? [...escalasUsadas][0] : null;
   const variasEscalas = escalasUsadas.size > 1;
+  const reglaBaremo = getReglaBaremo(meta.id);
 
   return (
     <section className="page-top shell pt-28 sm:pt-32 lg:pt-36">
@@ -249,16 +251,38 @@ export function CommunityHeader({
           {meta.sistemaBaremo}{" "}
           <span className="block text-[11.5px] text-muted-foreground">{AVISO_BAREMO}</span>
         </p>
+        {reglaBaremo ? (
+          <Link
+            href={`/calculadora/${meta.id}`}
+            prefetch={false}
+            className="mt-2.5 inline-flex min-h-9 items-center gap-1.5 text-[12.5px] font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+          >
+            Calcular mi baremo en {meta.nombre}
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        ) : null}
       </details>
 
       <div className="mt-6 hidden border-y border-border py-4 lg:flex lg:items-start lg:gap-8">
         <p className="shrink-0 text-[13px] font-semibold text-foreground">
           Cómo funciona la escala
         </p>
-        <p className="mt-1.5 max-w-[900px] text-[13px] leading-relaxed text-muted-foreground sm:mt-0">
-          {meta.sistemaBaremo}{" "}
-          <span className="block text-[11.5px] text-muted-foreground">{AVISO_BAREMO}</span>
-        </p>
+        <div className="max-w-[900px] sm:mt-0">
+          <p className="text-[13px] leading-relaxed text-muted-foreground">
+            {meta.sistemaBaremo}{" "}
+            <span className="block text-[11.5px] text-muted-foreground">{AVISO_BAREMO}</span>
+          </p>
+          {reglaBaremo ? (
+            <Link
+              href={`/calculadora/${meta.id}`}
+              prefetch={false}
+              className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+            >
+              Calcular mi baremo en {meta.nombre} con la normativa de {reglaBaremo.curso}
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          ) : null}
+        </div>
       </div>
     </section>
   );

@@ -14,6 +14,7 @@
     "data:validate": "tsx scripts/validate-data.ts",
     "data:validate:all": "tsx scripts/validate-data.ts --all",
     "calendar:validate": "tsx scripts/validate-calendar.ts",
+    "data:validate:baremo": "tsx scripts/validate-baremo.ts",
     "map:build": "node scripts/build-map.mjs",
     "geo:build": "node scripts/build-geo-data.mjs && node scripts/build-centros-geo.mjs",
     "data:scrape": "node scripts/scrape-educaweb.mjs && npm run data:officialize",

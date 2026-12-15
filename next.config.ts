@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
     "/*": [
       "./data/ccaa/**/*.json",
       "./data/calendario/**/*.json",
+      "./data/baremo/**/*.json",
+      "./data/historico/**/*.json",
       "./data/catalogo-ciclos.json",
       "./data/busqueda-indice.json",
       "./data/busqueda-sugerencias.json",
