@@ -209,10 +209,13 @@ export default function FuentesPage() {
           <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <p>
             <strong className="font-semibold text-foreground">Procedencia y transparencia.</strong>{" "}
-            Las notas de corte parten de una recopilación propia a partir de fuentes públicas
-            compiladas (Educaweb) y se normalizan para esta web; las referencias visibles de cada
-            registro apuntan a la fuente oficial de la comunidad. Las notas son orientativas y
-            cambian cada curso: la información vinculante es la convocatoria oficial.
+            Las notas de corte de Grado Medio y Superior parten de una recopilación propia a partir
+            de fuentes públicas compiladas (Educaweb) y se normalizan para esta web; el Grado Básico
+            de Aragón, Madrid y La Rioja y los Cursos de Especialización de Castilla-La Mancha se
+            incorporan directamente de los documentos oficiales de cada administración. En Castilla-La
+            Mancha la nota de Especialización es el menor Total admitido en la adjudicación
+            definitiva oficial; en La Rioja, la menor Baremación admitida en el listado definitivo. Cada registro enlaza a su documento o página oficial de origen. Las notas son
+            orientativas y cambian cada curso: la información vinculante es la convocatoria oficial.
           </p>
         </div>
 

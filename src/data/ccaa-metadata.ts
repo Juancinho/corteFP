@@ -48,13 +48,15 @@ const BAREMO_GENERAL =
 const BAREMO_MINISTERIO =
   "La admisión se gestiona desde el Ministerio de Educación, Formación Profesional y Deportes. El baremo llega a 22 puntos: nota media (hasta 10) + hasta 8 por año de titulación y residencia + hasta 4 por modalidad o título preferente.";
 const BAREMO_MADRID =
-  "Madrid suma méritos a la nota media del título: hasta 5 puntos por el año de titulación, 5 por estudiar o residir en la Comunidad y 3 por una vía vinculada; en ciclos bilingües se añaden hasta 5 puntos por nivel de idioma. El máximo es 28.";
+  "Madrid suma méritos a la nota media del título: hasta 5 puntos por el año de titulación, 5 por estudiar o residir en la Comunidad y 3 por una vía vinculada; en ciclos bilingües se añaden hasta 5 puntos por nivel de idioma. El máximo es 28 en Grado Medio y Superior. En Grado Básico el baremo llega a 16: 10 si se cursó 3º de ESO o 5 si fue 2º, más hasta 6 por edad.";
+const BAREMO_CLM =
+  "En Grado Medio y Superior las notas se publican sobre 10. En los Cursos de Especialización el baremo llega a 22: nota media del título de acceso (hasta 10) más 12 puntos si se obtuvo en Castilla-La Mancha o 2 si se obtuvo fuera.";
 const BAREMO_CYL =
   "Baremo propio: a la nota media se suman hasta 5 puntos por modalidad de Bachillerato, 2 por materia preferente, 5 por un ciclo de Grado Medio de la misma opción, 2 por familia numerosa y hasta 2 por estudiar en Castilla y León. El máximo es 26 en Grado Superior y 16 en Grado Medio.";
 const BAREMO_CATALUNA =
   "La nota de acceso es la media del título o de la prueba. Si la modalidad de Bachillerato o la familia del Grado Medio es preferente, esa nota se multiplica por 1,7: la escala de Grado Superior llega a 17. En Grado Medio la escala es 10.";
 const BAREMO_RIOJA =
-  "Baremo sobre 70 en Grado Superior y sobre 80 en Grado Medio: incluye hasta 60 o 70 puntos por el año de titulación y hasta 10 puntos de nota media, además de los criterios de prioridad de la convocatoria.";
+  "Baremo sobre 70 en Grado Superior y sobre 80 en Grado Medio: incluye hasta 60 o 70 puntos por el año de titulación y hasta 10 puntos de nota media, además de los criterios de prioridad de la convocatoria. En Grado Básico la baremación llega a 90: 40 por centro de origen en La Rioja, 30 por 3º de ESO (10 por 2º), 10 por edad y la nota media.";
 
 /**
  * Las 17 comunidades autónomas + Ceuta y Melilla.
@@ -236,7 +238,7 @@ export const CCAA_METADATA: readonly CcaaMetadata[] = [
     color: "#b45309",
     colorSecundario: "#ef4444",
     escalaHabitual: 10,
-    sistemaBaremo: BAREMO_GENERAL,
+    sistemaBaremo: BAREMO_CLM,
     portalOficial: {
       nombre: "Junta de Comunidades de Castilla-La Mancha · EducaJCCM",
       url: "https://www.educa.jccm.es/es/fp",

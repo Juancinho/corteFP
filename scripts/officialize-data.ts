@@ -68,23 +68,44 @@ function main() {
       fechaActualizacion: existente?.fechaRecopilacion ?? fecha,
     };
 
+    const hostAdmision = new URL(meta.portalAdmision.url).hostname;
+    const esDocumentoOficialEspecifico = (url: string) => {
+      try {
+        const parsed = new URL(url);
+        return (
+          parsed.protocol === "https:" &&
+          parsed.hostname === hostAdmision &&
+          parsed.href !== meta.portalAdmision.url
+        );
+      } catch {
+        return false;
+      }
+    };
+
     const actualizado = {
       ...dataset,
       fuenteGeneral,
       origenCompilacion,
-      registros: dataset.registros.map((registro) => ({
-        ...registro,
-        admision: {
-          ...registro.admision,
-          fuente: meta.notasPublicas
-            ? { ...fuenteGeneral }
-            : {
-                nombre: meta.portalOficial.nombre,
-                url: meta.portalOficial.url,
-                fechaActualizacion: fuenteGeneral.fechaActualizacion,
-              },
-        },
-      })),
+      registros: dataset.registros.map((registro) => {
+        // Las notas incorporadas de documentos oficiales concretos (Excel/PDF de
+        // Aragón, Madrid o Castilla-La Mancha) conservan su enlace de origen.
+        if (meta.notasPublicas && esDocumentoOficialEspecifico(registro.admision.fuente.url)) {
+          return registro;
+        }
+        return {
+          ...registro,
+          admision: {
+            ...registro.admision,
+            fuente: meta.notasPublicas
+              ? { ...fuenteGeneral }
+              : {
+                  nombre: meta.portalOficial.nombre,
+                  url: meta.portalOficial.url,
+                  fechaActualizacion: fuenteGeneral.fechaActualizacion,
+                },
+          },
+        };
+      }),
     };
 
     fs.writeFileSync(ruta, `${JSON.stringify(actualizado, null, 2)}\n`, "utf8");

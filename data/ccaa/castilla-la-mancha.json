@@ -8,6 +8,11 @@
     "url": "https://educacion.castillalamancha.es/admision-de-alumnado/fp-presencial",
     "fechaActualizacion": "2026-12-14"
   },
+  "origenCompilacion": {
+    "nombre": "Educaweb · Notas de corte de Formación Profesional (recopilación pública inicial)",
+    "url": "https://www.educaweb.com/notas-corte/",
+    "fechaRecopilacion": "2026-12-14"
+  },
   "registros": [
     {
       "comunidadId": "castilla-la-mancha",
@@ -78252,11 +78257,874 @@
           "fechaActualizacion": "2026-12-14"
         }
       }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Albacete",
+      "localidad": "Aguas Nuevas",
+      "centro": {
+        "nombre": "CIFPPU Centro Integrado de F.P. Aguas Nuevas",
+        "codigoCentro": "02003508",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Aeronaves pilotadas de forma remota-Drones",
+        "codigoCiclo": "EDU-D2CE444",
+        "grado": "especializacion",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 17.58,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Albacete 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/ALBACETE%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Albacete",
+      "localidad": "Albacete",
+      "centro": {
+        "nombre": "IES Leonardo Da Vinci",
+        "codigoCentro": "EDU-A6ED615",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de aplicaciones en lenguaje Python",
+        "codigoCiclo": "EDU-9596E11",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 18.88,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Albacete 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/ALBACETE%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Albacete",
+      "localidad": "Albacete",
+      "centro": {
+        "nombre": "IES Leonardo Da Vinci",
+        "codigoCentro": "EDU-A6ED615",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Ciberseguridad en Entornos de las Tecnologías de la Información",
+        "codigoCiclo": "EDU-C084A9C",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 19.65,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Albacete 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/ALBACETE%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Albacete",
+      "localidad": "Albacete",
+      "centro": {
+        "nombre": "IES Leonardo Da Vinci",
+        "codigoCentro": "EDU-A6ED615",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Inteligencia Artificial y Big Data",
+        "codigoCiclo": "EDU-B53752A",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 19.47,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Albacete 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/ALBACETE%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Alcázar de San Juan",
+      "centro": {
+        "nombre": "IES Juan Bosco",
+        "codigoCentro": "EDU-D953ECF",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Ciberseguridad en Entornos de las Tecnologías de la Información",
+        "codigoCiclo": "EDU-C084A9C",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 18.71,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Ciudad Real",
+      "centro": {
+        "nombre": "IES Atenea",
+        "codigoCentro": "EDU-1258D47",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Modelado de la información en la construcción (BIM)",
+        "codigoCiclo": "EDU-C9A3752",
+        "grado": "especializacion",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 17.43,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Ciudad Real",
+      "centro": {
+        "nombre": "IES Maestre de Calatrava",
+        "codigoCentro": "EDU-B1452C5",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de videojuegos y realidad virtual",
+        "codigoCiclo": "EDU-70D3492",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 7.73,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Ciudad Real",
+      "centro": {
+        "nombre": "IES Maestre de Calatrava",
+        "codigoCentro": "EDU-B1452C5",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Inteligencia Artificial y Big Data",
+        "codigoCiclo": "EDU-B53752A",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 19.06,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Ciudad Real",
+      "centro": {
+        "nombre": "IES Maestre de Calatrava",
+        "codigoCentro": "EDU-B1452C5",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento y seguridad en sistemas de vehículos híbridos y eléctricos",
+        "codigoCiclo": "EDU-5EAC92B",
+        "grado": "especializacion",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 17.53,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Ciudad Real",
+      "centro": {
+        "nombre": "IES Santa María de Alarcos",
+        "codigoCentro": "EDU-924EF41",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Panadería y bollería artesanales",
+        "codigoCiclo": "EDU-FCCCD36",
+        "grado": "especializacion",
+        "familiaProfesional": "Hostelería y Turismo",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 17.58,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Manzanares",
+      "centro": {
+        "nombre": "IES Azuer",
+        "codigoCentro": "EDU-E592EA2",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación aditiva",
+        "codigoCiclo": "EDU-E98E0C6",
+        "grado": "especializacion",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 18.54,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Puertollano",
+      "centro": {
+        "nombre": "CIFPPU Virgen de Gracia",
+        "codigoCentro": "13002691",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de aplicaciones en lenguaje Python",
+        "codigoCiclo": "EDU-9596E11",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 9.36,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Puertollano",
+      "centro": {
+        "nombre": "CIFPPU Virgen de Gracia",
+        "codigoCentro": "13002691",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Ciberseguridad en Entornos de las Tecnologías de la Información",
+        "codigoCiclo": "EDU-C084A9C",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 10.45,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Puertollano",
+      "centro": {
+        "nombre": "CIFPPU Virgen de Gracia",
+        "codigoCentro": "13002691",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Inteligencia Artificial y Big Data",
+        "codigoCiclo": "EDU-B53752A",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 8.2,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Ciudad Real",
+      "localidad": "Tomelloso",
+      "centro": {
+        "nombre": "IES Francisco García Pavón",
+        "codigoCentro": "EDU-A4ADB2C",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Robótica colaborativa",
+        "codigoCiclo": "EDU-8A62383",
+        "grado": "especializacion",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 18.05,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Ciudad Real 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CIUDAD%20REAL%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Cuenca",
+      "localidad": "Cuenca",
+      "centro": {
+        "nombre": "CIFPPU Centro Integrado de Formación Profesional Nº1",
+        "codigoCentro": "16010042",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Ciberseguridad en Entornos de las Tecnologías de la Información",
+        "codigoCiclo": "EDU-C084A9C",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 8.18,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Cuenca 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CUENCA%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Cuenca",
+      "localidad": "Cuenca",
+      "centro": {
+        "nombre": "CIFPPU Centro Integrado de Formación Profesional Nº1",
+        "codigoCentro": "16010042",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Desarrollo de videojuegos y realidad virtual",
+        "codigoCiclo": "EDU-70D3492",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 17.95,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Cuenca 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CUENCA%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Cuenca",
+      "localidad": "Cuenca",
+      "centro": {
+        "nombre": "IES Lorenzo Hervás y Panduro",
+        "codigoCentro": "EDU-97117BF",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Cultivos Celulares",
+        "codigoCiclo": "EDU-7F3EB57",
+        "grado": "especializacion",
+        "familiaProfesional": "Química",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 19.13,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Cuenca 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/CUENCA%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Guadalajara",
+      "localidad": "Azuqueca de Henares",
+      "centro": {
+        "nombre": "IES Arcipreste de Hita",
+        "codigoCentro": "EDU-5761F8D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Ciberseguridad en Entornos de las Tecnologías de la Información",
+        "codigoCiclo": "EDU-C084A9C",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 18.41,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Guadalajara 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/GUADALAJARA%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Guadalajara",
+      "localidad": "Azuqueca de Henares",
+      "centro": {
+        "nombre": "IES Arcipreste de Hita",
+        "codigoCentro": "EDU-5761F8D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Inteligencia Artificial y Big Data",
+        "codigoCiclo": "EDU-B53752A",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 18.29,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Guadalajara 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/GUADALAJARA%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Guadalajara",
+      "localidad": "Azuqueca de Henares",
+      "centro": {
+        "nombre": "IES Profesor Domínguez Ortiz",
+        "codigoCentro": "EDU-6B366D0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Robótica colaborativa",
+        "codigoCiclo": "EDU-8A62383",
+        "grado": "especializacion",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 8.13,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Guadalajara 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/GUADALAJARA%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Guadalajara",
+      "localidad": "Guadalajara",
+      "centro": {
+        "nombre": "IES Luis de Lucena",
+        "codigoCentro": "EDU-7DB31D1",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Digitalización del Mantenimiento Industrial",
+        "codigoCiclo": "EDU-AC161C0",
+        "grado": "especializacion",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 8.08,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Guadalajara 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/GUADALAJARA%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Toledo",
+      "localidad": "Talavera de la Reina",
+      "centro": {
+        "nombre": "IES Ribera del Tajo",
+        "codigoCentro": "EDU-D6C9B90",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Inteligencia Artificial y Big Data",
+        "codigoCiclo": "EDU-B53752A",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 19.71,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Toledo 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/TOLEDO%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Toledo",
+      "localidad": "Toledo",
+      "centro": {
+        "nombre": "IES Alfonso X el Sabio",
+        "codigoCentro": "EDU-46E0F1E",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Audiodescripción y subtitulación",
+        "codigoCiclo": "EDU-38D50A0",
+        "grado": "especializacion",
+        "familiaProfesional": "Imagen y Sonido",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 18.56,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Toledo 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/TOLEDO%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Toledo",
+      "localidad": "Toledo",
+      "centro": {
+        "nombre": "IES Azarquiel",
+        "codigoCentro": "EDU-5262F00",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Ciberseguridad en Entornos de las Tecnologías de la Información",
+        "codigoCiclo": "EDU-C084A9C",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 17.86,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Toledo 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/TOLEDO%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Toledo",
+      "localidad": "Toledo",
+      "centro": {
+        "nombre": "IES Azarquiel",
+        "codigoCentro": "EDU-5262F00",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Inteligencia Artificial y Big Data",
+        "codigoCiclo": "EDU-B53752A",
+        "grado": "especializacion",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 19.23,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Toledo 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/TOLEDO%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Toledo",
+      "localidad": "Toledo",
+      "centro": {
+        "nombre": "CIFPPU Centro Integrado Formación Profesional Nº1",
+        "codigoCentro": "45014459",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento de vehículos híbridos y eléctricos",
+        "codigoCiclo": "EDU-EF3C7C9",
+        "grado": "especializacion",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 17.91,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Toledo 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/TOLEDO%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
+    },
+    {
+      "comunidadId": "castilla-la-mancha",
+      "provincia": "Toledo",
+      "localidad": "Toledo",
+      "centro": {
+        "nombre": "IES Universidad Laboral",
+        "codigoCentro": "EDU-FDB4734",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Digitalización del Mantenimiento Industrial",
+        "codigoCiclo": "EDU-AC161C0",
+        "grado": "especializacion",
+        "familiaProfesional": "Instalación y Mantenimiento",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2026-2027",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Titulación de acceso",
+        "notaCorte": 19.06,
+        "escalaMaxima": 22,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Junta de Comunidades de Castilla-La Mancha · Adjudicación definitiva Cursos de Especialización Toledo 2026-2027",
+          "url": "https://educacion.castillalamancha.es/sites/default/files/2026-09/TOLEDO%20adjudicaci%C3%B3n%20definitiva%20Cursos%20de%20Especializaci%C3%B3n%2015-09-2026.pdf",
+          "fechaActualizacion": "2026-09-15"
+        }
+      }
     }
-  ],
-  "origenCompilacion": {
-    "nombre": "Educaweb · Notas de corte de Formación Profesional (recopilación pública inicial)",
-    "url": "https://www.educaweb.com/notas-corte/",
-    "fechaRecopilacion": "2026-12-14"
-  }
+  ]
 }

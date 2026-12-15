@@ -79,9 +79,12 @@ export default async function CiclosPage({ searchParams }: CiclosPageProps) {
         Cobertura: {resumen.total} de {resumen.total} ciclos oficiales listados por TodoFP el 14 de
         diciembre de 2026. De ellos, {resumen.conNotas} tienen notas de corte cargadas en alguna de
         las 16 comunidades con datos y {resumen.sinNotas} todavía no tienen notas públicas cargadas
-        (incluidos los {resumen.porGrado.basico.total} de Grado Básico y los{" "}
-        {resumen.porGrado.especializacion.total} Cursos de Especialización, para los que todavía no
-        hay cortes publicados). Los ciclos sin notas enlazan a su ficha oficial para que ninguna
+        en las fuentes consultadas ({resumen.porGrado.basico.conNotas} de{" "}
+        {resumen.porGrado.basico.total} en Grado Básico, {resumen.porGrado.medio.conNotas} de{" "}
+        {resumen.porGrado.medio.total} en Grado Medio, {resumen.porGrado.superior.conNotas} de{" "}
+        {resumen.porGrado.superior.total} en Grado Superior y{" "}
+        {resumen.porGrado.especializacion.conNotas} de {resumen.porGrado.especializacion.total} en
+        Cursos de Especialización). Los ciclos sin notas enlazan a su ficha oficial para que ninguna
         titulación quede fuera.{" "}
         <Link
           href="/fuentes"

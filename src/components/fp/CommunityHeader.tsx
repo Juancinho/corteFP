@@ -63,7 +63,7 @@ export function CommunityHeader({
             {resumen.isSampleData && <SampleBadge />}
             {meta.escalaHabitual !== 10 && <EscalaBadge escalaMaxima={meta.escalaHabitual} />}
             <span>
-              Curso {resumen.curso ?? "—"}
+              {resumen.curso?.includes("·") ? "Cursos" : "Curso"} {resumen.curso ?? "-"}
               {resumen.fechaActualizacion ? ` · actualizado el ${formatFecha(resumen.fechaActualizacion)}` : ""}
             </span>
             <a

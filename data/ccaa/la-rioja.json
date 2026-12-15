@@ -8,6 +8,11 @@
     "url": "https://www.larioja.org/educarioja-fp/es/grado-superior",
     "fechaActualizacion": "2026-12-14"
   },
+  "origenCompilacion": {
+    "nombre": "Educaweb · Notas de corte de Formación Profesional (recopilación pública inicial)",
+    "url": "https://www.educaweb.com/notas-corte/",
+    "fechaRecopilacion": "2026-12-14"
+  },
   "registros": [
     {
       "comunidadId": "la-rioja",
@@ -4503,11 +4508,2517 @@
           "fechaActualizacion": "2026-12-14"
         }
       }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "C.I.P.F.P. Camino de Santiago",
+        "codigoCentro": "EDU-21F4ADF",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Cocina y Restauración",
+        "codigoCiclo": "EDU-1ED2100",
+        "grado": "basico",
+        "familiaProfesional": "Hostelería y Turismo",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 52.6,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "C.P.E.I.P.S. Amor Misericordioso",
+        "codigoCentro": "EDU-6D4AAAC",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática de Oficina",
+        "codigoCiclo": "EDU-359E535",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 0,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "Colegio Compañía de María La Enseñanza",
+        "codigoCentro": "EDU-8BD034B",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática de Oficina",
+        "codigoCiclo": "EDU-359E535",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 2",
+        "notaCorte": 87.2,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "Colegio Compañía de María La Enseñanza",
+        "codigoCentro": "EDU-8BD034B",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática de Oficina",
+        "codigoCiclo": "EDU-359E535",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 51.82,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "C.P.E.I.P.S. Escuelas Pías",
+        "codigoCentro": "EDU-42DCF59",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 81,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "C.P.E.I.P.S. Escuelas Pías",
+        "codigoCentro": "EDU-42DCF59",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 51.8,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Electricidad y Electrónica",
+        "codigoCiclo": "EDU-233B79F",
+        "grado": "basico",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 54.1,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Los Boscos",
+        "codigoCentro": "EDU-C4F24DF",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática y Comunicaciones",
+        "codigoCiclo": "EDU-4D97F59",
+        "grado": "basico",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 52.5,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Paula Montal",
+        "codigoCentro": "EDU-CB4FEE0",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática de Oficina",
+        "codigoCiclo": "EDU-359E535",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 87.3,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Paula Montal",
+        "codigoCentro": "EDU-CB4FEE0",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática de Oficina",
+        "codigoCiclo": "EDU-359E535",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 2",
+        "notaCorte": 83.83,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Paula Montal",
+        "codigoCentro": "EDU-CB4FEE0",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática de Oficina",
+        "codigoCiclo": "EDU-359E535",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 53,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Paula Montal",
+        "codigoCentro": "EDU-CB4FEE0",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Servicios Comerciales",
+        "codigoCiclo": "EDU-8A49604",
+        "grado": "basico",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 61.1,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Paula Montal",
+        "codigoCentro": "EDU-CB4FEE0",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Servicios Comerciales",
+        "codigoCiclo": "EDU-8A49604",
+        "grado": "basico",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 44.2,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "C.P.E.I.P.S. Purísima Concepción y Sta.María Micaela",
+        "codigoCentro": "EDU-1ADF68B",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 87.64,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "C.P.E.I.P.S. Purísima Concepción y Sta.María Micaela",
+        "codigoCentro": "EDU-1ADF68B",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 2",
+        "notaCorte": 64.11,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "C.P.E.I.P.S. Purísima Concepción y Sta.María Micaela",
+        "codigoCentro": "EDU-1ADF68B",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 55.27,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Electricidad y Electrónica",
+        "codigoCiclo": "EDU-233B79F",
+        "grado": "basico",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 62.4,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 60,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 63.6,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática y Comunicaciones",
+        "codigoCiclo": "EDU-4D97F59",
+        "grado": "basico",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 86.1,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática y Comunicaciones",
+        "codigoCiclo": "EDU-4D97F59",
+        "grado": "basico",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 53,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento de Vehículos",
+        "codigoCiclo": "EDU-FB8D430",
+        "grado": "basico",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 85.8,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento de Vehículos",
+        "codigoCiclo": "EDU-FB8D430",
+        "grado": "basico",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 63.7,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento de Vehículos",
+        "codigoCiclo": "EDU-FB8D430",
+        "grado": "basico",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 15,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 63.7,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "CPEIPS Sagrado Corazón",
+        "codigoCentro": "EDU-1B9E8F9",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 61.4,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "Colegio Santa María",
+        "codigoCentro": "EDU-8259A75",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática y Comunicaciones",
+        "codigoCiclo": "EDU-4D97F59",
+        "grado": "basico",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 55,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "Colegio Santa María",
+        "codigoCentro": "EDU-8259A75",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Informática y Comunicaciones",
+        "codigoCiclo": "EDU-4D97F59",
+        "grado": "basico",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 43,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "Colegio Santa Teresa",
+        "codigoCentro": "EDU-5564080",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 54.55,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "San Asensio",
+      "centro": {
+        "nombre": "CPES La Salle-La Estrella",
+        "codigoCentro": "EDU-5F7D269",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Actividades Agropecuarias",
+        "codigoCiclo": "EDU-1969AE3",
+        "grado": "basico",
+        "familiaProfesional": "Agraria",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 53.45,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "CPFPE Escuela Familiar Agraria la Planilla",
+        "codigoCentro": "EDU-9648134",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 2",
+        "notaCorte": 83.6,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "CPFPE Escuela Familiar Agraria la Planilla",
+        "codigoCentro": "EDU-9648134",
+        "titularidad": "concertado"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 65,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 85,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Batalla de Clavijo",
+        "codigoCentro": "EDU-E970B12",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 61.3,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Arnedo",
+      "centro": {
+        "nombre": "IES Celso Díaz",
+        "codigoCentro": "EDU-670D8FE",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Comerciales",
+        "codigoCiclo": "EDU-8A49604",
+        "grado": "basico",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 51.8,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Informática y Comunicaciones",
+        "codigoCiclo": "EDU-4D97F59",
+        "grado": "basico",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 52.13,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 85.9,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 46,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Comerciales",
+        "codigoCiclo": "EDU-8A49604",
+        "grado": "basico",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 86.3,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Comercio",
+        "codigoCentro": "EDU-79503A9",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Comerciales",
+        "codigoCiclo": "EDU-8A49604",
+        "grado": "basico",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 53.7,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 82.7,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 56.3,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 53.6,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Duques de Nájera",
+        "codigoCentro": "EDU-65DC852",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Peluquería y Estética",
+        "codigoCiclo": "EDU-0DFFCDB",
+        "grado": "basico",
+        "familiaProfesional": "Imagen Personal",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 0,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "I.E.S. Escultor Daniel",
+        "codigoCentro": "EDU-D295CDF",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Carpintería y Mueble",
+        "codigoCiclo": "EDU-6219FE3",
+        "grado": "basico",
+        "familiaProfesional": "Madera, Mueble y Corcho",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 0,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Fuenmayor",
+      "centro": {
+        "nombre": "I.E.S. Francisco Tomas y Valiente",
+        "codigoCentro": "EDU-7F5CFD2",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Electricidad y Electrónica",
+        "codigoCiclo": "EDU-233B79F",
+        "grado": "basico",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 65.2,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Electricidad y Electrónica",
+        "codigoCiclo": "EDU-233B79F",
+        "grado": "basico",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 23.48,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Electricidad y Electrónica",
+        "codigoCiclo": "EDU-233B79F",
+        "grado": "basico",
+        "familiaProfesional": "Electricidad y Electrónica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 53.8,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Informática y Comunicaciones",
+        "codigoCiclo": "EDU-4D97F59",
+        "grado": "basico",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 45.14,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Alfaro",
+      "centro": {
+        "nombre": "IES Gonzalo de Berceo",
+        "codigoCentro": "EDU-7D43B50",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 13,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Cervera del Río Alhama",
+      "centro": {
+        "nombre": "S.I.E.S. Seccion Cervera del Río Alhama-Ies Gonzalo de Berceo",
+        "codigoCentro": "EDU-30BECB1",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Comerciales",
+        "codigoCiclo": "EDU-8A49604",
+        "grado": "basico",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 51.9,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "I.E.S. Hermanos D'Elhuyar",
+        "codigoCentro": "EDU-92BB007",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Tapicería y Cortinaje",
+        "codigoCiclo": "EDU-721D739",
+        "grado": "basico",
+        "familiaProfesional": "Textil, Confección y Piel",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 83.91,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "I.E.S. Hermanos D'Elhuyar",
+        "codigoCentro": "EDU-92BB007",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Tapicería y Cortinaje",
+        "codigoCiclo": "EDU-721D739",
+        "grado": "basico",
+        "familiaProfesional": "Textil, Confección y Piel",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 22.75,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 10,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 2",
+        "notaCorte": 62.67,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 62.1,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento de Vehículos",
+        "codigoCiclo": "EDU-FB8D430",
+        "grado": "basico",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 52.82,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento de Vehículos",
+        "codigoCiclo": "EDU-FB8D430",
+        "grado": "basico",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 2",
+        "notaCorte": 74.6,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Inventor Cosme García",
+        "codigoCentro": "EDU-6D00A14",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Mantenimiento de Vehículos",
+        "codigoCiclo": "EDU-FB8D430",
+        "grado": "basico",
+        "familiaProfesional": "Transporte y Mantenimiento de Vehículos",
+        "modalidad": "presencial",
+        "turno": "tarde"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 54.3,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Agro-jardinería y Composiciones Florales",
+        "codigoCiclo": "EDU-166DA8D",
+        "grado": "basico",
+        "familiaProfesional": "Agraria",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 67.57,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Agro-jardinería y Composiciones Florales",
+        "codigoCiclo": "EDU-166DA8D",
+        "grado": "basico",
+        "familiaProfesional": "Agraria",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 2",
+        "notaCorte": 65.29,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Agro-jardinería y Composiciones Florales",
+        "codigoCiclo": "EDU-166DA8D",
+        "grado": "basico",
+        "familiaProfesional": "Agraria",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 72.67,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 81.73,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Lardero",
+      "centro": {
+        "nombre": "IES La Laboral",
+        "codigoCentro": "EDU-8BF36F0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 54.2,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 64.5,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 53.91,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 61.4,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Haro",
+      "centro": {
+        "nombre": "IES Manuel Bartolomé Cossío",
+        "codigoCentro": "EDU-5C9CAE0",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 53.91,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "I.E.S. Marco Fabio Quintiliano",
+        "codigoCentro": "EDU-4F5294B",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Comerciales",
+        "codigoCiclo": "EDU-8A49604",
+        "grado": "basico",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 54.6,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "I.E.S. Marco Fabio Quintiliano",
+        "codigoCentro": "EDU-4F5294B",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Comerciales",
+        "codigoCiclo": "EDU-8A49604",
+        "grado": "basico",
+        "familiaProfesional": "Comercio y Marketing",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 55.09,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Práxedes Mateo Sagasta",
+        "codigoCentro": "EDU-F396EBC",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Acceso y Conservación en Instalaciones Deportivas",
+        "codigoCiclo": "EDU-7A4AA58",
+        "grado": "basico",
+        "familiaProfesional": "Actividades Físicas y Deportivas",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 54,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Logroño",
+      "centro": {
+        "nombre": "IES Práxedes Mateo Sagasta",
+        "codigoCentro": "EDU-F396EBC",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Acceso y Conservación en Instalaciones Deportivas",
+        "codigoCiclo": "EDU-7A4AA58",
+        "grado": "basico",
+        "familiaProfesional": "Actividades Físicas y Deportivas",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 53.9,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Carpintería y Mueble",
+        "codigoCiclo": "EDU-6219FE3",
+        "grado": "basico",
+        "familiaProfesional": "Madera, Mueble y Corcho",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 55,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Carpintería y Mueble",
+        "codigoCiclo": "EDU-6219FE3",
+        "grado": "basico",
+        "familiaProfesional": "Madera, Mueble y Corcho",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 52.55,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 65.09,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Nájera",
+      "centro": {
+        "nombre": "IES Rey Don García",
+        "codigoCentro": "EDU-43ADA5D",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Servicios Administrativos",
+        "codigoCiclo": "EDU-8E693F2",
+        "grado": "basico",
+        "familiaProfesional": "Administración y Gestión",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 55.3,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 61.9,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Calahorra",
+      "centro": {
+        "nombre": "IES Valle del Cidacos",
+        "codigoCentro": "EDU-05B20A3",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Fabricación y Montaje",
+        "codigoCiclo": "EDU-A48F7F5",
+        "grado": "basico",
+        "familiaProfesional": "Fabricación Mecánica",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 82.83,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Santo Domingo de la Calzada",
+      "centro": {
+        "nombre": "IES Valle del Oja",
+        "codigoCentro": "EDU-CF6E978",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Informática y Comunicaciones",
+        "codigoCiclo": "EDU-4D97F59",
+        "grado": "basico",
+        "familiaProfesional": "Informática y Comunicaciones",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 42.86,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Arnedo",
+      "centro": {
+        "nombre": "IES Virgen de Vico",
+        "codigoCentro": "EDU-BC1CF0F",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Arreglo y Reparación de Artículos Textiles y de Piel",
+        "codigoCiclo": "EDU-609502B",
+        "grado": "basico",
+        "familiaProfesional": "Textil, Confección y Piel",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Otros Accesos 1",
+        "notaCorte": 61.5,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
+    },
+    {
+      "comunidadId": "la-rioja",
+      "provincia": "La Rioja",
+      "localidad": "Arnedo",
+      "centro": {
+        "nombre": "IES Virgen de Vico",
+        "codigoCentro": "EDU-BC1CF0F",
+        "titularidad": "publico"
+      },
+      "ciclo": {
+        "nombre": "Arreglo y Reparación de Artículos Textiles y de Piel",
+        "codigoCiclo": "EDU-609502B",
+        "grado": "basico",
+        "familiaProfesional": "Textil, Confección y Piel",
+        "modalidad": "presencial",
+        "turno": "manana"
+      },
+      "admision": {
+        "curso": "2025-2026",
+        "adjudicacion": "Adjudicación definitiva",
+        "viaAcceso": "Acceso general",
+        "notaCorte": 62.71,
+        "escalaMaxima": 90,
+        "estado": "con_corte",
+        "fuente": {
+          "nombre": "Gobierno de La Rioja · Listado definitivo de alumnado admitido en Grado Básico 2025-2026",
+          "url": "https://www.larioja.org/larioja-client/cm/educarioja-fp/images?idMmedia=1692473",
+          "fechaActualizacion": "2025-07-28"
+        }
+      }
     }
-  ],
-  "origenCompilacion": {
-    "nombre": "Educaweb · Notas de corte de Formación Profesional (recopilación pública inicial)",
-    "url": "https://www.educaweb.com/notas-corte/",
-    "fechaRecopilacion": "2026-12-14"
-  }
+  ]
 }

@@ -2,7 +2,7 @@
 
 Explorador y comparador de **notas de corte reales de Formación Profesional en España**. Mapa interactivo de las 17 comunidades autónomas + Ceuta y Melilla, filtros combinables, comparación con «Mi nota» y comparador de hasta 4 ciclos/centros.
 
-> **Datos reales, no inventados, y cobertura completa de ciclos.** La aplicación incluye 23.413 registros de notas de corte de 16 comunidades y **cada registro enlaza a la página oficial de admisión o de notas de corte de su comunidad** (las 19 referencias oficiales están en `/fuentes`). Además, el catálogo oficial de **TodoFP** está integrado al completo: **224 de 224 ciclos** de las **27 familias** profesionales en Grado Básico, Grado Medio, Grado Superior y Cursos de Especialización. De ellos, 153 tienen notas de corte cargadas en alguna comunidad y 71 (los 28 de Básico, los 38 de Especialización y 5 de GM/GS) se muestran en `/ciclos` y en el buscador con su ficha oficial, sin inventar notas. Las tres comunidades sin notas cargadas (Asturias, Extremadura y País Vasco) explican por qué su administración no publica listados abiertos de corte y enlazan a su canal oficial de admisión.
+> **Datos reales, no inventados, y cobertura completa de ciclos.** La aplicación incluye 23.974 registros de notas de corte de 16 comunidades y **cada registro enlaza a la página o documento oficial de admisión o de notas de corte de su comunidad** (las 19 referencias oficiales están en `/fuentes`). Además, el catálogo oficial de **TodoFP** está integrado al completo: **224 de 224 ciclos** de las **27 familias** profesionales en Grado Básico, Grado Medio, Grado Superior y Cursos de Especialización. De ellos, 190 tienen notas de corte cargadas en alguna comunidad y 34 (5 de Básico, 24 de Especialización y 5 de GM/GS) se muestran en `/ciclos` y en el buscador con su ficha oficial, sin inventar notas. Las tres comunidades sin notas cargadas (Asturias, Extremadura y País Vasco) explican por qué su administración no publica listados abiertos de corte y enlazan a su canal oficial de admisión.
 
 | Escritorio: mapa + inspector | Comunidad | Móvil |
 | --- | --- | --- |
@@ -30,12 +30,13 @@ npm run dev            # http://localhost:3000
 
 npm run typecheck      # TypeScript estricto
 npm run lint           # ESLint (Next core-web-vitals + TypeScript)
-npm test               # 35 pruebas de esquema, filtros, escalas, payload, búsqueda, datos reales, catálogo, fuentes oficiales y facetas
+npm test               # 36 pruebas de esquema, filtros, escalas, payload, búsqueda, datos reales, catálogo, fuentes oficiales y facetas
 npm run build          # build de producción
 npm run start          # servidor de producción
 
 npm run data:validate:all   # valida los 16 JSON de data/ccaa con Zod
 npm run data:officialize    # actualiza las referencias visibles a la web oficial de cada comunidad
+npm run data:extra-oficial  # incorpora Grado Básico (Aragón, Madrid, La Rioja) y Especialización (Castilla-La Mancha)
 npm run catalog:build       # regenera el catálogo oficial de TodoFP (224 ciclos)
 ```
 
@@ -175,38 +176,39 @@ Reglas que valida Zod (y que el repositorio vuelve a comprobar al cargar):
 
 | Comunidad | Escala | Motivo |
 | --- | --- | --- |
-| Madrid | **28** | Nota media (10) + hasta 5 por año de titulación + 5 por estudiar/residir en Madrid + 3 por vía vinculada + hasta 5 por idioma en ciclos bilingües |
+| Madrid | **28** en GM/GS / **16** en GB | GM/GS: nota media (10) + hasta 5 por año de titulación + 5 por estudiar/residir en Madrid + 3 por vía vinculada + hasta 5 por idioma en ciclos bilingües. GB: 10 por cursar 3.º de ESO o 5 por 2.º + hasta 6 por edad |
 | Cataluña | **17** en GS / **10** en GM | La nota de acceso se multiplica por 1,7 si la modalidad o familia es preferente |
 | Castilla y León | **26** en GS / **16** en GM | Baremo propio con modalidad, materia, familia numerosa, ciclo de GM y territorio |
-| La Rioja | **70** en GS / **80** en GM | Hasta 60/70 puntos por año de titulación + 10 de nota media |
+| Castilla-La Mancha | **10** en GM/GS / **22** en Especialización | Especialización: nota media del título de acceso (hasta 10) + 12 si se obtuvo en Castilla-La Mancha o 2 si fue fuera |
+| La Rioja | **70** en GS / **80** en GM / **90** en GB | GM/GS: hasta 60/70 puntos por año de titulación + 10 de nota media. GB: 40 por centro de origen en La Rioja + 30 por 3.º de ESO (10 por 2.º) + 10 por edad + nota media |
 | Ceuta y Melilla | **22** | Nota media (10) + hasta 8 por año/residencia + hasta 4 por modalidad o título preferente |
-| Resto | **10** | Nota de corte sobre 10 |
+| Resto | **10** | Nota de corte sobre 10 (incluido el Grado Básico de Aragón) |
 
 La tabla, el comparador y la ficha muestran siempre la escala original (`/28`, `/70`…) y un badge explicativo cuando difiere de 10. El slider «Mi nota» cambia automáticamente de escala al elegir Grado Medio o Grado Superior en las comunidades que mezclan baremos. La normalización a base 10 solo se usa para resumir rangos que mezclan escalas o para el «corte más bajo» del comparador.
 
 ---
 
-## 5. Datos reales incluidos (14/12/2026)
+## 5. Datos reales incluidos (15/12/2026)
 
 | Comunidad | Registros | Ciclos | Centros | Curso | Escala |
 | --- | ---: | ---: | ---: | --- | --- |
 | Andalucía | 5.221 | 265 | 631 | 2025-2026 | 10 |
-| Aragón | 768 | 113 | 97 | 2025-2026 | 10 |
+| Aragón | 887 | 133 | 125 | 2025-2026 | 10 |
 | Illes Balears | 393 | 92 | 80 | 2025-2026 | 10 |
 | Canarias | 787 | 113 | 126 | 2023-2024 | 10 |
 | Cantabria | 267 | 108 | 55 | 2025-2026 | 10 |
-| Castilla-La Mancha | 2.524 | 109 | 135 | 2025-2026 | 10 |
+| Castilla-La Mancha | 2.552 | 123 | 139 | 2025-2026 · 2026-2027 | 10 / 22 |
 | Castilla y León | 2.311 | 117 | 185 | 2025-2026 | 16 / 26 |
 | Cataluña | 3.797 | 171 | 383 | 2025-2026 | 10 / 17 |
 | Ceuta | 51 | 42 | 6 | 2025-2026 | 22 |
 | Comunidad Valenciana | 2.608 | 113 | 277 | 2025-2026 | 10 |
 | Galicia | 800 | 111 | 186 | 2023-2024 | 10 |
-| La Rioja | 145 | 69 | 26 | 2025-2026 | 70 / 80 |
-| Madrid | 1.667 | 182 | 246 | 2025-2026 | 28 |
+| La Rioja | 226 | 83 | 35 | 2025-2026 | 70 / 80 / 90 |
+| Madrid | 2.000 | 201 | 316 | 2025-2026 | 16 / 28 |
 | Melilla | 36 | 33 | 7 | 2025-2026 | 22 |
 | Región de Murcia | 1.388 | 140 | 114 | 2025-2026 | 10 |
 | Navarra | 650 | 135 | 29 | 2025-2026 | 10 |
-| **Total** | **23.413** | — | — | — | — |
+| **Total** | **23.974** | — | — | — | — |
 
 ### Fuentes oficiales por territorio
 
@@ -215,9 +217,9 @@ La referencia visible de cada registro (ficha, comparador, ficha de comunidad y 
 | Territorio | Referencia oficial | Estado |
 | --- | --- | --- |
 | Andalucía | [Escolarización FP](https://www.juntadeandalucia.es/educacion/portales/web/escolarizacion/formacion-profesional) | 5.221 registros |
-| Aragón | [Proceso de admisión a FP](https://educa.aragon.es/-/admisionfp) | 768 registros |
+| Aragón | [Proceso de admisión a FP](https://educa.aragon.es/-/admisionfp) | 887 registros (incluye Grado Básico oficial) |
 | Asturias | [Admisión FP presencial, semipresencial y virtual](https://www.educastur.es/estudiantes/fp/admision-presencial) | Sin listado público: consulta individual (DNI + SMS) |
-| Castilla-La Mancha | [Admisión FP presencial](https://educacion.castillalamancha.es/admision-de-alumnado/fp-presencial) | 2.524 registros |
+| Castilla-La Mancha | [Admisión FP presencial](https://educacion.castillalamancha.es/admision-de-alumnado/fp-presencial) | 2.552 registros (incluye Especialización 2026-2027) |
 | Castilla y León | [Admisión FP](https://www.educa.jcyl.es/fp/es/admision-alumnado-87329/calendario-admision-matricula) | 2.311 registros |
 | Cataluña | [Preinscripció FP](https://preinscripcio.gencat.cat/ca/inici) | 3.797 registros |
 | Ceuta | [Admisión FP Ceuta](https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/ceuta/formacionprofesional/admision-fp/admision-presencial.html) | 51 registros |
@@ -225,35 +227,42 @@ La referencia visible de cada registro (ficha, comparador, ficha de comunidad y 
 | Extremadura | [Admisión Grado Medio y Superior](https://www.educarex.es/fp/admision-grado-medio-superior.html) | Sin listado público: listados en Rayuela |
 | Galicia | [Admisión FP 2026-2027](https://www.edu.xunta.gal/fp/admision-fp-26-27) | 800 registros |
 | Illes Balears | [Cercador de notes de tall](https://www.caib.es/sites/fp/ca/cercador_notes_de_tall/) | 393 registros |
-| La Rioja | [FP Grado Superior](https://www.larioja.org/educarioja-fp/es/grado-superior) | 145 registros |
-| Madrid | [Admisión en Formación Profesional](https://www.comunidad.madrid/educacion/admision-formacion-profesional) | 1.667 registros |
+| La Rioja | [FP Grado Superior](https://www.larioja.org/educarioja-fp/es/grado-superior) | 226 registros (incluye Grado Básico oficial) |
+| Madrid | [Admisión en Formación Profesional](https://www.comunidad.madrid/educacion/admision-formacion-profesional) | 2.000 registros (incluye Grado Básico oficial) |
 | Melilla | [Admisión FP Melilla](https://www.educacionfpydeportes.gob.es/contenidos/ba/ceuta-melilla/melilla/portada/formacion-profesional/admision-alumnos-fp.html) | 36 registros |
 | Navarra | [Admisión Grado Superior](https://www.educacion.navarra.es/web/dpto/admisi%C3%B3n-gs) | 650 registros |
 | País Vasco | [Proceso de adjudicación de plazas](https://www.euskadi.eus/informacion/proceso-de-adjudicacion-de-plazas-en-ciclos-formativos-de-fp/web01-a2hlanhz/es/) | Sin listado público: consulta individual en Ikasgunea |
 | Región de Murcia | [Admisión a ciclos formativos de FP](https://www.carm.es/web/pagina?IDCONTENIDO=23242&IDTIPO=100&RASTRO=c816$m17010) | 1.388 registros |
 
-- **Referencia visible y procedencia:** cada registro guarda en `admision.fuente` la página oficial de su comunidad (la misma que enlazan la ficha, el comparador y `/fuentes`). La recopilación inicial de los 23.413 registros se hizo el 14/12/2026 a partir de las páginas públicas de Educaweb, que a su vez recopila datos de las administraciones educativas; esa procedencia queda registrada en `origenCompilacion` de cada dataset y explicada en `/fuentes`, pero ninguna referencia visible en la interfaz enlaza a Educaweb.
+- **Referencia visible y procedencia:** cada registro guarda en `admision.fuente` la página o el documento oficial de su comunidad (la misma que enlazan la ficha, el comparador y `/fuentes`). La recopilación inicial de 23.413 registros se hizo el 14/12/2026 a partir de las páginas públicas de Educaweb, que a su vez recopila datos de las administraciones educativas; esa procedencia queda registrada en `origenCompilacion` de cada dataset. Los 561 registros restantes proceden directamente de documentos oficiales (ver más abajo) y cada uno conserva el enlace exacto al Excel/PDF de origen en `admision.fuente`. Ninguna referencia visible en la interfaz enlaza a Educaweb.
 - **Comunidades sin notas cargadas:** Asturias, Extremadura y País Vasco. Sus administraciones no publican un listado abierto de notas de corte por ciclo: Asturias publica baremo y adjudicación mediante consulta individual (DNI + código SMS); Extremadura publica los listados en Rayuela (acceso restringido); Euskadi consulta la adjudicación en Ikasgunea. La ficha explica el motivo y enlaza a la página oficial de admisión y al portal de FP, sin cifras inventadas.
-- **Códigos `EDU-`:** la fuente compilada no publica códigos oficiales de centro ni de ciclo en esas fichas. Para no inventar códigos oficiales, el scraper genera claves internas estables con prefijo `EDU-` y la interfaz las oculta. Los nombres de centros, ciclos, familias y localidades sí son los publicados; las localidades que aparecen como barrios o con erratas se resolvieron contra el municipio del INE o el centro educativo (ver `ALIAS_LOCALIDADES` en el scraper).
-- **Vías codificadas:** en Andalucía, Aragón, Castilla y León, Castilla-La Mancha, Cataluña, Comunidad Valenciana, Murcia y Navarra la fuente agrupa cupos con códigos (`A`, `1A`, `2B`…). Se conservan como `Cupo A`, `Cupo 1A`… en `viaAcceso`; en el resto se usa la etiqueta literal de la fuente (`Bachillerato`, `ESO`, `Técnico (GM)`…).
-- **Básico y Especialización:** no hay notas públicas cargadas de estos niveles (la fuente compilada solo recoge Grado Medio y Grado Superior). Sí están todos sus ciclos en el catálogo oficial (ver abajo) y el esquema, los filtros, las badges y las escalas ya soportan `basico` y `especializacion`: al añadir registros con esos grados aparecen automáticamente.
+- **Códigos `EDU-`:** la fuente compilada no publica códigos oficiales de centro ni de ciclo en esas fichas. Para no inventar códigos oficiales, el scraper genera claves internas estables con prefijo `EDU-` y la interfaz las oculta. Los centros de Madrid y Castilla-La Mancha incorporados desde documentos oficiales sí llevan su código oficial de centro. Los nombres de centros, ciclos, familias y localidades son los publicados; las localidades que aparecen como barrios o con erratas se resolvieron contra el municipio del INE o el centro educativo (ver `ALIAS_LOCALIDADES` en el scraper).
+- **Vías codificadas:** en Andalucía, Aragón, Castilla y León, Castilla-La Mancha, Cataluña, Comunidad Valenciana, Murcia y Navarra la fuente compilada agrupa cupos con códigos (`A`, `1A`, `2B`…). Se conservan como `Cupo A`, `Cupo 1A`… en `viaAcceso`; en el resto se usa la etiqueta literal de la fuente (`Bachillerato`, `ESO`, `Técnico (GM)`…).
+- **Grado Básico y Cursos de Especialización (561 registros oficiales):**
+  - **Aragón, Grado Básico 2025-2026** (119 registros, 21 ciclos): Excel oficial «Notas de corte FPB 2025-2026» publicado en `educa.aragon.es`. Solo se incorporan las ofertas de 1.º con nota numérica; las filas «NV» (todas las solicitudes admitidas, sin nota) no se convierten en cifras.
+  - **Madrid, Grado Básico 2025-2026** (333 registros, 19 ciclos): PDF oficial «Baremo de corte para acceso a ciclos formativos. Grado Básico». Baremo máximo 16.
+  - **La Rioja, Grado Básico 2025-2026** (81 registros, 15 ciclos): listado definitivo oficial de alumnado admitido. La nota de cada grupo (centro, ciclo, turno y cupo) es la menor `Baremación` admitida (máximo 90). El PDF original incluye datos personales; el script solo agrega la puntuación mínima y no guarda ningún dato identificativo.
+  - **Castilla-La Mancha, Cursos de Especialización 2026-2027** (28 registros, 14 ciclos): cinco PDF de adjudicación definitiva (uno por provincia). La nota es el menor `Total` admitido por centro y curso (escala 22). Se conserva el curso 2026-2027 en cada registro y la Comunidad muestra ambos cursos (2025-2026 · 2026-2027) sin ocultar ninguno.
+  - El esquema, los filtros, las badges, el payload y el comparador ya soportan los cuatro grados y escalas por registro; `npm run data:extra-oficial` regenera e incorpora estos datos de forma idempotente (requiere `pdftotext` de Poppler para los PDF).
 
 ### Cobertura del catálogo oficial (TodoFP)
 
-El catálogo se genera con `scripts/build-catalog.mjs` leyendo las 27 familias de TodoFP y se valida con Zod (`CatalogoCiclosSchema`). Después se cruza con los 23.413 registros reales para saber qué ciclos tienen notas y en qué comunidades.
+El catálogo se genera con `scripts/build-catalog.mjs` leyendo las 27 familias de TodoFP y se valida con Zod (`CatalogoCiclosSchema`). Después se cruza con los 23.974 registros reales para saber qué ciclos tienen notas y en qué comunidades.
 
 | Nivel | Ciclos oficiales | Con notas cargadas | Sin notas publicadas |
 | --- | ---: | ---: | ---: |
-| Grado Básico | 28 | 0 | 28 |
+| Grado Básico | 28 | 23 | 5 |
 | Grado Medio | 64 | 62 | 2 |
 | Grado Superior | 94 | 91 | 3 |
-| Cursos de Especialización | 38 | 0 | 38 |
-| **Total** | **224** | **153** | **71** |
+| Cursos de Especialización | 38 | 14 | 24 |
+| **Total** | **224** | **190** | **34** |
 
-- **224 de 224 ciclos oficiales** están en `/ciclos` y en el buscador global (los 71 sin notas se añaden al índice como «Sin notas publicadas» y enlazan a su ficha oficial de TodoFP y a «Dónde estudiarlo»).
-- Los 153 ciclos con notas enlazan directamente a la comunidad con más registros y al filtro exacto de esa oferta.
+- **224 de 224 ciclos oficiales** están en `/ciclos` y en el buscador global (los 34 sin notas se añaden al índice como «Sin notas publicadas» y enlazan a su ficha oficial de TodoFP y a «Dónde estudiarlo»).
+- Los 190 ciclos con notas enlazan directamente a la comunidad con más registros y al filtro exacto de esa oferta.
 - Las dos únicas titulaciones de la nueva familia **Inteligencia Artificial y Data** («Aprendizaje automático: gestión de datos y entrenamiento» y «Aprendizaje automático: instalación, despliegue y explotación de sistemas») aparecen en `/ciclos` y en el buscador con el estado «Sin notas publicadas»; la familia se muestra en la home como «Sin notas · 2 oficiales».
-- Los 5 ciclos de GM/GS sin notas cargadas son: Procesado y Transformación de la Madera (GM), Servicios Funerarios (GM), Diseño y construcción artesanal de instrumentos musicales de cuerda (GS), Mantenimiento Aeromecánico de Aviones con Motor de Pistón (GS) y Mantenimiento Aeromecánico de Helicópteros con Motor de Pistón (GS).
+- Los 5 ciclos de GM/GS sin notas cargadas son títulos de nueva implantación: Procesado y Transformación de la Madera (GM), Servicios Funerarios (GM), Diseño y construcción artesanal de instrumentos musicales de cuerda (GS), Mantenimiento Aeromecánico de Aviones con Motor de Pistón (GS) y Mantenimiento Aeromecánico de Helicópteros con Motor de Pistón (GS).
+- Los 5 ciclos de Grado Básico sin notas públicas localizadas son: Alojamiento y Lavandería, Actividades Marítimo-Pesqueras, Mantenimiento de Embarcaciones Deportivas y de Recreo, Actividades Domésticas y Limpieza de Edificios y Vidriería y Alfarería. (Aragón sí publica «Actividades Domésticas…», pero solo con centros que admitieron a todas las solicitudes sin nota numérica; no se inventa un corte.)
+- Los 24 Cursos de Especialización sin notas localizadas no tienen adjudicación pública con puntuaciones en las fuentes consultadas; en Castilla-La Mancha, además, el único grupo de «Fabricación Inteligente» no tuvo alumnado admitido en la adjudicación definitiva.
 
 ---
 
@@ -314,7 +323,8 @@ npm run data:validate:all
 
 ### Otras herramientas
 
-- `npm run data:officialize` sincroniza las referencias visibles de los 16 JSON con `portalAdmision` de `src/data/ccaa-metadata.ts` sin tocar las notas.
+- `npm run data:officialize` sincroniza las referencias visibles de los 16 JSON con `portalAdmision` de `src/data/ccaa-metadata.ts` sin tocar las notas y conserva los enlaces a documentos oficiales concretos incorporados con `data:extra-oficial`.
+- `npm run data:extra-oficial` descarga (con caché en `.cache/oficial/`) y lee los documentos oficiales de Grado Básico de Aragón (Excel), Madrid y La Rioja (PDF) y de Cursos de Especialización de Castilla-La Mancha (PDF), agrega las notas y las fusiona de forma idempotente en los JSON de `data/ccaa/`. Necesita `pdftotext` (Poppler) instalado para extraer el texto de los PDF; los datos personales de los listados de La Rioja y Castilla-La Mancha no se guardan.
 - `npm run catalog:build` regenera `data/catalogo-ciclos.json` desde las 27 familias de TodoFP (224 ciclos; sin notas de corte).
 - `npm run map:build` regenera `src/data/spain-ccaa.topo.json` y `src/data/ccaa-siluetas.json` desde el GeoJSON de comunidades (incluye Ceuta y Melilla).
 - `npm run data:validate -- --help` muestra todas las opciones.
@@ -326,7 +336,7 @@ npm run data:validate:all
 
 - **Capa de datos desacoplada:** `src/data/repository.ts` lee, valida con Zod, detecta duplicados y calcula resúmenes por comunidad, grado y familia; la UI nunca lee archivos directamente.
 - **Carga ligera en móvil:**
-  - El índice global (5.727 destinos, ~1,8 MB, incluidos los 71 ciclos oficiales sin notas) **nunca sale del servidor**: viaja memorizado en el proceso y se consulta con `/api/busqueda`. Sin `q` devuelve unas sugerencias curadas de pocos KB; con `q` filtra en servidor y devuelve solo los mejores resultados agrupados y el total. El diálogo (`SearchDialog`) se carga con `next/dynamic()` como chunk aparte y cancela peticiones obsoletas con `AbortController`.
+  - El índice global (~5.800 destinos, ~1,8 MB, incluidos los 34 ciclos oficiales sin notas) **nunca sale del servidor**: viaja memorizado en el proceso y se consulta con `/api/busqueda`. Sin `q` devuelve unas sugerencias curadas de pocos KB; con `q` filtra en servidor y devuelve solo los mejores resultados agrupados y el total. El diálogo (`SearchDialog`) se carga con `next/dynamic()` como chunk aparte y cancela peticiones obsoletas con `AbortController`.
   - Los registros de una comunidad se envían comprimidos en formato columnar v2 con diccionarios (`src/lib/payload.ts`): Andalucía pasa de ~4,5 MB a menos de 350 KB de HTML; la home y los paneles usan además payloads reducidos y memorizados.
   - En las fichas, los enlaces a OpenStreetMap usan una consulta limpia (centro, localidad y «España», sin duplicar provincia) y se acompañan de «Cómo llegar» y «Ver en Google Maps». Si el registro oficial trae `web` del centro o `webCiclo`, se enlazan directamente; si no, se ofrece una búsqueda acotada del ciclo en la web del centro.
   - La tabla pagina de 10 en 10; el filtrado usa `useDeferredValue` y muestra esqueletos mientras trabaja.
@@ -346,7 +356,7 @@ npm run data:validate:all
 - **Formularios:** inputs con `aria-label`, `name`, `autoComplete="off"` y `spellCheck={false}` en búsquedas; selects nativos con fondo y color explícitos; toggles con `aria-pressed`.
 - **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
 - **Motion:** muelles 320/30, `layoutId` en la pestaña activa, entrada escalonada de familias, `AnimatePresence` en panel de comunidad y tooltip; `prefers-reduced-motion` desactiva animaciones y `MotionConfig reducedMotion="user"` respeta la preferencia del sistema.
-- **Pruebas:** 35 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.413 registros reales, cobertura de los 224 ciclos oficiales y fuentes oficiales de los 19 territorios).
+- **Pruebas:** 36 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios y escalas propias del Grado Básico y los Cursos de Especialización).
 
 ---
 

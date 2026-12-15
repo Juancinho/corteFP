@@ -212,7 +212,7 @@ export function getResumenComunidad(id: ComunidadId): ResumenComunidad {
     }),
   ) as Record<Grado, ResumenGrado>;
 
-  const cursos = [...new Set(registros.map((r) => r.admision.curso))].sort().reverse();
+  const cursos = [...new Set(registros.map((r) => r.admision.curso))].sort();
   const fechas = registros
     .map((r) => r.admision.fuente.fechaActualizacion)
     .concat(dataset.fuenteGeneral?.fechaActualizacion ?? [])
@@ -266,7 +266,9 @@ export function getResumenComunidad(id: ComunidadId): ResumenComunidad {
     registrosConCorte: registros.filter(
       (r) => r.admision.estado === "con_corte" && r.admision.notaCorte !== null,
     ).length,
-    curso: cursos[0] ?? null,
+    // Si una comunidad mezcla cursos (p. ej. grados D de 2025-2026 y cursos
+    // de especialización de 2026-2027), se muestran todos sin ocultar ninguno.
+    curso: cursos.length > 0 ? cursos.join(" · ") : null,
     fechaActualizacion: fechas[fechas.length - 1] ?? null,
     porGrado,
     rangoGeneral: getRangoNotas(registros),

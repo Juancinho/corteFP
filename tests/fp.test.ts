@@ -353,7 +353,7 @@ describe("datos reales cargados", () => {
       }
       total += registros.length;
     }
-    expect(total).toBe(23413);
+    expect(total).toBe(23974);
   });
 
   it("las opciones de filtro salen de los datos reales", () => {
@@ -392,10 +392,10 @@ describe("catálogo oficial completo de TodoFP", () => {
     expect(new Set(catalogo.map((c) => c.id)).size).toBe(224);
     expect(resumen.familias).toBe(27);
     expect(resumen.porGrado).toEqual({
-      basico: { total: 28, conNotas: 0 },
+      basico: { total: 28, conNotas: 23 },
       medio: { total: 64, conNotas: 62 },
       superior: { total: 94, conNotas: 91 },
-      especializacion: { total: 38, conNotas: 0 },
+      especializacion: { total: 38, conNotas: 14 },
     });
     expect(resumen.conNotas + resumen.sinNotas).toBe(224);
     expect(catalogo.every((c) => c.urlTodoFp.startsWith("https://www.todofp.es/"))).toBe(true);
@@ -414,7 +414,7 @@ describe("catálogo oficial completo de TodoFP", () => {
 
   it("marca disponibilidad real en los ciclos con notas y enlaza a una comunidad válida", () => {
     const conNotas = catalogo.filter((c) => c.disponible);
-    expect(conNotas).toHaveLength(153);
+    expect(conNotas).toHaveLength(190);
     for (const ciclo of conNotas) {
       expect(ciclo.totalRegistros).toBeGreaterThan(0);
       expect(ciclo.totalCentros).toBeGreaterThan(0);
@@ -493,8 +493,9 @@ describe("fuentes oficiales", () => {
     }
   });
 
-  it("cada registro enlaza a la página oficial de su comunidad y conserva el origen de la recopilación", () => {
+  it("cada registro enlaza a la página o documento oficial de su comunidad y conserva el origen de la recopilación", () => {
     let registrosRevisados = 0;
+    let documentosOficialesEspecificos = 0;
     for (const resumen of conDatos) {
       const meta = CCAA_METADATA.find((m) => m.id === resumen.id)!;
       expect(resumen.urlAdmision).toBe(meta.portalAdmision.url);
@@ -503,16 +504,55 @@ describe("fuentes oficiales", () => {
       if (archivo.estado !== "ok") continue;
       expect(archivo.data.fuenteGeneral?.url).toBe(meta.portalAdmision.url);
       expect(archivo.data.origenCompilacion?.url).toMatch(/^https:\/\/www\.educaweb\.com\//);
+      const hostOficial = new URL(meta.portalAdmision.url).hostname;
       for (const registro of archivo.data.registros) {
-        expect(registro.admision.fuente.url, `${resumen.id}: ${registro.centro.nombre}`).toBe(
-          meta.portalAdmision.url,
-        );
-        expect(esOficial(registro.admision.fuente.url)).toBe(true);
-        expect(registro.admision.fuente.nombre).toBe(meta.portalAdmision.nombre);
+        const fuente = registro.admision.fuente;
+        expect(esOficial(fuente.url), `${resumen.id}: ${registro.centro.nombre}`).toBe(true);
+        expect(new URL(fuente.url).hostname, `${resumen.id}: ${registro.centro.nombre}`).toBe(hostOficial);
+        expect(fuente.nombre.length).toBeGreaterThan(8);
+        if (fuente.url !== meta.portalAdmision.url) {
+          expect(fuente.nombre, `${resumen.id}: ${registro.centro.nombre}`).not.toBe(meta.portalAdmision.nombre);
+          documentosOficialesEspecificos += 1;
+        } else {
+          expect(fuente.nombre).toBe(meta.portalAdmision.nombre);
+        }
         registrosRevisados += 1;
       }
     }
-    expect(registrosRevisados).toBe(23413);
+    expect(registrosRevisados).toBe(23974);
+    expect(documentosOficialesEspecificos).toBe(561);
+  });
+
+  it("incorpora Grado Básico y Cursos de Especialización desde documentos oficiales con su escala propia", () => {
+    const aragon = getRegistrosComunidad("aragon").filter((r) => r.ciclo.grado === "basico");
+    const madrid = getRegistrosComunidad("madrid").filter((r) => r.ciclo.grado === "basico");
+    const rioja = getRegistrosComunidad("la-rioja").filter((r) => r.ciclo.grado === "basico");
+    const clm = getRegistrosComunidad("castilla-la-mancha").filter(
+      (r) => r.ciclo.grado === "especializacion",
+    );
+    expect(aragon).toHaveLength(119);
+    expect(madrid).toHaveLength(333);
+    expect(rioja).toHaveLength(81);
+    expect(clm).toHaveLength(28);
+    expect(new Set(aragon.map((r) => r.admision.escalaMaxima))).toEqual(new Set([10]));
+    expect(new Set(madrid.map((r) => r.admision.escalaMaxima))).toEqual(new Set([16]));
+    expect(new Set(rioja.map((r) => r.admision.escalaMaxima))).toEqual(new Set([90]));
+    expect(new Set(clm.map((r) => r.admision.escalaMaxima))).toEqual(new Set([22]));
+    expect(aragon.every((r) => r.admision.curso === "2025-2026")).toBe(true);
+    expect(madrid.every((r) => r.admision.curso === "2025-2026")).toBe(true);
+    expect(rioja.every((r) => r.admision.curso === "2025-2026")).toBe(true);
+    expect(clm.every((r) => r.admision.curso === "2026-2027")).toBe(true);
+    expect(clm.every((r) => r.admision.adjudicacion === "Adjudicación definitiva")).toBe(true);
+    expect([...aragon, ...madrid, ...rioja, ...clm].every((r) => r.admision.notaCorte !== null)).toBe(true);
+    const resumenClm = resumenes.find((r) => r.id === "castilla-la-mancha")!;
+    expect(resumenClm.curso).toContain("2025-2026");
+    expect(resumenClm.curso).toContain("2026-2027");
+    const catalogo = getCatalogoCiclos();
+    const basicoSinNotas = catalogo.filter((c) => c.grado === "basico" && !c.disponible);
+    expect(basicoSinNotas).toHaveLength(5);
+    expect(basicoSinNotas.map((c) => c.nombreCorto)).toContain("Alojamiento y Lavandería");
+    expect(catalogo.find((c) => c.grado === "basico" && c.nombreCorto === "Tapicería y Cortinaje")?.disponible).toBe(true);
+    expect(catalogo.find((c) => c.grado === "basico" && c.nombreCorto === "Cocina y Restauración")?.disponible).toBe(true);
   });
 
   it("las comunidades sin notas no tienen dataset inventado", () => {

@@ -16,7 +16,8 @@
     "data:scrape": "node scripts/scrape-educaweb.mjs && npm run data:officialize",
     "data:scrape:offline": "node scripts/scrape-educaweb.mjs --cache=.cache/educaweb --delay=0 && npm run data:officialize",
     "catalog:build": "node scripts/build-catalog.mjs",
-    "data:officialize": "tsx scripts/officialize-data.ts"
+    "data:officialize": "tsx scripts/officialize-data.ts",
+    "data:extra-oficial": "tsx scripts/ingest-extra-oficial.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.4",
