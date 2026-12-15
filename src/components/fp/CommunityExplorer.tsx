@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useDeferredValue } from "react";
 import dynamic from "next/dynamic";
+import { Info, X } from "lucide-react";
 
 import { FilterBar, filtrosIniciales, type FiltrosUI } from "@/components/fp/FilterBar";
 import { MiNotaDialog } from "@/components/fp/MiNotaDialog";
@@ -43,6 +44,12 @@ import {
 } from "@/lib/nota-explorer";
 import { redondearNota, type DatosPerfilNota, type PerfilNota } from "@/lib/nota-perfil";
 import { descomprimirRegistros, type PayloadComunidad } from "@/lib/payload";
+import { detectarConsultaDesdeUrl } from "@/lib/recent-history";
+import {
+  registrarCentroDesdeFiltro,
+  registrarCentroDesdeRegistro,
+  registrarCiclo,
+} from "@/lib/recent-history-store";
 import type {
   ComunidadId,
   FiltrosComunidad,
@@ -208,6 +215,7 @@ export function CommunityExplorer({
   const [detalleOpen, setDetalleOpen] = React.useState(false);
   const [urlLista, setUrlLista] = React.useState(false);
   const [detalleMontado, setDetalleMontado] = React.useState(false);
+  const [avisoRegistro, setAvisoRegistro] = React.useState<string | null>(null);
   const ultimoSearchRef = React.useRef<string | null>(null);
   const inicializadoRef = React.useRef(false);
   const ultimoValorActivoRef = React.useRef<number | null>(null);
@@ -218,6 +226,38 @@ export function CommunityExplorer({
   const precargarDetalle = React.useCallback(() => {
     void import("@/components/fp/DetailSheet");
   }, []);
+
+  /**
+   * Registra en el historial local la consulta que representa una URL externa:
+   * un registro abierto, un ciclo filtrado por código o un centro filtrado por
+   * nombre. Solo se llama al hidratar y cuando el router cambia la query, nunca
+   * al editar filtros locales.
+   */
+  const registrarConsultaDesdeParams = React.useCallback(
+    (params: Record<string, string | undefined>) => {
+      const detectada = detectarConsultaDesdeUrl(
+        { q: params.q, grado: params.grado, registro: params.registro },
+        registros,
+      );
+      if (!detectada) return;
+
+      if (detectada.tipo === "centro") {
+        registrarCentroDesdeRegistro(detectada.registro, meta.nombre);
+      } else if (detectada.tipo === "centro-filtro") {
+        registrarCentroDesdeFiltro(detectada.registro, meta.nombre);
+      } else {
+        registrarCiclo({
+          comunidadId: meta.id,
+          comunidadNombre: meta.nombre,
+          codigoCiclo: detectada.codigoCiclo,
+          grado: detectada.grado,
+          titulo: detectada.titulo,
+          familia: detectada.familia,
+        });
+      }
+    },
+    [meta.id, meta.nombre, registros],
+  );
 
   const aplicarParamsUrl = React.useCallback(
     (search: string) => {
@@ -241,11 +281,22 @@ export function CommunityExplorer({
         setDetalleId(id);
         setDetalleOpen(true);
         setDetalleMontado(true);
+        setAvisoRegistro(null);
       } else {
         setDetalleOpen(false);
+        if (id) {
+          setAvisoRegistro(
+            params.q
+              ? "El registro que tenías guardado ya no está disponible. Te mostramos los resultados de la búsqueda."
+              : "El registro que tenías guardado ya no está disponible. Prueba a buscar de nuevo el ciclo o el centro.",
+          );
+        } else {
+          setAvisoRegistro(null);
+        }
       }
+      registrarConsultaDesdeParams(params);
     },
-    [opciones, registros, meta.id, perfil, pausada],
+    [opciones, registros, meta.id, perfil, pausada, registrarConsultaDesdeParams],
   );
 
   // La ficha de comunidad se prerrenderiza: los filtros, la nota y el registro
@@ -400,6 +451,9 @@ export function CommunityExplorer({
 
   const onChangeFiltros = React.useCallback(
     (patch: Partial<FiltrosUI>) => {
+      setAvisoRegistro(null);
+      setPagina(1);
+
       // 1. Edición directa de la nota (deslizador).
       if (patch.notaUsuario !== undefined) {
         const grado = patch.grado !== undefined ? patch.grado : filtros.grado;
@@ -554,6 +608,7 @@ export function CommunityExplorer({
   );
 
   const onReset = React.useCallback(() => {
+    setAvisoRegistro(null);
     setPagina(1);
     const escalaGeneral = getEscalaParaGrado(opciones, null);
     setFiltros({ ...filtrosIniciales(escalaGeneral), usarNota: false });
@@ -595,16 +650,24 @@ export function CommunityExplorer({
   const abrirDetalle = React.useCallback(
     (registro: RegistroFP) => {
       precargarDetalle();
+      setAvisoRegistro(null);
+      registrarCentroDesdeRegistro(registro, meta.nombre);
       setDetalleMontado(true);
       setDetalleId(registro.id);
       setDetalleOpen(true);
     },
-    [precargarDetalle],
+    [meta.nombre, precargarDetalle],
   );
 
-  const seleccionarEnDetalle = React.useCallback((registro: RegistroFP) => {
-    setDetalleId(registro.id);
-  }, []);
+  const seleccionarEnDetalle = React.useCallback(
+    (registro: RegistroFP) => {
+      // Cambiar de vía o de ciclo dentro de la ficha actualiza la misma entrada
+      // de centro (la clave es comunidad + código de centro), sin duplicarla.
+      registrarCentroDesdeRegistro(registro, meta.nombre);
+      setDetalleId(registro.id);
+    },
+    [meta.nombre],
+  );
 
   const contextoActual = obtenerContextoNota(meta.id, opciones, filtros.grado);
   const compatibilidadActual = evaluarPerfilEnContexto(perfil, contextoActual);
@@ -858,6 +921,24 @@ export function CommunityExplorer({
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {avisoRegistro && (
+        <div
+          role="status"
+          className="mb-4 flex items-start gap-2.5 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-bg)] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[var(--warning)]"
+        >
+          <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <p className="min-w-0 flex-1">{avisoRegistro}</p>
+          <button
+            type="button"
+            onClick={() => setAvisoRegistro(null)}
+            aria-label="Cerrar aviso"
+            className="-my-1 inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-colors outline-none hover:bg-black/[0.06] focus-visible:ring-2 focus-visible:ring-ring/50 dark:hover:bg-white/[0.08]"
+          >
+            <X className="size-3.5" aria-hidden="true" />
+          </button>
         </div>
       )}
 

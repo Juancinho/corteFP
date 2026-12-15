@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { HomeExplorer } from "@/components/home/HomeExplorer";
 import { UrlParamsObserver } from "@/components/fp/UrlParamsObserver";
 import { HomeHero, type CoberturaHome } from "@/components/home/HomeHero";
+import { RecentConsultations } from "@/components/home/RecentConsultations";
 import { FAMILIAS_META } from "@/data/familias";
 import {
   getCatalogoCiclos,
@@ -59,6 +60,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero cobertura={cobertura} />
+      <RecentConsultations />
       <Suspense fallback={null}>
         <UrlParamsObserver />
       </Suspense>

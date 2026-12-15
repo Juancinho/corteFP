@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   GraduationCap,
+  History,
   Layers,
   LoaderCircle,
   Map as MapIcon,
@@ -29,7 +30,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { useRecentHistory } from "@/hooks/use-recent-history";
 import { formatEntero } from "@/lib/format";
+import {
+  construirHrefEntrada,
+  subtituloEntrada,
+  type EntradaHistorial,
+} from "@/lib/recent-history";
+import { registrarBusqueda } from "@/lib/recent-history-store";
 import type { InterpretacionBusqueda } from "@/lib/search-aliases";
 import { agruparItems } from "@/lib/search-groups";
 import { cn } from "@/lib/utils";
@@ -80,6 +88,24 @@ const TITULO_SUGERENCIA: Partial<Record<SearchItemType, string>> = {
   comunidad: "Comunidades con datos",
   familia: "Familias con más oferta",
 };
+
+const CLASE_GRUPO_CMD =
+  "p-0 pt-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-heading]]:pb-1.5";
+
+const MAX_RECIENTOS_EN_BUSCADOR = 4;
+const MAX_BUSQUEDAS_EN_BUSCADOR = 5;
+
+/** Convierte una entrada del historial local al mismo modelo que pinta `ItemResultado`. */
+function itemDesdeHistorial(entrada: EntradaHistorial): SearchIndexItem {
+  return {
+    id: `reciente:${entrada.id}`,
+    tipo: entrada.tipo,
+    titulo: entrada.titulo,
+    subtitulo: subtituloEntrada(entrada),
+    href: construirHrefEntrada(entrada),
+    keywords: "",
+  };
+}
 
 function ItemResultado({
   item,
@@ -144,13 +170,22 @@ export function SearchDialog({
 }: SearchDialogProps) {
   const router = useRouter();
   const esMovil = useMediaQuery("(max-width: 639px)");
+  const {
+    hidratado,
+    activo,
+    items: itemsRecientes,
+    busquedas: busquedasRecientes,
+  } = useRecentHistory();
 
   const seleccionar = React.useCallback(
     (item: SearchIndexItem) => {
+      // Solo guardamos la búsqueda cuando la persona abre un resultado: no
+      // registramos cada pulsación ni búsquedas abandonadas.
+      registrarBusqueda(query);
       onOpenChange(false);
       router.push(item.href);
     },
-    [onOpenChange, router],
+    [onOpenChange, query, router],
   );
 
   const grupos = React.useMemo(() => {
@@ -162,10 +197,24 @@ export function SearchDialog({
   }, [items, esSugerencias]);
 
   const q = query.trim();
-  const mostrarError = error && items.length === 0;
-  const mostrarCargando = loading && items.length === 0 && !mostrarError;
+  const hayRecientes =
+    esSugerencias &&
+    hidratado &&
+    activo &&
+    (itemsRecientes.length > 0 || busquedasRecientes.length > 0);
+  // Si hay historial local, las sugerencias pueden fallar o tardar sin ocultar
+  // las consultas recientes: se muestran igualmente y el error queda en línea.
+  const mostrarError = error && items.length === 0 && !hayRecientes;
+  const mostrarCargando = loading && items.length === 0 && !mostrarError && !hayRecientes;
   const mostrarLista = !mostrarError && !mostrarCargando;
   const cargandoEnSegundoPlano = (refreshing || loading) && items.length > 0;
+  const mostrarRecientes = mostrarLista && hayRecientes;
+  const itemsHistorial = React.useMemo(
+    () => itemsRecientes.slice(0, MAX_RECIENTOS_EN_BUSCADOR).map(itemDesdeHistorial),
+    [itemsRecientes],
+  );
+  const busquedasHistorial = busquedasRecientes.slice(0, MAX_BUSQUEDAS_EN_BUSCADOR);
+  const hayGrupos = grupos.length > 0 || mostrarRecientes;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -244,7 +293,9 @@ export function SearchDialog({
               : mostrarError
                 ? "No se pudo completar la búsqueda"
                 : esSugerencias
-                  ? `${items.length} sugerencias`
+                  ? hayRecientes
+                    ? `${itemsHistorial.length + busquedasHistorial.length} consultas recientes`
+                    : `${items.length} sugerencias`
                   : `${formatEntero(total)} ${total === 1 ? "resultado" : "resultados"}${
                       interpretacion.length > 0
                         ? `. Interpretado como: ${interpretacion
@@ -291,7 +342,7 @@ export function SearchDialog({
             </div>
           )}
 
-          {mostrarLista && esSugerencias && (
+          {mostrarLista && esSugerencias && !hayRecientes && (
             <div className="shrink-0 border-b border-border/70 px-4 pt-3 pb-2.5">
               <p className="px-1 text-[11px] font-medium text-muted-foreground">Prueba con</p>
               <div className="no-scrollbar -mx-4 mt-1.5 flex gap-1.5 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-1">
@@ -333,9 +384,13 @@ export function SearchDialog({
             </div>
           )}
 
-          {mostrarLista && error && items.length > 0 && (
+          {mostrarLista && error && (items.length > 0 || hayRecientes) && (
             <div className="mx-3 mt-2 flex shrink-0 items-center justify-between gap-3 rounded-xl border border-border bg-secondary/50 px-3 py-2 text-[12px] text-muted-foreground">
-              <span>No se actualizaron los resultados.</span>
+              <span>
+                {esSugerencias
+                  ? "No se pudieron cargar las sugerencias."
+                  : "No se actualizaron los resultados."}
+              </span>
               <button
                 type="button"
                 onClick={onRetry}
@@ -351,18 +406,44 @@ export function SearchDialog({
           <CommandList
             className={cn(
               "thin-scrollbar relative min-h-0 max-h-none flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-2 pt-0 pb-[max(1rem,env(safe-area-inset-bottom))] transition-opacity sm:px-2.5 sm:pb-3",
-              (!mostrarLista || grupos.length === 0) && "hidden",
+              (!mostrarLista || !hayGrupos) && "hidden",
               cargandoEnSegundoPlano && "opacity-55",
             )}
             aria-busy={cargandoEnSegundoPlano || undefined}
           >
+            {mostrarRecientes && itemsHistorial.length > 0 && (
+              <CommandGroup heading="Consultas recientes" className={CLASE_GRUPO_CMD}>
+                {itemsHistorial.map((item) => (
+                  <ItemResultado key={item.id} item={item} onSelect={seleccionar} />
+                ))}
+              </CommandGroup>
+            )}
+            {mostrarRecientes && busquedasHistorial.length > 0 && (
+              <CommandGroup heading="Búsquedas recientes" className={CLASE_GRUPO_CMD}>
+                {busquedasHistorial.map((busqueda) => (
+                  <CommandItem
+                    key={busqueda.clave}
+                    value={`busqueda-reciente:${busqueda.clave}`}
+                    onSelect={() => onQueryChange(busqueda.consulta)}
+                    className="group gap-2.5 rounded-lg px-2.5 py-2"
+                  >
+                    <History
+                      className="size-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0 flex-1 truncate text-[13.5px] leading-snug font-medium text-foreground">
+                      {busqueda.consulta}
+                    </span>
+                    <span className="shrink-0 text-[11.5px] font-medium text-muted-foreground transition-colors group-data-[selected=true]:text-foreground">
+                      Volver a buscar
+                    </span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            )}
             {mostrarLista &&
               grupos.map((grupo) => (
-                <CommandGroup
-                  key={grupo.tipo}
-                  heading={grupo.label}
-                  className="p-0 pt-1 [&_[cmdk-group-heading]]:px-2.5 [&_[cmdk-group-heading]]:pt-2.5 [&_[cmdk-group-heading]]:pb-1.5"
-                >
+                <CommandGroup key={grupo.tipo} heading={grupo.label} className={CLASE_GRUPO_CMD}>
                   {grupo.items.map((item) => (
                     <ItemResultado key={item.id} item={item} onSelect={seleccionar} />
                   ))}
