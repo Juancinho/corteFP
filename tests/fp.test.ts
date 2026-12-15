@@ -172,11 +172,12 @@ describe("comparación con «Mi nota»", () => {
     expect(compararNotaConUsuario(sinCorte, 9, 10, true).estado).toBe("sin_corte");
   });
 
-  it("convierte la nota del usuario a la escala del registro", () => {
+  it("no convierte linealmente una nota de otra escala: la marca como no comparable", () => {
     const madrid = comoFP(crearRegistro({ nota: 16, escala: 20 }));
     const r = compararNotaConUsuario(madrid, 8, 10, true);
-    expect(r.diferencia).toBe(0);
-    expect(r.estado).toBe("ambar");
+    expect(r.estado).toBe("no_comparable");
+    expect(r.diferencia).toBeNull();
+    expect(r.etiqueta).toBe("Otra escala");
   });
 });
 

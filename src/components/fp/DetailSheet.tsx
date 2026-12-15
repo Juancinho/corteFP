@@ -56,6 +56,7 @@ const CLASE_SCORE = {
   ambar: "score-ambar",
   rojo: "score-rojo",
   sin_corte: "score-neutro",
+  no_comparable: "score-neutro",
   inactivo: "score-neutro",
 } as const;
 
@@ -338,7 +339,7 @@ export function DetailSheet({
                 <p>
                   <strong className="font-semibold">Con tu nota {formatNota(notaUsuario)}:</strong>{" "}
                   {comparacion.detalle}
-                  {comparacion.diferencia !== null && (
+                  {comparacion.diferencia !== null && comparacion.estado !== "no_comparable" && (
                     <span className="tnum ml-1 font-medium">
                       ({formatDiferencia(comparacion.diferencia)} en la escala del registro)
                     </span>
