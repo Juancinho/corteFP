@@ -16,7 +16,7 @@ import { formatEntero, pluralize } from "@/lib/format";
 export const metadata: Metadata = {
   title: "Fuentes oficiales",
   description:
-    "Portales oficiales de admisión y notas de corte de FP de las 17 comunidades autónomas y Ceuta y Melilla, cobertura de datos y metodología de CorteFP.",
+    "Portales oficiales de admisión y cortes publicados de FP de las 17 comunidades autónomas y Ceuta y Melilla, cobertura de datos, metodología y avisos de CorteFP.",
   alternates: { canonical: "/fuentes" },
 };
 
@@ -52,16 +52,18 @@ export default function FuentesPage() {
           Fuentes oficiales
         </h1>
         <p className="mt-4 text-[16px] leading-[1.6] text-muted-foreground">
-          Cada nota de corte y cada ciclo enlazan a la web oficial. Aquí tienes qué publica cada
-          comunidad, dónde consultarlo y por qué tres territorios todavía no tienen notas cargadas.
+          Cada registro enlaza a la página o documento oficial de su comunidad y cada ciclo del
+          catálogo a su ficha de TodoFP. Aquí tienes qué publica cada comunidad, dónde consultarlo
+          y por qué {sinNotas.length} territorios todavía no tienen cortes cargados. Los datos son
+          orientativos y cambian cada curso.
         </p>
       </div>
 
       <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-border py-5 sm:grid-cols-4">
         {[
           { label: "Territorios", value: CCAA_METADATA.length },
-          { label: "Con notas cargadas", value: conNotas.length },
-          { label: "Con consulta individual", value: sinNotas.length },
+          { label: "Con cortes publicados", value: conNotas.length },
+          { label: "Sin listado público", value: sinNotas.length },
           { label: "Ciclos oficiales (TodoFP)", value: catalogo.total },
         ].map((item) => (
           <div key={item.label}>
@@ -123,8 +125,8 @@ export default function FuentesPage() {
                     <p className="mt-1 max-w-[700px] text-[12px] leading-relaxed text-muted-foreground">
                       {tieneDatos ? (
                         <>
-                          {meta.portalAdmision.nombre}. La fuente oficial de cada registro enlaza a
-                          esta página.
+                          {meta.portalAdmision.nombre}. Cada registro enlaza a esta página oficial
+                          o al documento concreto de origen cuando consta.
                         </>
                       ) : (
                         meta.motivoSinNotas
@@ -139,7 +141,7 @@ export default function FuentesPage() {
                       rel="noopener noreferrer"
                       className="inline-flex min-h-10 items-center gap-1.5 text-[12.5px] font-medium text-[var(--accent-strong)] underline-offset-4 transition-colors hover:underline"
                     >
-                      {tieneDatos ? "Admisión y notas" : "Admisión oficial"}
+                      {tieneDatos ? "Admisión y cortes" : "Admisión oficial"}
                       <ExternalLink className="size-3.5" aria-hidden="true" />
                     </a>
                     <a
@@ -179,12 +181,13 @@ export default function FuentesPage() {
         <div className="mt-5 grid gap-6 border-t border-border pt-5 md:grid-cols-3 md:gap-8">
           <div>
             <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-foreground">
-              Notas de corte
+              Último corte publicado por registro
             </h3>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
-              {formatEntero(totalRegistros)} registros de {conNotas.length} comunidades, con curso,
-              adjudicación, vía de acceso, escala autonómica, centro y ciclo. Cada ficha enlaza a la
-              página oficial de admisión de su comunidad para que puedas contrastar el dato.
+              {formatEntero(totalRegistros)} registros de {conNotas.length} comunidades, con curso
+              de referencia, adjudicación, vía de acceso, escala del baremo, centro y ciclo. Cada
+              ficha enlaza a la página oficial de admisión de su comunidad, o al documento oficial
+              concreto cuando consta, para que puedas contrastar el dato.
             </p>
           </div>
           <div>
@@ -192,9 +195,10 @@ export default function FuentesPage() {
               Territorios sin listado público
             </h3>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
-              Asturias, Extremadura y País Vasco no publican notas de corte por ciclo: la consulta es
-              individual (DNI y SMS en Educastur, Rayuela en Extremadura, Ikasgunea en Euskadi). No
-              mostramos cifras que no podamos verificar y te llevamos a su canal oficial.
+              Asturias, Extremadura y País Vasco no publican listados abiertos de cortes por ciclo:
+              la consulta es individual o restringida (DNI y SMS en Educastur, Rayuela en
+              Extremadura, Ikasgunea en Euskadi). No mostramos cifras que no podamos verificar y te
+              llevamos a su canal oficial.
             </p>
           </div>
           <div>
@@ -203,8 +207,8 @@ export default function FuentesPage() {
             </h3>
             <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
               Los {catalogo.total} ciclos oficiales de {catalogo.familias} familias y 4 niveles
-              proceden de TodoFP. Los que aún no tienen notas cargadas enlazan a su ficha oficial y
-              a dónde estudiarlo.
+              proceden de TodoFP. Los que aún no tienen cortes publicados cargados enlazan a su
+              ficha oficial y a dónde estudiarlo.
             </p>
           </div>
         </div>
@@ -213,13 +217,16 @@ export default function FuentesPage() {
           <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <p>
             <strong className="font-semibold text-foreground">Procedencia y transparencia.</strong>{" "}
-            Las notas de corte de Grado Medio y Superior parten de una recopilación propia a partir
-            de fuentes públicas compiladas (Educaweb) y se normalizan para esta web; el Grado Básico
-            de Aragón, Madrid y La Rioja y los Cursos de Especialización de Castilla-La Mancha se
-            incorporan directamente de los documentos oficiales de cada administración. En Castilla-La
-            Mancha la nota de Especialización es el menor Total admitido en la adjudicación
-            definitiva oficial; en La Rioja, la menor Baremación admitida en el listado definitivo. Cada registro enlaza a su documento o página oficial de origen. Las notas son
-            orientativas y cambian cada curso: la información vinculante es la convocatoria oficial.
+            Los cortes de Grado Medio y Superior proceden de una recopilación inicial a partir de
+            fuentes públicas compiladas (Educaweb) y se normalizan para esta web; el Grado Básico de
+            Aragón, Madrid y La Rioja y los Cursos de Especialización de Castilla-La Mancha se
+            incorporan directamente de los documentos oficiales de cada administración. En
+            Castilla-La Mancha la nota de Especialización es el menor Total admitido en la
+            adjudicación definitiva oficial; en La Rioja, la menor Baremación admitida en el listado
+            definitivo. Cada registro enlaza a su documento o página oficial de origen e indica su
+            curso de referencia y su escala. El último corte publicado es orientativo, puede cambiar
+            cada curso y no garantiza plaza: la información vinculante es la convocatoria oficial.
+            La fecha de la referencia corresponde al documento o a la recopilación en CorteFP.
           </p>
         </div>
 

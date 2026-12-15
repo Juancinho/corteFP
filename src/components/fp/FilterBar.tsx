@@ -27,6 +27,7 @@ import {
   MODALIDAD_LABEL,
   TURNO_LABEL,
 } from "@/lib/constants";
+import { AVISO_ORIENTATIVO_CORTO, ETIQUETAS_COMPARACION } from "@/lib/copy";
 import { formatEntero } from "@/lib/format";
 import {
   contarFiltrosActivos,
@@ -301,16 +302,23 @@ function BloqueMiNota({
   if (compacto) {
     return (
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border px-3.5 py-3">
-        <div className="flex items-center gap-2.5">
-          <Switch
-            aria-label="Comparar los cortes con mi nota"
-            checked={filtros.usarNota}
-            onCheckedChange={(checked) => onChange({ usarNota: checked })}
-          />
-          <div>
-            <p className="text-[13px] font-medium text-foreground">Comparar con mi nota</p>
-            <p className="text-[11.5px] text-muted-foreground">Escala de esta selección: sobre {escala}</p>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2.5">
+            <Switch
+              aria-label="Comparar mi nota con el último corte publicado"
+              checked={filtros.usarNota}
+              onCheckedChange={(checked) => onChange({ usarNota: checked })}
+            />
+            <div className="min-w-0">
+              <p className="text-[13px] font-medium text-foreground">Comparar con mi nota</p>
+              <p className="text-[11.5px] leading-snug text-muted-foreground">
+                Escala activa: sobre {escala}. Escribe tu nota en esa escala.
+              </p>
+            </div>
           </div>
+          <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+            {AVISO_ORIENTATIVO_CORTO} Al cambiar de grado, la escala puede cambiar y la nota se recoloca.
+          </p>
         </div>
         <div className="flex items-baseline gap-1.5">
           <span
@@ -333,11 +341,12 @@ function BloqueMiNota({
         <div>
           <p className="text-[13px] font-medium text-foreground">Mi nota</p>
           <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">
-            Se compara con los cortes de la escala activa (sobre {escala}).
+            Compara tu nota con el último corte publicado en la escala activa (sobre {escala}). El
+            resultado es orientativo.
           </p>
         </div>
         <Switch
-          aria-label="Comparar los cortes con mi nota"
+          aria-label="Comparar mi nota con el último corte publicado"
           checked={filtros.usarNota}
           onCheckedChange={(checked) => onChange({ usarNota: checked })}
         />
@@ -346,7 +355,9 @@ function BloqueMiNota({
       <div className={cn("mt-4 transition-opacity duration-200", !filtros.usarNota && "opacity-50")}>
         <div className="flex items-end justify-between gap-2">
           <span className="text-[12px] font-medium text-muted-foreground">
-            {filtros.usarNota ? "Tu nota" : "Actívala para comparar"}
+            {filtros.usarNota
+              ? `Tu nota (escala sobre ${escala})`
+              : "Activa el interruptor para comparar"}
           </span>
           <span className="tnum text-[26px] leading-none font-semibold tracking-[-0.03em] text-foreground">
             {etiquetaNota(filtros.notaUsuario)}
@@ -354,7 +365,7 @@ function BloqueMiNota({
           </span>
         </div>
         <Slider
-          aria-label={`Mi nota sobre ${escala}`}
+          aria-label={`Mi nota en la escala sobre ${escala}`}
           min={0}
           max={escala}
           step={0.1}
@@ -376,20 +387,23 @@ function BloqueMiNota({
         <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[11px] font-medium">
           <span className="inline-flex items-center gap-1.5 text-[var(--success)]">
             <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-            Entras
+            {ETIQUETAS_COMPARACION.verde}
           </span>
           <span className="inline-flex items-center gap-1.5 text-[var(--warning)]">
             <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-            Al límite (±0,5)
+            {ETIQUETAS_COMPARACION.ambar} (±0,5)
           </span>
           <span className="inline-flex items-center gap-1.5 text-[var(--danger)]">
             <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-            Por encima
+            {ETIQUETAS_COMPARACION.rojo}
           </span>
         </div>
         <p className="mt-2 text-[11.5px] leading-relaxed text-muted-foreground">
-          Verde: superas el corte por 0,5 o más. Ámbar: a menos de 0,5 por arriba o por debajo.
-          Rojo: el corte queda más de 0,5 por encima.
+          Verde: tu nota supera el último corte en 0,5 puntos o más (en la escala del registro).
+          Ámbar: la diferencia es menor de 0,5 puntos, por arriba o por debajo. Rojo: tu nota queda
+          más de 0,5 puntos por debajo. El umbral se mide en la escala del registro; es una
+          comparación orientativa con el último corte publicado, no una previsión de admisión.
+          Al cambiar de grado, la escala puede cambiar y la nota se recoloca en la nueva escala.
         </p>
       </div>
     </div>
@@ -608,6 +622,12 @@ function FilterControls({
 
       <BloqueMiNota filtros={filtros} onChange={onChange} escala={escala} compacto />
 
+      <p className="text-[11.5px] leading-relaxed text-muted-foreground">
+        Verde: superas el último corte en 0,5 o más. Ámbar: diferencia menor de 0,5, por arriba o
+        por debajo. Rojo: por debajo del último corte. Umbral en la escala del registro; resultado
+        orientativo, no una previsión de admisión.
+      </p>
+
       {activos > 0 && (
         <button
           type="button"
@@ -764,15 +784,18 @@ export function FilterBar({
         </button>
 
         <div className="ml-auto flex items-center gap-2.5">
-          <div className="flex items-center gap-2 rounded-lg border-l border-border py-1 pr-1 pl-3">
+          <div
+            className="flex items-center gap-2 rounded-lg border-l border-border py-1 pr-1 pl-3"
+            title="Compara tu nota con el último corte publicado. El umbral de ±0,5 se mide en la escala del registro; resultado orientativo."
+          >
             <Switch
-              aria-label="Comparar los cortes con mi nota"
+              aria-label="Comparar mi nota con el último corte publicado"
               checked={filtros.usarNota}
               onCheckedChange={(checked) => onChange({ usarNota: checked })}
             />
             <span className="text-[12px] font-medium whitespace-nowrap text-foreground">Mi nota</span>
             <Slider
-              aria-label={`Mi nota sobre ${escala}`}
+              aria-label={`Mi nota en la escala sobre ${escala}`}
               min={0}
               max={escala}
               step={0.1}
@@ -832,7 +855,7 @@ export function FilterBar({
             Mi nota
           </span>
           <Slider
-            aria-label={`Mi nota sobre ${escala}`}
+            aria-label={`Mi nota en la escala sobre ${escala}`}
             min={0}
             max={escala}
             step={0.1}

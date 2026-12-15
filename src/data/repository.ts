@@ -416,8 +416,8 @@ export function getSearchIndex(): SearchIndexItem[] {
       tipo: "comunidad",
       titulo: meta.nombre,
       subtitulo: resumen?.tieneDatos
-        ? `${resumen.totalCiclos} ciclos · ${resumen.totalCentros} centros · curso ${resumen.curso}`
-        : "Sin datos cargados · consulta el portal oficial",
+        ? `${resumen.totalCiclos} ciclos · ${resumen.totalCentros} centros · ${resumen.curso?.includes("·") ? "cursos" : "curso"} ${resumen.curso}`
+        : "Sin datos publicados · consulta el portal oficial",
       href: `/comunidades/${meta.id}`,
       keywords: `${meta.nombreOficial} ${meta.capital} comunidad autónoma`,
     });
@@ -429,7 +429,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       id: `familia:${familia.id}`,
       tipo: "familia",
       titulo: familia.nombre,
-      subtitulo: `${familia.consolidada ? "Familia profesional" : "Nueva familia profesional"} · ${conteo?.ciclos ?? 0} ciclos cargados`,
+      subtitulo: `${familia.consolidada ? "Familia profesional" : "Nueva familia profesional"} · ${conteo?.ciclos ?? 0} ciclos con cortes publicados`,
       href: `/?familia=${familia.id}#familias`,
       keywords: "familia profesional",
     });
@@ -544,7 +544,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       id: `ciclo-oficial:${ciclo.id}`,
       tipo: "ciclo",
       titulo: ciclo.nombreMostrar,
-      subtitulo: `${GRADO_LABEL[ciclo.grado]} · ${ciclo.familiaProfesional} · Sin notas publicadas`,
+      subtitulo: `${GRADO_LABEL[ciclo.grado]} · ${ciclo.familiaProfesional} · Sin datos publicados`,
       href: `/ciclos?q=${encodeURIComponent(ciclo.nombreCorto)}#catalogo`,
       keywords: `${ciclo.nombreCorto} ${ciclo.familiaProfesional}`,
     });
@@ -586,7 +586,7 @@ export function getSugerenciasBusqueda(): { items: SearchIndexItem[]; total: num
       id: `sugerencia:comunidad:${meta.id}`,
       tipo: "comunidad",
       titulo: meta.nombre,
-      subtitulo: `${resumen.totalCiclos} ciclos · ${resumen.totalCentros} centros · curso ${resumen.curso}`,
+      subtitulo: `${resumen.totalCiclos} ciclos · ${resumen.totalCentros} centros · ${resumen.curso?.includes("·") ? "cursos" : "curso"} ${resumen.curso}`,
       href: `/comunidades/${meta.id}`,
       keywords: `${meta.nombreOficial} ${meta.capital} comunidad autónoma`,
       comunidadId: meta.id,
@@ -604,7 +604,7 @@ export function getSugerenciasBusqueda(): { items: SearchIndexItem[]; total: num
       id: `sugerencia:familia:${meta.id}`,
       tipo: "familia",
       titulo: meta.nombre,
-      subtitulo: `Familia profesional · ${conteo.ciclos} ciclos cargados`,
+      subtitulo: `Familia profesional · ${conteo.ciclos} ciclos con cortes publicados`,
       href: `/?familia=${meta.id}#familias`,
       keywords: `familia profesional ${meta.nombre}`,
     });
@@ -618,6 +618,7 @@ export function getSugerenciasBusqueda(): { items: SearchIndexItem[]; total: num
 
 let cacheCatalogoOficial: CicloOficial[] | null = null;
 let cacheCatalogoCompleto: CicloCatalogo[] | null = null;
+let cacheCatalogoFecha: string | null = null;
 
 function leerCatalogoOficial(): CicloOficial[] {
   if (cacheCatalogoOficial) return cacheCatalogoOficial;
@@ -639,6 +640,7 @@ function leerCatalogoOficial(): CicloOficial[] {
       return cacheCatalogoOficial;
     }
     cacheCatalogoOficial = parsed.data.ciclos;
+    cacheCatalogoFecha = parsed.data.fuente.fechaActualizacion ?? null;
   } catch (error) {
     console.error(`[datos] No se pudo leer el catálogo oficial: ${(error as Error).message}`);
     cacheCatalogoOficial = [];
@@ -646,9 +648,15 @@ function leerCatalogoOficial(): CicloOficial[] {
   return cacheCatalogoOficial;
 }
 
+/** Fecha de consulta del catálogo oficial de TodoFP (fuente del catálogo). */
+export function getFechaCatalogo(): string | null {
+  leerCatalogoOficial();
+  return cacheCatalogoFecha;
+}
+
 /**
  * Catálogo oficial completo (224 ciclos de 27 familias y 4 niveles) cruzado con
- * las notas de corte cargadas. Cada ciclo indica en qué comunidades hay notas
+ * los últimos cortes publicados. Cada ciclo indica en qué comunidades hay cortes
  * y cuántos registros/centros existen; si no hay ninguno, `disponible: false`.
  */
 export function getCatalogoCiclos(): CicloCatalogo[] {

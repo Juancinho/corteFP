@@ -41,9 +41,11 @@ function primerNombreComunidad(nombre: string): string {
 export function CatalogoCiclos({
   ciclos,
   resumen,
+  comunidadesConDatos,
 }: {
   ciclos: CicloCatalogo[];
   resumen: ResumenCatalogo;
+  comunidadesConDatos: number;
 }) {
   const [q, setQ] = React.useState("");
   const [grado, setGrado] = React.useState<FiltroGrado>("todos");
@@ -148,8 +150,8 @@ export function CatalogoCiclos({
       <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-y border-border py-5 sm:grid-cols-4">
         {[
           { label: "Ciclos oficiales", value: resumen.total },
-          { label: "Con notas de corte", value: resumen.conNotas },
-          { label: "Sin notas publicadas", value: resumen.sinNotas },
+          { label: "Con cortes publicados", value: resumen.conNotas },
+          { label: "Sin datos publicados", value: resumen.sinNotas },
           { label: "Familias profesionales", value: resumen.familias },
         ].map((item) => (
           <div key={item.label}>
@@ -262,14 +264,14 @@ export function CatalogoCiclos({
 
           <div className="inline-flex items-center gap-2.5 text-[13px] font-medium text-foreground">
             <Switch
-              aria-label="Mostrar solo ciclos con notas de corte cargadas"
+              aria-label="Mostrar solo ciclos con cortes publicados"
               checked={soloConNotas}
               onCheckedChange={(checked) => {
                 setSoloConNotas(checked);
                 setLimite(POR_PAGINA);
               }}
             />
-            <span>Solo con notas cargadas</span>
+            <span>Solo con cortes publicados</span>
           </div>
         </div>
       </div>
@@ -303,7 +305,7 @@ export function CatalogoCiclos({
           </p>
           <p className="mt-1.5 max-w-md text-[13.5px] leading-relaxed text-muted-foreground">
             Prueba con el nombre oficial o el nombre corto del ciclo, o quita algún filtro. El
-            catálogo incluye los 224 ciclos publicados por TodoFP.
+            catálogo incluye los {ciclos.length} ciclos publicados por TodoFP.
           </p>
           <button type="button" onClick={limpiarFiltros} className="cta-button cta-primary mt-5">
             <RotateCcw className="size-4" />
@@ -330,7 +332,7 @@ export function CatalogoCiclos({
                         {!ciclo.disponible && (
                           <span className="font-medium text-[var(--warning)]">
                             {" "}
-                            · Sin notas publicadas
+                            · Sin datos publicados
                           </span>
                         )}
                       </p>
@@ -342,7 +344,7 @@ export function CatalogoCiclos({
                       <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground tabular-nums">
                         {ciclo.disponible ? (
                           <>
-                            Con notas en{" "}
+                            Con cortes publicados en{" "}
                             <span className="font-medium text-foreground">
                               {pluralize(ciclo.comunidades.length, "comunidad", "comunidades")}
                             </span>{" "}
@@ -351,8 +353,8 @@ export function CatalogoCiclos({
                           </>
                         ) : (
                           <>
-                            Todavía no hay notas de corte cargadas de este ciclo en las 16
-                            comunidades disponibles.
+                            Sin datos publicados de este ciclo en las {comunidadesConDatos}{" "}
+                            comunidades con datos cargados. Consulta la ficha oficial.
                           </>
                         )}
                       </p>
@@ -366,7 +368,7 @@ export function CatalogoCiclos({
                             prefetch={false}
                             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--accent-strong)] transition-colors hover:bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)] md:-mr-2.5"
                           >
-                            Ver notas en{" "}
+                            Ver cortes en{" "}
                             {primerNombreComunidad(ciclo.comunidades[0]?.nombre ?? "")}
                             <ArrowRight className="size-3.5" aria-hidden="true" />
                           </Link>

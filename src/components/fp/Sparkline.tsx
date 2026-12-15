@@ -8,11 +8,13 @@ import type { HistoricoItem } from "@/types/fp";
  */
 export function Sparkline({
   historico,
+  escalaMaxima,
   width = 76,
   height = 28,
   className,
 }: {
   historico?: HistoricoItem[];
+  escalaMaxima?: number;
   width?: number;
   height?: number;
   className?: string;
@@ -54,9 +56,9 @@ export function Sparkline({
   const trazo = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
   const area = `${trazo} L${coords[coords.length - 1]!.x.toFixed(1)},${height - 1} L${coords[0]!.x.toFixed(1)},${height - 1} Z`;
   const ultimo = coords[coords.length - 1]!;
-  const descripcion = `Evolución de la nota de corte: ${puntos
+  const descripcion = `Evolución de los últimos cortes publicados: ${puntos
     .map((p) => `${p.curso} ${formatNotaCompacta(p.notaCorte)}`)
-    .join(", ")}`;
+    .join(", ")}${escalaMaxima ? ` (escala sobre ${escalaMaxima})` : ""}`;
 
   return (
     <svg

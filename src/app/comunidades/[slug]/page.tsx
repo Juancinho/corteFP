@@ -28,11 +28,11 @@ export async function generateMetadata({ params }: ComunidadPageProps): Promise<
   const { resumen } = getFichaComunidad(slug);
 
   const title = resumen.tieneDatos
-    ? `Notas de corte de FP en ${meta.nombre} · Curso ${resumen.curso ?? ""}`.trim()
-    : `Notas de corte de FP en ${meta.nombre} · Aún sin datos cargados`;
+    ? `Últimos cortes publicados de FP en ${meta.nombre} · Curso ${resumen.curso ?? ""}`.trim()
+    : `Últimos cortes publicados de FP en ${meta.nombre} · Aún sin datos publicados`;
   const description = resumen.tieneDatos
-    ? `Consulta y compara notas de corte de Formación Profesional en ${meta.nombre}: ${resumen.totalRegistros} registros de ${resumen.totalCiclos} ciclos en ${resumen.totalCentros} centros. Filtra por grado, familia, provincia, vía de acceso y compara con tu nota.`
-    : `Todavía no hay notas de corte de FP cargadas de ${meta.nombre}. Consulta el portal oficial de la comunidad mientras tanto.`;
+    ? `Consulta y compara el último corte publicado de FP en ${meta.nombre}: ${resumen.totalRegistros} registros de ${resumen.totalCiclos} ciclos en ${resumen.totalCentros} centros, con su curso de referencia y escala. Datos orientativos; filtra por grado, familia, provincia y vía de acceso.`
+    : `Todavía no hay datos públicos de cortes de FP cargados de ${meta.nombre}. Consulta el portal oficial de la comunidad mientras tanto.`;
 
   return {
     title,
@@ -64,7 +64,7 @@ export default async function ComunidadPage({ params }: ComunidadPageProps) {
   return (
     <>
       <CommunityHeader meta={meta} resumen={resumen} />
-      <section className="shell mt-5 sm:mt-8" aria-label="Explorador de notas de corte">
+      <section className="shell mt-5 sm:mt-8" aria-label="Explorador de últimos cortes publicados">
         <Suspense fallback={null}>
           <UrlParamsObserver />
         </Suspense>

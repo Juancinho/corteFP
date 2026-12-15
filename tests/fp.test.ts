@@ -12,6 +12,8 @@ import {
   leerDatasetComunidad,
 } from "@/data/repository";
 import { buscarEnIndiceConTotal } from "@/lib/search";
+import { ESTADO_LABEL, ESTADO_DESCRIPCION, SORT_LABEL } from "@/lib/constants";
+import { ETIQUETAS_COMPARACION, TERMINOS } from "@/lib/copy";
 import {
   aplicarFiltros,
   compararNotaConUsuario,
@@ -145,38 +147,82 @@ describe("esquema Zod", () => {
 describe("comparación con «Mi nota»", () => {
   const base = comoFP(crearRegistro({ nota: 8 }));
 
-  it("marca verde cuando supera el corte en 0,5 o más", () => {
+  it("marca verde cuando supera el último corte en 0,5 o más", () => {
     const r = compararNotaConUsuario(base, 8.5, 10, true);
     expect(r.estado).toBe("verde");
     expect(r.diferencia).toBe(0.5);
+    expect(r.etiqueta).toBe(ETIQUETAS_COMPARACION.verde);
+    expect(r.etiqueta).not.toMatch(/entras/i);
+    expect(r.detalle).toContain("último corte publicado");
+    expect(r.detalle).toContain("+0,50");
   });
 
-  it("marca ámbar en la banda de ±0,5", () => {
+  it("marca ámbar en la banda de ±0,5 y distingue la coincidencia exacta", () => {
     expect(compararNotaConUsuario(base, 8.4, 10, true).estado).toBe("ambar");
-    expect(compararNotaConUsuario(base, 8, 10, true).estado).toBe("ambar");
+    const exacto = compararNotaConUsuario(base, 8, 10, true);
+    expect(exacto.estado).toBe("ambar");
+    expect(exacto.detalle).toContain("coincide con el último corte publicado");
+    expect(exacto.detalle).not.toContain("por encima");
     expect(compararNotaConUsuario(base, 7.5, 10, true).estado).toBe("ambar");
+    expect(compararNotaConUsuario(base, 7.5, 10, true).detalle).toContain("por debajo");
   });
 
-  it("marca rojo cuando el corte queda más de 0,5 por encima", () => {
+  it("marca rojo cuando la nota queda más de 0,5 por debajo del último corte", () => {
     const r = compararNotaConUsuario(base, 7.4, 10, true);
     expect(r.estado).toBe("rojo");
     expect(r.diferencia).toBe(-0.6);
+    expect(r.etiqueta).toBe(ETIQUETAS_COMPARACION.rojo);
+    expect(r.detalle).toContain("por debajo del último corte publicado");
+    expect(r.detalle).not.toMatch(/por encima/);
   });
 
   it("permanece inactivo si no se activa la comparación", () => {
-    expect(compararNotaConUsuario(base, 7, 10, false).estado).toBe("inactivo");
+    const r = compararNotaConUsuario(base, 7, 10, false);
+    expect(r.estado).toBe("inactivo");
+    expect(r.detalle).toContain("último corte publicado");
   });
 
-  it("no inventa comparación para registros sin corte", () => {
+  it("no inventa comparación para registros sin corte y usa el glosario", () => {
     const sinCorte = comoFP(crearRegistro({ nota: null, estado: "sin_corte_vacantes" }));
-    expect(compararNotaConUsuario(sinCorte, 9, 10, true).estado).toBe("sin_corte");
+    const r = compararNotaConUsuario(sinCorte, 9, 10, true);
+    expect(r.estado).toBe("sin_corte");
+    expect(r.etiqueta).toBe("Plazas vacantes");
+    expect(r.detalle).toContain("curso de referencia");
+    const prioridad = compararNotaConUsuario(
+      comoFP(crearRegistro({ nota: null, estado: "por_prioridad" })),
+      9,
+      10,
+      true,
+    );
+    expect(prioridad.etiqueta).toBe("Por prioridad");
+    const sinDatos = compararNotaConUsuario(
+      comoFP(crearRegistro({ nota: null, estado: "sin_datos_publicados" })),
+      9,
+      10,
+      true,
+    );
+    expect(sinDatos.etiqueta).toBe(TERMINOS.sinDatosPublicadosCap);
   });
 
-  it("convierte la nota del usuario a la escala del registro", () => {
+  it("convierte la nota del usuario a la escala del registro y lo marca", () => {
     const madrid = comoFP(crearRegistro({ nota: 16, escala: 20 }));
     const r = compararNotaConUsuario(madrid, 8, 10, true);
     expect(r.diferencia).toBe(0);
     expect(r.estado).toBe("ambar");
+    expect(r.escalaConvertida).toBe(true);
+    expect(r.notaEnEscala).toBe(16);
+    expect(r.detalle).toContain("coincide con el último corte publicado");
+  });
+
+  it("mantiene el glosario en constantes visibles", () => {
+    expect(SORT_LABEL.nota).toBe("Último corte publicado");
+    expect(ESTADO_LABEL.con_corte).toBe("Con último corte publicado");
+    expect(ESTADO_LABEL.sin_corte_vacantes).toBe("Plazas vacantes · sin corte publicado");
+    expect(ESTADO_LABEL.por_prioridad).toBe("Por prioridad");
+    expect(ESTADO_LABEL.sin_datos_publicados).toBe("Sin datos publicados");
+    expect(ESTADO_DESCRIPCION.con_corte).toContain("Último corte publicado");
+    expect(ESTADO_DESCRIPCION.sin_corte_vacantes).toContain("Plazas vacantes");
+    expect(ESTADO_DESCRIPCION.por_prioridad).toContain("Por prioridad");
   });
 });
 

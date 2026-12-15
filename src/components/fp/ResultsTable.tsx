@@ -106,7 +106,11 @@ function CabeceraOrdenable({
         align === "right" ? "flex-row-reverse" : "-ml-1 pr-1",
         activa ? "text-foreground" : "text-muted-foreground",
       )}
-      title={`Ordenar por ${etiqueta.toLowerCase()}`}
+      title={
+        columna === "nota"
+          ? "Ordenar por último corte publicado"
+          : `Ordenar por ${etiqueta.toLowerCase()}`
+      }
     >
       {etiqueta}
       <Icono className={cn("size-3", activa ? "opacity-100" : "opacity-40")} />
@@ -287,9 +291,9 @@ export function ResultsTable({
               </button>
             </TooltipTrigger>
             <TooltipContent>
-              Cada fila es una combinación de centro, ciclo, modalidad, turno, vía de acceso y
-              adjudicación. Un mismo ciclo puede aparecer varias veces si tiene varias vías o
-              adjudicaciones publicadas.
+              Cada fila es una combinación de centro, ciclo, modalidad, turno, curso, vía de acceso
+              y adjudicación. Un mismo ciclo puede aparecer varias veces si tiene varias vías,
+              cursos o adjudicaciones publicadas.
             </TooltipContent>
           </Tooltip>
         </div>
@@ -338,22 +342,28 @@ export function ResultsTable({
       {resumenNota && (
         <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-y border-border py-2.5 text-[12px]">
           <span className="tnum font-medium text-foreground">
-            Con tu nota {formatNota(notaUsuario)} <span className="text-muted-foreground">/ {escalaUsuario}</span>
+            Con tu nota {formatNota(notaUsuario)}{" "}
+            <span className="text-muted-foreground">/ {escalaUsuario}</span>
+            <span className="ml-1.5 text-[11px] font-normal text-muted-foreground">
+              frente al último corte publicado · orientativo
+            </span>
           </span>
           <span className="tnum inline-flex items-center gap-1.5 font-medium text-[var(--success)]">
             <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-            {resumenNota.verde} entras
+            {resumenNota.verde} {resumenNota.verde === 1 ? "supera" : "superan"} el último corte
           </span>
           <span className="tnum inline-flex items-center gap-1.5 font-medium text-[var(--warning)]">
             <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-            {resumenNota.ambar} al límite
+            {resumenNota.ambar} cerca del corte (±0,5)
           </span>
           <span className="tnum inline-flex items-center gap-1.5 font-medium text-[var(--danger)]">
             <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-            {resumenNota.rojo} por encima
+            {resumenNota.rojo} por debajo del último corte
           </span>
           {resumenNota.sinCorte > 0 && (
-            <span className="tnum text-muted-foreground">{resumenNota.sinCorte} sin corte numérico</span>
+            <span className="tnum text-muted-foreground">
+              {resumenNota.sinCorte} sin corte numérico o sin datos publicados
+            </span>
           )}
         </div>
       )}
@@ -384,8 +394,9 @@ export function ResultsTable({
             <div className="hidden lg:block">
               <Table className="table-fixed">
                 <caption className="sr-only">
-                  Resultados de notas de corte. Ordenados por {SORT_LABEL[sortKey].toLowerCase()} en
-                  sentido {sortDir === "asc" ? "ascendente" : "descendente"}.
+                  Resultados de últimos cortes publicados. Ordenados por{" "}
+                  {SORT_LABEL[sortKey].toLowerCase()} en sentido{" "}
+                  {sortDir === "asc" ? "ascendente" : "descendente"}.
                 </caption>
                 <TableHeader>
                   <TableRow className="border-b border-border bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)]">
@@ -409,7 +420,7 @@ export function ResultsTable({
                       aria-sort={sortKey === "nota" ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
                     >
                       <span className="flex w-full flex-wrap items-center justify-end gap-x-2 gap-y-0.5">
-                        <CabeceraOrdenable columna="nota" etiqueta="Corte" sortKey={sortKey} sortDir={sortDir} onSortChange={onSortChange} align="right" />
+                        <CabeceraOrdenable columna="nota" etiqueta="Último corte" sortKey={sortKey} sortDir={sortDir} onSortChange={onSortChange} align="right" />
                         {escalaUnica !== null && <EscalaBadge escalaMaxima={escalaUnica} />}
                       </span>
                     </TableHead>
@@ -562,7 +573,12 @@ export function ResultsTable({
 
                         {hayHistorico && (
                           <TableCell className="py-2.5 pr-2 text-right align-middle">
-                            <Sparkline historico={registro.admision.historico} width={60} height={24} />
+                            <Sparkline
+                              historico={registro.admision.historico}
+                              escalaMaxima={registro.admision.escalaMaxima}
+                              width={60}
+                              height={24}
+                            />
                           </TableCell>
                         )}
 
@@ -728,7 +744,12 @@ export function ResultsTable({
                         )}
                         {hayHistorico && (
                           <div className="mt-1 flex justify-end">
-                            <Sparkline historico={registro.admision.historico} width={68} height={24} />
+                            <Sparkline
+                              historico={registro.admision.historico}
+                              escalaMaxima={registro.admision.escalaMaxima}
+                              width={68}
+                              height={24}
+                            />
                           </div>
                         )}
                       </div>

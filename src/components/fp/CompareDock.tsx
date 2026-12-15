@@ -8,7 +8,7 @@ import { Glass } from "glisse";
 
 import { MAX_COMPARE, useCompare } from "@/components/providers/CompareProvider";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
-import { GRADO_CORTO } from "@/lib/constants";
+import { ESTADO_LABEL, GRADO_CORTO } from "@/lib/constants";
 import { formatNota } from "@/lib/format";
 
 const SPRING = { type: "spring" as const, stiffness: 320, damping: 30 };
@@ -123,9 +123,18 @@ export function CompareDock() {
                             <span className="block truncate text-[11.5px] leading-tight font-semibold text-foreground">
                               {item.registro.ciclo.nombre}
                             </span>
-                            <span className="tnum mt-0.5 block truncate text-[10px] leading-tight text-muted-foreground">
+                            <span
+                              className="tnum mt-0.5 block truncate text-[10px] leading-tight text-muted-foreground"
+                              title={
+                                item.registro.admision.notaCorte !== null
+                                  ? `Último corte publicado: ${formatNota(item.registro.admision.notaCorte)} sobre ${item.registro.admision.escalaMaxima} · curso ${item.registro.admision.curso}`
+                                  : `${ESTADO_LABEL[item.registro.admision.estado]} · curso ${item.registro.admision.curso}`
+                              }
+                            >
                               {GRADO_CORTO[item.registro.ciclo.grado]} · {item.registro.centro.nombre} ·{" "}
-                              {formatNota(item.registro.admision.notaCorte)}
+                              {item.registro.admision.notaCorte !== null
+                                ? formatNota(item.registro.admision.notaCorte)
+                                : ESTADO_LABEL[item.registro.admision.estado]}
                               {item.registro.admision.notaCorte !== null &&
                               item.registro.admision.escalaMaxima !== 10
                                 ? `/${item.registro.admision.escalaMaxima}`

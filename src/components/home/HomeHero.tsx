@@ -39,7 +39,7 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--ink-soft)] sm:gap-2.5 sm:text-[13px]"
           >
             <span className="size-1.5 rounded-full bg-[var(--accent-strong)]" aria-hidden="true" />
-            Notas de corte de Formación Profesional en España
+            Últimos cortes publicados de Formación Profesional en España
           </motion.p>
 
           <motion.h1
@@ -48,7 +48,7 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             transition={{ ...SPRING, delay: 0.03 }}
             className="display-title mt-3 text-[clamp(2.75rem,13.5vw,6.1rem)] text-foreground sm:mt-5"
           >
-            ¿Te da la nota?
+            ¿Te acercas al último corte?
           </motion.h1>
 
           <motion.p
@@ -58,12 +58,13 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             className="mt-3 max-w-[560px] text-[15px] leading-[1.55] text-muted-foreground sm:mt-5 sm:text-[17px] sm:leading-[1.6]"
           >
             <span className="sm:hidden">
-              Los {cobertura.catalogoTotal} ciclos oficiales de FP, con notas reales donde están
-              publicadas. Elige comunidad y compara con tu nota.
+              Los {cobertura.catalogoTotal} ciclos oficiales de FP, con cortes publicados donde hay
+              datos. Elige comunidad y compara tu nota con el último corte.
             </span>
             <span className="hidden sm:inline">
-              Los {cobertura.catalogoTotal} ciclos oficiales de FP, con notas de corte reales donde
-              están publicadas. Elige una comunidad, encuentra tu ciclo y compara con tu nota.
+              Los {cobertura.catalogoTotal} ciclos oficiales de FP, con últimos cortes publicados
+              donde hay datos disponibles. Elige una comunidad, encuentra tu ciclo y compara tu
+              nota con el corte de referencia.
             </span>
           </motion.p>
 

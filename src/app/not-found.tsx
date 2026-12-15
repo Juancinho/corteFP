@@ -13,7 +13,7 @@ export default function NotFound() {
       </h1>
       <p className="mt-3 max-w-[440px] text-[14.5px] leading-relaxed text-muted-foreground">
         Puede que el enlace esté mal escrito o que la comunidad ya no esté disponible. Vuelve al
-        mapa para seguir explorando las notas de corte de FP.
+        mapa para seguir explorando los últimos cortes publicados de FP.
       </p>
       <Link href="/" className="cta-button cta-primary mt-6">
         <ArrowLeft className="size-4" />

@@ -421,7 +421,7 @@ export function CommunityExplorer({
       <p className="mt-4 px-1 text-[12px] leading-relaxed text-muted-foreground">
         {activos > 0
           ? `${formatEntero(filtrados.length)} de ${formatEntero(registros.length)} registros cumplen los filtros.`
-          : `${formatEntero(registros.length)} registros de notas de corte de ${meta.nombre}. Fuente oficial: `}
+          : `${formatEntero(registros.length)} registros de últimos cortes publicados de ${meta.nombre}. Referencia oficial: `}
         {activos === 0 && (
           <a
             href={meta.portalAdmision.url}
@@ -434,8 +434,8 @@ export function CommunityExplorer({
         )}
         {activos === 0 && ". "}{" "}
         {filtros.usarNota
-          ? `Comparando con tu nota ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario}.`
-          : "Activa «Mi nota» para ver en qué ciclos entrarías."}
+          ? `Comparando tu nota ${formatNota(filtros.notaUsuario)} sobre ${escalaUsuario} con el último corte publicado. Resultado orientativo; no garantiza plaza.`
+          : "Activa «Mi nota» para comparar tu nota con el último corte publicado."}
       </p>
 
       {/* Filtros en hoja lateral (escritorio) o inferior (móvil) */}
@@ -454,7 +454,7 @@ export function CommunityExplorer({
             </SheetTitle>
             <SheetDescription>
               Afina por familia, provincia, vía de acceso, modalidad o turno. También puedes
-              comparar los cortes con tu nota.
+              comparar tu nota con el último corte publicado.
             </SheetDescription>
           </SheetHeader>
           <div className="sheet-scroll thin-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">

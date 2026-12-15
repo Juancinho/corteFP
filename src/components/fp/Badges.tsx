@@ -27,15 +27,44 @@ export function EscalaBadge({
             "inline-flex cursor-help items-center gap-1 text-[11px] font-medium whitespace-nowrap text-[var(--warning)] underline decoration-dotted underline-offset-2",
             className,
           )}
-          aria-label={`Nota expresada sobre ${escalaMaxima}. Pulsa o enfoca para más información`}
+          aria-label={`Escala del último corte publicado: sobre ${escalaMaxima}. Más información`}
         >
           <Info className="size-3" aria-hidden="true" />
           Sobre {escalaMaxima}
         </span>
       </TooltipTrigger>
       <TooltipContent>
-        La nota de corte se expresa sobre {escalaMaxima} según el baremo de esta comunidad. Se
-        muestra en su escala original; solo se normaliza a base 10 cuando se compara con otra escala.
+        El último corte publicado se expresa sobre {escalaMaxima} según el baremo de la convocatoria
+        (puede variar por grado o curso). Se muestra en su escala original; la normalización a base
+        10 es solo orientativa para comparar escalas distintas.
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
+/**
+ * Aviso para territorios que mezclan escalas según el grado o el curso
+ * (Madrid, Cataluña, Castilla y León, Castilla-La Mancha o La Rioja).
+ */
+export function VariasEscalasBadge({ className }: { className?: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <span
+          className={cn(
+            "inline-flex cursor-help items-center gap-1 text-[11px] font-medium whitespace-nowrap text-[var(--warning)] underline decoration-dotted underline-offset-2",
+            className,
+          )}
+          aria-label="Varias escalas según grado o curso. Más información"
+        >
+          <Info className="size-3" aria-hidden="true" />
+          Varias escalas
+        </span>
+      </TooltipTrigger>
+      <TooltipContent>
+        Este territorio usa escalas distintas según el grado o el curso (por ejemplo, baremos
+        propios en Grado Básico, Medio, Superior o Especialización). Cada registro indica su
+        escala; la normalización a base 10 es solo orientativa.
       </TooltipContent>
     </Tooltip>
   );

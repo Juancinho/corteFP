@@ -91,11 +91,11 @@ function useDatosMetrica(resumenes: ResumenComunidad[], metrica: MetricaMapa) {
 
 function ariaDeComunidad(nombre: string, metrica: ResumenMetrica, tieneDatos: boolean): string {
   if (!tieneDatos) {
-    return `${nombre}: sin datos cargados. Pulsa para abrir su ficha y ver el portal oficial.`;
+    return `${nombre}: sin datos publicados cargados. Pulsa para abrir su ficha y ver el portal oficial.`;
   }
   const rango = metrica.rango
-    ? `notas de corte entre ${formatNota(metrica.rango.min)} y ${formatNota(metrica.rango.max)}, ${etiquetaEscalaRango(metrica.rango)}`
-    : "sin notas numéricas de corte";
+    ? `últimos cortes publicados entre ${formatNota(metrica.rango.min)} y ${formatNota(metrica.rango.max)}, ${etiquetaEscalaRango(metrica.rango)}`
+    : "sin cortes numéricos publicados";
   return `${nombre}: ${metrica.ciclos} ciclos, ${metrica.registros} registros, ${rango}. Pulsa para abrir todos sus ciclos.`;
 }
 
@@ -148,7 +148,7 @@ function TooltipComunidad({
             ) : null
           ) : (
             <span className="shrink-0 rounded-md bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
-              Sin datos
+              Sin datos publicados
             </span>
           )}
         </div>
@@ -156,7 +156,7 @@ function TooltipComunidad({
         <p className="mt-1 text-[11.5px] text-muted-foreground">
           {resumen.tieneDatos
             ? etiquetaMetrica
-            : "Comunidad sin archivo de datos"}
+            : "Sin datos públicos cargados"}
         </p>
 
         {resumen.tieneDatos ? (
@@ -176,11 +176,11 @@ function TooltipComunidad({
               </div>
             </dl>
             <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3 text-[12px]">
-              <span className="text-muted-foreground">Rango de corte</span>
+              <span className="text-muted-foreground">Rango de cortes publicados</span>
               <span className="tnum font-semibold text-foreground">
                 {metrica.rango
                   ? `${formatNota(metrica.rango.min)} – ${formatNota(metrica.rango.max)} · ${etiquetaEscalaRango(metrica.rango)}`
-                  : "Sin notas con corte"}
+                  : "Sin cortes numéricos publicados"}
               </span>
             </div>
             <Link
@@ -194,14 +194,14 @@ function TooltipComunidad({
         ) : (
           <>
             <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground">
-              Todavía no hay notas cargadas de esta comunidad. La ficha te lleva a su portal
-              oficial de FP.
+              Todavía no hay datos públicos de cortes cargados de esta comunidad. La ficha te lleva
+              a su portal oficial de FP.
             </p>
             <Link
               href={`/comunidades/${resumen.id}`}
               className="mt-3 inline-flex items-center gap-1 text-[12.5px] font-semibold text-[var(--accent-strong)] underline-offset-4 hover:underline"
             >
-              Ver portal oficial
+              Ver ficha y portal oficial
               <ArrowUpRight className="size-3.5" />
             </Link>
           </>
@@ -324,6 +324,7 @@ function VistaLista({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3 sm:px-5">
         <p className="text-[13px] font-medium text-foreground">
           {resumenes.filter((r) => r.tieneDatos).length} de {resumenes.length} comunidades con datos
+          publicados
         </p>
         <p className="text-[12px] text-muted-foreground">
           Por ciclos en {ETIQUETA_METRICA[metrica].toLowerCase()}
@@ -371,7 +372,7 @@ function VistaLista({
                     <span className="mt-0.5 block truncate text-[12px] text-muted-foreground">
                       {resumen.tieneDatos
                         ? `${dato.ciclos} ${dato.ciclos === 1 ? "ciclo" : "ciclos"} · ${dato.registros} ${dato.registros === 1 ? "registro" : "registros"}`
-                        : "Sin datos cargados"}
+                        : "Sin datos publicados"}
                     </span>
                   </span>
                   <span className="shrink-0 text-right">
@@ -381,7 +382,7 @@ function VistaLista({
                         : "—"}
                     </span>
                     <span className="block text-[11px] text-muted-foreground">
-                      {dato.rango ? etiquetaEscalaRango(dato.rango) : "sin corte"}
+                      {dato.rango ? etiquetaEscalaRango(dato.rango) : "sin corte numérico"}
                     </span>
                   </span>
                 </button>
@@ -848,7 +849,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
           <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground sm:text-[11px]">
               <span className="size-2.5 rounded-[3px] border border-border bg-[var(--map-zero)]" />
-              Sin datos
+              Sin datos o 0 ciclos
             </span>
             {leyenda.map((item) => (
               <span
@@ -866,7 +867,9 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
         </div>
         <p className="hidden text-[11px] leading-relaxed text-muted-foreground md:block">
           <span className="hidden lg:inline">
-            {maxCiclos > 0 ? "El color indica número de ciclos, no dificultad. " : ""}
+            {maxCiclos > 0
+              ? "El color indica número de ciclos con cortes publicados, no dificultad. "
+              : ""}
           </span>
           Pasa el cursor para ver sus datos o toca para abrirla.
         </p>

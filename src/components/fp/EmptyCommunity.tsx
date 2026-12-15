@@ -5,6 +5,7 @@ import { BreadcrumbComunidad } from "@/components/fp/CommunityHeader";
 import { CommunitySilhouette } from "@/components/map/CommunitySilhouette";
 import { getResumenesComunidades } from "@/data/repository";
 import type { CcaaMetadata } from "@/data/ccaa-metadata";
+import { AVISO_BAREMO } from "@/lib/copy";
 import type { ResumenComunidad } from "@/types/fp";
 
 export function EmptyCommunity({
@@ -26,9 +27,9 @@ export function EmptyCommunity({
             {meta.nombre}
           </h1>
           <p className="mt-4 max-w-[600px] text-[16px] leading-[1.6] text-muted-foreground">
-            Todavía no hay notas de corte públicas cargadas de Formación Profesional de{" "}
-            {meta.nombre}. No vamos a rellenar el hueco con cifras inventadas: te explicamos por
-            qué y te llevamos al canal oficial.
+            Todavía no hay datos públicos de cortes cargados de Formación Profesional de{" "}
+            {meta.nombre}. No rellenamos el hueco con cifras sin fuente: te explicamos por qué y te
+            llevamos al canal oficial.
           </p>
           {meta.motivoSinNotas && (
             <p className="mt-3 max-w-[600px] text-[14px] leading-[1.65] text-foreground">
@@ -43,7 +44,7 @@ export function EmptyCommunity({
               rel="noopener noreferrer"
               className="cta-button cta-primary"
             >
-              Admisión y notas en la web oficial
+              Consultar la admisión oficial
               <ExternalLink className="size-4" />
             </a>
             <a
@@ -83,14 +84,13 @@ export function EmptyCommunity({
           Escala habitual · sobre {meta.escalaHabitual}
         </p>
         <p className="mt-1.5 max-w-[900px] text-[13px] leading-relaxed text-muted-foreground sm:mt-0">
-          {meta.sistemaBaremo}
+          {meta.sistemaBaremo} <span className="block text-[11.5px]">{AVISO_BAREMO}</span>
         </p>
       </div>
 
       <div className="mt-6 flex flex-col justify-between gap-4 text-[12.5px] leading-relaxed text-muted-foreground sm:flex-row sm:gap-10">
         <p className="max-w-[440px]">
-          Mientras tanto, puedes explorar las {conDatos} comunidades que ya tienen notas
-          cargadas.{" "}
+          Mientras tanto, puedes explorar las {conDatos} comunidades que ya tienen datos cargados.{" "}
           <Link
             href="/"
             className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
@@ -100,20 +100,21 @@ export function EmptyCommunity({
           .
         </p>
         <p className="max-w-[470px]">
-          ¿Tienes el archivo oficial? Descarga el CSV o JSON de {meta.nombre}, valídalo con{" "}
-          <code className="rounded bg-[var(--surface-solid)] px-1.5 py-0.5 text-[11.5px] text-foreground">
-            npm run data:validate
-          </code>{" "}
-          y guárdalo como{" "}
-          <code className="rounded bg-[var(--surface-solid)] px-1.5 py-0.5 text-[11.5px] text-foreground">
-            data/ccaa/{meta.id}.json
-          </code>
+          Los cortes publicados son orientativos y pueden cambiar cada curso. Consulta siempre la
+          convocatoria oficial; la metodología y las fuentes están en{" "}
+          <Link
+            href="/fuentes"
+            className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+          >
+            fuentes oficiales
+          </Link>
           .
         </p>
       </div>
 
       <p className="sr-only">
-        {resumen.nombreOficial}. Esta comunidad no tiene registros de notas de corte cargados.
+        {resumen.nombreOficial}. Esta comunidad no tiene registros de últimos cortes publicados
+        cargados.
       </p>
     </section>
   );

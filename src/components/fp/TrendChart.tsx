@@ -32,8 +32,8 @@ export function TrendChart({
           Sin serie histórica publicada
         </p>
         <p className="mt-1 max-w-xs text-[11.5px] leading-relaxed text-muted-foreground">
-          La fuente oficial de esta convocatoria no incluye cursos anteriores para esta vía. No
-          estimamos ni rellenamos la evolución.
+          Las fuentes cargadas no incluyen cortes de cursos anteriores para esta vía. No estimamos
+          ni rellenamos la evolución.
         </p>
       </div>
     );
@@ -79,7 +79,7 @@ export function TrendChart({
           viewBox={`0 0 ${width} ${height}`}
           className="h-auto w-full overflow-visible"
           role="img"
-          aria-label={`Evolución de la nota de corte: ${puntos
+          aria-label={`Evolución de los últimos cortes publicados: ${puntos
             .map((p) => `${p.curso}, ${formatNota(p.notaCorte)} sobre ${escalaMaxima}`)
             .join("; ")}`}
         >
@@ -163,8 +163,8 @@ export function TrendChart({
 
       <p className="mt-2 px-1 text-[11px] leading-relaxed text-muted-foreground">
         {delta !== null
-          ? `Del penúltimo al último curso publicado, el corte ${delta > 0 ? "subió" : delta < 0 ? "bajó" : "se mantuvo"} ${delta === 0 ? "sin cambios" : `${formatNota(Math.abs(delta))} puntos`}. Las notas de corte son orientativas y cambian cada curso.`
-          : `Solo hay un curso publicado en esta serie. Las notas de corte son orientativas y cambian cada curso.`}
+          ? `Del penúltimo al último curso con datos, el corte ${delta > 0 ? "subió" : delta < 0 ? "bajó" : "se mantuvo"} ${delta === 0 ? "sin cambios" : `${formatNota(Math.abs(delta))} puntos`}. El último corte publicado es orientativo, no una previsión del próximo curso.`
+          : `Solo hay un curso publicado en esta serie. El último corte publicado es orientativo y puede cambiar cada curso.`}
       </p>
     </div>
   );

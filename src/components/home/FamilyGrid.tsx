@@ -77,10 +77,10 @@ export function FamilyGrid({
                 {sinNotasPeroEnCatalogo ? (
                   <>
                     <span className="tnum inline-flex items-baseline justify-end gap-1 text-[12px] text-muted-foreground">
-                      <span className="font-medium text-[var(--ink-soft)]">Sin notas</span>·{" "}
+                      <span className="font-medium text-[var(--ink-soft)]">Sin datos</span>·{" "}
                       {oficiales} {oficiales === 1 ? "oficial" : "oficiales"}
                     </span>
-                    <span className="sr-only"> ciclos oficiales sin notas cargadas</span>
+                    <span className="sr-only"> ciclos oficiales sin datos publicados</span>
                   </>
                 ) : (
                   <>
@@ -88,7 +88,7 @@ export function FamilyGrid({
                       <span className="font-semibold text-[var(--ink-soft)]">{ciclos}</span>
                       {ciclos === 1 ? "ciclo" : "ciclos"}
                     </span>
-                    <span className="sr-only"> con datos cargados</span>
+                    <span className="sr-only"> con cortes publicados</span>
                   </>
                 )}
               </span>

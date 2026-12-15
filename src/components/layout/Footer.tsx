@@ -13,8 +13,9 @@ export function Footer() {
             <BrandWordmark />
           </Link>
           <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-            Notas de corte de Formación Profesional en España, comunidad a comunidad. Datos reales,
-            escala original y enlace a la web oficial en cada registro.
+            Últimos cortes publicados de Formación Profesional en España, comunidad a comunidad.
+            Datos con su curso de referencia, escala original y enlace a la web oficial en cada
+            registro.
           </p>
           <a
             href="https://ko-fi.com/juancinh0"
@@ -108,8 +109,9 @@ export function Footer() {
 
       <div className="shell flex flex-col gap-1.5 border-t border-border/60 py-5 text-[11.5px] leading-relaxed text-muted-foreground sm:flex-row sm:justify-between sm:gap-6">
         <p>
-          Las notas de corte son orientativas y cambian cada curso. La información vinculante es la
-          que publica tu comunidad autónoma.
+          Los últimos cortes publicados son orientativos, corresponden al curso de referencia de
+          cada registro y cambian cada curso; no garantizan plaza. La información vinculante es la
+          de la convocatoria oficial de la administración educativa competente.
         </p>
         <p className="shrink-0">CorteFP no está afiliado a ningún organismo público.</p>
       </div>
