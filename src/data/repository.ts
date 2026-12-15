@@ -33,6 +33,8 @@ import {
   type DatasetComunidad,
   type DatasetHistorico,
   type Grado,
+  type Modalidad,
+  type OpcionesFiltrosCatalogo,
   type RegistroAdmision,
   type RegistroFP,
   type ResumenCatalogo,
@@ -40,7 +42,9 @@ import {
   type ResumenFamilia,
   type ResumenGrado,
   type SearchIndexItem,
+  type Turno,
 } from "@/types/fp";
+import { MODALIDADES, TURNOS } from "@/types/fp-base";
 
 const DATA_DIR = path.join(process.cwd(), "data", "ccaa");
 const HISTORICO_DIR = path.join(process.cwd(), "data", "historico");
@@ -711,6 +715,7 @@ export function getSugerenciasBusqueda(): { items: SearchIndexItem[]; total: num
 let cacheCatalogoOficial: CicloOficial[] | null = null;
 let cacheCatalogoCompleto: CicloCatalogo[] | null = null;
 let cacheCatalogoFecha: string | null = null;
+let cacheOpcionesCatalogo: OpcionesFiltrosCatalogo | null = null;
 
 function leerCatalogoOficial(): CicloOficial[] {
   if (cacheCatalogoOficial) return cacheCatalogoOficial;
@@ -757,21 +762,67 @@ export function getCatalogoCiclos(): CicloCatalogo[] {
   const oficiales = leerCatalogoOficial();
   const registros = getAllRegistrosCargados();
   const nombreComunidad = new Map(CCAA_METADATA.map((c) => [c.id, c.nombre]));
+  const collator = new Intl.Collator("es", { sensitivity: "base", numeric: true });
+
+  const claveProvincia = (comunidadId: string, provincia: string) =>
+    `${comunidadId}\u001f${provincia}`;
+  const claveLocalidad = (comunidadId: string, provincia: string, localidad: string) =>
+    `${comunidadId}\u001f${provincia}\u001f${localidad}`;
 
   type Acumulado = {
     registros: number;
     centros: Set<string>;
     comunidades: Map<ComunidadId, { registros: number; consulta?: string }>;
+    provincias: Set<string>;
+    localidades: Set<string>;
+    modalidades: Set<Modalidad>;
+    turnos: Set<Turno>;
+    viasAcceso: Set<string>;
   };
   const acumulado = new Map<string, Acumulado>();
 
+  const comunidadesPresentes = new Set<ComunidadId>();
+  const provinciasPresentes = new Map<string, { comunidadId: ComunidadId; nombre: string }>();
+  const localidadesPresentes = new Map<
+    string,
+    { comunidadId: ComunidadId; provincia: string; nombre: string }
+  >();
+  const modalidadesPresentes = new Set<Modalidad>();
+  const turnosPresentes = new Set<Turno>();
+  const viasPresentes = new Set<string>();
+
   for (const r of registros) {
+    comunidadesPresentes.add(r.comunidadId);
+    const claveProv = claveProvincia(r.comunidadId, r.provincia);
+    if (!provinciasPresentes.has(claveProv)) {
+      provinciasPresentes.set(claveProv, {
+        comunidadId: r.comunidadId,
+        nombre: r.provincia,
+      });
+    }
+    const claveLoc = claveLocalidad(r.comunidadId, r.provincia, r.localidad);
+    if (!localidadesPresentes.has(claveLoc)) {
+      localidadesPresentes.set(claveLoc, {
+        comunidadId: r.comunidadId,
+        provincia: r.provincia,
+        nombre: r.localidad,
+      });
+    }
+    modalidadesPresentes.add(r.ciclo.modalidad);
+    turnosPresentes.add(r.ciclo.turno);
+    viasPresentes.add(r.admision.viaAcceso);
+
     for (const parte of partesCicloEducaweb(r.ciclo.nombre)) {
       const clave = `${r.ciclo.grado}|${parte}`;
       const actual = acumulado.get(clave) ?? {
         registros: 0,
         centros: new Set<string>(),
         comunidades: new Map<ComunidadId, { registros: number; consulta?: string }>(),
+        provincias: new Set<string>(),
+        localidades: new Set<string>(),
+        modalidades: new Set<Modalidad>(),
+        turnos: new Set<Turno>(),
+        viasAcceso: new Set<string>(),
       };
       actual.registros += 1;
       actual.centros.add(`${r.comunidadId}:${r.centro.codigoCentro}`);
@@ -779,9 +830,50 @@ export function getCatalogoCiclos(): CicloCatalogo[] {
       com.registros += 1;
       if (!com.consulta) com.consulta = r.ciclo.codigoCiclo;
       actual.comunidades.set(r.comunidadId, com);
+      actual.provincias.add(claveProv);
+      actual.localidades.add(claveLoc);
+      actual.modalidades.add(r.ciclo.modalidad);
+      actual.turnos.add(r.ciclo.turno);
+      actual.viasAcceso.add(r.admision.viaAcceso);
       acumulado.set(clave, actual);
     }
   }
+
+  const ordenComunidad = new Map(
+    CCAA_METADATA.map((meta, indice) => [meta.id as string, indice]),
+  );
+  const comunidadesOrdenadas = CCAA_METADATA.filter((meta) =>
+    comunidadesPresentes.has(meta.id),
+  ).map((meta) => ({ id: meta.id, nombre: meta.nombre }));
+
+  const provincias = [...provinciasPresentes.values()].sort(
+    (a, b) =>
+      (ordenComunidad.get(a.comunidadId) ?? 0) - (ordenComunidad.get(b.comunidadId) ?? 0) ||
+      collator.compare(a.nombre, b.nombre),
+  );
+  const provinciasPos = new Map(
+    provincias.map((provincia, indice) => [
+      claveProvincia(provincia.comunidadId, provincia.nombre),
+      indice,
+    ]),
+  );
+
+  const localidades = [...localidadesPresentes.values()].sort(
+    (a, b) =>
+      (ordenComunidad.get(a.comunidadId) ?? 0) - (ordenComunidad.get(b.comunidadId) ?? 0) ||
+      collator.compare(a.provincia, b.provincia) ||
+      collator.compare(a.nombre, b.nombre),
+  );
+  const localidadesPos = new Map(
+    localidades.map((localidad, indice) => [
+      claveLocalidad(localidad.comunidadId, localidad.provincia, localidad.nombre),
+      indice,
+    ]),
+  );
+
+  const modalidades = MODALIDADES.filter((modalidad) => modalidadesPresentes.has(modalidad));
+  const turnos = TURNOS.filter((turno) => turnosPresentes.has(turno));
+  const viasAcceso = [...viasPresentes].sort(collator.compare);
 
   const ciclosCruzados: CicloCatalogo[] = oficiales.map((ciclo) => {
     const nombreMostrar = limpiarNombreOficial(ciclo.nombre);
@@ -794,6 +886,7 @@ export function getCatalogoCiclos(): CicloCatalogo[] {
             id,
             nombre: nombreComunidad.get(id) ?? id,
             registros: valor.registros,
+            ...(valor.consulta ? { consulta: valor.consulta } : {}),
           }))
           .sort((a, b) => b.registros - a.registros || a.nombre.localeCompare(b.nombre, "es"))
       : [];
@@ -810,8 +903,34 @@ export function getCatalogoCiclos(): CicloCatalogo[] {
       ...(principal && datos?.comunidades.get(principal.id)?.consulta
         ? { consulta: datos.comunidades.get(principal.id)!.consulta }
         : {}),
+      provinciasIdx: datos
+        ? [...datos.provincias]
+            .map((clave) => provinciasPos.get(clave))
+            .filter((indice): indice is number => indice !== undefined)
+            .sort((a, b) => a - b)
+        : [],
+      localidadesIdx: datos
+        ? [...datos.localidades]
+            .map((clave) => localidadesPos.get(clave))
+            .filter((indice): indice is number => indice !== undefined)
+            .sort((a, b) => a - b)
+        : [],
+      modalidades: datos
+        ? MODALIDADES.filter((modalidad) => datos.modalidades.has(modalidad))
+        : [],
+      turnos: datos ? TURNOS.filter((turno) => datos.turnos.has(turno)) : [],
+      viasAcceso: datos ? [...datos.viasAcceso].sort(collator.compare) : [],
     } satisfies CicloCatalogo;
   });
+
+  cacheOpcionesCatalogo = {
+    comunidades: comunidadesOrdenadas,
+    provincias,
+    localidades,
+    modalidades,
+    turnos,
+    viasAcceso,
+  };
 
   // Primero los ciclos con notas cargadas; después, por nivel, familia y nombre.
   cacheCatalogoCompleto = ciclosCruzados.sort(
@@ -823,6 +942,12 @@ export function getCatalogoCiclos(): CicloCatalogo[] {
   );
 
   return cacheCatalogoCompleto;
+}
+
+/** Opciones y diccionario geográfico para los filtros del catálogo de ciclos. */
+export function getOpcionesFiltrosCatalogo(): OpcionesFiltrosCatalogo {
+  if (!cacheCatalogoCompleto || !cacheOpcionesCatalogo) getCatalogoCiclos();
+  return cacheOpcionesCatalogo!;
 }
 
 export function getResumenCatalogo(): ResumenCatalogo {

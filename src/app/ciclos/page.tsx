@@ -8,6 +8,7 @@ import { UrlParamsObserver } from "@/components/fp/UrlParamsObserver";
 import {
   getCatalogoCiclos,
   getFechaCatalogo,
+  getOpcionesFiltrosCatalogo,
   getResumenCatalogo,
   getResumenesComunidades,
 } from "@/data/repository";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 
 export default function CiclosPage() {
   const ciclos = getCatalogoCiclos();
+  const filtrosCatalogo = getOpcionesFiltrosCatalogo();
   const resumen = getResumenCatalogo();
   const fechaCatalogo = getFechaCatalogo();
   const comunidadesConDatos = getResumenesComunidades().filter((r) => r.tieneDatos).length;
@@ -78,6 +80,7 @@ export default function CiclosPage() {
         </Suspense>
         <CatalogoCiclos
           ciclos={ciclos}
+          opcionesFiltros={filtrosCatalogo}
           resumen={resumen}
           comunidadesConDatos={comunidadesConDatos}
         />

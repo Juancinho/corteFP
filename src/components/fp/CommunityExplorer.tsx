@@ -980,6 +980,7 @@ export function CommunityExplorer({
         <ResultsTable
           key={claveTabla}
           registros={ordenados}
+          comunidadId={meta.id}
           totalRegistros={registros.length}
           sortKey={sortKey}
           sortDir={sortDir}

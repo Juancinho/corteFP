@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Slider } from "glisse";
 import { ExternalLink, Info, ShieldCheck, Trash2 } from "lucide-react";
 
@@ -433,8 +434,26 @@ export function MiNotaDialog({
                 <span>{formatNotaCompacta(escala)}</span>
               </div>
               <p id="mi-nota-ayuda" className="text-[11.5px] leading-relaxed text-muted-foreground">
-                Escribe la nota con la que compites en {GRADO_LABEL[grado]} o ajusta con el deslizador.
-                Puedes usar coma o punto y hasta dos decimales.
+                {regla?.tipo === "baremo" ? (
+                  <>
+                    Escribe tu puntuación de baremo en {GRADO_LABEL[grado]}: suma la nota media y
+                    los méritos de la convocatoria (no es una nota sobre 100).{" "}
+                    <Link
+                      href={`/comunidades/${meta.id}#como-funciona-la-escala`}
+                      prefetch={false}
+                      onClick={() => onOpenChange(false)}
+                      className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-[var(--accent-strong)] hover:decoration-current"
+                    >
+                      Ver cómo se calcula
+                    </Link>
+                    . Puedes usar coma o punto y hasta dos decimales.
+                  </>
+                ) : (
+                  <>
+                    Escribe la nota con la que compites en {GRADO_LABEL[grado]} o ajusta con el
+                    deslizador. Puedes usar coma o punto y hasta dos decimales.
+                  </>
+                )}
               </p>
               <p
                 id="mi-nota-error"

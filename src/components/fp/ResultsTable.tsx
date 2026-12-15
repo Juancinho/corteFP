@@ -185,6 +185,8 @@ function SkeletonResultados() {
 export interface ResultsTableProps {
   /** Registros ya filtrados y ordenados. */
   registros: RegistroFP[];
+  /** Comunidad del explorador, para enlazar la explicación de su baremo. */
+  comunidadId?: string;
   totalRegistros: number;
   sortKey: SortKey;
   sortDir: SortDir;
@@ -210,6 +212,7 @@ export interface ResultsTableProps {
 
 export function ResultsTable({
   registros,
+  comunidadId,
   totalRegistros,
   sortKey,
   sortDir,
@@ -443,7 +446,9 @@ export function ResultsTable({
                     >
                       <span className="flex w-full flex-wrap items-center justify-end gap-x-2 gap-y-0.5">
                         <CabeceraOrdenable columna="nota" etiqueta="Último corte" sortKey={sortKey} sortDir={sortDir} onSortChange={onSortChange} align="right" />
-                        {escalaUnica !== null && <EscalaBadge escalaMaxima={escalaUnica} />}
+                        {escalaUnica !== null && (
+                          <EscalaBadge escalaMaxima={escalaUnica} comunidadId={comunidadId} />
+                        )}
                       </span>
                     </TableHead>
                     {hayHistorico && (

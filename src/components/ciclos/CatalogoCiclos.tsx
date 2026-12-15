@@ -23,43 +23,137 @@ import {
 } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FAMILIAS_META } from "@/data/familias";
-import { GRADO_CORTO, GRADO_LABEL, GRADO_ORDEN } from "@/lib/constants";
+import {
+  GRADO_CORTO,
+  GRADO_LABEL,
+  GRADO_ORDEN,
+  MODALIDAD_LABEL,
+  TURNO_LABEL,
+} from "@/lib/constants";
 import { formatEntero, pluralize } from "@/lib/format";
 import { normalizarTexto } from "@/lib/fp-utils";
 import { analizarConsulta, coincideDocumentoConAlias } from "@/lib/search-aliases";
 import { cn } from "@/lib/utils";
-import type { CicloCatalogo, FamiliaProfesional, Grado, ResumenCatalogo } from "@/types/fp";
+import type {
+  CicloCatalogo,
+  ComunidadId,
+  FamiliaProfesional,
+  Grado,
+  Modalidad,
+  OpcionesFiltrosCatalogo,
+  ResumenCatalogo,
+  Turno,
+} from "@/types/fp";
 
 const POR_PAGINA = 40;
+const VALOR_TODAS = "__todas__";
 
 type FiltroGrado = "todos" | Grado;
 type FiltroFamilia = "todas" | FamiliaProfesional;
+type FiltroComunidad = "todas" | ComunidadId;
 
 function primerNombreComunidad(nombre: string): string {
   return nombre.replace(/^Illes\s+/i, "");
 }
 
+function FiltroSelect({
+  label,
+  value,
+  onChange,
+  placeholder,
+  options,
+  disabled = false,
+}: {
+  label: string;
+  value: string | null;
+  onChange: (value: string | null) => void;
+  placeholder: string;
+  options: { value: string; label: string }[];
+  disabled?: boolean;
+}) {
+  return (
+    <Select
+      value={value ?? VALOR_TODAS}
+      onValueChange={(siguiente) => onChange(siguiente === VALOR_TODAS ? null : siguiente)}
+      disabled={disabled}
+    >
+      <SelectTrigger
+        aria-label={label}
+        className={cn(
+          "h-11 w-full rounded-xl bg-card px-3.5 text-[13.5px] font-medium",
+          !value && "text-muted-foreground",
+        )}
+      >
+        <SelectValue placeholder={placeholder} />
+      </SelectTrigger>
+      <SelectContent className="max-h-[min(340px,var(--radix-select-content-available-height))] rounded-2xl p-0">
+        <SelectItem value={VALOR_TODAS} className="py-2.5 pl-3.5">
+          {placeholder}
+        </SelectItem>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value} className="py-2.5 pl-3.5">
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
+
 export function CatalogoCiclos({
   ciclos,
+  opcionesFiltros,
   resumen,
   comunidadesConDatos,
 }: {
   ciclos: CicloCatalogo[];
+  opcionesFiltros: OpcionesFiltrosCatalogo;
   resumen: ResumenCatalogo;
   comunidadesConDatos: number;
 }) {
   const [q, setQ] = React.useState("");
   const [grado, setGrado] = React.useState<FiltroGrado>("todos");
   const [familia, setFamilia] = React.useState<FiltroFamilia>("todas");
+  const [comunidad, setComunidad] = React.useState<FiltroComunidad>("todas");
+  const [provincia, setProvincia] = React.useState<string | null>(null);
+  const [localidad, setLocalidad] = React.useState<string | null>(null);
+  const [modalidad, setModalidad] = React.useState<Modalidad | null>(null);
+  const [turno, setTurno] = React.useState<Turno | null>(null);
+  const [viaAcceso, setViaAcceso] = React.useState<string | null>(null);
   const [soloConNotas, setSoloConNotas] = React.useState(false);
   const [limite, setLimite] = React.useState(POR_PAGINA);
   const [urlLista, setUrlLista] = React.useState(false);
   const ultimoSearchRef = React.useRef<string | null>(null);
 
   const familiasDisponibles = React.useMemo(
-    () => FAMILIAS_META.map((f) => f.nombre).filter((nombre) => ciclos.some((c) => c.familiaProfesional === nombre)),
+    () =>
+      FAMILIAS_META.map((f) => f.nombre).filter((nombre) =>
+        ciclos.some((c) => c.familiaProfesional === nombre),
+      ),
     [ciclos],
   );
+
+  const provinciasDisponibles = React.useMemo(
+    () =>
+      opcionesFiltros.provincias
+        .filter((p) => comunidad === "todas" || p.comunidadId === comunidad)
+        .map((p) => p.nombre)
+        .filter((nombre, indice, lista) => lista.indexOf(nombre) === indice),
+    [opcionesFiltros, comunidad],
+  );
+
+  const localidadesDisponibles = React.useMemo(() => {
+    if (!provincia) return [];
+    return opcionesFiltros.localidades
+      .filter(
+        (l) =>
+          l.provincia === provincia &&
+          (comunidad === "todas" || l.comunidadId === comunidad),
+      )
+      .map((l) => l.nombre)
+      .filter((nombre, indice, lista) => lista.indexOf(nombre) === indice)
+      .sort((a, b) => a.localeCompare(b, "es"));
+  }, [opcionesFiltros, provincia, comunidad]);
 
   const aplicarParamsUrl = React.useCallback(
     (qs: string) => {
@@ -67,6 +161,50 @@ export function CatalogoCiclos({
       const qInicial = params.get("q");
       const gradoInicial = params.get("grado");
       const familiaInicial = params.get("familia");
+      const comunidadInicial = params.get("comunidad");
+      const provinciaInicial = params.get("provincia");
+      const localidadInicial = params.get("localidad");
+      const modalidadInicial = params.get("modalidad");
+      const turnoInicial = params.get("turno");
+      const viaInicial = params.get("via");
+
+      const comunidadValida: FiltroComunidad =
+        comunidadInicial &&
+        opcionesFiltros.comunidades.some((c) => c.id === comunidadInicial)
+          ? (comunidadInicial as ComunidadId)
+          : "todas";
+      const provinciaValida =
+        provinciaInicial &&
+        opcionesFiltros.provincias.some(
+          (p) =>
+            p.nombre === provinciaInicial &&
+            (comunidadValida === "todas" || p.comunidadId === comunidadValida),
+        )
+          ? provinciaInicial
+          : null;
+      const localidadValida =
+        provinciaValida &&
+        localidadInicial &&
+        opcionesFiltros.localidades.some(
+          (l) =>
+            l.nombre === localidadInicial &&
+            l.provincia === provinciaValida &&
+            (comunidadValida === "todas" || l.comunidadId === comunidadValida),
+        )
+          ? localidadInicial
+          : null;
+      const modalidadValida =
+        modalidadInicial &&
+        (opcionesFiltros.modalidades as readonly string[]).includes(modalidadInicial)
+          ? (modalidadInicial as Modalidad)
+          : null;
+      const turnoValida =
+        turnoInicial && (opcionesFiltros.turnos as readonly string[]).includes(turnoInicial)
+          ? (turnoInicial as Turno)
+          : null;
+      const viaValida =
+        viaInicial && opcionesFiltros.viasAcceso.includes(viaInicial) ? viaInicial : null;
+
       setQ(qInicial ?? "");
       setGrado(
         gradoInicial && (gradoInicial === "todos" || (GRADO_ORDEN as readonly string[]).includes(gradoInicial))
@@ -78,10 +216,16 @@ export function CatalogoCiclos({
           ? (familiaInicial as FiltroFamilia)
           : "todas",
       );
+      setComunidad(comunidadValida);
+      setProvincia(provinciaValida);
+      setLocalidad(localidadValida);
+      setModalidad(modalidadValida);
+      setTurno(turnoValida);
+      setViaAcceso(viaValida);
       setSoloConNotas(params.get("con-notas") === "1");
       setLimite(POR_PAGINA);
     },
-    [familiasDisponibles],
+    [familiasDisponibles, opcionesFiltros],
   );
 
   // El catálogo es estático: lee los filtros de la URL al montar en cliente y
@@ -111,25 +255,102 @@ export function CatalogoCiclos({
     if (q.trim()) params.set("q", q.trim());
     if (grado !== "todos") params.set("grado", grado);
     if (familia !== "todas") params.set("familia", familia);
+    if (comunidad !== "todas") params.set("comunidad", comunidad);
+    if (provincia) params.set("provincia", provincia);
+    if (localidad) params.set("localidad", localidad);
+    if (modalidad) params.set("modalidad", modalidad);
+    if (turno) params.set("turno", turno);
+    if (viaAcceso) params.set("via", viaAcceso);
     if (soloConNotas) params.set("con-notas", "1");
     const qs = params.toString();
     ultimoSearchRef.current = qs;
     const url = `/ciclos${qs ? `?${qs}` : ""}${window.location.hash}`;
     window.history.replaceState(null, "", url);
-  }, [urlLista, q, grado, familia, soloConNotas]);
+  }, [
+    urlLista,
+    q,
+    grado,
+    familia,
+    comunidad,
+    provincia,
+    localidad,
+    modalidad,
+    turno,
+    viaAcceso,
+    soloConNotas,
+  ]);
 
   const analizada = React.useMemo(() => analizarConsulta(q), [q]);
 
+  const textosCiclo = React.useMemo(() => {
+    const mapa = new Map<string, string>();
+    for (const ciclo of ciclos) {
+      mapa.set(
+        ciclo.id,
+        normalizarTexto(
+          [
+            ciclo.nombre,
+            ciclo.nombreCorto,
+            ciclo.familiaProfesional,
+            GRADO_LABEL[ciclo.grado],
+            ...ciclo.comunidades.map((c) => c.nombre),
+            ...ciclo.provinciasIdx.map((i) => opcionesFiltros.provincias[i]?.nombre ?? ""),
+            ...ciclo.localidadesIdx.map((i) => opcionesFiltros.localidades[i]?.nombre ?? ""),
+          ].join(" "),
+        ),
+      );
+    }
+    return mapa;
+  }, [ciclos, opcionesFiltros]);
+
   const filtrados = React.useMemo(() => {
     const filtrarTexto = analizada.usaAlias || analizada.terminos.length > 0;
+    const provinciaSel = provincia
+      ? opcionesFiltros.provincias.find(
+          (p) =>
+            p.nombre === provincia &&
+            (comunidad === "todas" || p.comunidadId === comunidad),
+        )
+      : undefined;
+    const localidadSel = localidad
+      ? opcionesFiltros.localidades.find(
+          (l) =>
+            l.nombre === localidad &&
+            l.provincia === provincia &&
+            (comunidad === "todas" || l.comunidadId === comunidad),
+        )
+      : undefined;
+
     return ciclos.filter((ciclo) => {
       if (grado !== "todos" && ciclo.grado !== grado) return false;
       if (familia !== "todas" && ciclo.familiaProfesional !== familia) return false;
       if (soloConNotas && !ciclo.disponible) return false;
+      if (comunidad !== "todas" && !ciclo.comunidades.some((c) => c.id === comunidad)) {
+        return false;
+      }
+      if (provincia && provinciaSel) {
+        const tieneProvincia = ciclo.provinciasIdx.some((i) => {
+          const p = opcionesFiltros.provincias[i];
+          return p?.nombre === provinciaSel.nombre && p.comunidadId === provinciaSel.comunidadId;
+        });
+        if (!tieneProvincia) return false;
+      }
+      if (localidad && localidadSel) {
+        const tieneLocalidad = ciclo.localidadesIdx.some((i) => {
+          const l = opcionesFiltros.localidades[i];
+          return (
+            l?.nombre === localidadSel.nombre &&
+            l.provincia === localidadSel.provincia &&
+            l.comunidadId === localidadSel.comunidadId
+          );
+        });
+        if (!tieneLocalidad) return false;
+      }
+      if (modalidad && !ciclo.modalidades.includes(modalidad)) return false;
+      if (turno && !ciclo.turnos.includes(turno)) return false;
+      if (viaAcceso && !ciclo.viasAcceso.includes(viaAcceso)) return false;
       if (filtrarTexto) {
-        const texto = normalizarTexto(
-          `${ciclo.nombre} ${ciclo.nombreCorto} ${ciclo.familiaProfesional} ${GRADO_LABEL[ciclo.grado]}`,
-        );
+        const texto = textosCiclo.get(ciclo.id) ?? "";
         const tituloCiclo = analizada.usaAlias
           ? normalizarTexto(`${ciclo.nombre} ${ciclo.nombreCorto}`)
           : undefined;
@@ -141,17 +362,112 @@ export function CatalogoCiclos({
       }
       return true;
     });
-  }, [ciclos, analizada, grado, familia, soloConNotas]);
+  }, [
+    ciclos,
+    textosCiclo,
+    analizada,
+    grado,
+    familia,
+    soloConNotas,
+    comunidad,
+    provincia,
+    localidad,
+    modalidad,
+    turno,
+    viaAcceso,
+    opcionesFiltros,
+  ]);
 
   const visibles = filtrados.slice(0, limite);
-  const hayFiltros = Boolean(q.trim()) || grado !== "todos" || familia !== "todas" || soloConNotas;
+  const hayFiltros =
+    Boolean(q.trim()) ||
+    grado !== "todos" ||
+    familia !== "todas" ||
+    comunidad !== "todas" ||
+    Boolean(provincia) ||
+    Boolean(localidad) ||
+    Boolean(modalidad) ||
+    Boolean(turno) ||
+    Boolean(viaAcceso) ||
+    soloConNotas;
 
   const limpiarFiltros = () => {
     setQ("");
     setGrado("todos");
     setFamilia("todas");
+    setComunidad("todas");
+    setProvincia(null);
+    setLocalidad(null);
+    setModalidad(null);
+    setTurno(null);
+    setViaAcceso(null);
     setSoloConNotas(false);
     setLimite(POR_PAGINA);
+  };
+
+  const cambiarComunidad = (valor: string | null) => {
+    const siguiente: FiltroComunidad = (valor as FiltroComunidad | null) ?? "todas";
+    setComunidad(siguiente);
+    if (
+      provincia &&
+      !opcionesFiltros.provincias.some(
+        (p) =>
+          p.nombre === provincia &&
+          (siguiente === "todas" || p.comunidadId === siguiente),
+      )
+    ) {
+      setProvincia(null);
+      setLocalidad(null);
+    }
+    setLimite(POR_PAGINA);
+  };
+
+  const cambiarProvincia = (valor: string | null) => {
+    setProvincia(valor);
+    setLocalidad(null);
+    setLimite(POR_PAGINA);
+  };
+
+  const enlaceComunidad = (ciclo: CicloCatalogo) => {
+    const localidadSel = localidad
+      ? opcionesFiltros.localidades.find(
+          (l) =>
+            l.nombre === localidad &&
+            l.provincia === provincia &&
+            (comunidad === "todas" || l.comunidadId === comunidad),
+        )
+      : undefined;
+    const provinciaSel = provincia
+      ? opcionesFiltros.provincias.find(
+          (p) =>
+            p.nombre === provincia &&
+            (comunidad === "todas" || p.comunidadId === comunidad),
+        )
+      : undefined;
+    const idObjetivo =
+      comunidad !== "todas"
+        ? comunidad
+        : localidadSel?.comunidadId ??
+          provinciaSel?.comunidadId ??
+          ciclo.comunidadPrincipal ??
+          ciclo.comunidades[0]?.id;
+    const destino = idObjetivo
+      ? ciclo.comunidades.find((c) => c.id === idObjetivo)
+      : undefined;
+    if (!destino) return null;
+    const params = new URLSearchParams();
+    params.set("grado", ciclo.grado);
+    params.set("q", destino.consulta ?? ciclo.consulta ?? ciclo.nombreCorto);
+    if (provinciaSel) params.set("provincia", provinciaSel.nombre);
+    if (localidadSel) params.set("localidad", localidadSel.nombre);
+    if (modalidad) params.set("modalidad", modalidad);
+    if (turno) params.set("turno", turno);
+    if (viaAcceso) params.set("via", viaAcceso);
+    return {
+      id: destino.id,
+      href: `/comunidades/${destino.id}?${params.toString()}`,
+      nombre: destino.nombre,
+    };
   };
 
   return (
@@ -191,8 +507,8 @@ export function CatalogoCiclos({
                 setQ(event.target.value);
                 setLimite(POR_PAGINA);
               }}
-              placeholder="Busca un ciclo, sigla o familia…"
-              aria-label="Buscar en el catálogo oficial de ciclos"
+              placeholder="Busca un ciclo, sigla, familia, comunidad, provincia o localidad…"
+              aria-label="Buscar en el catálogo oficial de ciclos por ciclo, familia, comunidad, provincia o localidad"
               className="h-11 rounded-xl pr-10 pl-10 text-[14px] [&::-webkit-search-cancel-button]:hidden"
             />
             {q && (
@@ -239,6 +555,79 @@ export function CatalogoCiclos({
               </SelectContent>
             </Select>
           </div>
+        </div>
+
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <FiltroSelect
+            label="Filtrar catálogo por comunidad"
+            value={comunidad === "todas" ? null : comunidad}
+            onChange={cambiarComunidad}
+            placeholder="Todas las comunidades"
+            options={opcionesFiltros.comunidades.map((c) => ({
+              value: c.id,
+              label: c.nombre,
+            }))}
+          />
+          <FiltroSelect
+            label="Filtrar catálogo por provincia"
+            value={provincia}
+            onChange={cambiarProvincia}
+            placeholder="Todas las provincias"
+            options={provinciasDisponibles.map((p) => ({ value: p, label: p }))}
+          />
+          <FiltroSelect
+            label="Filtrar catálogo por localidad"
+            value={localidad}
+            onChange={(valor) => {
+              setLocalidad(valor);
+              setLimite(POR_PAGINA);
+            }}
+            placeholder={provincia ? "Todas las localidades" : "Elige provincia para localidad"}
+            options={localidadesDisponibles.map((l) => ({ value: l, label: l }))}
+            disabled={!provincia}
+          />
+        </div>
+
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <FiltroSelect
+            label="Filtrar catálogo por modalidad"
+            value={modalidad}
+            onChange={(valor) => {
+              setModalidad(valor as Modalidad | null);
+              setLimite(POR_PAGINA);
+            }}
+            placeholder="Todas las modalidades"
+            options={opcionesFiltros.modalidades.map((m) => ({
+              value: m,
+              label: MODALIDAD_LABEL[m],
+            }))}
+          />
+          <FiltroSelect
+            label="Filtrar catálogo por turno"
+            value={turno}
+            onChange={(valor) => {
+              setTurno(valor as Turno | null);
+              setLimite(POR_PAGINA);
+            }}
+            placeholder="Todos los turnos"
+            options={opcionesFiltros.turnos.map((t) => ({
+              value: t,
+              label: TURNO_LABEL[t],
+            }))}
+          />
+          <FiltroSelect
+            label="Filtrar catálogo por vía de acceso"
+            value={viaAcceso}
+            onChange={(valor) => {
+              setViaAcceso(valor);
+              setLimite(POR_PAGINA);
+            }}
+            placeholder="Todas las vías de acceso"
+            options={opcionesFiltros.viasAcceso.map((via) => ({
+              value: via,
+              label: via,
+            }))}
+          />
         </div>
 
         {analizada.interpretacion.length > 0 && (
@@ -336,7 +725,12 @@ export function CatalogoCiclos({
           <div className="data-sheet">
             <ul className="divide-y divide-border">
               {visibles.map((ciclo) => {
-                const otras = ciclo.comunidades.slice(1);
+                const destino = enlaceComunidad(ciclo);
+                const otras = destino
+                  ? ciclo.comunidades.filter((c) => c.id !== destino.id)
+                  : ciclo.comunidades.slice(1);
+                const mostrarOtras =
+                  comunidad === "todas" && !provincia && !localidad && otras.length > 0;
                 return (
                   <li
                     key={ciclo.id}
@@ -380,18 +774,17 @@ export function CatalogoCiclos({
                     </div>
 
                     <div className="flex flex-col items-start gap-1 md:items-end">
-                      {ciclo.disponible && ciclo.comunidadPrincipal && ciclo.consulta ? (
+                      {destino ? (
                         <>
                           <Link
-                            href={`/comunidades/${ciclo.comunidadPrincipal}?grado=${ciclo.grado}&q=${encodeURIComponent(ciclo.consulta)}`}
+                            href={destino.href}
                             prefetch={false}
                             className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--accent-strong)] transition-colors hover:bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)] md:-mr-2.5"
                           >
-                            Ver cortes en{" "}
-                            {primerNombreComunidad(ciclo.comunidades[0]?.nombre ?? "")}
+                            Ver cortes en {primerNombreComunidad(destino.nombre)}
                             <ArrowRight className="size-3.5" aria-hidden="true" />
                           </Link>
-                          {otras.length > 0 && (
+                          {mostrarOtras && (
                             <p className="max-w-[300px] px-2.5 text-[11.5px] leading-relaxed text-muted-foreground md:-mr-2.5 md:pr-0 md:text-right">
                               También en{" "}
                               {otras

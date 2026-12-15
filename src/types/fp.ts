@@ -581,6 +581,14 @@ export const CatalogoCiclosSchema = z
   });
 export type CatalogoCiclos = z.infer<typeof CatalogoCiclosSchema>;
 
+export interface CicloCatalogoComunidad {
+  id: ComunidadId;
+  nombre: string;
+  registros: number;
+  /** Código/clave del ciclo en esa comunidad para enlazar a su oferta. */
+  consulta?: string;
+}
+
 /** Ciclo del catálogo oficial enriquecido con la disponibilidad de notas de corte. */
 export interface CicloCatalogo extends CicloOficial {
   /** Nombre oficial limpio de sufijos como «(Acceso GS)». */
@@ -588,13 +596,30 @@ export interface CicloCatalogo extends CicloOficial {
   /** Nombre sin el prefijo de nivel («Técnico Superior en…»). */
   nombreCorto: string;
   disponible: boolean;
-  comunidades: { id: ComunidadId; nombre: string; registros: number }[];
+  comunidades: CicloCatalogoComunidad[];
   totalRegistros: number;
   totalCentros: number;
   /** Comunidad con más registros para este ciclo. */
   comunidadPrincipal?: ComunidadId;
   /** Código/clave del ciclo en esa comunidad para enlazar a su oferta. */
   consulta?: string;
+  /** Índices en `OpcionesFiltrosCatalogo.provincias` donde hay oferta de este ciclo. */
+  provinciasIdx: number[];
+  /** Índices en `OpcionesFiltrosCatalogo.localidades` donde hay oferta de este ciclo. */
+  localidadesIdx: number[];
+  modalidades: Modalidad[];
+  turnos: Turno[];
+  viasAcceso: string[];
+}
+
+/** Diccionario compacto para filtrar el catálogo por ubicación y características. */
+export interface OpcionesFiltrosCatalogo {
+  comunidades: { id: ComunidadId; nombre: string }[];
+  provincias: { comunidadId: ComunidadId; nombre: string }[];
+  localidades: { comunidadId: ComunidadId; provincia: string; nombre: string }[];
+  modalidades: Modalidad[];
+  turnos: Turno[];
+  viasAcceso: string[];
 }
 
 export interface ResumenCatalogo {

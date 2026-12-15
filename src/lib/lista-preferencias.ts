@@ -27,20 +27,50 @@ export const CLAVE_PREFERENCIA_REGEX = /^p-[0-9a-z]{14}$/;
 const CLAVE_NOTA_REGEX = /^(10|[a-z-]+:\d{1,3})$/;
 const FECHA_ISO_CORTA = /^\d{4}-\d{2}-\d{2}$/;
 
-/** Ayuda breve por escala (basada en README.md:176-188). */
+/** Ayuda genérica por escala (la específica por comunidad tiene prioridad). */
 export const ESCALA_AYUDA: Record<number, string> = {
-  10: "Escala general sobre 10: nota media o de acceso.",
-  16: "Baremo sobre 16: Madrid Grado Básico o Castilla y León Grado Medio.",
+  10: "Escala general sobre 10: nota media o de acceso; cada comunidad aplica después sus cupos, prioridades y desempates.",
+  16: "Baremo sobre 16: Madrid Grado Básico o Castilla y León Grado Medio (son baremos distintos; cada comunidad usa el suyo).",
   17: "Baremo sobre 17: Cataluña Grado Superior (la nota se multiplica por 1,7 si la modalidad o familia es preferente).",
-  22: "Baremo sobre 22: Ceuta y Melilla o Cursos de Especialización de Castilla-La Mancha.",
-  26: "Baremo sobre 26: Castilla y León Grado Superior.",
-  28: "Baremo sobre 28: Madrid Grado Medio y Grado Superior (nota media más méritos).",
-  70: "Baremo sobre 70: La Rioja Grado Superior.",
-  80: "Baremo sobre 80: La Rioja Grado Medio.",
-  90: "Baremo sobre 90: La Rioja Grado Básico.",
+  22: "Baremo sobre 22: Ceuta y Melilla o Cursos de Especialización de Castilla-La Mancha (son baremos distintos; cada comunidad usa el suyo).",
+  26: "Baremo sobre 26: Castilla y León Grado Superior (nota media más méritos).",
+  28: "Baremo sobre 28: Madrid Grado Medio y Grado Superior (nota media más méritos; máximo 28 solo en ciclos bilingües con C2).",
+  70: "Baremo sobre 70: La Rioja Grado Superior (hasta 60 por año de finalización o vía + hasta 10 de nota media).",
+  80: "Baremo sobre 80: La Rioja Grado Medio (hasta 70 por año de finalización o vía + hasta 10 de nota media).",
+  90: "Baremo sobre 90: La Rioja Grado Básico (bloque único de 80 a 10 por edad, curso de ESO y centro + hasta 10 de nota media).",
 };
 
-export function getAyudaEscala(escala: number): string {
+/** Ayuda breve por comunidad y escala, alineada con data/baremo y ccaa-metadata. */
+const ESCALA_AYUDA_COMUNIDAD: Record<string, string> = {
+  "madrid:16":
+    "Baremo de Madrid para Grado Básico (máximo 16): 10 si se cursó 3.º de ESO o 5 si fue 2.º, más hasta 6 por edad. No usa nota media.",
+  "madrid:28":
+    "Baremo de Madrid para Grado Medio y Superior (máximo 28): nota media (hasta 10) + año de titulación (5/4/2) + Madrid o empadronamiento (5) + vinculación (hasta 3) + idioma en ciclos bilingües (hasta 5). Solo llega a 28 con C2; sin bilingüe el máximo es 23.",
+  "cataluna:17":
+    "Baremo de Cataluña para Grado Superior (máximo 17): la nota media se multiplica por 1,7 si la modalidad de Bachillerato o la familia del Grado Medio es preferente.",
+  "castilla-y-leon:16":
+    "Baremo de Castilla y León para Grado Medio (máximo 16): nota media (hasta 10) + familia numerosa (2) + preferencia del Grado Básico (2, solo Técnico Básico) + título en Castilla y León (2) o provincia limítrofe (1).",
+  "castilla-y-leon:26":
+    "Baremo de Castilla y León para Grado Superior (máximo 26): nota media (hasta 10) + modalidad prioritaria (5) + materia prioritaria (2) + Grado Medio de la misma opción (5) + familia numerosa (2) + título en Castilla y León (2) o provincia limítrofe (1).",
+  "castilla-la-mancha:22":
+    "Baremo de Castilla-La Mancha para Cursos de Especialización (máximo 22): nota media (hasta 10) + 12 si el título se obtuvo en Castilla-La Mancha o 2 si fue fuera.",
+  "ceuta:22":
+    "Baremo del Ministerio en Ceuta (máximo 22): nota media (hasta 10) + 5 si el título es de 2024, 2025 o 2026 (3 si es de 2023 o antes) + 5 por título en la ciudad o empadronamiento + 2 por vinculación.",
+  "melilla:22":
+    "Baremo del Ministerio en Melilla (máximo 22): nota media (hasta 10) + 5 si el título es de 2024, 2025 o 2026 (3 si es de 2023 o antes) + 5 por título en la ciudad o empadronamiento + 2 por vinculación.",
+  "la-rioja:70":
+    "Baremo de La Rioja para Grado Superior (máximo 70): hasta 60 según el año de finalización (60/50/40/30) o la vía de acceso, más hasta 10 de nota media.",
+  "la-rioja:80":
+    "Baremo de La Rioja para Grado Medio (máximo 80): hasta 70 según el año de finalización (70/60/50/40) o la vía de acceso, más hasta 10 de nota media.",
+  "la-rioja:90":
+    "Baremo de La Rioja para Grado Básico (máximo 90): un bloque único de 80 a 10 según edad, curso de ESO (3.º o 2.º) y centro de origen (La Rioja u otra comunidad), más hasta 10 de nota media.",
+};
+
+export function getAyudaEscala(escala: number, comunidadId?: string): string {
+  if (comunidadId) {
+    const especifica = ESCALA_AYUDA_COMUNIDAD[`${comunidadId}:${escala}`];
+    if (especifica) return especifica;
+  }
   return (
     ESCALA_AYUDA[escala] ??
     `La nota de corte se expresa sobre ${escala} según el baremo de esa comunidad.`
@@ -118,6 +148,8 @@ export function getEscalaDeClaveNota(clave: string): number | null {
 export interface EtiquetaNota {
   clave: string;
   escala: number;
+  /** Comunidad del baremo; ausente en la escala común sobre 10. */
+  comunidadId?: string;
   /** p. ej. "Sobre 10" o "Madrid · sobre 28". */
   etiqueta: string;
   ayuda: string;
@@ -134,8 +166,9 @@ export function getEtiquetaClaveNota(clave: string): EtiquetaNota | null {
   return {
     clave,
     escala,
+    comunidadId,
     etiqueta: `${meta?.nombre ?? comunidadId} · sobre ${escala}`,
-    ayuda: getAyudaEscala(escala),
+    ayuda: getAyudaEscala(escala, comunidadId),
   };
 }
 

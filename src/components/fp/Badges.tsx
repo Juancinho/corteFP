@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Info } from "lucide-react";
 
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -7,36 +8,63 @@ import { ESTADO_LABEL, TITULARIDAD_LABEL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import type { EstadoAdmision, Titularidad } from "@/types/fp";
 
+const CLASE_AVISO_ESCALA =
+  "inline-flex items-center gap-1 rounded-sm text-[11px] font-medium whitespace-nowrap text-[var(--warning)] underline decoration-dotted underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
+
 /**
  * Aviso tipográfico para escalas distintas de 10. Se muestra como excepción,
  * no como insignia repetida en cada fila: la escala común vive en la cabecera.
+ * Si se indica la comunidad, enlaza a la explicación de su baremo.
  */
 export function EscalaBadge({
   escalaMaxima,
+  comunidadId,
   className,
 }: {
   escalaMaxima: number;
+  comunidadId?: string;
   className?: string;
 }) {
   if (escalaMaxima === 10) return null;
+  const contenido = (
+    <>
+      <Info className="size-3" aria-hidden="true" />
+      Sobre {escalaMaxima}
+    </>
+  );
+  const href = comunidadId
+    ? `/comunidades/${comunidadId}#como-funciona-la-escala`
+    : undefined;
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span
-          className={cn(
-            "inline-flex cursor-help items-center gap-1 text-[11px] font-medium whitespace-nowrap text-[var(--warning)] underline decoration-dotted underline-offset-2",
-            className,
-          )}
-          aria-label={`Escala del último corte publicado: sobre ${escalaMaxima}. Más información`}
-        >
-          <Info className="size-3" aria-hidden="true" />
-          Sobre {escalaMaxima}
-        </span>
+        {href ? (
+          <Link
+            href={href}
+            prefetch={false}
+            className={cn(CLASE_AVISO_ESCALA, className)}
+            aria-label={`Escala del último corte publicado: sobre ${escalaMaxima}. Ver cómo se calcula`}
+          >
+            {contenido}
+          </Link>
+        ) : (
+          <span
+            className={cn(CLASE_AVISO_ESCALA, "cursor-help", className)}
+            aria-label={`Escala del último corte publicado: sobre ${escalaMaxima}. Más información`}
+          >
+            {contenido}
+          </span>
+        )}
       </TooltipTrigger>
-      <TooltipContent>
-        El último corte publicado se expresa sobre {escalaMaxima} según el baremo de la convocatoria
-        (puede variar por grado o curso). Se muestra en su escala original; la normalización a base
-        10 es solo orientativa para comparar escalas distintas.
+      <TooltipContent className="max-w-[300px]">
+        <strong className="font-semibold">Sobre {escalaMaxima} no es una nota sobre 100.</strong>{" "}
+        Es la puntuación máxima del baremo de la convocatoria: suma la nota media (hasta 10) y
+        otros méritos (año de titulación, residencia, modalidad, idioma…). Cada comunidad y grado
+        tiene su propio baremo y solo se compara con cortes de esa misma escala.{" "}
+        {href
+          ? "Pulsa para ver cómo se calcula."
+          : "La conversión a base 10 es solo orientativa."}
       </TooltipContent>
     </Tooltip>
   );
@@ -46,25 +74,49 @@ export function EscalaBadge({
  * Aviso para territorios que mezclan escalas según el grado o el curso
  * (Madrid, Cataluña, Castilla y León, Castilla-La Mancha o La Rioja).
  */
-export function VariasEscalasBadge({ className }: { className?: string }) {
+export function VariasEscalasBadge({
+  comunidadId,
+  className,
+}: {
+  comunidadId?: string;
+  className?: string;
+}) {
+  const contenido = (
+    <>
+      <Info className="size-3" aria-hidden="true" />
+      Varias escalas
+    </>
+  );
+  const href = comunidadId
+    ? `/comunidades/${comunidadId}#como-funciona-la-escala`
+    : undefined;
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span
-          className={cn(
-            "inline-flex cursor-help items-center gap-1 text-[11px] font-medium whitespace-nowrap text-[var(--warning)] underline decoration-dotted underline-offset-2",
-            className,
-          )}
-          aria-label="Varias escalas según grado o curso. Más información"
-        >
-          <Info className="size-3" aria-hidden="true" />
-          Varias escalas
-        </span>
+        {href ? (
+          <Link
+            href={href}
+            prefetch={false}
+            className={cn(CLASE_AVISO_ESCALA, className)}
+            aria-label="Varias escalas según grado o curso. Ver cómo se calcula"
+          >
+            {contenido}
+          </Link>
+        ) : (
+          <span
+            className={cn(CLASE_AVISO_ESCALA, "cursor-help", className)}
+            aria-label="Varias escalas según grado o curso. Más información"
+          >
+            {contenido}
+          </span>
+        )}
       </TooltipTrigger>
-      <TooltipContent>
-        Este territorio usa escalas distintas según el grado o el curso (por ejemplo, baremos
-        propios en Grado Básico, Medio, Superior o Especialización). Cada registro indica su
-        escala; la normalización a base 10 es solo orientativa.
+      <TooltipContent className="max-w-[300px]">
+        Este territorio no usa una sola escala: cada grado o curso puede tener un baremo propio
+        (por ejemplo, sobre 16 y 28, o sobre 70, 80 y 90) que suma nota media y méritos. Cada
+        registro indica su escala; la normalización a base 10 es solo orientativa.{" "}
+        {href ? "Pulsa para ver cómo se calcula." : ""}
       </TooltipContent>
     </Tooltip>
   );

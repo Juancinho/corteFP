@@ -9,6 +9,7 @@ import {
   getReglaBaremo,
   getReglasBaremo,
 } from "@/data/baremo-repository";
+import { getCcaaMeta } from "@/data/ccaa-metadata";
 import {
   anioSolicitudDeCurso,
   evaluarBaremo,
@@ -604,5 +605,49 @@ describe("URL y contratos de integración", () => {
     expect(donde.searchParams.get("escala")).toBe("28");
     expect(donde.searchParams.get("origen")).toBe("calculadora");
     expect(donde.searchParams.get("regla")).toBe("madrid-2026-2027");
+  });
+});
+
+describe("explicaciones de baremo en las fichas de comunidad", () => {
+  it("cada comunidad con regla verificada resume todas sus escalas máximas", () => {
+    for (const id of COMUNIDADES_FASE_1) {
+      const meta = getCcaaMeta(id);
+      expect(meta, `falta metadata de ${id}`).toBeDefined();
+      const reglaComunidad = regla(id);
+      for (const [grado, datos] of Object.entries(reglaComunidad.grados)) {
+        if (!datos) continue;
+        expect(datos.resumen, `${id}/${grado} sin resumen`).toBeTruthy();
+        expect(
+          meta!.sistemaBaremo,
+          `${id} no menciona la escala ${datos.escalaMaxima} de ${grado}`,
+        ).toContain(String(datos.escalaMaxima));
+      }
+    }
+  });
+
+  it("corrige los componentes y tramos que antes estaban mal explicados", () => {
+    const laRioja = getCcaaMeta("la-rioja")!.sistemaBaremo;
+    expect(laRioja).toContain("60/50/40/30");
+    expect(laRioja).toContain("70/60/50/40");
+    expect(laRioja).toContain("bloque");
+    expect(laRioja).not.toContain("hasta 60 o 70");
+
+    for (const id of ["ceuta", "melilla"]) {
+      const texto = getCcaaMeta(id)!.sistemaBaremo;
+      expect(texto).toContain("empadronado");
+      expect(texto).toContain("2024, 2025 o 2026");
+      expect(texto).not.toMatch(/8 por año/);
+    }
+
+    const madrid = getCcaaMeta("madrid")!.sistemaBaremo;
+    expect(madrid).toContain("5, 4 o 2");
+    expect(madrid).toContain("no suma por cada año");
+    expect(madrid).toContain("C2");
+    expect(madrid).toContain("23");
+
+    const clm = getCcaaMeta("castilla-la-mancha")!.sistemaBaremo;
+    expect(clm).toContain("22 puntos");
+    expect(clm).toContain("escala 10");
+    expect(clm).toContain("Especialización");
   });
 });

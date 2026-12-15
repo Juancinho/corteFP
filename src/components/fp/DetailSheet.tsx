@@ -743,7 +743,20 @@ export function DetailSheet({
                   <dt className="text-[11px] text-muted-foreground">Escala del corte</dt>
                   <dd className="mt-0.5 font-medium text-foreground">
                     Sobre {admision.escalaMaxima}
-                    {admision.escalaMaxima !== 10 ? " (baremo de la convocatoria)" : ""}
+                    {admision.escalaMaxima !== 10 ? (
+                      <span className="mt-0.5 block text-[11px] leading-relaxed font-normal text-muted-foreground">
+                        Baremo de la convocatoria: suma nota media y méritos, no es una nota
+                        sobre 100.{" "}
+                        <Link
+                          href={`/comunidades/${meta.id}#como-funciona-la-escala`}
+                          prefetch={false}
+                          onClick={() => onOpenChange(false)}
+                          className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-[var(--accent-strong)] hover:decoration-current"
+                        >
+                          Cómo se calcula
+                        </Link>
+                      </span>
+                    ) : null}
                   </dd>
                 </div>
               </dl>

@@ -196,13 +196,13 @@ Reglas que valida Zod (y que el repositorio vuelve a comprobar al cargar):
 
 | Comunidad | Escala | Motivo |
 | --- | --- | --- |
-| Madrid | **28** en GM/GS / **16** en GB | GM/GS: nota media (10) + hasta 5 por año de titulación + 5 por estudiar/residir en Madrid + 3 por vía vinculada + hasta 5 por idioma en ciclos bilingües. GB: 10 por cursar 3.º de ESO o 5 por 2.º + hasta 6 por edad |
+| Madrid | **28** en GM/GS / **16** en GB | GM/GS: nota media (10) + año de titulación (5/4/2, no suma por cada año) + 5 por estudiar/residir en Madrid + hasta 3 por vía vinculada + hasta 5 por idioma en ciclos bilingües (B2: 2, C1: 4, C2: 5). El máximo 28 solo se alcanza en bilingües con C2; sin bilingüe es 23. GB: 10 por cursar 3.º de ESO o 5 por 2.º + hasta 6 por edad, sin nota media |
 | Cataluña | **17** en GS / **10** en GM | La nota de acceso se multiplica por 1,7 si la modalidad o familia es preferente |
-| Castilla y León | **26** en GS / **16** en GM | Baremo propio con modalidad, materia, familia numerosa, ciclo de GM y territorio |
-| Castilla-La Mancha | **10** en GM/GS / **22** en Especialización | Especialización: nota media del título de acceso (hasta 10) + 12 si se obtuvo en Castilla-La Mancha o 2 si fue fuera |
-| La Rioja | **70** en GS / **80** en GM / **90** en GB | GM/GS: hasta 60/70 puntos por año de titulación + 10 de nota media. GB: 40 por centro de origen en La Rioja + 30 por 3.º de ESO (10 por 2.º) + 10 por edad + nota media |
-| Ceuta y Melilla | **22** | Nota media (10) + hasta 8 por año/residencia + hasta 4 por modalidad o título preferente |
-| Resto | **10** | Nota de corte sobre 10 (incluido el Grado Básico de Aragón) |
+| Castilla y León | **26** en GS / **16** en GM | GS: nota media + modalidad prioritaria (5) + materia (2) + GM de la misma opción (5) + familia numerosa (2) + territorio (2/1). GM: nota media + familia numerosa (2) + preferencia de GB (2, solo Técnico Básico) + territorio (2/1) |
+| Castilla-La Mancha | **10** en GM/GS / **22** en Especialización | El baremo de la convocatoria llega a 22 en GM, GS y Especialización: nota media (10) + 12 si el título se obtuvo en Castilla-La Mancha o 2 si fuera. Los cortes cargados de GM/GS están a escala 10 (curso 2025-2026) y no son comparables directamente con ese baremo; la calculadora no los usa como nota |
+| La Rioja | **70** en GS / **80** en GM / **90** en GB | GS: hasta 60 por año de finalización (tramos fijos 60/50/40/30) o vía + hasta 10 de nota media. GM: hasta 70 (70/60/50/40) o vía + hasta 10 de nota media. GB: bloque único de 80 a 10 según edad, curso de ESO (3.º o 2.º) y centro de origen (La Rioja u otra comunidad) + nota media |
+| Ceuta y Melilla | **22** | Baremo del Ministerio: nota media (10) + año de titulación (5 si es 2024-2026, 3 si 2023 o antes) + ciudad/empadronamiento (5) + vinculación (2) |
+| Resto | **10** | Nota media o de acceso sobre 10; la admisión se resuelve por cupos, prioridades y desempates (incluido el Grado Básico de Aragón) |
 
 La tabla, el comparador y la ficha muestran siempre la escala original (`/28`, `/70`…) y un badge explicativo cuando difiere de 10. El slider «Mi nota» cambia automáticamente de escala al elegir Grado Medio o Grado Superior en las comunidades que mezclan baremos. La normalización a base 10 solo se usa para resumir rangos que mezclan escalas o para el «corte más bajo» del comparador.
 

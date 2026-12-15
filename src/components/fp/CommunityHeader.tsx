@@ -5,7 +5,7 @@ import { CommunitySilhouette } from "@/components/map/CommunitySilhouette";
 import { EscalaBadge, SampleBadge, VariasEscalasBadge } from "@/components/fp/Badges";
 import { getReglaBaremo } from "@/data/baremo-repository";
 import type { CcaaMetadata } from "@/data/ccaa-metadata";
-import { GRADO_CORTO, GRADO_ORDEN } from "@/lib/constants";
+import { GRADO_CORTO, GRADO_LABEL, GRADO_ORDEN } from "@/lib/constants";
 import { AVISO_BAREMO } from "@/lib/copy";
 import {
   etiquetaEscalaRango,
@@ -13,7 +13,47 @@ import {
   formatFecha,
   formatNota,
 } from "@/lib/format";
+import type { ReglaBaremo } from "@/types/baremo-base";
 import type { ResumenComunidad } from "@/types/fp";
+
+function ExplicacionBaremo({
+  meta,
+  regla,
+}: {
+  meta: CcaaMetadata;
+  regla: ReglaBaremo | null;
+}) {
+  const grados = regla
+    ? GRADO_ORDEN.flatMap((grado) => {
+        const resumen = regla.grados[grado]?.resumen;
+        return resumen ? [{ grado, resumen }] : [];
+      })
+    : [];
+
+  return (
+    <div>
+      <p className="text-[12.5px] leading-relaxed text-muted-foreground lg:text-[13px]">
+        {meta.sistemaBaremo}{" "}
+        <span className="block text-[11.5px] text-muted-foreground">{AVISO_BAREMO}</span>
+      </p>
+      {regla && grados.length > 0 && (
+        <>
+          <p className="mt-2 text-[11px] font-medium text-foreground">
+            Detalle verificado · curso {regla.curso}
+          </p>
+          <ul className="mt-1 space-y-1 text-[11.5px] leading-relaxed text-muted-foreground lg:text-[12px]">
+            {grados.map(({ grado, resumen }) => (
+              <li key={grado}>
+                <span className="font-medium text-foreground">{GRADO_LABEL[grado]}:</span>{" "}
+                {resumen}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function BreadcrumbComunidad({ nombre }: { nombre: string }) {
   return (
@@ -91,10 +131,12 @@ export function CommunityHeader({
           <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px] text-muted-foreground sm:mt-5 sm:gap-x-4 sm:gap-y-2 sm:text-[12.5px]">
             {resumen.isSampleData && <SampleBadge />}
             {variasEscalas ? (
-              <VariasEscalasBadge />
+              <VariasEscalasBadge comunidadId={meta.id} />
             ) : (
               escalaUnica !== null &&
-              escalaUnica !== 10 && <EscalaBadge escalaMaxima={escalaUnica} />
+              escalaUnica !== 10 && (
+                <EscalaBadge escalaMaxima={escalaUnica} comunidadId={meta.id} />
+              )
             )}
             <span>
               {resumen.curso?.includes("·") ? "Cursos de referencia" : "Curso de referencia"}{" "}
@@ -234,54 +276,52 @@ export function CommunityHeader({
       </section>
 
       {/* Nota informativa del baremo autonómico: desplegable en móvil, visible en escritorio */}
-      <details className="group mt-4 rounded-xl border border-black/[0.06] bg-[var(--surface-soft)] px-3.5 py-2.5 lg:hidden dark:border-white/[0.06]">
-        <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-[12.5px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-          <span>
-            Cómo funciona la escala
-            <span className="ml-1.5 font-normal text-muted-foreground">
-              · {meta.escalaHabitual === 10 ? "sobre 10" : `sobre ${meta.escalaHabitual}`}
+      <div id="como-funciona-la-escala" className="scroll-mt-24">
+        <details className="group mt-4 rounded-xl border border-black/[0.06] bg-[var(--surface-soft)] px-3.5 py-2.5 lg:hidden dark:border-white/[0.06]">
+          <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-[12.5px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+            <span>
+              Cómo funciona la escala
+              <span className="ml-1.5 font-normal text-muted-foreground">
+                · {meta.escalaHabitual === 10 ? "sobre 10" : `sobre ${meta.escalaHabitual}`}
+              </span>
             </span>
-          </span>
-          <ChevronDown
-            className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-            aria-hidden="true"
-          />
-        </summary>
-        <p className="mt-2 border-t border-border pt-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
-          {meta.sistemaBaremo}{" "}
-          <span className="block text-[11.5px] text-muted-foreground">{AVISO_BAREMO}</span>
-        </p>
-        {reglaBaremo ? (
-          <Link
-            href={`/calculadora/${meta.id}`}
-            prefetch={false}
-            className="mt-2.5 inline-flex min-h-9 items-center gap-1.5 text-[12.5px] font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
-          >
-            Calcular mi baremo en {meta.nombre}
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </Link>
-        ) : null}
-      </details>
+            <ChevronDown
+              className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="mt-2 border-t border-border pt-2.5">
+            <ExplicacionBaremo meta={meta} regla={reglaBaremo} />
+            {reglaBaremo ? (
+              <Link
+                href={`/calculadora/${meta.id}`}
+                prefetch={false}
+                className="mt-2.5 inline-flex min-h-9 items-center gap-1.5 text-[12.5px] font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+              >
+                Calcular mi baremo en {meta.nombre}
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            ) : null}
+          </div>
+        </details>
 
-      <div className="mt-6 hidden border-y border-border py-4 lg:flex lg:items-start lg:gap-8">
-        <p className="shrink-0 text-[13px] font-semibold text-foreground">
-          Cómo funciona la escala
-        </p>
-        <div className="max-w-[900px] sm:mt-0">
-          <p className="text-[13px] leading-relaxed text-muted-foreground">
-            {meta.sistemaBaremo}{" "}
-            <span className="block text-[11.5px] text-muted-foreground">{AVISO_BAREMO}</span>
+        <div className="mt-6 hidden border-y border-border py-4 lg:flex lg:items-start lg:gap-8">
+          <p className="shrink-0 text-[13px] font-semibold text-foreground">
+            Cómo funciona la escala
           </p>
-          {reglaBaremo ? (
-            <Link
-              href={`/calculadora/${meta.id}`}
-              prefetch={false}
-              className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
-            >
-              Calcular mi baremo en {meta.nombre} con la normativa de {reglaBaremo.curso}
-              <ArrowRight className="size-3.5" aria-hidden="true" />
-            </Link>
-          ) : null}
+          <div className="max-w-[900px] sm:mt-0">
+            <ExplicacionBaremo meta={meta} regla={reglaBaremo} />
+            {reglaBaremo ? (
+              <Link
+                href={`/calculadora/${meta.id}`}
+                prefetch={false}
+                className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+              >
+                Calcular mi baremo en {meta.nombre} con la normativa de {reglaBaremo.curso}
+                <ArrowRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            ) : null}
+          </div>
         </div>
       </div>
     </section>

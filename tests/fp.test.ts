@@ -4,6 +4,7 @@ import { CCAA_METADATA } from "@/data/ccaa-metadata";
 import {
   getCatalogoCiclos,
   getCiclosDestacados,
+  getOpcionesFiltrosCatalogo,
   getRegistrosComunidad,
   getResumenCatalogo,
   getResumenesComunidades,
@@ -480,6 +481,45 @@ describe("catálogo oficial completo de TodoFP", () => {
     for (const ciclo of sinNotas) {
       expect(hrefs.has(`/ciclos?q=${encodeURIComponent(ciclo.nombreCorto)}#catalogo`)).toBe(true);
     }
+  });
+
+  it("expone filtros compactos de comunidad, provincia, localidad, modalidad, turno y vía", () => {
+    const opciones = getOpcionesFiltrosCatalogo();
+    expect(opciones.comunidades).toHaveLength(16);
+    expect(opciones.provincias.length).toBeGreaterThan(0);
+    expect(opciones.localidades.length).toBeGreaterThan(0);
+    expect(opciones.modalidades.length).toBeGreaterThan(0);
+    expect(opciones.turnos.length).toBeGreaterThan(0);
+    expect(opciones.viasAcceso.length).toBeGreaterThan(0);
+
+    const conNotas = catalogo.filter((c) => c.disponible);
+    for (const ciclo of conNotas) {
+      expect(ciclo.provinciasIdx.length).toBeGreaterThan(0);
+      expect(ciclo.localidadesIdx.length).toBeGreaterThan(0);
+      expect(ciclo.modalidades.length).toBeGreaterThan(0);
+      expect(ciclo.turnos.length).toBeGreaterThan(0);
+      expect(ciclo.viasAcceso.length).toBeGreaterThan(0);
+      const idsComunidad = new Set(ciclo.comunidades.map((c) => c.id));
+      expect(
+        ciclo.provinciasIdx.every((i) => {
+          const provincia = opciones.provincias[i];
+          return provincia !== undefined && idsComunidad.has(provincia.comunidadId);
+        }),
+      ).toBe(true);
+      expect(
+        ciclo.localidadesIdx.every((i) => {
+          const localidad = opciones.localidades[i];
+          return localidad !== undefined && idsComunidad.has(localidad.comunidadId);
+        }),
+      ).toBe(true);
+      expect(ciclo.comunidades.every((c) => Boolean(c.consulta))).toBe(true);
+    }
+
+    const granada = opciones.localidades.findIndex(
+      (l) => l.comunidadId === "andalucia" && l.provincia === "Granada" && l.nombre === "Granada",
+    );
+    expect(granada).toBeGreaterThanOrEqual(0);
+    expect(catalogo.some((c) => c.disponible && c.localidadesIdx.includes(granada))).toBe(true);
   });
 });
 

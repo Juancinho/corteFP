@@ -456,6 +456,18 @@ export function ListaView() {
                     />
                     <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                       {nota.ayuda}
+                      {nota.comunidadId ? (
+                        <>
+                          {" "}
+                          <Link
+                            href={`/comunidades/${nota.comunidadId}#como-funciona-la-escala`}
+                            prefetch={false}
+                            className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-[var(--accent-strong)] hover:decoration-current"
+                          >
+                            Cómo se calcula
+                          </Link>
+                        </>
+                      ) : null}
                     </p>
                   </div>
                 ))}

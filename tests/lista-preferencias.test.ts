@@ -19,6 +19,7 @@ import {
   getClaveNota,
   getClavePreferencia,
   getEscalaDeClaveNota,
+  getEtiquetaClaveNota,
   getNotasUsadas,
   leerListaGuardada,
   moverElemento,
@@ -478,5 +479,30 @@ describe("selección del registro vigente y resolución", () => {
     expect(resueltos[1]!.registro).toBeNull();
     expect(resueltos[2]!.registro?.id).toBe(muestra[1]!.id);
     expect(resueltos[3]!.registro?.id).toBe(muestra[2]!.id);
+  });
+});
+
+describe("ayuda de escalas por comunidad", () => {
+  it("detalla el baremo de cada comunidad sin mezclar escalas que comparten número", () => {
+    const madrid16 = getEtiquetaClaveNota("madrid:16");
+    const cyl16 = getEtiquetaClaveNota("castilla-y-leon:16");
+    expect(madrid16?.ayuda).toContain("Madrid");
+    expect(cyl16?.ayuda).toContain("Castilla y León");
+    expect(madrid16?.ayuda).not.toBe(cyl16?.ayuda);
+    expect(madrid16?.comunidadId).toBe("madrid");
+    expect(cyl16?.comunidadId).toBe("castilla-y-leon");
+
+    const ceuta22 = getEtiquetaClaveNota("ceuta:22");
+    const clm22 = getEtiquetaClaveNota("castilla-la-mancha:22");
+    expect(ceuta22?.ayuda).toContain("Ceuta");
+    expect(clm22?.ayuda).toContain("Especialización");
+    expect(ceuta22?.ayuda).not.toBe(clm22?.ayuda);
+
+    expect(getEtiquetaClaveNota("la-rioja:70")?.ayuda).toContain("60/50/40/30");
+    expect(getEtiquetaClaveNota("la-rioja:80")?.ayuda).toContain("70/60/50/40");
+    expect(getEtiquetaClaveNota("la-rioja:90")?.ayuda).toContain("bloque único");
+    expect(getEtiquetaClaveNota("madrid:28")?.ayuda).toContain("C2");
+    expect(getEtiquetaClaveNota("10")).toMatchObject({ etiqueta: "Sobre 10" });
+    expect(getEtiquetaClaveNota("10")?.comunidadId).toBeUndefined();
   });
 });
