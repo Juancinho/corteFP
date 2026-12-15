@@ -91,12 +91,12 @@ function useDatosMetrica(resumenes: ResumenComunidad[], metrica: MetricaMapa) {
 
 function ariaDeComunidad(nombre: string, metrica: ResumenMetrica, tieneDatos: boolean): string {
   if (!tieneDatos) {
-    return `${nombre}: sin datos cargados. Pulsa para ver el portal oficial.`;
+    return `${nombre}: sin datos cargados. Pulsa para abrir su ficha y ver el portal oficial.`;
   }
   const rango = metrica.rango
     ? `notas de corte entre ${formatNota(metrica.rango.min)} y ${formatNota(metrica.rango.max)}, ${etiquetaEscalaRango(metrica.rango)}`
     : "sin notas numéricas de corte";
-  return `${nombre}: ${metrica.ciclos} ciclos, ${metrica.registros} registros, ${rango}. Pulsa para seleccionar.`;
+  return `${nombre}: ${metrica.ciclos} ciclos, ${metrica.registros} registros, ${rango}. Pulsa para abrir todos sus ciclos.`;
 }
 
 /* ───────────────────────── Tooltip flotante ───────────────────────── */
@@ -868,7 +868,7 @@ export function SpainMap({ resumenes, selectedId, onSelect, className }: SpainMa
           <span className="hidden lg:inline">
             {maxCiclos > 0 ? "El color indica número de ciclos, no dificultad. " : ""}
           </span>
-          Pasa el cursor o toca una comunidad para verla.
+          Pasa el cursor para ver sus datos o toca para abrirla.
         </p>
       </div>
       </div>

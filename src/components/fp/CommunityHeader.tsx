@@ -4,7 +4,13 @@ import { ChevronDown, ChevronRight, ExternalLink } from "lucide-react";
 import { CommunitySilhouette } from "@/components/map/CommunitySilhouette";
 import { EscalaBadge, SampleBadge } from "@/components/fp/Badges";
 import type { CcaaMetadata } from "@/data/ccaa-metadata";
-import { formatFecha } from "@/lib/format";
+import { GRADO_CORTO, GRADO_ORDEN } from "@/lib/constants";
+import {
+  etiquetaEscalaRango,
+  formatEntero,
+  formatFecha,
+  formatNota,
+} from "@/lib/format";
 import type { ResumenComunidad } from "@/types/fp";
 
 export function BreadcrumbComunidad({ nombre }: { nombre: string }) {
@@ -43,6 +49,12 @@ export function CommunityHeader({
   meta: CcaaMetadata;
   resumen: ResumenComunidad;
 }) {
+  const rango = resumen.rangoGeneral;
+  const maxCiclosGrado = Math.max(
+    1,
+    ...GRADO_ORDEN.map((grado) => resumen.porGrado[grado].ciclos),
+  );
+
   return (
     <section className="shell pt-28 sm:pt-32 lg:pt-36">
       <BreadcrumbComunidad nombre={meta.nombre} />
@@ -101,8 +113,96 @@ export function CommunityHeader({
         </div>
       </div>
 
+      {/* Resumen de la comunidad: antes vivía en el panel del mapa; ahora se
+          muestra aquí sin añadir un clic intermedio antes de los ciclos. */}
+      <section aria-label="Resumen de la comunidad" className="mt-6 border-y border-border">
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 py-4 sm:grid-cols-4">
+          <div>
+            <dt className="text-[11.5px] text-muted-foreground">Ciclos</dt>
+            <dd className="tnum mt-0.5 text-[20px] leading-none font-semibold tracking-[-0.03em] text-foreground">
+              {formatEntero(resumen.totalCiclos)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[11.5px] text-muted-foreground">Centros</dt>
+            <dd className="tnum mt-0.5 text-[20px] leading-none font-semibold tracking-[-0.03em] text-foreground">
+              {formatEntero(resumen.totalCentros)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[11.5px] text-muted-foreground">Registros</dt>
+            <dd className="tnum mt-0.5 text-[20px] leading-none font-semibold tracking-[-0.03em] text-foreground">
+              {formatEntero(resumen.totalRegistros)}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[11.5px] text-muted-foreground">Rango de corte</dt>
+            <dd className="tnum mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-[20px] leading-none font-semibold tracking-[-0.03em] text-foreground">
+              {rango
+                ? `${formatNota(rango.min)}–${formatNota(rango.max)}`
+                : "Sin corte"}
+              {rango && (
+                <span className="text-[11.5px] font-medium tracking-normal text-muted-foreground">
+                  {etiquetaEscalaRango(rango)}
+                </span>
+              )}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="grid grid-cols-2 gap-x-5 gap-y-3 border-t border-border py-3.5 lg:grid-cols-4">
+          {GRADO_ORDEN.map((grado) => {
+            const datos = resumen.porGrado[grado];
+            if (datos.registros === 0) return null;
+            const ancho = Math.max(6, Math.round((datos.ciclos / maxCiclosGrado) * 100));
+            return (
+              <div key={grado}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-[11.5px] leading-tight">
+                  <span className="font-medium text-foreground">{GRADO_CORTO[grado]}</span>
+                  <span className="tnum text-muted-foreground">
+                    {datos.ciclos} {datos.ciclos === 1 ? "ciclo" : "ciclos"}
+                    {datos.rango
+                      ? ` · ${formatNota(datos.rango.min)}–${formatNota(datos.rango.max)}`
+                      : " · sin corte"}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-[2px] w-full overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent-strong)]"
+                    style={{ width: `${ancho}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {resumen.destacados.length > 0 && (
+          <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-t border-border py-3 text-[11.5px] leading-relaxed text-muted-foreground">
+            <span className="font-medium text-foreground">Ciclos con más centros</span>
+            {resumen.destacados.slice(0, 3).map((ciclo, index) => (
+              <span key={`${ciclo.grado}-${ciclo.codigoCiclo}`} className="inline-flex items-baseline gap-1">
+                {index > 0 && (
+                  <span aria-hidden="true" className="text-border">
+                    ·
+                  </span>
+                )}
+                <Link
+                  href={`/comunidades/${meta.id}?grado=${ciclo.grado}&q=${encodeURIComponent(ciclo.codigoCiclo)}`}
+                  prefetch={false}
+                  className="font-medium text-foreground underline decoration-transparent underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+                >
+                  {ciclo.nombre}
+                </Link>
+                <span className="tnum text-muted-foreground">({ciclo.centros})</span>
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Nota informativa del baremo autonómico: desplegable en móvil, visible en escritorio */}
-      <details className="group mt-5 rounded-xl border border-black/[0.06] bg-[var(--surface-soft)] px-3.5 py-2.5 lg:hidden dark:border-white/[0.06]">
+      <details className="group mt-4 rounded-xl border border-black/[0.06] bg-[var(--surface-soft)] px-3.5 py-2.5 lg:hidden dark:border-white/[0.06]">
         <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between gap-3 text-[12.5px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
           <span>
             Cómo funciona la escala
@@ -120,7 +220,7 @@ export function CommunityHeader({
         </p>
       </details>
 
-      <div className="mt-8 hidden border-y border-border py-4 lg:flex lg:items-start lg:gap-8">
+      <div className="mt-6 hidden border-y border-border py-4 lg:flex lg:items-start lg:gap-8">
         <p className="shrink-0 text-[13px] font-semibold text-foreground">
           Cómo funciona la escala
         </p>

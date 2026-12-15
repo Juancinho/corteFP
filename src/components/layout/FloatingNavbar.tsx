@@ -14,11 +14,6 @@ import { cn } from "@/lib/utils";
 const ENLACES = [
   { href: "/", label: "Inicio", match: (path: string) => path === "/" },
   {
-    href: "/comunidades",
-    label: "Comunidades",
-    match: (path: string) => path.startsWith("/comunidades"),
-  },
-  {
     href: "/comparar",
     label: "Comparar",
     match: (path: string) => path.startsWith("/comparar"),

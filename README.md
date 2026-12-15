@@ -4,7 +4,7 @@ Explorador y comparador de **notas de corte reales de Formación Profesional en 
 
 > **Datos reales, no inventados, y cobertura completa de ciclos.** La aplicación incluye 23.974 registros de notas de corte de 16 comunidades y **cada registro enlaza a la página o documento oficial de admisión o de notas de corte de su comunidad** (las 19 referencias oficiales están en `/fuentes`). Además, el catálogo oficial de **TodoFP** está integrado al completo: **224 de 224 ciclos** de las **27 familias** profesionales en Grado Básico, Grado Medio, Grado Superior y Cursos de Especialización. De ellos, 190 tienen notas de corte cargadas en alguna comunidad y 34 (5 de Básico, 24 de Especialización y 5 de GM/GS) se muestran en `/ciclos` y en el buscador con su ficha oficial, sin inventar notas. Las tres comunidades sin notas cargadas (Asturias, Extremadura y País Vasco) explican por qué su administración no publica listados abiertos de corte y enlazan a su canal oficial de admisión.
 
-| Escritorio: mapa + inspector | Comunidad | Móvil |
+| Escritorio: mapa de comunidades | Comunidad | Móvil |
 | --- | --- | --- |
 | ![Mapa interactivo con panel de Madrid](docs/screenshots/home-mapa.png) | ![Ficha de Madrid con barra de filtros](docs/screenshots/comunidad-madrid.png) | ![Home móvil](docs/screenshots/home-movil.png) |
 
@@ -82,7 +82,7 @@ No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en 
 │   ├── components/
 │   │   ├── layout/                   # FloatingNavbar, ThemeToggle, Footer, Brand
 │   │   ├── ciclos/CatalogoCiclos.tsx # catálogo oficial filtrable por texto, grado y familia
-│   │   ├── map/                      # SpainMap, CommunityPanel, CommunitySilhouette
+│   │   ├── map/                      # SpainMap, CommunitySilhouette
 │   │   ├── home/                     # HomeHero, HomeExplorer, FamilyGrid
 │   │   ├── fp/                       # FilterBar, ResultsTable, DetailSheet, CompareDock,
 │   │   │                             # CompareView, CommunityExplorer, CommunityHeader,
@@ -340,7 +340,7 @@ npm run data:validate:all
 - **Páginas estáticas y navegación instantánea:**
   - `/`, `/comunidades`, las 19 fichas `/comunidades/[slug]` (`generateStaticParams`), `/ciclos`, `/fuentes` y `/comparar` se prerrenderizan en el build (26 páginas estáticas/SSG con `Cache-Control: s-maxage=31536000`). El único endpoint dinámico es `/api/busqueda`. El servidor responde en ~5–20 ms en caliente y puede servirse desde CDN; ya no se ejecuta Zod ni se serializan payloads en cada visita.
   - La URL sigue siendo el estado: los parámetros de filtros, orden, página y `registro` se leen en cliente tras hidratar (`CommunityExplorer`, `CatalogoCiclos`, `HomeExplorer`) y `UrlParamsObserver` sincroniza cambios de query del router dentro de la misma ruta (p. ej. desde el buscador). `loading.tsx` muestra esqueletos inmediatos en `/comunidades` y en la ficha de comunidad si la red tarda.
-  - La navbar, las migas de pan y la lista de comunidades usan `PrefetchLink`: no precargan rutas al entrar en la página y lanzan el prefetch al pasar el puntero, enfocar o tocar, evitando descargar los chunks pesados de Inicio (mapa) o Comparar desde otras secciones. El footer, el catálogo, fuentes y los enlaces repetidos llevan `prefetch={false}`. Medido en local con Chromium: el cambio de título de página al navegar entre Inicio, Comunidades y una comunidad ocurre en ~15–145 ms (antes 200–1.500 ms).
+  - La barra superior queda con **Inicio** y **Comparar** (`/comunidades` sigue disponible desde las migas, el pie y el directorio del mapa). La navbar, las migas y la lista de comunidades usan `PrefetchLink`: no precargan rutas al entrar en la página y lanzan el prefetch al pasar el puntero, enfocar o tocar, evitando descargar los chunks pesados de Inicio (mapa) o Comparar desde otras secciones. El footer, el catálogo, fuentes y los enlaces repetidos llevan `prefetch={false}`. Medido en local con Chromium: el cambio de título de página al navegar entre Inicio, Comunidades y una comunidad ocurre en ~15–145 ms (antes 200–1.500 ms).
 - **Buscador bajo demanda y precocinado:**
   - El índice global (~5.880 destinos, ~1,8 MB, incluidos los 34 ciclos oficiales sin notas) **nunca sale del servidor**: `scripts/build-search-cache.ts` lo precalcula en `prebuild` junto con las sugerencias (`data/busqueda-*.json`, ignorados por git) y `/api/busqueda` los lee con comprobación de frescura por `mtime`. Si faltan, recalcula desde el repositorio. La primera llamada en frío baja de ~850 ms a ~70 ms (sugerencias) y ~45 ms (primera consulta); las siguientes rondan 4–8 ms.
   - **Caché en CDN y cliente:** `/api/busqueda` responde con `Cache-Control`, `CDN-Cache-Control` y `Vercel-CDN-Cache-Control` (`s-maxage=86400` y `stale-while-revalidate=604800` para sugerencias; `s-maxage=3600` y `stale-while-revalidate=86400` para consultas). En servidor memoriza además las últimas 200 consultas y en cliente `GlobalSearch` guarda hasta 60 resultados por consulta normalizada, así que volver a una búsqueda reciente no repite petición.
@@ -353,7 +353,7 @@ npm run data:validate:all
   - **Cristal Apple con coste controlado:** Glisse se usa en la capa flotante y controles principales (navbar, controles del mapa, buscador del hero, barra de filtros fija con `Switch`/`Slider` de «Mi nota», switch del catálogo, botón principal de la ficha y dock del comparador). El fondo ambiental no lleva `data-glisse-backdrop` y las filas y tarjetas repetidas usan superficies sólidas adaptativas para mantener la navegación en ~30–135 ms.
 - **URL como estado:** comunidad, búsqueda, grado, familia, provincia, localidad, vía, modalidad, turno, nota, orden, página y registro abierto se reflejan en la query string y son compartibles/recargables.
 - **Sensación nativa en móvil:** viewport sin zoom (`maximum-scale=1, user-scalable=no`), `touch-action: manipulation`, `overscroll-behavior-y: none`, campos a 16 px para evitar el zoom automático de iOS, `safe-area-inset` en navbar, barra de filtros fija y hojas; blobs ambientales sin animación y tooltip del mapa desactivado en táctil; controles del mapa en una sola fila; selectores temáticos (Radix) en lugar de `<select>` nativo.
-- **Filtros inteligentes:** las opciones que dejarían 0 resultados con el resto de filtros activos se desactivan dinámicamente (`getDisponibilidadFiltros`), tanto en grados, modalidades y turnos como en familia, provincia, localidad y vía.
+- **Filtros inteligentes:** las opciones que dejarían 0 resultados con el resto de filtros activos se eliminan de los desplegables, toggles y combobox (`getDisponibilidadFiltros`), en lugar de mostrarse apagadas; los campos que se quedan sin alternativas se ocultan (por ejemplo, Localidad hasta que hay provincia y hay localidades compatibles).
 - **Comparador:** hasta 4 elementos, persistido en `localStorage`, con ventana de «Deshacer» de 5 s al quitar o vaciar.
 - **Tema:** claro / oscuro / sistema, sin destello inicial (script inline + `data-theme` y `color-scheme`), con `ThemeToggle` en la navbar.
 
@@ -361,11 +361,11 @@ npm run data:validate:all
 
 ## 8. Calidad, accesibilidad y motion
 
-- **Auditoría axe-core** (WCAG 2 A/AA + buenas prácticas) sobre home escritorio y móvil, comunidad, hoja de filtros móvil, panel de comunidad, ficha de detalle, diálogo de búsqueda, catálogo de ciclos, fuentes oficiales y comparador: **0 violaciones**. La regla `meta-viewport` se desactiva a propósito porque el viewport bloquea el zoom por decisión de producto (comportamiento de app nativa).
+- **Auditoría axe-core** (WCAG 2 A/AA + buenas prácticas) sobre home escritorio y móvil, comunidad, hoja de filtros móvil, ficha de detalle, diálogo de búsqueda, catálogo de ciclos, fuentes oficiales y comparador: **0 violaciones**. La regla `meta-viewport` se desactiva a propósito porque el viewport bloquea el zoom por decisión de producto (comportamiento de app nativa).
 - **Navegación por teclado:** enlace «Saltar al contenido», navbar con `aria-current`, mapa con `role="button"`, `tabIndex`, `Enter`/`Espacio` y `aria-label` descriptivo por comunidad (incluidos Ceuta y Melilla); `Esc` cierra diálogos y hojas; foco visible en todos los controles; `Cmd/Ctrl + K` abre el buscador; flechas + `Enter` recorren y abren resultados.
 - **Formularios:** inputs con `aria-label`, `name`, `autoComplete="off"` y `spellCheck={false}` en búsquedas; selects nativos con fondo y color explícitos; toggles con `aria-pressed`.
 - **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
-- **Motion:** muelles 320/30 en panel de comunidad, mapa, comparador y dock; la píldora activa de navegación usa una entrada CSS suave para no cargar Motion en páginas estáticas; `prefers-reduced-motion` desactiva animaciones y cada componente con Motion envuelve su árbol en `MotionConfig reducedMotion="user"`.
+- **Motion:** muelles 320/30 en mapa, comparador y dock; la píldora activa de navegación usa una entrada CSS suave para no cargar Motion en páginas estáticas; `prefers-reduced-motion` desactiva animaciones y cada componente con Motion envuelve su árbol en `MotionConfig reducedMotion="user"`.
 - **Carga y navegación:** páginas estáticas/SSG, prefetch selectivo, esqueletos de carga, ficha de detalle diferida y buscador precocinado en `prebuild` (ver sección 7).
 - **Pruebas:** 36 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios y escalas propias del Grado Básico y los Cursos de Especialización).
 

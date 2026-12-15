@@ -73,14 +73,12 @@ function FamiliaCombobox({
   familias,
   value,
   onChange,
-  disponibles,
   inline = false,
   toolbar = false,
 }: {
   familias: FamiliaProfesional[];
   value: FamiliaProfesional | null;
   onChange: (familia: FamiliaProfesional | null) => void;
-  disponibles?: Set<FamiliaProfesional>;
   inline?: boolean;
   toolbar?: boolean;
 }) {
@@ -120,31 +118,19 @@ function FamiliaCombobox({
                 {value === null && <Check className="size-3.5 text-[var(--accent-strong)]" />}
               </CommandItem>
             )}
-            {filtradas.map((familia) => {
-              const sinResultados = Boolean(
-                disponibles && !disponibles.has(familia) && value !== familia,
-              );
-              return (
-                <CommandItem
-                  key={familia}
-                  value={familia}
-                  disabled={sinResultados}
-                  onSelect={() => onSelect(familia)}
-                  className="py-2 text-[13px]"
-                >
-                  <span className="flex-1">{familia}</span>
-                  {sinResultados ? (
-                    <span className="shrink-0 text-[10.5px] font-medium text-muted-foreground">
-                      0 resultados
-                    </span>
-                  ) : (
-                    value === familia && (
-                      <Check className="size-3.5 shrink-0 text-[var(--accent-strong)]" />
-                    )
-                  )}
-                </CommandItem>
-              );
-            })}
+            {filtradas.map((familia) => (
+              <CommandItem
+                key={familia}
+                value={familia}
+                onSelect={() => onSelect(familia)}
+                className="py-2 text-[13px]"
+              >
+                <span className="flex-1">{familia}</span>
+                {value === familia && (
+                  <Check className="size-3.5 shrink-0 text-[var(--accent-strong)]" />
+                )}
+              </CommandItem>
+            ))}
           </CommandGroup>
         )}
       </CommandList>
@@ -243,20 +229,17 @@ function SelectTema({
   onChange,
   placeholder,
   options,
-  disabled,
 }: {
   label: string;
   value: string | null;
   onChange: (value: string | null) => void;
   placeholder: string;
-  options: { value: string; label: string; disabled?: boolean }[];
-  disabled?: boolean;
+  options: { value: string; label: string }[];
 }) {
   return (
     <Select
       value={value ?? VALOR_TODAS}
       onValueChange={(siguiente) => onChange(siguiente === VALOR_TODAS ? null : siguiente)}
-      disabled={disabled}
     >
       <SelectTrigger
         aria-label={label}
@@ -275,7 +258,6 @@ function SelectTema({
           <SelectItem
             key={option.value}
             value={option.value}
-            disabled={option.disabled}
             className="py-2.5 pl-3 text-[13.5px] sm:text-[13px]"
           >
             {option.label}
@@ -433,9 +415,31 @@ function FilterControls({
 }) {
   const activos = contarFiltrosActivos(filtros);
   const escala = getEscalaParaGrado(opciones, filtros.grado);
+  // Solo se listan opciones con resultados (o la opción ya seleccionada para
+  // poder verla y cambiarla); nunca se muestran opciones deshabilitadas.
+  const grados = opciones.grados.filter(
+    (g) => disponibilidad.grados.has(g) || filtros.grado === g,
+  );
+  const familias = opciones.familias.filter(
+    (f) => disponibilidad.familias.has(f) || filtros.familia === f,
+  );
+  const provincias = opciones.provincias.filter(
+    (p) => disponibilidad.provincias.has(p) || filtros.provincia === p,
+  );
   const localidades = filtros.provincia
-    ? (opciones.localidadesPorProvincia[filtros.provincia] ?? []).map((l) => ({ value: l, label: l }))
+    ? (opciones.localidadesPorProvincia[filtros.provincia] ?? [])
+        .filter((l) => disponibilidad.localidades.has(l) || filtros.localidad === l)
+        .map((l) => ({ value: l, label: l }))
     : [];
+  const viasAcceso = opciones.viasAcceso.filter(
+    (v) => disponibilidad.viasAcceso.has(v) || filtros.viaAcceso === v,
+  );
+  const modalidades = opciones.modalidades.filter(
+    (m) => disponibilidad.modalidades.has(m) || filtros.modalidad === m,
+  );
+  const turnos = opciones.turnos.filter(
+    (t) => disponibilidad.turnos.has(t) || filtros.turno === t,
+  );
 
   return (
     <div className="space-y-4">
@@ -467,136 +471,140 @@ function FilterControls({
         )}
       </div>
 
-      <Campo label="Grado">
-        <ToggleGroup
-          type="single"
-          variant="outline"
-          size="sm"
-          aria-label="Filtrar por grado"
-          value={filtros.grado ?? ""}
-          onValueChange={(valor) => onChange({ grado: (valor || null) as Grado | null })}
+      {grados.length > 0 && (
+        <Campo label="Grado">
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            size="sm"
+            aria-label="Filtrar por grado"
+            value={filtros.grado ?? ""}
+            onValueChange={(valor) => onChange({ grado: (valor || null) as Grado | null })}
+            className={cn(
+              "grid w-full gap-0.5",
+              grados.length === 3 ? "grid-cols-3" : grados.length === 2 ? "grid-cols-2" : "grid-cols-1",
+            )}
+          >
+            {grados.map((grado) => (
+              <ToggleGroupItem
+                key={grado}
+                value={grado}
+                aria-label={GRADO_LABEL[grado]}
+                className={cn("justify-center rounded-lg px-2 text-[12.5px]", compacto ? "h-11" : "h-8")}
+              >
+                {GRADO_CORTO[grado]}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </Campo>
+      )}
+
+      {familias.length > 0 && (
+        <Campo label="Familia profesional">
+          <FamiliaCombobox
+            familias={familias}
+            value={filtros.familia}
+            onChange={(familia) => onChange({ familia })}
+            inline={compacto}
+          />
+        </Campo>
+      )}
+
+      {(provincias.length > 0 || localidades.length > 0) && (
+        <div
           className={cn(
-            "grid w-full gap-0.5",
-            opciones.grados.length === 3 ? "grid-cols-3" : "grid-cols-2",
+            "grid gap-2.5",
+            provincias.length > 0 && localidades.length > 0 ? "grid-cols-2" : "grid-cols-1",
           )}
         >
-          {opciones.grados.map((grado) => (
-            <ToggleGroupItem
-              key={grado}
-              value={grado}
-              disabled={filtros.grado !== grado && !disponibilidad.grados.has(grado)}
-              aria-label={GRADO_LABEL[grado]}
-              className={cn("justify-center rounded-lg px-2 text-[12.5px]", compacto ? "h-11" : "h-8")}
-            >
-              {GRADO_CORTO[grado]}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-      </Campo>
+          {provincias.length > 0 && (
+            <Campo label="Provincia">
+              <SelectTema
+                label="Provincia"
+                value={filtros.provincia}
+                onChange={(provincia) => onChange({ provincia, localidad: null })}
+                placeholder="Todas"
+                options={provincias.map((p) => ({ value: p, label: p }))}
+              />
+            </Campo>
+          )}
+          {localidades.length > 0 && (
+            <Campo label="Localidad">
+              <SelectTema
+                label="Localidad"
+                value={filtros.localidad}
+                onChange={(localidad) => onChange({ localidad })}
+                placeholder="Todas"
+                options={localidades}
+              />
+            </Campo>
+          )}
+        </div>
+      )}
 
-      <Campo label="Familia profesional">
-        <FamiliaCombobox
-          familias={opciones.familias}
-          value={filtros.familia}
-          disponibles={disponibilidad.familias}
-          onChange={(familia) => onChange({ familia })}
-          inline={compacto}
-        />
-      </Campo>
-
-      <div className="grid grid-cols-2 gap-2.5">
-        <Campo label="Provincia">
+      {viasAcceso.length > 0 && (
+        <Campo label="Vía de acceso o cupo">
           <SelectTema
-            label="Provincia"
-            value={filtros.provincia}
-            onChange={(provincia) => onChange({ provincia, localidad: null })}
-            placeholder="Todas"
-            options={opciones.provincias.map((p) => ({
-              value: p,
-              label: p,
-              disabled: filtros.provincia !== p && !disponibilidad.provincias.has(p),
-            }))}
+            label="Vía de acceso o cupo"
+            value={filtros.viaAcceso}
+            onChange={(viaAcceso) => onChange({ viaAcceso })}
+            placeholder="Todas las vías"
+            options={viasAcceso.map((via) => ({ value: via, label: via }))}
           />
         </Campo>
-        <Campo label="Localidad">
-          <SelectTema
-            label="Localidad"
-            value={filtros.localidad}
-            onChange={(localidad) => onChange({ localidad })}
-            placeholder={filtros.provincia ? "Todas" : "Elige provincia"}
-            options={localidades.map((l) => ({
-              value: l.value,
-              label: l.label,
-              disabled: filtros.localidad !== l.value && !disponibilidad.localidades.has(l.value),
-            }))}
-            disabled={!filtros.provincia || localidades.length === 0}
-          />
-        </Campo>
-      </div>
+      )}
 
-      <Campo label="Vía de acceso o cupo">
-        <SelectTema
-          label="Vía de acceso o cupo"
-          value={filtros.viaAcceso}
-          onChange={(viaAcceso) => onChange({ viaAcceso })}
-          placeholder="Todas las vías"
-          options={opciones.viasAcceso.map((via) => ({
-            value: via,
-            label: via,
-            disabled: filtros.viaAcceso !== via && !disponibilidad.viasAcceso.has(via),
-          }))}
-        />
-      </Campo>
-
-      <div className="grid grid-cols-1 gap-4">
-        <Campo label="Modalidad">
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            size="sm"
-            aria-label="Filtrar por modalidad"
-            value={filtros.modalidad ?? ""}
-            onValueChange={(valor) => onChange({ modalidad: (valor || null) as Modalidad | null })}
-            className="flex w-full flex-wrap gap-1.5"
-          >
-            {opciones.modalidades.map((modalidad) => (
-              <ToggleGroupItem
-                key={modalidad}
-                value={modalidad}
-                disabled={
-                  filtros.modalidad !== modalidad && !disponibilidad.modalidades.has(modalidad)
-                }
-                className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-11" : "h-8")}
+      {(modalidades.length > 0 || turnos.length > 0) && (
+        <div className="grid grid-cols-1 gap-4">
+          {modalidades.length > 0 && (
+            <Campo label="Modalidad">
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                size="sm"
+                aria-label="Filtrar por modalidad"
+                value={filtros.modalidad ?? ""}
+                onValueChange={(valor) => onChange({ modalidad: (valor || null) as Modalidad | null })}
+                className="flex w-full flex-wrap gap-1.5"
               >
-                {MODALIDAD_LABEL[modalidad]}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </Campo>
+                {modalidades.map((modalidad) => (
+                  <ToggleGroupItem
+                    key={modalidad}
+                    value={modalidad}
+                    className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-11" : "h-8")}
+                  >
+                    {MODALIDAD_LABEL[modalidad]}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </Campo>
+          )}
 
-        <Campo label="Turno">
-          <ToggleGroup
-            type="single"
-            variant="outline"
-            size="sm"
-            aria-label="Filtrar por turno"
-            value={filtros.turno ?? ""}
-            onValueChange={(valor) => onChange({ turno: (valor || null) as Turno | null })}
-            className="flex w-full flex-wrap gap-1.5"
-          >
-            {opciones.turnos.map((turno) => (
-              <ToggleGroupItem
-                key={turno}
-                value={turno}
-                disabled={filtros.turno !== turno && !disponibilidad.turnos.has(turno)}
-                className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-11" : "h-8")}
+          {turnos.length > 0 && (
+            <Campo label="Turno">
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                size="sm"
+                aria-label="Filtrar por turno"
+                value={filtros.turno ?? ""}
+                onValueChange={(valor) => onChange({ turno: (valor || null) as Turno | null })}
+                className="flex w-full flex-wrap gap-1.5"
               >
-                {TURNO_LABEL[turno]}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </Campo>
-      </div>
+                {turnos.map((turno) => (
+                  <ToggleGroupItem
+                    key={turno}
+                    value={turno}
+                    className={cn("rounded-lg px-2.5 text-[12.5px]", compacto ? "h-11" : "h-8")}
+                  >
+                    {TURNO_LABEL[turno]}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </Campo>
+          )}
+        </div>
+      )}
 
       <BloqueMiNota filtros={filtros} onChange={onChange} escala={escala} compacto />
 
@@ -649,6 +657,12 @@ export function FilterBar({
     filtros.modalidad,
     filtros.turno,
   ].filter(Boolean).length;
+  const gradosToolbar = opciones.grados.filter(
+    (g) => disponibilidad.grados.has(g) || filtros.grado === g,
+  );
+  const familiasToolbar = opciones.familias.filter(
+    (f) => disponibilidad.familias.has(f) || filtros.familia === f,
+  );
 
   if (modo === "sheet") {
     return (
@@ -700,37 +714,39 @@ export function FilterBar({
           )}
         </div>
 
-        <ToggleGroup
-          type="single"
-          variant="outline"
-          size="sm"
-          aria-label="Filtrar por grado"
-          value={filtros.grado ?? ""}
-          onValueChange={(valor) => onChange({ grado: (valor || null) as Grado | null })}
-          className="h-10 gap-0.5 rounded-[10px] border-transparent bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] p-0.5"
-        >
-          {opciones.grados.map((grado) => (
-            <ToggleGroupItem
-              key={grado}
-              value={grado}
-              disabled={filtros.grado !== grado && !disponibilidad.grados.has(grado)}
-              aria-label={GRADO_LABEL[grado]}
-              className="h-9 rounded-lg px-3 text-[12.5px]"
-            >
-              {GRADO_CORTO[grado]}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
+        {gradosToolbar.length > 0 && (
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            size="sm"
+            aria-label="Filtrar por grado"
+            value={filtros.grado ?? ""}
+            onValueChange={(valor) => onChange({ grado: (valor || null) as Grado | null })}
+            className="h-10 gap-0.5 rounded-[10px] border-transparent bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] p-0.5"
+          >
+            {gradosToolbar.map((grado) => (
+              <ToggleGroupItem
+                key={grado}
+                value={grado}
+                aria-label={GRADO_LABEL[grado]}
+                className="h-9 rounded-lg px-3 text-[12.5px]"
+              >
+                {GRADO_CORTO[grado]}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        )}
 
-        <div className="hidden w-[196px] md:block">
-          <FamiliaCombobox
-            familias={opciones.familias}
-            value={filtros.familia}
-            disponibles={disponibilidad.familias}
-            onChange={(familia) => onChange({ familia })}
-            toolbar
-          />
-        </div>
+        {familiasToolbar.length > 0 && (
+          <div className="hidden w-[196px] md:block">
+            <FamiliaCombobox
+              familias={familiasToolbar}
+              value={filtros.familia}
+              onChange={(familia) => onChange({ familia })}
+              toolbar
+            />
+          </div>
+        )}
 
         <button
           type="button"

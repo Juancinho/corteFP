@@ -2,21 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Map as MapIcon, Search, X } from "lucide-react";
 
 import { FamilyGrid } from "@/components/home/FamilyGrid";
-import { CommunityPanel } from "@/components/map/CommunityPanel";
+import { PrefetchLink } from "@/components/layout/PrefetchLink";
 import { SpainMap } from "@/components/map/SpainMap";
-import { useSetAmbient } from "@/components/providers/AmbientProvider";
 import { useSearch } from "@/components/search/GlobalSearch";
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import { getCcaaMeta } from "@/data/ccaa-metadata";
 import { FAMILIAS_META, getFamiliaBySlug } from "@/data/familias";
 import { GRADO_LABEL } from "@/lib/constants";
@@ -28,8 +20,6 @@ import type {
   ResumenComunidad,
   ResumenFamilia,
 } from "@/types/fp";
-
-const SPRING = { type: "spring" as const, stiffness: 320, damping: 30 };
 
 export function HomeExplorer({
   resumenes,
@@ -45,8 +35,7 @@ export function HomeExplorer({
   resumenCatalogo: ResumenCatalogo;
 }) {
   const { openSearch } = useSearch();
-  const [selectedId, setSelectedId] = React.useState<ComunidadId | null>(null);
-  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const router = useRouter();
   const [selectedFamily, setSelectedFamily] = React.useState<string | null>(null);
 
   // La home es estática: el filtro ?familia= se aplica en cliente al montar y
@@ -70,13 +59,6 @@ export function HomeExplorer({
     return () => window.removeEventListener("cortefp:urlparams", onParams);
   }, []);
 
-  useSetAmbient(selectedId);
-
-  const selectedResumen = React.useMemo(
-    () => resumenes.find((r) => r.id === selectedId) ?? null,
-    [resumenes, selectedId],
-  );
-
   const familiaSeleccionada = selectedFamily ? getFamiliaBySlug(selectedFamily) : undefined;
 
   const ciclosVisibles = React.useMemo(() => {
@@ -91,13 +73,12 @@ export function HomeExplorer({
     [resumenes],
   );
 
-  const handleSelect = React.useCallback((id: ComunidadId | null) => {
-    setSelectedId(id);
-    if (id && typeof window !== "undefined") {
-      const esEscritorio = window.matchMedia("(min-width: 1024px)").matches;
-      if (!esEscritorio) setMobileOpen(true);
-    }
-  }, []);
+  const abrirComunidad = React.useCallback(
+    (id: ComunidadId | null) => {
+      if (id) router.push(`/comunidades/${id}`);
+    },
+    [router],
+  );
 
   const handleFamilySelect = React.useCallback((slug: string | null) => {
     setSelectedFamily(slug);
@@ -119,140 +100,89 @@ export function HomeExplorer({
   const familiasConDatos = resumenFamilias.filter((f) => f.ciclos > 0).length;
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       {/* ───────── Explorador territorial ───────── */}
       <section id="explorador" className="shell mt-7 scroll-mt-24 sm:mt-10">
         <div className="mb-3.5 flex items-end justify-between gap-4 sm:mb-4">
           <h2 className="font-display text-[24px] leading-tight font-semibold tracking-[-0.03em] text-foreground sm:text-[30px]">
             Explora por comunidad
           </h2>
-          <p className="hidden max-w-[300px] text-right text-[12.5px] leading-relaxed text-muted-foreground sm:block">
-            Pasa el cursor para ver cada comunidad. Selecciona una para abrir su resumen.
+          <p className="hidden max-w-[330px] text-right text-[12.5px] leading-relaxed text-muted-foreground sm:block">
+            Pasa el cursor para ver cada comunidad. Pulsa una región para abrir directamente todos
+            sus ciclos y filtros.
           </p>
         </div>
 
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_336px] lg:gap-5 xl:grid-cols-[minmax(0,1fr)_352px] xl:gap-6">
           <SpainMap
             resumenes={resumenes}
-            selectedId={selectedId}
-            onSelect={handleSelect}
+            selectedId={null}
+            onSelect={abrirComunidad}
             className="min-w-0"
           />
 
-          {/* Panel lateral de escritorio */}
-          <aside className="hidden lg:block">
-            <AnimatePresence mode="wait" initial={false}>
-              {selectedResumen ? (
-                <motion.div
-                  key={selectedResumen.id}
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 10 }}
-                  transition={SPRING}
-                  className="panel overflow-hidden"
-                >
-                  <CommunityPanel
-                    resumen={selectedResumen}
-                    onClose={() => setSelectedId(null)}
-                    className="lg:max-h-[calc(100dvh-7.25rem)]"
-                  />
-                </motion.div>
-              ) : (
-                <motion.div
-                  key="ayuda"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={SPRING}
-                  className="px-1 pt-1.5"
-                >
-                  <h3 className="font-display text-[22px] leading-tight font-semibold tracking-[-0.03em] text-foreground">
-                    Elige una comunidad
-                  </h3>
-                  <p className="mt-2 max-w-[310px] text-[13.5px] leading-relaxed text-muted-foreground">
-                    Selecciona una región en el mapa para ver su rango de corte, los ciclos con más
-                    centros y abrir la ficha completa.
-                  </p>
+          {/* Ayuda y accesos directos de escritorio */}
+          <aside className="hidden px-1 pt-1.5 lg:block">
+            <h3 className="font-display text-[22px] leading-tight font-semibold tracking-[-0.03em] text-foreground">
+              Abre una comunidad
+            </h3>
+            <p className="mt-2 max-w-[310px] text-[13.5px] leading-relaxed text-muted-foreground">
+              Pasa el cursor por el mapa para ver sus datos o pulsa una región para ir directamente
+              a todos sus ciclos, filtros y estadísticas.
+            </p>
 
-                  <div className="mt-6 border-t border-border">
-                    <p className="pt-3 text-[12px] font-medium text-[var(--ink-faint)]">
-                      {comunidadesConDatos.length > 0
-                        ? "Con notas cargadas ahora"
-                        : "Comunidades"}
-                    </p>
-                    <ul className="mt-1">
-                      {(comunidadesConDatos.length > 0
-                        ? comunidadesConDatos.slice(0, 6)
-                        : resumenes.slice(0, 6)
-                      ).map((resumen) => {
-                        const meta = getCcaaMeta(resumen.id);
-                        return (
-                          <li key={resumen.id} className="border-b border-border/70 last:border-0">
-                            <button
-                              type="button"
-                              onClick={() => handleSelect(resumen.id)}
-                              className="group flex min-h-[46px] w-full items-center justify-between gap-3 rounded-lg px-1 text-left transition-colors hover:text-[var(--accent-strong)]"
-                            >
-                              <span className="flex min-w-0 items-center gap-2.5">
-                                <span
-                                  className="size-2 shrink-0 rounded-full"
-                                  style={{ background: meta?.color ?? "var(--accent-strong)" }}
-                                  aria-hidden="true"
-                                />
-                                <span className="truncate text-[14px] font-medium text-foreground transition-colors group-hover:text-[var(--accent-strong)]">
-                                  {resumen.nombre}
-                                </span>
-                              </span>
-                              <span className="tnum flex shrink-0 items-center gap-1.5 text-[12px] text-muted-foreground">
-                                {resumen.tieneDatos ? pluralize(resumen.totalCiclos, "ciclo", "ciclos") : "Sin datos"}
-                                <ArrowUpRight className="size-3.5 opacity-50 transition-opacity group-hover:opacity-100" />
-                              </span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
+            <div className="mt-6 border-t border-border">
+              <p className="pt-3 text-[12px] font-medium text-[var(--ink-faint)]">
+                {comunidadesConDatos.length > 0 ? "Con notas cargadas ahora" : "Comunidades"}
+              </p>
+              <ul className="mt-1">
+                {(comunidadesConDatos.length > 0
+                  ? comunidadesConDatos.slice(0, 6)
+                  : resumenes.slice(0, 6)
+                ).map((resumen) => {
+                  const meta = getCcaaMeta(resumen.id);
+                  return (
+                    <li key={resumen.id} className="border-b border-border/70 last:border-0">
+                      <PrefetchLink
+                        href={`/comunidades/${resumen.id}`}
+                        className="group flex min-h-[46px] w-full items-center justify-between gap-3 rounded-lg px-1 text-left transition-colors hover:text-[var(--accent-strong)]"
+                      >
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            className="size-2 shrink-0 rounded-full"
+                            style={{ background: meta?.color ?? "var(--accent-strong)" }}
+                            aria-hidden="true"
+                          />
+                          <span className="truncate text-[14px] font-medium text-foreground transition-colors group-hover:text-[var(--accent-strong)]">
+                            {resumen.nombre}
+                          </span>
+                        </span>
+                        <span className="tnum flex shrink-0 items-center gap-1.5 text-[12px] text-muted-foreground">
+                          {resumen.tieneDatos ? pluralize(resumen.totalCiclos, "ciclo", "ciclos") : "Sin datos"}
+                          <ArrowUpRight className="size-3.5 opacity-50 transition-opacity group-hover:opacity-100" />
+                        </span>
+                      </PrefetchLink>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
 
-                  <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
-                    Notas de corte de las comunidades que publican sus adjudicaciones. Cada ficha
-                    enlaza a la web oficial; donde no hay listado público, te llevamos al canal
-                    oficial.{" "}
-                    <Link
-                      href="/fuentes"
-                      prefetch={false}
-                      className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
-                    >
-                      Ver fuentes oficiales
-                    </Link>
-                    .
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
+              Notas de corte de las comunidades que publican sus adjudicaciones. Cada ficha enlaza
+              a la web oficial; donde no hay listado público, te llevamos al canal oficial.{" "}
+              <Link
+                href="/fuentes"
+                prefetch={false}
+                className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[var(--accent-strong)] hover:decoration-current"
+              >
+                Ver fuentes oficiales
+              </Link>
+              .
+            </p>
           </aside>
         </div>
       </section>
-
-      {/* Hoja inferior móvil con el resumen de la comunidad */}
-      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="bottom" showCloseButton={false} className="p-0 lg:hidden">
-          <SheetHeader className="sr-only">
-            <SheetTitle>{selectedResumen?.nombre ?? "Comunidad"}</SheetTitle>
-            <SheetDescription>
-              Resumen de notas de corte y acceso a la ficha completa de la comunidad.
-            </SheetDescription>
-          </SheetHeader>
-          {selectedResumen && (
-            <CommunityPanel
-              resumen={selectedResumen}
-              onClose={() => setMobileOpen(false)}
-              onNavigate={() => setMobileOpen(false)}
-              className="max-h-[84dvh]"
-            />
-          )}
-        </SheetContent>
-      </Sheet>
 
       {/* ───────── Familias profesionales ───────── */}
       <section id="familias" className="shell mt-16 scroll-mt-24 sm:mt-24">
@@ -461,6 +391,6 @@ export function HomeExplorer({
           </Link>
         </div>
       </section>
-    </MotionConfig>
+    </>
   );
 }
