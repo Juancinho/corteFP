@@ -23,18 +23,12 @@ import type {
 import { GRADO_ORDEN, type SortDir, type SortKey } from "@/lib/constants";
 import { ETIQUETAS_COMPARACION } from "@/lib/copy";
 import { formatNota, formatDiferencia } from "@/lib/format";
+import { analizarConsulta, coincideDocumentoConAlias } from "@/lib/search-aliases";
+import { normalizarTexto } from "@/lib/texto";
+
+export { normalizarTexto } from "@/lib/texto";
 
 const collator = new Intl.Collator("es", { sensitivity: "base", numeric: true });
-
-/** Quita acentos, pasa a minúsculas y colapsa espacios. */
-export function normalizarTexto(texto: string): string {
-  return texto
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
 
 function fnv1a(texto: string): string {
   let hash = 0x811c9dc5;
@@ -380,7 +374,8 @@ export function aplicarFiltros(
   registros: RegistroFP[],
   filtros: FiltrosComunidad,
 ): RegistroFP[] {
-  const terminos = normalizarTexto(filtros.q).split(" ").filter(Boolean);
+  const analizada = analizarConsulta(filtros.q);
+  const filtrarTexto = analizada.usaAlias || analizada.terminos.length > 0;
 
   return registros.filter((r) => {
     if (filtros.grado && r.ciclo.grado !== filtros.grado) return false;
@@ -391,9 +386,14 @@ export function aplicarFiltros(
     if (filtros.modalidad && r.ciclo.modalidad !== filtros.modalidad) return false;
     if (filtros.turno && r.ciclo.turno !== filtros.turno) return false;
 
-    if (terminos.length > 0) {
+    if (filtrarTexto) {
       const texto = textoBusqueda(r);
-      return terminos.every((termino) => texto.includes(termino));
+      const tituloCiclo = analizada.usaAlias ? normalizarTexto(r.ciclo.nombre) : undefined;
+      return coincideDocumentoConAlias(analizada, {
+        texto,
+        tituloCiclo,
+        grado: r.ciclo.grado,
+      });
     }
     return true;
   });
@@ -418,7 +418,8 @@ export function getDisponibilidadFiltros(
   const modalidades = new Set<Modalidad>();
   const turnos = new Set<Turno>();
 
-  const terminos = normalizarTexto(filtros.q).split(" ").filter(Boolean);
+  const analizada = analizarConsulta(filtros.q);
+  const filtrarTexto = analizada.usaAlias || analizada.terminos.length > 0;
 
   type Omitir =
     | "grado"
@@ -431,9 +432,18 @@ export function getDisponibilidadFiltros(
     | "ubicacion";
 
   for (const r of registros) {
-    if (terminos.length > 0) {
+    if (filtrarTexto) {
       const texto = textoBusqueda(r);
-      if (!terminos.every((termino) => texto.includes(termino))) continue;
+      const tituloCiclo = analizada.usaAlias ? normalizarTexto(r.ciclo.nombre) : undefined;
+      if (
+        !coincideDocumentoConAlias(analizada, {
+          texto,
+          tituloCiclo,
+          grado: r.ciclo.grado,
+        })
+      ) {
+        continue;
+      }
     }
 
     const pasa = (omitir: Omitir): boolean => {

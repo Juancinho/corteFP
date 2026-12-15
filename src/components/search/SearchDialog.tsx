@@ -30,7 +30,8 @@ import {
 } from "@/components/ui/dialog";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { formatEntero } from "@/lib/format";
-import { agruparItems } from "@/lib/search";
+import type { InterpretacionBusqueda } from "@/lib/search-aliases";
+import { agruparItems } from "@/lib/search-groups";
 import { cn } from "@/lib/utils";
 import type { SearchIndexItem, SearchItemType } from "@/types/fp";
 
@@ -46,6 +47,8 @@ export interface SearchDialogProps {
   refreshing: boolean;
   error: boolean;
   onRetry: () => void;
+  /** Siglas reconocidas en la consulta actual (vacío si no hay). */
+  interpretacion?: InterpretacionBusqueda[];
 }
 
 const ICONO_TIPO: Record<SearchItemType, React.ComponentType<{ className?: string }>> = {
@@ -58,12 +61,17 @@ const ICONO_TIPO: Record<SearchItemType, React.ComponentType<{ className?: strin
 
 const SUGERENCIAS = [
   "Enfermería",
-  "Desarrollo de Aplicaciones Web",
+  "DAM",
+  "DAW",
+  "TCAE",
   "Sanidad",
   "Administración y Finanzas",
   "Inteligencia Artificial",
   "Madrid",
 ];
+
+const formatearInterpretacion = (interpretacion: InterpretacionBusqueda[]): string =>
+  interpretacion.map((item) => `${item.alias} → ${item.etiqueta}`).join(" · ");
 
 const ORDEN_SUGERENCIAS: SearchItemType[] = ["ciclo", "comunidad", "familia"];
 
@@ -132,6 +140,7 @@ export function SearchDialog({
   refreshing,
   error,
   onRetry,
+  interpretacion = [],
 }: SearchDialogProps) {
   const router = useRouter();
   const esMovil = useMediaQuery("(max-width: 639px)");
@@ -188,9 +197,11 @@ export function SearchDialog({
               value={query}
               onValueChange={onQueryChange}
               placeholder={
-                esMovil ? "Ciclo, centro o ciudad…" : "Busca un ciclo, familia, ciudad o centro…"
+                esMovil
+                  ? "Ciclo, sigla, centro o ciudad…"
+                  : "Busca un ciclo, sigla, familia, ciudad o centro…"
               }
-              aria-label="Buscar ciclos, familias, ciudades o centros"
+              aria-label="Buscar ciclos, siglas, familias, ciudades o centros"
               wrapperClassName="h-14 min-w-0 flex-1 border-b-0 px-3.5 sm:h-[3.75rem] sm:px-5"
               className="h-14 text-[16px]"
               trailing={
@@ -234,8 +245,23 @@ export function SearchDialog({
                 ? "No se pudo completar la búsqueda"
                 : esSugerencias
                   ? `${items.length} sugerencias`
-                  : `${formatEntero(total)} ${total === 1 ? "resultado" : "resultados"}`}
+                  : `${formatEntero(total)} ${total === 1 ? "resultado" : "resultados"}${
+                      interpretacion.length > 0
+                        ? `. Interpretado como: ${interpretacion
+                            .map((item) => `${item.alias}, ${item.etiqueta}`)
+                            .join("; ")}`
+                        : ""
+                    }`}
           </p>
+
+          {mostrarLista && !esSugerencias && interpretacion.length > 0 && (
+            <div className="flex shrink-0 items-start border-b border-border/70 bg-secondary/25 px-4 py-2 text-[12px] leading-snug text-muted-foreground sm:px-5">
+              <p className="min-w-0">
+                <span className="font-medium text-foreground">Interpretado como </span>
+                {formatearInterpretacion(interpretacion)}
+              </p>
+            </div>
+          )}
 
           {mostrarError && (
             <div role="alert" className="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-12 text-center">
@@ -293,8 +319,8 @@ export function SearchDialog({
                 Sin resultados para «{q}»
               </p>
               <p className="max-w-xs text-[12.5px] leading-relaxed text-muted-foreground">
-                Prueba con el nombre oficial del ciclo, una familia profesional, una ciudad o un
-                centro.
+                Prueba con el nombre oficial del ciclo, su sigla (DAM, DAW, TCAE…), una familia
+                profesional, una ciudad o un centro.
               </p>
               <button
                 type="button"

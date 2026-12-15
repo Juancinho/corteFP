@@ -36,6 +36,13 @@ interface RespuestaBusqueda {
   items?: SearchIndexItem[];
   total?: number;
   modo?: "sugerencias" | "busqueda";
+  interpretacion?: InterpretacionBusqueda[];
+}
+
+interface InterpretacionBusqueda {
+  alias: string;
+  etiqueta: string;
+  tipo: "ciclo" | "grado";
 }
 
 interface SugerenciasEstado {
@@ -47,6 +54,7 @@ interface ResultadoEstado {
   query: string;
   items: SearchIndexItem[];
   total: number;
+  interpretacion: InterpretacionBusqueda[];
 }
 
 type ErrorBusqueda =
@@ -69,7 +77,7 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
   const sugerenciasRef = React.useRef<SugerenciasEstado | null>(null);
   const sugerenciasEnVueloRef = React.useRef<Promise<void> | null>(null);
   const resultadosRef = React.useRef<
-    Map<string, { items: SearchIndexItem[]; total: number }>
+    Map<string, { items: SearchIndexItem[]; total: number; interpretacion: InterpretacionBusqueda[] }>
   >(new Map());
   const MAX_RESULTADOS_CACHEADOS = 60;
 
@@ -122,7 +130,12 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
     const timer = setTimeout(async () => {
       const cacheado = resultadosRef.current.get(clave);
       if (cacheado) {
-        setResultado({ query: q, items: cacheado.items, total: cacheado.total });
+        setResultado({
+          query: q,
+          items: cacheado.items,
+          total: cacheado.total,
+          interpretacion: cacheado.interpretacion,
+        });
         setError((prev) => (prev?.ambito === "busqueda" && prev.query === q ? null : prev));
         return;
       }
@@ -136,12 +149,13 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
         if (ctrl.signal.aborted) return;
         const items = Array.isArray(data.items) ? data.items : [];
         const total = typeof data.total === "number" ? data.total : 0;
+        const interpretacion = Array.isArray(data.interpretacion) ? data.interpretacion : [];
         if (resultadosRef.current.size >= MAX_RESULTADOS_CACHEADOS) {
           const primera = resultadosRef.current.keys().next().value;
           if (primera !== undefined) resultadosRef.current.delete(primera);
         }
-        resultadosRef.current.set(clave, { items, total });
-        setResultado({ query: q, items, total });
+        resultadosRef.current.set(clave, { items, total, interpretacion });
+        setResultado({ query: q, items, total, interpretacion });
         setError((prev) => (prev?.ambito === "busqueda" && prev.query === q ? null : prev));
       } catch {
         if (ctrl.signal.aborted) return;
@@ -248,6 +262,7 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
           refreshing={refreshing}
           error={errorActual}
           onRetry={reintentar}
+          interpretacion={q ? (resultado?.interpretacion ?? []) : []}
         />
       )}
     </SearchContext.Provider>
@@ -270,7 +285,11 @@ export function HeroSearchTrigger({ className }: { className?: string }) {
     <SearchField
       aria-label="Abrir el buscador global de ciclos, familias, ciudades y centros"
       aria-keyshortcuts="Control+K Meta+K"
-      placeholder={esMovil ? "Ciclo, centro o ciudad…" : "Busca por ciclo, familia, ciudad o centro…"}
+      placeholder={
+        esMovil
+          ? "Ciclo, sigla, centro o ciudad…"
+          : "Busca por ciclo, sigla, familia, ciudad o centro…"
+      }
       size="lg"
       readOnly
       onClick={abrir}

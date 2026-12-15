@@ -547,6 +547,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       subtitulo: `${GRADO_LABEL[ciclo.grado]} · ${ciclo.familiaProfesional} · Sin datos publicados`,
       href: `/ciclos?q=${encodeURIComponent(ciclo.nombreCorto)}#catalogo`,
       keywords: `${ciclo.nombreCorto} ${ciclo.familiaProfesional}`,
+      grado: ciclo.grado,
     });
   }
 

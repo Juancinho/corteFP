@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { getSearchIndex, getSugerenciasBusqueda } from "@/data/repository";
-import { buscarEnIndiceConTotal } from "@/lib/search";
+import { normalizarTexto } from "@/lib/fp-utils";
+import { buscarEnIndiceConTotal, type ResultadoBusquedaConTotal } from "@/lib/search";
 import type { SearchIndexItem } from "@/types/fp";
 
 export const dynamic = "force-dynamic";
@@ -25,9 +26,11 @@ const CABECERAS_SUGERENCIAS = {
 const DATA_DIR = path.join(process.cwd(), "data");
 const MAX_CONSULTAS_MEMORIZADAS = 200;
 
+type ResultadoCache = Pick<ResultadoBusquedaConTotal, "items" | "total" | "interpretacion">;
+
 let cacheIndice: SearchIndexItem[] | null = null;
 let cacheSugerencias: { items: SearchIndexItem[]; total: number } | null = null;
-const cacheConsultas = new Map<string, { items: SearchIndexItem[]; total: number }>();
+const cacheConsultas = new Map<string, ResultadoCache>();
 
 function mtimeMasRecienteDatos(): number {
   let max = 0;
@@ -93,19 +96,31 @@ export async function GET(request: Request) {
     );
   }
 
-  const clave = q.toLocaleLowerCase("es-ES");
+  // La clave normalizada comparte caché entre mayúsculas, acentos y signos
+  // («DAM», «dam», «D.A.M.»); la búsqueda real se hace con la consulta original.
+  const clave = normalizarTexto(q) || q.toLocaleLowerCase("es-ES");
   let resultado = cacheConsultas.get(clave);
   if (!resultado) {
-    resultado = buscarEnIndiceConTotal(obtenerIndice(), q, 40);
+    const { items, total, interpretacion } = buscarEnIndiceConTotal(obtenerIndice(), q, 40);
+    resultado = {
+      items,
+      total,
+      ...(interpretacion && interpretacion.length > 0 ? { interpretacion } : {}),
+    };
     if (cacheConsultas.size >= MAX_CONSULTAS_MEMORIZADAS) {
       const primera = cacheConsultas.keys().next().value;
       if (primera !== undefined) cacheConsultas.delete(primera);
     }
     cacheConsultas.set(clave, resultado);
   }
-  const { items, total } = resultado;
+  const { items, total, interpretacion } = resultado;
   return Response.json(
-    { items, total, modo: "busqueda" },
+    {
+      items,
+      total,
+      modo: "busqueda",
+      ...(interpretacion && interpretacion.length > 0 ? { interpretacion } : {}),
+    },
     { headers: CABECERAS_BUSQUEDA },
   );
 }
