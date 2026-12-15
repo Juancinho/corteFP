@@ -1,7 +1,7 @@
 "use client";
 
 import { MotionConfig, motion } from "motion/react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, MapPin } from "lucide-react";
 
 import { HeroSearchTrigger } from "@/components/search/GlobalSearch";
 import { formatEntero } from "@/lib/format";
@@ -71,14 +71,18 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...SPRING, delay: 0.13 }}
-            className="mt-5 flex max-w-[620px] flex-col gap-2.5 sm:mt-7 sm:flex-row sm:items-center"
+            className="mt-5 flex max-w-[720px] flex-col gap-2.5 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center"
           >
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 sm:min-w-[240px]">
               <HeroSearchTrigger />
             </div>
             <a href="#explorador" className="cta-button cta-ghost shrink-0 self-start sm:self-auto">
               Ver el mapa
               <ArrowDown className="size-4" />
+            </a>
+            <a href="/cerca" className="cta-button cta-ghost shrink-0 self-start sm:self-auto">
+              <MapPin className="size-4" aria-hidden="true" />
+              Centros cerca de mí
             </a>
           </motion.div>
 

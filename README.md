@@ -30,7 +30,7 @@ npm run dev            # http://localhost:3000
 
 npm run typecheck      # TypeScript estricto
 npm run lint           # ESLint (Next core-web-vitals + TypeScript)
-npm test               # 36 pruebas de esquema, filtros, escalas, payload, búsqueda, datos reales, catálogo, fuentes oficiales y facetas
+npm test               # 54 pruebas de esquema, filtros, escalas, payload, búsqueda, datos reales, catálogo, fuentes oficiales, facetas y centros cerca de mí
 npm run build          # build de producción (prebuild regenera el caché del buscador)
 npm run start          # servidor de producción
 
@@ -38,6 +38,7 @@ npm run data:validate:all   # valida los 16 JSON de data/ccaa con Zod
 npm run data:officialize    # actualiza las referencias visibles a la web oficial de cada comunidad
 npm run data:extra-oficial  # incorpora Grado Básico (Aragón, Madrid, La Rioja) y Especialización (Castilla-La Mancha)
 npm run data:enrich-web     # añade webs oficiales y coordenadas de centros de Galicia y páginas de ciclo verificadas
+npm run geo:build           # regenera las tablas offline de municipios/CP y la ubicación de los centros (data/geo y data/centros-geo.json)
 npm run catalog:build       # regenera el catálogo oficial de TodoFP (224 ciclos)
 ```
 
@@ -267,6 +268,14 @@ El catálogo se genera con `scripts/build-catalog.mjs` leyendo las 27 familias d
 
 ---
 
+### Centros cerca de mí (`/cerca`)
+
+- **Qué hace:** permite introducir una localidad o un código postal, elegir un radio de **10, 25, 50 o 100 km** y ver los centros con notas de corte dentro de ese radio, ordenados por distancia en línea recta (haversine). Busca en **todas las comunidades a la vez**, así que resuelve cruces de frontera (p. ej. Guadalajara → Madrid). Filtros de nivel, familia y texto; enlace «Ver ficha» a `/comunidades/<slug>?registro=<id>`, enlaces a OpenStreetMap y a cómo llegar, y un mapa SVG esquemático opcional (d3-geo + TopoJSON propios, se carga al pulsar «Ver mapa»).
+- **Ubicación de los centros (`data/centros-geo.json`):** cada centro tiene una precisión explícita: `centro` (coordenadas publicadas por la comunidad; 184 centros de Galicia), `municipio` (centroide del municipio INE de la localidad; 2.398) o `entidad` (núcleo de población de GeoNames para pedanías/barrios; 97). **15 centros no tienen ubicación** y no entran en el filtro por distancia; la interfaz lo indica. Las ubicaciones aproximadas nunca se presentan como dirección exacta del centro. `npm run geo:build` regenera `data/geo/municipios.json` (8.080 de los 8.131 municipios INE con coordenadas; 51 sin coordenada), `data/geo/cps.json` (10.797 CP → municipio), `data/geo/entidades.json` (70 entidades usadas por los centros), `data/centros-geo.json`; `scripts/build-nearby-cache.ts` (en `prebuild`) genera `data/cerca-indice.json` con los centros y las ofertas agrupadas (13.962).
+- **Geocodificación offline:** `data/geo/municipios.json` se construye con la relación de municipios del INE (`@doncicuto/es-municipalities`), coordenadas de GeoNames (CC BY 4.0) y, para municipios sin coincidencia, el geolocalizador del SCNE (consultado una sola vez y cacheado en `.cache/geo/`). Los CP proceden del Callejero del Censo Electoral del INE (pares CP↔municipio). En tiempo de ejecución no se llama a Nominatim ni a ningún servicio externo: `/api/localidades` busca en la tabla cargada en servidor.
+- **API:** `GET /api/localidades?q=…` (autocompletado), `?id=m-28079` / `cp-28001` / `e-…`, o `?lat=&lon=` (municipio más cercano, redondeo a 2 decimales y sin caché). `GET /api/cerca?loc=<id>&radio=10|25|50|100&grado=&familia=&q=&pagina=` devuelve una página de 15 centros con sus ofertas (nota mín–máx, escala original, vías agrupadas) y la cobertura; `lat`/`lon` es opcional y se resuelve al municipio más cercano. Respuestas cacheables en CDN cuando el origen es un id público; `private, no-store` cuando hay coordenadas.
+- **Privacidad:** no se pide ubicación por defecto. El botón «Usar mi ubicación» es opcional, redondea a 3 decimales en el navegador y solo envía la posición para resolver el municipio; ni la URL ni `localStorage` guardan coordenadas GPS (solo el municipio o CP elegido, con opción «Olvidar»). La distancia es en línea recta: no tiene en cuenta carreteras, mar ni fronteras; en Canarias, Baleares, Ceuta y Melilla puede incluir puntos separados por mar.
+
 ## 6. Cómo añadir o actualizar datos reales sin tocar la UI
 
 ### Opción A — JSON ya normalizado
@@ -338,7 +347,7 @@ npm run data:validate:all
 
 - **Capa de datos desacoplada:** `src/data/repository.ts` lee, valida con Zod, detecta duplicados y calcula resúmenes por comunidad, grado y familia; la UI nunca lee archivos directamente.
 - **Páginas estáticas y navegación instantánea:**
-  - `/`, `/comunidades`, las 19 fichas `/comunidades/[slug]` (`generateStaticParams`), `/ciclos`, `/fuentes` y `/comparar` se prerrenderizan en el build (26 páginas estáticas/SSG con `Cache-Control: s-maxage=31536000`). El único endpoint dinámico es `/api/busqueda`. El servidor responde en ~5–20 ms en caliente y puede servirse desde CDN; ya no se ejecuta Zod ni se serializan payloads en cada visita.
+  - `/`, `/comunidades`, las 19 fichas `/comunidades/[slug]` (`generateStaticParams`), `/ciclos`, `/fuentes`, `/comparar` y `/cerca` se prerrenderizan en el build (27 páginas estáticas/SSG con `Cache-Control: s-maxage=31536000`). Los únicos endpoints dinámicos son `/api/busqueda`, `/api/cerca` y `/api/localidades`. El servidor responde en ~5–20 ms en caliente y puede servirse desde CDN; ya no se ejecuta Zod ni se serializan payloads en cada visita.
   - La URL sigue siendo el estado: los parámetros de filtros, orden, página y `registro` se leen en cliente tras hidratar (`CommunityExplorer`, `CatalogoCiclos`, `HomeExplorer`) y `UrlParamsObserver` sincroniza cambios de query del router dentro de la misma ruta (p. ej. desde el buscador). `loading.tsx` muestra esqueletos inmediatos en `/comunidades` y en la ficha de comunidad si la red tarda.
   - La barra superior queda con **Inicio** y **Comparar** (`/comunidades` sigue disponible desde las migas, el pie y el directorio del mapa). La navbar, las migas y la lista de comunidades usan `PrefetchLink`: no precargan rutas al entrar en la página y lanzan el prefetch al pasar el puntero, enfocar o tocar, evitando descargar los chunks pesados de Inicio (mapa) o Comparar desde otras secciones. El footer, el catálogo, fuentes y los enlaces repetidos llevan `prefetch={false}`. Medido en local con Chromium: el cambio de título de página al navegar entre Inicio, Comunidades y una comunidad ocurre en ~15–145 ms (antes 200–1.500 ms).
 - **Buscador bajo demanda y precocinado:**
@@ -367,7 +376,7 @@ npm run data:validate:all
 - **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
 - **Motion:** muelles 320/30 en mapa, comparador y dock; la píldora activa de navegación usa una entrada CSS suave para no cargar Motion en páginas estáticas; `prefers-reduced-motion` desactiva animaciones y cada componente con Motion envuelve su árbol en `MotionConfig reducedMotion="user"`.
 - **Carga y navegación:** páginas estáticas/SSG, prefetch selectivo, esqueletos de carga, ficha de detalle diferida y buscador precocinado en `prebuild` (ver sección 7).
-- **Pruebas:** 36 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios y escalas propias del Grado Básico y los Cursos de Especialización).
+- **Pruebas:** 54 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.974 registros reales, cobertura de los 224 ciclos oficiales, fuentes oficiales de los 19 territorios, escalas propias del Grado Básico y los Cursos de Especialización, y 18 pruebas de «Centros cerca de mí»: haversine, geocodificación offline de localidades/CP, cobertura y precisión de centros, filtrado por radio con cruce de comunidades, filtros, paginación y enlaces a registros reales).
 
 ---
 

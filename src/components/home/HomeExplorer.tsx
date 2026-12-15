@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, ArrowUpRight, Map as MapIcon, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Map as MapIcon, MapPin, Search, X } from "lucide-react";
 
 import { FamilyGrid } from "@/components/home/FamilyGrid";
 import { PrefetchLink } from "@/components/layout/PrefetchLink";
@@ -167,6 +167,24 @@ export function HomeExplorer({
                 })}
               </ul>
             </div>
+
+            <PrefetchLink
+              href="/cerca"
+              className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-border bg-[var(--surface-soft)] px-3.5 py-3 text-left transition-colors hover:border-[color-mix(in_srgb,var(--accent-strong)_35%,var(--border))] hover:bg-secondary"
+            >
+              <span className="flex min-w-0 items-center gap-2.5">
+                <MapPin className="size-4 shrink-0 text-[var(--accent-strong)]" aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="block text-[13px] font-medium text-foreground">
+                    Centros cerca de mí
+                  </span>
+                  <span className="block text-[11.5px] leading-snug text-muted-foreground">
+                    Por localidad, código postal y radio
+                  </span>
+                </span>
+              </span>
+              <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </PrefetchLink>
 
             <p className="mt-4 text-[11.5px] leading-relaxed text-muted-foreground">
               Notas de corte de las comunidades que publican sus adjudicaciones. Cada ficha enlaza

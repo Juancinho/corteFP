@@ -1,4 +1,5 @@
 import { geoConicConformal, geoMercator, geoPath } from "d3-geo";
+import type { GeoProjection, GeoPath } from "d3-geo";
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import { feature } from "topojson-client";
 
@@ -123,6 +124,70 @@ export function getMapaEspana(): MapaEspana {
   };
 
   return cacheMapa;
+}
+
+/** Geometrías de las 19 comunidades (península, Baleares, Canarias, Ceuta y Melilla). */
+export function getFeaturesMapa(): FeatureCCAA[] {
+  return getFeatures();
+}
+
+export interface ProyeccionLocal {
+  ancho: number;
+  alto: number;
+  path: GeoPath;
+  proyecto: (lon: number, lat: number) => [number, number] | null;
+}
+
+/**
+ * Proyección propia para un encuadre local (mapa de «Centros cerca de mí»):
+ * encaja los puntos dados en el viewBox. Usa mercator si el ámbito es solo
+ * Canarias o mezcla Canarias con península, y cónica conforme en el resto.
+ * No añade dependencias: reutiliza d3-geo del mapa principal.
+ */
+export function crearProyeccionLocal(
+  puntos: [number, number][],
+  ancho = 640,
+  alto = 420,
+  padding = 26,
+): ProyeccionLocal {
+  const validos = puntos.filter(([lon, lat]) => Number.isFinite(lon) && Number.isFinite(lat));
+  const hayCanarias = validos.some(([, lat]) => lat < 30.5);
+  const hayPeninsula = validos.some(([, lat]) => lat >= 30.5);
+
+  let proyeccion: GeoProjection;
+  if (validos.length === 0) {
+    proyeccion = geoMercator()
+      .center([-3.5, 40])
+      .scale(700)
+      .translate([ancho / 2, alto / 2]);
+  } else {
+    const coleccion: FeatureCollection = {
+      type: "FeatureCollection",
+      features: validos.map(([lon, lat]) => ({
+        type: "Feature",
+        properties: {},
+        geometry: { type: "Point", coordinates: [lon, lat] },
+      })),
+    };
+    const extent: [[number, number], [number, number]] = [
+      [padding, padding],
+      [ancho - padding, alto - padding],
+    ];
+    proyeccion =
+      hayCanarias && hayPeninsula
+        ? geoMercator().fitExtent(extent, coleccion)
+        : hayCanarias
+          ? geoMercator().fitExtent(extent, coleccion)
+          : geoConicConformal().parallels([39, 42]).rotate([-3.5, 0]).fitExtent(extent, coleccion);
+  }
+
+  const path = geoPath(proyeccion);
+  return {
+    ancho,
+    alto,
+    path,
+    proyecto: (lon, lat) => proyeccion([lon, lat]) ?? null,
+  };
 }
 
 /** Nivel visual 0–4 de una comunidad según su número de ciclos en la métrica activa. */

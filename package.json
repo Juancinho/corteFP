@@ -5,7 +5,7 @@
   "description": "Explorador y comparador de notas de corte de Formación Profesional en España.",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "tsx scripts/build-search-cache.ts",
+    "prebuild": "tsx scripts/build-search-cache.ts && tsx scripts/build-nearby-cache.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
@@ -14,6 +14,7 @@
     "data:validate": "tsx scripts/validate-data.ts",
     "data:validate:all": "tsx scripts/validate-data.ts --all",
     "map:build": "node scripts/build-map.mjs",
+    "geo:build": "node scripts/build-geo-data.mjs && node scripts/build-centros-geo.mjs",
     "data:scrape": "node scripts/scrape-educaweb.mjs && npm run data:officialize",
     "data:scrape:offline": "node scripts/scrape-educaweb.mjs --cache=.cache/educaweb --delay=0 && npm run data:officialize",
     "catalog:build": "node scripts/build-catalog.mjs",

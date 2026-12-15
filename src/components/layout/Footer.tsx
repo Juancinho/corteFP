@@ -46,6 +46,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link prefetch={false} href="/cerca"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Centros cerca de mí
+                </Link>
+              </li>
+              <li>
                 <Link prefetch={false} href="/ciclos"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
