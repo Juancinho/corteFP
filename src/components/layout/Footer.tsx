@@ -70,6 +70,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link prefetch={false} href="/donde-me-da-la-nota"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  ¿Dónde me da la nota?
+                </Link>
+              </li>
+              <li>
                 <Link prefetch={false} href="/comparar"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >

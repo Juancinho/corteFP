@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
 import { ArrowDown, MapPin } from "lucide-react";
 
@@ -77,6 +78,13 @@ export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
             <div className="min-w-0 flex-1 sm:min-w-[240px]">
               <HeroSearchTrigger />
             </div>
+            <Link
+              href="/donde-me-da-la-nota"
+              prefetch={false}
+              className="cta-button cta-primary shrink-0 self-start sm:self-auto"
+            >
+              ¿Dónde me da la nota?
+            </Link>
             <a href="#explorador" className="cta-button cta-ghost shrink-0 self-start sm:self-auto">
               Ver el mapa
               <ArrowDown className="size-4" />
