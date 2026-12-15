@@ -18,9 +18,11 @@ import {
 } from "@/lib/fp-utils";
 import { construirIndicePreferencias } from "@/lib/lista-preferencias";
 import { comprimirRegistros, type PayloadComunidad } from "@/lib/payload";
+import { comprimirHistorico, type PayloadHistorico } from "@/lib/historico-payload";
 import {
   CatalogoCiclosSchema,
   DatasetComunidadSchema,
+  DatasetHistoricoSchema,
   GRADOS,
   type ArchivoCcaa,
   type CicloCatalogo,
@@ -29,6 +31,7 @@ import {
   type CicloOficial,
   type ComunidadId,
   type DatasetComunidad,
+  type DatasetHistorico,
   type Grado,
   type RegistroAdmision,
   type RegistroFP,
@@ -40,6 +43,7 @@ import {
 } from "@/types/fp";
 
 const DATA_DIR = path.join(process.cwd(), "data", "ccaa");
+const HISTORICO_DIR = path.join(process.cwd(), "data", "historico");
 const CATALOGO_PATH = path.join(process.cwd(), "data", "catalogo-ciclos.json");
 
 const resumenGradoVacio = (): ResumenGrado => ({
@@ -157,6 +161,74 @@ export function getPayloadComunidad(id: ComunidadId): PayloadComunidad | null {
 
 export function getRegistrosComunidad(id: ComunidadId): RegistroFP[] {
   return getCargaComunidad(id)?.registros ?? [];
+}
+
+/* ───────────────────────── Histórico (sidecar) ───────────────────────── */
+
+const cacheHistoricos = new Map<ComunidadId, ArchivoCcaa<DatasetHistorico>>();
+const cachePayloadsHistoricos = new Map<ComunidadId, PayloadHistorico | null>();
+
+function leerHistoricoSinCache(id: ComunidadId): ArchivoCcaa<DatasetHistorico> {
+  const ruta = path.join(HISTORICO_DIR, `${id}.json`);
+  if (!fs.existsSync(ruta)) return { estado: "inexistente" };
+
+  let json: unknown;
+  try {
+    json = JSON.parse(fs.readFileSync(ruta, "utf8"));
+  } catch (error) {
+    return {
+      estado: "invalido",
+      errores: [`No se pudo leer el JSON histórico: ${(error as Error).message}`],
+    };
+  }
+
+  const resultado = DatasetHistoricoSchema.safeParse(json);
+  if (!resultado.success) {
+    return { estado: "invalido", errores: formatearErroresZod(resultado.error) };
+  }
+  if (resultado.data.comunidadId !== id) {
+    return {
+      estado: "invalido",
+      errores: [
+        `El histórico declara comunidadId «${resultado.data.comunidadId}» pero el archivo es «${id}»`,
+      ],
+    };
+  }
+  return { estado: "ok", data: resultado.data };
+}
+
+/** Lee y valida `data/historico/<slug>.json`. Memorizado por proceso. */
+export function leerHistoricoComunidad(id: ComunidadId): ArchivoCcaa<DatasetHistorico> {
+  const enCache = cacheHistoricos.get(id);
+  if (enCache) return enCache;
+
+  const resultado = leerHistoricoSinCache(id);
+  if (resultado.estado === "invalido") {
+    console.error(
+      `[datos] data/historico/${id}.json no es válido:\n- ${resultado.errores.join("\n- ")}`,
+    );
+  }
+  cacheHistoricos.set(id, resultado);
+  return resultado;
+}
+
+export function getHistoricoComunidad(id: ComunidadId): DatasetHistorico | null {
+  const archivo = leerHistoricoComunidad(id);
+  return archivo.estado === "ok" ? archivo.data : null;
+}
+
+export function getComunidadesConHistorico(): ComunidadId[] {
+  return CCAA_METADATA.map((meta) => meta.id).filter(
+    (id) => leerHistoricoComunidad(id).estado === "ok",
+  );
+}
+
+export function getPayloadHistoricoComunidad(id: ComunidadId): PayloadHistorico | null {
+  if (cachePayloadsHistoricos.has(id)) return cachePayloadsHistoricos.get(id) ?? null;
+  const dataset = getHistoricoComunidad(id);
+  const payload = dataset ? comprimirHistorico(dataset) : null;
+  cachePayloadsHistoricos.set(id, payload);
+  return payload;
 }
 
 export function getResumenComunidad(id: ComunidadId): ResumenComunidad {

@@ -579,24 +579,13 @@ export function getFilasMismaOferta(
     );
 }
 
-/** Variación entre las dos últimas notas numéricas del histórico. */
-export function getTendencia(
-  historico: { curso: string; notaCorte: number | null }[] | undefined,
-): { delta: number; ultimo: number; anterior: number } | null {
-  const puntos = (historico ?? []).filter(
-    (p): p is { curso: string; notaCorte: number } => p.notaCorte !== null,
-  );
-  if (puntos.length < 2) return null;
-  const ultimo = puntos[puntos.length - 1]!;
-  const anterior = puntos[puntos.length - 2]!;
-  return {
-    delta: Math.round((ultimo.notaCorte - anterior.notaCorte) * 100) / 100,
-    ultimo: ultimo.notaCorte,
-    anterior: anterior.notaCorte,
-  };
-}
+/**
+ * Variación entre los dos últimos cursos consecutivos de la misma escala.
+ * Se reexporta desde `lib/historico` para mantener un único criterio.
+ */
+export { getTendencia } from "@/lib/historico";
 
-/** Agrupa notas medias? No: devuelve el grado con más registros para la cabecera. */
+/** Devuelve el grado con más registros para la cabecera. */
 export function gradoPrincipal(registros: RegistroFP[]): Grado | null {
   const conteo = new Map<Grado, number>();
   for (const r of registros) {

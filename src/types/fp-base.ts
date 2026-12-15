@@ -73,5 +73,30 @@ export const ESTADOS_ADMISION = [
   "sin_datos_publicados",
 ] as const;
 
+/**
+ * Estados de un punto histórico. Además de los estados de admisión actuales,
+ * distingue «sin_solicitudes» (la fuente publica «—» o «Sense sol·licituds»)
+ * para no confundirlo con un hueco de datos.
+ */
+export const ESTADOS_PUNTO_HISTORICO = [
+  "con_corte",
+  "sin_corte_vacantes",
+  "sin_solicitudes",
+  "sin_datos_publicados",
+  "por_prioridad",
+] as const;
+
+/**
+ * Ámbito de una serie histórica. Solo «via» permite comparar directamente con
+ * la vía de la fila actual; el resto son agregados publicados por la fuente y
+ * la interfaz debe indicarlo expresamente.
+ */
+export const GRANULARIDADES_HISTORICAS = [
+  "via",
+  "centro-ciclo-turno",
+  "centro-ciclo",
+  "ciclo",
+] as const;
+
 export const CURSO_REGEX = /^\d{4}-\d{4}$/;
 export const FECHA_ISO_REGEX = /^\d{4}-\d{2}-\d{2}$/;

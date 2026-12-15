@@ -44,6 +44,7 @@ import {
 } from "@/lib/nota-explorer";
 import { redondearNota, type DatosPerfilNota, type PerfilNota } from "@/lib/nota-perfil";
 import { descomprimirRegistros, type PayloadComunidad } from "@/lib/payload";
+import { cargarHistoricoComunidad, historicoEnCache } from "@/lib/historico-client";
 import { detectarConsultaDesdeUrl } from "@/lib/recent-history";
 import {
   registrarCentroDesdeFiltro,
@@ -52,6 +53,7 @@ import {
 } from "@/lib/recent-history-store";
 import type {
   ComunidadId,
+  DatasetHistorico,
   FiltrosComunidad,
   Grado,
   Modalidad,
@@ -176,15 +178,37 @@ export function CommunityExplorer({
   meta,
   resumen,
   payload,
+  tieneHistorico = false,
 }: {
   meta: CcaaMetadata;
   resumen: ResumenComunidad;
   payload: PayloadComunidad;
+  /** true si existe `data/historico/<slug>.json`; activa la carga diferida. */
+  tieneHistorico?: boolean;
 }) {
   const registros = React.useMemo(
     () => descomprimirRegistros(payload, meta.id, resumen.isSampleData),
     [payload, meta.id, resumen.isSampleData],
   );
+  const [historico, setHistorico] = React.useState<DatasetHistorico | null | undefined>(() =>
+    historicoEnCache(meta.id),
+  );
+  const historicoDataset = historico ?? null;
+  const cargandoHistorico = tieneHistorico && historico === undefined;
+
+  // El histórico vive en un JSON estático aparte para no engordar el payload
+  // principal ni el HTML inicial. Solo se pide si la comunidad tiene histórico.
+  React.useEffect(() => {
+    if (!tieneHistorico || historico !== undefined) return;
+    let cancelado = false;
+    void cargarHistoricoComunidad(meta.id).then((dataset) => {
+      if (!cancelado) setHistorico(dataset);
+    });
+    return () => {
+      cancelado = true;
+    };
+  }, [meta.id, tieneHistorico, historico]);
+
   const opciones = React.useMemo(() => getOpcionesFiltro(registros), [registros]);
   const {
     perfil,
@@ -974,6 +998,7 @@ export function CommunityExplorer({
           onReset={onReset}
           pagina={pagina}
           onPaginaChange={setPagina}
+          historico={historicoDataset}
         />
       </div>
 
@@ -1092,6 +1117,8 @@ export function CommunityExplorer({
           usarNota={filtros.usarNota}
           notaUsuario={filtros.notaUsuario}
           escalaUsuario={escalaUsuario}
+          historico={historicoDataset}
+          cargandoHistorico={cargandoHistorico}
         />
       )}
     </>

@@ -42,6 +42,7 @@ yarn-error.log*
 # local data downloads (raw official files) and scraper cache
 /data/raw/
 /.cache/
+__pycache__/
 
 # generated at prebuild for the search API and nearby centers
 /data/busqueda-indice.json
