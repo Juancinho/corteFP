@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
       "./data/catalogo-ciclos.json",
       "./data/busqueda-indice.json",
       "./data/busqueda-sugerencias.json",
+      "./data/centros-geo.json",
+      "./data/cerca-indice.json",
+      "./data/geo/*.json",
     ],
   },
 };

@@ -43,6 +43,7 @@ yarn-error.log*
 /data/raw/
 /.cache/
 
-# generated at prebuild for the search API
+# generated at prebuild for the search API and nearby centers
 /data/busqueda-indice.json
 /data/busqueda-sugerencias.json
+/data/cerca-indice.json

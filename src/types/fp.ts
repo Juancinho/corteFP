@@ -85,6 +85,13 @@ export const CentroSchema = z.object({
   coordenadas: z
     .tuple([z.number().min(-20).max(6), z.number().min(27).max(45)])
     .optional(),
+  /**
+   * Precisión de `coordenadas` cuando el dato viene de una fuente que la declara.
+   * Si se omite y hay coordenadas, se asumen coordenadas publicadas del centro.
+   * Las ubicaciones aproximadas (centroide del municipio o entidad de población)
+   * viven en `data/centros-geo.json` para no mezclarlas con las exactas.
+   */
+  coordenadasPrecision: z.enum(["centro", "municipio", "entidad"]).optional(),
   /** Web oficial del centro, si se conoce. */
   web: UrlHttpSchema.optional(),
 });
