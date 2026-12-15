@@ -107,7 +107,7 @@ export default function ComunidadesPage() {
   const sinDatos = resumenes.filter((r) => !r.tieneDatos);
 
   return (
-    <div className="shell pt-28 sm:pt-32 lg:pt-36">
+    <div className="page-top shell pt-28 sm:pt-32 lg:pt-36">
       <nav
         aria-label="Migas de pan"
         className="flex items-center gap-1 text-[12.5px] text-muted-foreground"

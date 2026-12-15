@@ -7,6 +7,7 @@ import { CompareProvider, useCompare } from "@/components/providers/CompareProvi
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { GlobalSearchProvider } from "@/components/search/GlobalSearch";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { usePageZoom } from "@/hooks/use-page-zoom";
 
 function CompareDockHost() {
   const { hydrated, items, notice } = useCompare();
@@ -32,6 +33,7 @@ function CompareDockHost() {
 }
 
 export function AppProviders({ children }: { children: ReactNode }) {
+  usePageZoom();
   return (
     <ThemeProvider>
       <AmbientProvider>

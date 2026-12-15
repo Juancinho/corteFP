@@ -1,6 +1,6 @@
 export default function LoadingComunidad() {
   return (
-    <div className="shell pt-28 sm:pt-32 lg:pt-36" aria-busy="true" aria-label="Cargando comunidad">
+    <div className="page-top shell pt-28 sm:pt-32 lg:pt-36" aria-busy="true" aria-label="Cargando comunidad">
       <div className="h-3.5 w-48 animate-pulse rounded-md bg-secondary" />
       <div className="mt-5 grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-12">
         <div>

@@ -162,7 +162,7 @@ export function SearchDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="inset-0 top-0 left-0 flex h-[100dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 bg-card p-0 shadow-none sm:inset-auto sm:top-[9dvh] sm:bottom-auto sm:left-1/2 sm:h-auto sm:max-h-[82dvh] sm:w-[calc(100%-2rem)] sm:max-w-[660px] sm:-translate-x-1/2 sm:translate-y-0 sm:rounded-[20px] sm:border sm:border-border sm:bg-popover sm:shadow-2xl"
+        className="search-dialog-content inset-0 top-0 left-0 flex h-[100dvh] w-full max-w-none translate-x-0 translate-y-0 flex-col gap-0 rounded-none border-0 bg-card p-0 shadow-none sm:inset-auto sm:top-[9dvh] sm:bottom-auto sm:left-1/2 sm:h-auto sm:max-h-[82dvh] sm:w-[calc(100%-2rem)] sm:max-w-[660px] sm:-translate-x-1/2 sm:translate-y-0 sm:rounded-[20px] sm:border sm:border-border sm:bg-popover sm:shadow-2xl"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>Buscador global de FP</DialogTitle>
@@ -192,7 +192,7 @@ export function SearchDialog({
               }
               aria-label="Buscar ciclos, familias, ciudades o centros"
               wrapperClassName="h-14 min-w-0 flex-1 border-b-0 px-3.5 sm:h-[3.75rem] sm:px-5"
-              className="h-14 text-[16px] sm:text-[15.5px]"
+              className="h-14 text-[16px]"
               trailing={
                 cargandoEnSegundoPlano || (loading && esMovil) ? (
                   <LoaderCircle
@@ -345,7 +345,7 @@ export function SearchDialog({
           </CommandList>
 
           {/* Pie solo en escritorio: en móvil la lista aprovecha toda la pantalla */}
-          <div className="hidden shrink-0 items-center justify-between gap-3 border-t border-border bg-secondary/35 px-4 py-2.5 text-[11px] text-muted-foreground sm:flex">
+          <div className="search-dialog-footer hidden shrink-0 items-center justify-between gap-3 border-t border-border bg-secondary/35 px-4 py-2.5 text-[11px] text-muted-foreground sm:flex">
             <span className="flex items-center gap-2">
               <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-sans text-[10px] font-semibold">
                 ↑

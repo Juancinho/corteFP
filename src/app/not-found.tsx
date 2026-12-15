@@ -3,7 +3,7 @@ import { ArrowLeft, MapPinOff } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="shell flex min-h-[68dvh] flex-col items-center justify-center pt-28 pb-16 text-center">
+    <div className="page-top shell flex min-h-[68dvh] flex-col items-center justify-center pt-28 pb-16 text-center">
       <div className="flex size-14 items-center justify-center rounded-[20px] bg-secondary text-muted-foreground">
         <MapPinOff className="size-6" />
       </div>

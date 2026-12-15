@@ -29,7 +29,7 @@ export function FloatingNavbar() {
     ENLACES.find((enlace) => enlace.match(pathname))?.href ?? (pathname === "/" ? "/" : null);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4">
+    <header className="site-navbar pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4 sm:pt-4">
       <Glass
         variant="regular"
         className="pointer-events-auto flex w-full max-w-[1060px] items-center gap-1 rounded-full p-1.5 pr-2 pl-1.5 sm:gap-2 sm:p-2"

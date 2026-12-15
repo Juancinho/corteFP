@@ -360,7 +360,7 @@ export function CommunityExplorer({
   return (
     <>
       {/* Barra de filtros fija en móvil y tablet */}
-      <div className="sticky top-[calc(4.55rem+env(safe-area-inset-top))] z-30 mb-4 sm:top-[calc(4.95rem+env(safe-area-inset-top))] sm:mb-5 lg:hidden">
+      <div className="filter-bar-sticky sticky top-[calc(4.55rem+env(safe-area-inset-top))] z-30 mb-4 sm:top-[calc(4.95rem+env(safe-area-inset-top))] sm:mb-5 lg:hidden">
         <FilterBar
           filtros={filtros}
           onChange={onChangeFiltros}
@@ -376,7 +376,7 @@ export function CommunityExplorer({
       </div>
 
       {/* Barra de filtros flotante en escritorio */}
-      <div className="sticky top-[calc(5rem+env(safe-area-inset-top))] z-30 mb-5 hidden lg:block">
+      <div className="filter-bar-sticky sticky top-[calc(5rem+env(safe-area-inset-top))] z-30 mb-5 hidden lg:block">
         <FilterBar
           filtros={filtros}
           onChange={onChangeFiltros}
@@ -444,8 +444,8 @@ export function CommunityExplorer({
           side={esPantallaMedia ? "right" : "bottom"}
           className={
             esPantallaMedia
-              ? "gap-0 p-0 sm:max-w-[440px]"
-              : "gap-0 p-0 sm:max-w-none"
+              ? "sheet-filtros gap-0 p-0 sm:max-w-[440px]"
+              : "sheet-filtros gap-0 p-0 sm:max-w-none"
           }
         >
           <SheetHeader className="shrink-0 border-b border-border pr-14 pb-4 text-left">
@@ -457,7 +457,7 @@ export function CommunityExplorer({
               comparar los cortes con tu nota.
             </SheetDescription>
           </SheetHeader>
-          <div className="thin-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div className="sheet-scroll thin-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <FilterBar
               filtros={filtros}
               onChange={onChangeFiltros}

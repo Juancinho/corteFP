@@ -56,7 +56,7 @@ export function CommunityHeader({
   );
 
   return (
-    <section className="shell pt-28 sm:pt-32 lg:pt-36">
+    <section className="page-top shell pt-28 sm:pt-32 lg:pt-36">
       <BreadcrumbComunidad nombre={meta.nombre} />
 
       <div className="mt-3.5 grid items-center gap-6 sm:mt-5 sm:gap-7 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-12">

@@ -221,6 +221,11 @@
     outline-offset: 2px;
   }
 
+  /*
+   * `manipulation` = pan + pinch-zoom sin doble toque: NO bloquea el zoom de
+   * la página (WCAG 1.4.4), solo evita el retardo del doble toque en controles.
+   * Nunca usar `touch-action: none` en el mapa ni en el cuerpo.
+   */
   a,
   button,
   [role="button"] {
@@ -234,13 +239,16 @@
     user-select: none;
   }
 
-  /* iOS hace zoom automático al enfocar campos con tipografía < 16 px. */
-  @media (max-width: 639px) {
-    input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
-    select,
-    textarea {
-      font-size: 16px !important;
-    }
+  /*
+   * iOS Safari hace zoom automático al enfocar campos con tipografía < 16 px,
+   * incluso en horizontal o en iPad (donde no aplica el breakpoint de 640 px).
+   * Se fuerza 16 px en todos los anchos para que el único zoom sea el que pide
+   * la persona; los rangos, casillas y radios quedan fuera.
+   */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
   }
 }
 
@@ -965,4 +973,102 @@
   max-width: 100%;
   min-width: 0;
   flex: 1 1 0%;
+}
+
+/*
+ * ───────── Ampliación y zoom (WCAG 1.4.4 Resize Text / 1.4.10 Reflow) ─────────
+ * Reglas fuera de @layer para ganar a las utilidades de Tailwind cuando el
+ * viewport se reduce por zoom de escritorio (200–400 %) o queda muy bajo en
+ * móvil apaisado. Las barras fijas dejan de tapar contenido y las hojas y el
+ * buscador pasan a ocupar toda la altura con scroll propio.
+ */
+@media (max-height: 480px) {
+  /* La navbar pasa al flujo normal: deja de robar altura al contenido. */
+  .site-navbar {
+    position: static;
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+    padding-bottom: 0.5rem;
+  }
+
+  /* El hueco superior de páginas y cabeceras se reduce al tamaño de la navbar. */
+  .page-top {
+    padding-top: 1rem !important;
+  }
+
+  /* La barra de filtros sticky se suelta (sticky conserva su sitio en flujo). */
+  .filter-bar-sticky {
+    position: static;
+  }
+
+  /* El dock del comparador deja de tapar la parte inferior del contenido. */
+  .compare-dock {
+    position: static;
+  }
+
+  /* Hojas (filtros, ficha) a pantalla completa y con un único scroll. */
+  .sheet-content {
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sheet-scroll {
+    flex: none;
+    min-height: auto;
+    overflow-y: visible;
+  }
+
+  .sheet-header {
+    padding-top: 0.875rem;
+    padding-bottom: 0.625rem;
+  }
+
+  .sheet-footer {
+    margin-top: 0;
+    padding-top: 0.625rem;
+    padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+  }
+
+  /* Buscador global: pantalla completa también desde 640 px y sin pie. */
+  .search-dialog-content {
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    transform: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  .search-dialog-footer {
+    display: none;
+  }
+}
+
+/*
+ * Zoom por pellizco en móvil (visualViewport.scale > umbral, ver usePageZoom):
+ * el viewport CSS no cambia, así que las media queries no bastan. Se retiran
+ * la navbar fija y el dock (no desplazan el flujo) y se suelta la barra sticky
+ * (conserva su espacio) para que el contenido ampliado tenga sitio.
+ */
+html[data-zoom="in"] .site-navbar {
+  display: none;
+}
+
+html[data-zoom="in"] .filter-bar-sticky {
+  position: static;
+}
+
+html[data-zoom="in"] .compare-dock {
+  display: none;
 }

@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingNavbar } from "@/components/layout/FloatingNavbar";
 import { AppProviders } from "@/components/providers/AppProviders";
 import { themeInitScript } from "@/components/providers/ThemeProvider";
+import { VIEWPORT_POLICY } from "@/lib/viewport";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -81,12 +82,11 @@ export const metadata: Metadata = {
   },
 };
 
+// Zoom permitido (WCAG 1.4.4): no se declara maximumScale ni userScalable=false.
+// La sensación nativa se mantiene con touch-action: manipulation (sin bloquear
+// pinch-zoom), campos a 16 px y barras/hojas adaptadas a viewports cortos.
 export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  viewportFit: "cover",
+  ...VIEWPORT_POLICY,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },

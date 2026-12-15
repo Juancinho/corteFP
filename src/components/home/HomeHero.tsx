@@ -29,7 +29,7 @@ const INDICE = [
 export function HomeHero({ cobertura }: { cobertura: CoberturaHome }) {
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative pt-28 pb-2 sm:pt-32 lg:pt-36">
+      <section className="page-top relative pt-28 pb-2 sm:pt-32 lg:pt-36">
       <div className="shell grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12">
         <div className="min-w-0">
           <motion.p

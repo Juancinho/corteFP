@@ -139,7 +139,7 @@ export function DetailSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="right" showCloseButton={false} className="gap-0 p-0">
         {/* Cabecera */}
-        <SheetHeader className="shrink-0 space-y-0 border-b border-border px-5 pt-5 pb-4 text-left sm:px-6 sm:pt-6">
+        <SheetHeader className="sheet-header shrink-0 space-y-0 border-b border-border px-5 pt-5 pb-4 text-left sm:px-6 sm:pt-6">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] leading-snug text-muted-foreground">
@@ -177,7 +177,7 @@ export function DetailSheet({
         </SheetHeader>
 
         {/* Contenido desplazable */}
-        <div className="thin-scrollbar min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
+        <div className="sheet-scroll thin-scrollbar min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
           {registro.isSampleData && (
             <div className="flex gap-2.5 rounded-xl border border-[var(--warning-border)] bg-[var(--warning-bg)] px-3.5 py-2.5 text-[12px] leading-relaxed text-[var(--warning)]">
               <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -611,7 +611,7 @@ export function DetailSheet({
         </div>
 
         {/* Pie fijo con acciones */}
-        <div className="flex shrink-0 items-center gap-2 border-t border-border bg-card px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6">
+        <div className="sheet-footer flex shrink-0 items-center gap-2 border-t border-border bg-card px-5 py-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:px-6">
           <GlassButton
             variant={seleccionadoComparador ? "glass" : "filled"}
             icon={seleccionadoComparador ? <Check /> : <Plus />}
