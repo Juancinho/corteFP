@@ -16,9 +16,9 @@ La dificultad de esta mejora **depende por completo de los datos**: no es un pro
 3. **Reglas antiinvención**: 0 puntos = estado vacío; 1 punto = valor puntual sin línea ni variación; 2 cursos consecutivos en la misma escala = línea y variación; 3+ consecutivos en la misma escala = tendencia. Huecos y cambios de escala rompen el trazo; no se interpola ni se extrapola.
 4. **Payload propio compacto y diferido** (`/historico/<slug>`, `v: 1`) para no engordar el payload columnar v2 ni el HTML inicial; el payload v2 de registros actuales queda intacto y sigue aceptando `admision.historico` heredado.
 5. **UI**: evolución en la ficha con gráfico + tabla de cursos + avisos de escala, huecos, granularidad y ejemplo; sparkline en tabla; comparador con carga diferida; todo accesible por teclado/lector de pantalla.
-6. **Datos reales pendientes**: se incluye una única serie de ejemplo en `data/historico/ceuta.json` marcada `isSampleData: true` y señalada en la UI como «Datos de ejemplo / Serie de ejemplo». La carga de históricos oficiales reales requiere ejecutar la recopilación por comunidad descrita en la sección 5.
+6. **Históricos oficiales reales incorporados (consulta 15/12/2026)**: `data/historico/baleares.json` (`isSampleData: false`, 364 series / 364 puntos de 2024-25, 332 con nota y 32 `sin_solicitudes`) y `data/historico/cantabria.json` (`isSampleData: false`, 221 series / 487 puntos de 2021-22, 2022-23 y 2024-25), con scripts de ingesta idempotentes en `scripts/historico/`. Se mantiene `data/historico/ceuta.json` como **ejemplo** separado (`isSampleData: true`, 2 series / 5 puntos) para probar la UI, sin mezclarse con los reales. Los cursos históricos guardados son solo los **anteriores** al actual; el punto 2025-26 lo aporta el registro actual al resolver la serie (así no se duplica ni se fuerza a coincidir con la fuente compilada). Aragón y Navarra quedan documentados como descartados en esta ronda por no existir un empalme de vías verificado con sus datos oficiales.
 
-Esfuerzo estimado (jornadas de persona, sin contar la recopilación de datos): **3–4 d** de base técnica/UI (ya implementada) + **1–2 d por comunidad** con histórico tabular limpio y **2–4 d por comunidad** con PDFs, listados con datos personales o herramientas dinámicas. Primera ola realista (Baleares, Aragón, Navarra, Cantabria): **8–14 d** incluyendo base.
+Esfuerzo estimado (jornadas de persona): **3–4 d** de base técnica/UI + **1–3 d por comunidad** con histórico tabular/PDF limpio (Baleares y Cantabria ya hechas) y **2–4 d por comunidad** con listados con datos personales, herramientas dinámicas o crosswalk de vías pendiente.
 
 ## 2. Estado actual relevante (antes y después)
 
@@ -47,9 +47,14 @@ Esfuerzo estimado (jornadas de persona, sin contar la recopilación de datos): *
 
 ### 2.4 Limitaciones actuales
 
-- **No hay históricos reales cargados todavía**: solo el ejemplo de Ceuta (`data/historico/ceuta.json`, `isSampleData: true`), con 2 series y 7 puntos ficticios que enlazan con dos ofertas reales para poder probar la UI.
-- La clave de empalme depende de `centroCodigo`/`cicloCodigo` internos; nombres que cambian o códigos oficiales distintos exigirán una tabla de equivalencias al ingerir datos reales.
-- No existe filtro por curso en la tabla actual (`FiltrosComunidad` no incluye curso); por eso los cursos pasados no deben entrar como `registros` de la convocatoria actual.
+- **Históricos reales cargados**: Baleares (364 series / 364 puntos de 2024-25; 364/364 enlazan con registros actuales) y Cantabria (221 series / 487 puntos de 2021-22, 2022-23 y 2024-25; 221/221 enlazan). Ceuta sigue siendo el único **ejemplo** (`isSampleData: true`, 2 series / 5 puntos ficticios) y la UI lo marca como tal.
+- **Cobertura**: en Baleares enlazan 364 de 393 registros actuales; en Cantabria, 221 de 267 (el resto son ofertas sin fila histórica equivalente publicada, con historia solo de años con corte). Las demás comunidades no tienen histórico cargado y muestran el estado vacío honesto.
+- **Discrepancias oficial vs. compilado 2025-26**: Baleares 363/364 coinciden; única discrepancia documentada: CC Sant Josep Obrer I · Sistemas Microinformáticos y Redes · tarde · ESO (oficial 25-26 = 7,52; registro actual = 7,22, valor que coincide con la fila oficial de régimen Intensiu). No se sobrescribe el registro actual en esta tarea.
+- **Cantabria 2023-24**: el PDF oficial de ese curso solo publica intervalos («entre 5,01 y 5,5»), no notas exactas por oferta; no se ingiere y el hueco 2022-23 → 2024-25 rompe los tramos del gráfico (no se interpola).
+- **Cantabria 2021-22/2022-23**: los XLSX no traen turno; solo se empalman cuando la oferta actual centro+ciclo tiene un único turno. El curso 2021-22 incluye la leyenda oficial que define CUPO 1 = ESO (GM) / Bachillerato (GS), que coincide con la vía actual.
+- **Baleares**: el CSV oficial separa vía, turno y régimen (General = presencial, Intensiu = dual) y publica 2024-25 y 2025-26; se guarda solo 2024-25 como histórico. Las celdas vacías de 2024-25 se guardan como `sin_solicitudes` porque la página oficial explica que implican ausencia de aspirantes en esa vía.
+- La clave de empalme depende de `centroCodigo`/`cicloCodigo` internos; los scripts usan tablas explícitas de alias de centros/ciclos (documentadas en el propio código) y solo empalman por nombre normalizado exacto tras alias.
+- No existe filtro por curso en la tabla actual (`FiltrosComunidad` no incluye curso); por eso los cursos pasados no entran como `registros` de la convocatoria actual.
 - El estado `sin_solicitudes` es nuevo en el histórico y no existe en `ESTADOS_ADMISION` de los registros actuales.
 
 ## 3. Propuesta funcional
@@ -137,15 +142,19 @@ Decisiones:
 | `src/lib/fp-utils.ts` | Reexporta `getTendencia` desde `historico.ts`. |
 | `next.config.ts` | Incluye `./data/historico/**/*.json` en `outputFileTracingIncludes`. |
 | `scripts/validate-historico.ts` + script `data:validate:historico` | Valida Zod y porcentaje de series que enlazan con ofertas actuales. |
-| `data/historico/ceuta.json` | Datos de **ejemplo** (`isSampleData: true`), 2 series / 7 puntos. |
-| `tests/historico.test.ts` | 17 pruebas: esquema, análisis, umbrales, huecos, escalas, resolución, payload, compatibilidad v2. |
+| `data/historico/baleares.json` | Datos reales (`isSampleData: false`), 364 series / 364 puntos de 2024-25. |
+| `data/historico/cantabria.json` | Datos reales (`isSampleData: false`), 221 series / 487 puntos de 2021-22, 2022-23 y 2024-25. |
+| `data/historico/ceuta.json` | Datos de **ejemplo** (`isSampleData: true`), 2 series / 5 puntos anteriores; la UI añade el curso actual. |
+| `scripts/historico/ingest_baleares.py` | Ingesta idempotente de Baleares (CSV oficial, caché `.cache/historico/`): descarga, alias centro/estudio, empalme y verificación 25-26. |
+| `scripts/historico/ingest_cantabria.py` | Ingesta idempotente de Cantabria (PDF 2024-25 con PyMuPDF + XLSX 2021-22 y 2022-23, caché `.cache/historico/`): parseo por coordenadas, alias y reglas de turno. |
+| `tests/historico.test.ts` | 22 pruebas: esquema, análisis, umbrales, huecos, escalas, resolución, curso actual, payload, compatibilidad v2 y datos reales de Baleares/Cantabria. |
 
 ### 4.3 Rendimiento y presupuesto JS
 
 - **Payload principal v2 sin cambios** para registros; el JSON de histórico es un archivo estático aparte que solo se pide si la comunidad tiene histórico (`tieneHistorico`) y se sirve con `s-maxage=31536000`, `stale-while-revalidate=604800`.
 - **Carga diferida**: en comunidad se solicita tras hidratar (no bloquea HTML); en comparador se pide al montar la vista; en comunidades sin histórico no hay petición ni columna.
 - **Sin dependencias nuevas**: gráficos SVG propios; no se añade librería de charts ni Zod al cliente (los módulos de cliente importan solo tipos y enumerados de `fp-base`). El esquema Zod queda en servidor/scripts como el resto del proyecto.
-- **Tamaño estimado**: el payload de ejemplo de Ceuta ocupa unos pocos cientos de bytes; un histórico real con 4 puntos por serie ronda ~60–80 bytes por serie en JSON columnar (estimación), muy por debajo de repetir objetos `{curso, notaCorte, …}` por fila. Para comunidades grandes (Andalucía ~5.221 series) conviene medir el JSON comprimido; si supera el presupuesto razonable, ya está aislado en su propia petición y puede cachearse sin afectar al HTML.
+- **Tamaño real medido**: payload compacto de Baleares 15,7 KB de JSON, Cantabria 14,8 KB y ejemplo de Ceuta 0,6 KB (sin comprimir; `JSON.stringify(payload).length`). Muy lejos del payload principal y de repetir objetos `{curso, notaCorte, …}` por fila. Para comunidades grandes futuras (Andalucía ~5.221 series) conviene medir el gzip; al ir en petición aparte no afecta al HTML inicial.
 - **`localStorage`**: el comparador sigue guardando solo el registro actual (`cortefp-compare-v1`); el histórico no se persiste y se vuelve a pedir si hace falta, evitando cuotas y datos obsoletos.
 
 ### 4.4 URL y estado
@@ -161,10 +170,10 @@ Se verificaron directamente o mediante resultados indexados de los dominios ofic
 
 | Comunidad | Datos repo | Evidencia oficial consultada (15/12/2026) | Histórico oficial | Dificultad |
 | --- | --- | --- | --- | --- |
-| **Illes Balears** | 393 (25-26) | [Cercador de notes de tall](https://www.caib.es/sites/fp/ca/cercador_notes_de_tall): tabla con «Nota 24-25» y «Nota 25-26» por isla, municipio, centro, familia, estudio, grado, nivel, régimen, turno y vía; [página 2024-25](https://www.caib.es/sites/fp/ca/notes_de_tall_curs_202425) con PDFs por vía. | Sí, 2 cursos en la misma herramienta (y PDFs 24-25). | **Baja** (pilotaje ideal; vigilar que la herramienta rota cursos). |
-| **Aragón** | 887 (25-26, incl. GB oficial) | [Admisión FP 2026-27](https://educa.aragon.es/-/admisionfp): apartado «Notas de corte 2025-2026» con PDF y Excel por nivel; la página 2025-26 conserva «Notas de corte 2024-2025»; siguen vivos PDFs de 2022-23 y 2023-24 en `educa.aragon.es`. Campos: provincia, localidad, centro (RCD), ciclo, modalidad, turno, forma de acceso, nota, «Todos los solicitantes admitidos». | Sí, varios cursos en Excel/PDF; archivo no siempre enlazado desde la página vigente. | **Baja-media** (Excel/PDF por nivel; estados categóricos; empalmar forma de acceso oficial con cupos internos). |
-| **Navarra** | 650 (25-26) | [Notas de corte GS](https://ebp.educacion.navarra.es/es/web/dpto/formacion-profesional/inscripcion/gs-notas-corte) y GM: «Notas de Corte de los últimos procesos de admisión» con 2020-21 a 2022-23 enlazados; PDFs de 23-24, 24-25 y 25-26 en `educacion.navarra.es`. Gran detalle: centro, modelo (D/G), turno, red, localidad y subgrupos de acceso (GA1B/1BST 1º…). | Sí, varios cursos en PDF (algunos solo localizables por búsqueda/URL). | **Media** (PDF bilingüe, muchos subgrupos que no equivalen 1:1 a los cupos A/B/C actuales). |
-| **Cantabria** | 267 (25-26) | [Notas de acceso](https://www.educantabria.es/fp/notas-de-acceso): página oficial con «Cursos anteriores» 2024/25 (PDF), 2023/24 (PDF GM y GS), 2022/23 (XLSX) y 2021/22 (XLSX); curso actual en guía interactiva Genially. | Sí, archivo oficial enlazado de 4 cursos. | **Baja-media** (formatos cambian cada curso: XLSX → PDF → Genially; volumen pequeño). |
+| **Illes Balears** | 393 (25-26) | [Cercador de notes de tall](https://www.caib.es/sites/fp/ca/cercador_notes_de_tall): tabla con «Nota 24-25» y «Nota 25-26» por isla, municipio, centro, familia, estudio, grado, nivel, régimen, turno y vía; CSV oficial servido por la propia página (`archivopub.do?ctrl=MCRST12786ZI559684&id=559684`, ventana 1252). | **Cargado**: 2024-25 (364 series / 364 puntos; 332 con corte y 32 sin solicitudes). 2025-26 se usa para verificar (363/364 coinciden) y lo aporta el registro actual. | **Baja** (hecha; vigilar que la herramienta rota cursos). |
+| **Aragón** | 887 (25-26, incl. GB oficial) | [Admisión FP 2026-27](https://educa.aragon.es/-/admisionfp): Excel/PDF de «Notas de corte 2025-2026» descargados; la página 2025-26 conserva «Notas de corte 2024-2025» (Excel también descargado); siguen vivos PDFs de 2022-23 y 2023-24. Campos: provincia, localidad, centro, ciclo, modalidad, turno, prioridad, grupo (`Grupo 1`, `Grupo 2`, `Grupo 3/1`, `Grupo 4`…) y nota. | **No cargado en esta ronda**: los `Cupo A`/`Cupo B` de los registros actuales no equivalen de forma verificable a los `Grupo 1/2/…` oficiales (p. ej. CPIFP Los enlaces · DAM tarde: actual A=5 y B=7,53; oficial G1=7,53, G2=5,83, G4=6; IES Avempace · Animación Sociocultural: actual A=5 y B=8,9; oficial G1=8,9, G2=6,09). Se requiere curar/rehacer las vías actuales con la fuente oficial antes de empalmar. | **Media** (datos oficiales listos; crosswalk de vías pendiente). |
+| **Navarra** | 650 (25-26) | [Notas de corte GS](https://ebp.educacion.navarra.es/es/web/dpto/formacion-profesional/inscripcion/gs-notas-corte) y GM: «Notas de Corte de los últimos procesos de admisión» con 2020-21 a 2022-23 enlazados; PDFs de 23-24, 24-25 y 25-26 en `educacion.navarra.es`. Gran detalle: centro, modelo (D/G), turno, red, localidad y subgrupos de acceso (GA1B/1BST 1º…). | **No cargado en esta ronda**: los subgrupos oficiales (GA1B/1BST 1º…9º, GA1A, GA2, GA3) no equivalen 1:1 a los `Cupo A/B/C` compilados; sin crosswalk verificado se prefiere no etiquetar mal. | **Media** (PDF bilingüe; crosswalk de subgrupos pendiente). |
+| **Cantabria** | 267 (25-26) | [Notas de acceso](https://www.educantabria.es/fp/notas-de-acceso): PDF 2024/25, XLSX 2022/23 y 2021/22 descargados de la página oficial; PDF 2023/24 solo publica intervalos; curso actual en guía interactiva Genially. | **Cargado**: 2021-22 (198 puntos), 2022-23 (204) y 2024-25 (85) = 221 series / 487 puntos. 2023-24 no se ingiere (solo intervalos). | **Baja-media** (hecha; formatos cambian cada curso). |
 | **Comunidad Valenciana** | 2.608 (25-26) | [CEICE Notes de tall](https://ceice.gva.es/es/web/formacion-profesional/notes-de-tall): PDFs del curso 26-27 por provincia y grado (Castellón/Valencia/Alicante × GM/GS), con centro, ciclo, turno, tipo de plaza, observaciones; PDF oficial 24-25 localizado en `ceice.gva.es` pero ya no enlazado en la página. | Parcial: PDFs por curso en el servidor documental, sin página de archivo. | **Baja-media** (PDFs estructurados; hay que capturar/descubrir URLs antes de que roten; «tipo de plaza» oficial ≠ «Cupo A/B/C» actual). |
 | **Madrid** | 2.000 (25-26; 333 GB oficiales) | [Admisión FP](https://www.comunidad.madrid/educacion/admision-formacion-profesional): página actualizada 11/09/2026 con curso 2026-27 y PDFs de baremo; PDFs de 25-26 (`baremo_25-26_gs/gm/gb`) siguen accesibles por URL. Campos: familia, ciclo, municipio, tipo de centro, código de centro, centro, vías A/B/C/Grado C. | Parcial: PDFs por curso; sin archivo enlazado verificado. | **Media** (PDFs limpios y con código oficial; hay que localizar PDFs antiguos y mapear vías A/B/C). |
 | **Cataluña** | 3.797 (25-26) | [Preinscripció FP](https://preinscripcio.gencat.cat/ca/inici) y guía de preinscripción: las notas de tall de FP se publicaron por primera vez para 2024-25 (marzo 2025, según 3Cat); la guía oficial advierte de que un 5 puede significar vacantes. | Inicial: oficial desde 2024-25; datos 2025-26 en repo. | **Media** (solo ~2 cursos; herramienta dinámica; cuidar semántica del 5 por vacantes y escala 17/10 por nivel). |
@@ -178,14 +187,33 @@ Se verificaron directamente o mediante resultados indexados de los dominios ofic
 | **Galicia** | 800 (23-24) | [Admisión FP 2026-27](https://www.edu.xunta.gal/fp/admision-fp-26-27): solo enlaza «as 50 notas de corte máis altas da primeira adxudicación» de GS del curso actual; no se localizó archivo histórico completo. | No verificado; la fuente oficial no ofrece serie completa. | **Alta / limitada** (como mucho top 50 actual; para serie completa habría que buscar listados de adjudicación, no verificados). |
 | **Asturias, Extremadura, País Vasco** | Sin datos | `src/data/ccaa-metadata.ts`: consulta individual (Asturias), Rayuela restringido (Extremadura), Ikasgunea individual (País Vasco). | No procede: no hay listado público actual. | **No aplica**; mantener estados vacíos honestos, sin inventar. |
 
-### 5.2 Qué falta por recopilar y cómo
+### 5.2 Históricos incorporados y descartes de esta ronda (15/12/2026)
 
-1. Extraer **Illes Balears 2024-25** y cruzarlo con los 393 registros actuales; guardar `data/historico/baleares.json` con `fuente` por punto (URL del PDF/buscador y fecha de consulta).
-2. Extraer **Aragón 2024-25** (y 23-24 si se quiere más serie) desde Excel/PDF oficiales; normalizar forma de acceso y estados «Todos los solicitantes admitidos» → `sin_corte_vacantes`/`sin_solicitudes` según leyenda oficial.
-3. Extraer **Cantabria 2021-22 a 2024-25** desde XLSX/PDF; empalmar con los 267 registros 25-26.
-4. Extraer **Navarra** de los PDFs 2020-21 a 2024-25; decidir mapeo de subgrupos a cupos actuales o guardar granularidad agregada.
-5. Cruzar cada serie con los registros actuales usando `npm run data:validate:historico`; si el código `EDU-` no coincide, crear una tabla de equivalencias explícita (código oficial/nombre normalizado + localidad) y documentarla.
-6. Antes de mostrar 2025-26 como punto histórico, comprobar que coincide con la nota actual de la fila; si la fuente oficial y el dato compilado difieren, **corregir el dato actual con la fuente oficial** o dejar constancia de la discrepancia (política de fuente única).
+**Cargados (reales, `isSampleData: false`):**
+
+1. **Illes Balears** (`data/historico/baleares.json`, `scripts/historico/ingest_baleares.py`):
+   - Fuente: CSV oficial del Cercador de notes de tall `https://www.caib.es/sites/fp/ca/archivopub.do?ctrl=MCRST12786ZI559684&id=559684` (página `https://www.caib.es/sites/fp/ca/cercador_notes_de_tall`), consultado 15/12/2026.
+   - 364 series / 364 puntos de **2024-2025**, escala 10: 332 `con_corte` y 32 `sin_solicitudes` (celda vacía = sin aspirantes según la propia página oficial).
+   - Empalme: centro + estudio (traducción catalán→castellano de los 90 títulos oficiales, con alias de centros) + turno (Matí/Horabaixa/Temporalització especial) + régimen (General→presencial, Intensiu→dual) + vía (Mitjana 3r i 4t ESO→ESO en GM; Mitjana BATXILLER→Bachillerato en GS). 364/393 registros actuales cubiertos.
+   - Verificación 2025-26: 363/364 coinciden con el registro actual; discrepancia documentada: CC Sant Josep Obrer I · Sistemas Microinformáticos y Redes · tarde · ESO (oficial 7,52 vs registro 7,22; el 7,22 coincide con la fila oficial de régimen Intensiu).
+2. **Cantabria** (`data/historico/cantabria.json`, `scripts/historico/ingest_cantabria.py`):
+   - Fuentes: [Notas de acceso](https://www.educantabria.es/fp/notas-de-acceso), consultada 15/12/2026:
+     - 2024-25 PDF: `https://educantabria.es/documents/d/educantabria/notas_de_acceso_24-25-pdf` (columnas ESO/GB/PA-CA/OTROS en GM y TÉCNICO/BACH/PA-CA/OTROS en GS; se toma ESO/BACH; turno según anotación oficial «(tarde)»).
+     - 2022-23 XLSX: `https://educantabria.es/documents/39930/12161230/NOTAS+ACCESO_FP_2020_2023_COLUMNAS.xlsx/e3a34dc5-14bf-ff09-c92e-e88599555805?t=1673355269549` (CUPO 1; solo ofertas actuales con turno único).
+     - 2021-22 XLSX: `https://educantabria.es/documents/39930/12161190/FP_CORTExACCESO.xlsx/fb58cfa5-8040-25cf-c38f-270456ed3968?t=1673355029698` (CUPO 1; leyenda oficial del libro: ESO en GM y Bachillerato en GS).
+   - 221 series / 487 puntos, escala 10: 2021-22 (198), 2022-23 (204) y 2024-25 (85); 482 `con_corte` y 5 `sin_datos_publicados`. 221/267 registros actuales cubiertos.
+   - **2023-24 no se ingiere**: los PDFs oficiales de ese curso solo publican intervalos de nota («entre 5,01 y 5,5»), no notas exactas por oferta.
+
+**Descartados en esta ronda (sin rellenar series):**
+
+- **Aragón**: archivos oficiales 2024-25 y 2025-26 descargados y válidos, pero el empalme de vías no es verificable con los `Cupo A/B` actuales (ver tabla 5.1). Queda pendiente rehacer las vías actuales desde la fuente oficial o acordar una equivalencia documentada.
+- **Navarra**: PDFs oficiales de varios cursos localizados, pero los grupos/subgrupos oficiales no equivalen 1:1 a `Cupo A/B/C`; pendiente de crosswalk.
+- **Comunidad Valenciana, Madrid, Murcia, Castilla-La Mancha**: no se ha completado la verificación de PDFs/Excel históricos con el empalme de vías actuales (en Madrid las URL probadas de baremos 25-26 devolvieron 404; en Valencia la página vigente ya solo enlaza 26-27). No se cargan datos no verificados.
+- **Castilla y León, La Rioja, Ceuta y Melilla**: listados oficiales con datos personales; requieren agregación mínima por grupo sin conservar identificadores. Ceuta mantiene solo el **ejemplo** marcado `isSampleData: true`.
+- **Andalucía, Canarias, Galicia, Cataluña**: sin archivo histórico completo verificado en esta ronda (Galicia solo publica top 50 de GS del curso actual; Canarias, último curso; Cataluña, desde 2024-25 con herramienta dinámica; Andalucía, consulta dinámica).
+- **Asturias, Extremadura, País Vasco**: no publican listados públicos de corte.
+
+**Pendiente de verificación / siguientes pasos:** crosswalk Aragón/Navarra; captura anual de Baleares 2025-26 como histórico cuando exista 2026-27 (la herramienta ya no mostrará 24-25 cuando rote); resolver la discrepancia de Baleares (actualizar el registro actual a 7,52 o justificar la fuente); ampliar Cantabria con 2023-24 si algún documento oficial publica notas exactas; resto de comunidades según sección 7.
 
 ## 6. Riesgos y mitigaciones
 
@@ -207,17 +235,18 @@ Se verificaron directamente o mediante resultados indexados de los dominios ofic
 | Fase | Alcance | Esfuerzo (jornadas de persona) | Estado |
 | --- | --- | --- | --- |
 | **0. Base técnica y UI** | Esquema Zod de series, análisis, payload `v:1`, ruta estática, carga diferida, Sparkline/TrendChart/DetailSheet/ResultsTable/CompareView, tests, ejemplo Ceuta marcado, validador. | 3–4 d | **Hecho** (commiteado en este worktree). |
-| **1. Pilotaje con historia abierta** | Baleares (24-25 y 25-26), Aragón (24-25), Cantabria (21-22 a 24-25). Extracción, empalme, validación con `data:validate:historico`, revisión visual/axe. | 3–5 d | Pendiente (requiere datos). |
-| **2. Ampliación a archivo estructurado** | Navarra, Comunidad Valenciana, Madrid, Murcia, Castilla-La Mancha. Parseo de PDF/Excel, mapeo de vías, captura de URLs vivas. | 5–9 d (1–2 d por comunidad) | Pendiente. |
+| **1. Pilotaje con historia abierta** | Baleares (2024-25) y Cantabria (2021-22, 2022-23, 2024-25): scripts de ingesta, JSON, validación y tests. | 3–5 d | **Hecho** (Baleares 364 series/364 puntos; Cantabria 221 series/487 puntos). |
+| **1b. Crosswalk de vías Aragón y Navarra** | Rehacer/mapear vías actuales desde la fuente oficial (Aragón: Grupo 1/2/3/4; Navarra: GA1B/GA1A/GA2/GA3) y empalmar sus Excel/PDF históricos ya localizados. | 3–5 d | Pendiente (datos oficiales localizados; bloqueado por empalme de vías). |
+| **2. Ampliación a archivo estructurado** | Comunidad Valenciana, Madrid, Murcia, Castilla-La Mancha. Parseo de PDF/Excel, mapeo de vías, captura de URLs vivas. | 5–9 d (1–2 d por comunidad) | Pendiente. |
 | **3. Fuentes con datos personales** | Castilla y León, La Rioja, Ceuta y Melilla: agregación mínima por grupo desde listados oficiales, sin conservar identificadores. | 4–8 d | Pendiente. |
 | **4. Fuentes dinámicas o parciales** | Andalucía, Cataluña, Canarias, Galicia: evaluar si hay archivo o solo captura anual; cargar solo lo publicado (p. ej. top 50 de Galicia si se decide, marcado como parcial) o dejar vacío honesto. | 3–6 d según hallazgos | Pendiente. |
 | **5. Mantenimiento** | Rutina anual: actualizar curso actual + capturar/ingerir histórico nuevo; validar; revisar discrepancia fuente oficial vs compilada. | 1–2 d/curso | Pendiente (proceso). |
 
-La fase 1 es la que valida de verdad el producto: Baleares y Aragón ofrecen historial estructurado y volumen manejable; Navarra y Cantabria aportan series más largas con formatos distintos. **Hasta que existan esos archivos, la app muestra el estado vacío honesto salvo el ejemplo de Ceuta.**
+La fase 1 ya está ejecutada: Baleares y Cantabria muestran series reales en la app; el resto de comunidades sin histórico mantiene el estado vacío honesto. La siguiente inversión con mejor retorno es el crosswalk de vías de Aragón y Navarra (ambas con archivos oficiales ya localizados), seguido de Comunidad Valenciana y Madrid si se confirma el empalme de vías con los datos actuales.
 
 ## 8. Criterios de aceptación y pruebas
 
-Implementadas en `tests/historico.test.ts` y verificadas con `npm test` (**53 pruebas, 2 archivos, todas en verde**):
+Implementadas en `tests/historico.test.ts` y verificadas con `npm test` (**58 pruebas, 2 archivos, todas en verde**):
 
 - [x] El histórico de ejemplo de Ceuta valida con Zod, se marca `isSampleData: true` y enlaza con 2 ofertas reales actuales.
 - [x] Se rechazan cursos duplicados, notas fuera de la escala del punto, estados incoherentes con la nota e identidades de serie repetidas.
@@ -230,23 +259,28 @@ Implementadas en `tests/historico.test.ts` y verificadas con `npm test` (**53 pr
 - [x] `resolverHistorico` prioriza misma vía, admite granularidad inferior con comodines y no cruza centros.
 - [x] Payload histórico `v: 1` comprime y reconstruye puntos, escalas, estados, fuentes y `null` sin pérdida.
 - [x] El payload de registros `v: 2` sigue siendo compatible con históricos enriquecidos.
-- [x] `npm run data:validate:historico` valida el archivo y comprueba el enlace con ofertas actuales (2/2 en Ceuta).
+- [x] `resolverHistorico` añade el curso actual del registro a la serie de la misma vía sin duplicarlo y no lo mezcla en series agregadas.
+- [x] Baleares se carga como real (`isSampleData: false`), 364 series de 2024-25, 364/364 enlazan y 2025-26 lo aporta el registro actual.
+- [x] Cantabria se carga como real con 2021-22, 2022-23 y 2024-25, sin inventar 2023-24; los huecos rompen los tramos.
+- [x] Históricos reales y ejemplo de Ceuta conviven sin mezclarse.
+- [x] `npm run data:validate:historico` valida los 3 archivos y comprueba el enlace con ofertas actuales (Baleares 364/364, Cantabria 221/221, Ceuta 2/2 de ejemplo).
+- [x] `npm run data:validate:all` valida los 16 JSON de comunidad sin cambios.
 
 Verificación de calidad ejecutada en este worktree:
 
 - `npm run typecheck`: correcto.
 - `npm run lint`: correcto, sin avisos.
-- `npm test`: 53/53.
-- `npm run build -- --webpack`: correcto; genera 27 páginas estáticas y prerrenderiza `/historico/ceuta` (SSG).
+- `npm test`: 58/58.
+- `npm run build -- --webpack`: correcto; 27 páginas estáticas y rutas SSG `/historico/baleares`, `/historico/cantabria` y `/historico/ceuta`.
 - `npm run build` (Turbopack): falla en este entorno por el junction `node_modules` hacia el checkout principal (`Could not find the Next.js package… Files outside the workspace root are not compiled`), no por el código; con el mismo código y `--webpack` compila y prerrenderiza. En un checkout con `node_modules` propio o `npm ci` debe verificarse también `npm run build` con Turbopack.
 
-Criterios de aceptación para cuando se carguen datos reales:
+Criterios de aceptación para siguientes comunidades:
 
-- [ ] Al menos una comunidad de la fase 1 con serie real enlazada al 100 % de sus ofertas (o con aviso explícito de las no enlazadas).
-- [ ] Ninguna serie real muestra un punto 2025-26 distinto de la nota actual sin explicación.
+- [ ] Cada nueva comunidad enlaza al menos una serie real o documenta por qué no se empalma.
+- [ ] Ninguna serie real muestra un punto 2025-26 distinto de la nota actual sin explicación; si hay discrepancia, se corrige el registro o se documenta (como la de Baleares).
 - [ ] Revisión visual en 320, 360, 390, 768, 1024, 1280, 1440 px sin desbordes y con axe 0 violaciones en ficha, tabla y comparador.
 - [ ] El HTML inicial de una comunidad sin histórico no cambia de tamaño; el de una con histórico no pide el JSON si no se necesita.
-- [ ] Todo histórico real tiene `fuente.url` + fecha por punto o `fuenteGeneral`, y ningún archivo contiene nombres/DNI/NIF.
+- [ ] Todo histórico real tiene `fuente.url` + fecha por punto, y ningún archivo contiene nombres/DNI/NIF.
 
 ## 9. Decisiones abiertas y alternativas descartadas
 
@@ -254,7 +288,7 @@ Criterios de aceptación para cuando se carguen datos reales:
 
 1. **Empalme de vías oficiales con cupos compilados**: ¿se acepta la granularidad oficial aunque no coincida con «Cupo A/B/C» (opción segura recomendada), o se invierte en una tabla de equivalencias por comunidad y año? Afecta a Navarra, Valencia, Aragón, Cataluña y Andalucía.
 2. **Serie por registro vs. por oferta**: implementado por oferta+vía+adjudicación con `null` como comodín; falta decidir para cada fuente que publique solo por centro/ciclo/turno si se guarda como granularidad menor (recomendado) o si se agrega a nivel de comunidad (no recomendado para comparar un centro concreto).
-3. **Fuente única para 2025-26**: los datos actuales vienen de una recopilación pública inicial; si el histórico oficial de 2025-26 no coincide, ¿se reemplaza el registro actual por la fuente oficial? Recomendación: sí, fuente oficial como verdad y documentar la diferencia.
+3. **Fuente única para 2025-26**: los datos actuales vienen de una recopilación pública inicial; si la fuente oficial de 2025-26 no coincide, ¿se reemplaza el registro actual por la fuente oficial? Recomendación: sí, fuente oficial como verdad y documentar la diferencia. Caso abierto: Baleares CC Sant Josep Obrer I · SMX tarde · ESO (oficial 7,52 / actual 7,22; el actual coincide con la fila oficial Intensiu).
 4. **Tratamiento de Galicia/Canarias/Andalucía** si no aparece archivo completo: publicar series parciales claramente etiquetadas (p. ej. top 50) o mantener solo estado vacío. Recomendación: no publicar series parciales como si fueran completas; si se hacen, etiquetarlas como «parcial» en la UI.
 5. **Captura anual**: decidir si el mantenimiento se hace con revisión manual de URLs oficiales o con comprobación programada de cambios en las páginas de admisión.
 

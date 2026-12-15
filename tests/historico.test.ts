@@ -352,8 +352,40 @@ describe("resolución de serie por registro", () => {
     });
     const fp = comoFP(legado);
     const resuelto = resolverHistorico(fp, dataset([]));
-    expect(resuelto?.puntos).toHaveLength(1);
+    expect(resuelto?.puntos).toHaveLength(2);
+    expect(resuelto?.puntos.map((p) => p.curso)).toEqual(["2024-2025", "2025-2026"]);
     expect(resuelto?.granularidad).toBe("via");
+  });
+
+  it("añade el curso actual del registro a la serie de la misma vía sin duplicarlo", () => {
+    const legado = registroBase({
+      admision: {
+        ...registroBase().admision,
+        curso: "2025-2026",
+        historico: [{ curso: "2024-2025", notaCorte: 18.2, escalaMaxima: 22 }],
+      },
+    });
+    const resuelto = resolverHistorico(comoFP(legado), dataset([]));
+    expect(resuelto?.puntos.map((p) => p.curso)).toEqual(["2024-2025", "2025-2026"]);
+    expect(resuelto?.puntos[1]).toMatchObject({
+      notaCorte: 18.81,
+      escalaMaxima: 22,
+      estado: "con_corte",
+    });
+  });
+
+  it("no mezcla el curso actual en series agregadas de granularidad inferior", () => {
+    const base = dataset([
+      serie({
+        id: "centro-ciclo-turno",
+        granularidad: "centro-ciclo-turno",
+        viaAcceso: null,
+        adjudicacion: null,
+        puntos: [{ curso: "2024-2025", notaCorte: 17.9, escalaMaxima: 22 }],
+      }),
+    ]);
+    const resuelto = resolverHistorico(comoFP(registroBase()), base);
+    expect(resuelto?.puntos.map((p) => p.curso)).toEqual(["2024-2025"]);
   });
 
   it("la clave de serie ignora el curso y normaliza acentos y mayúsculas", () => {
@@ -374,6 +406,94 @@ describe("resolución de serie por registro", () => {
       adjudicacion: "adjudicacion publicada",
     });
     expect(a).toBe(b);
+  });
+});
+
+describe("históricos oficiales reales", () => {
+  it("carga Baleares como datos reales, con solo el curso anterior y sin mezclar el ejemplo", () => {
+    const historico = getHistoricoComunidad("baleares");
+    expect(historico).not.toBeNull();
+    expect(historico?.isSampleData).toBe(false);
+    expect(historico!.series.length).toBeGreaterThan(300);
+    expect(historico!.series.every((s) => s.granularidad === "via")).toBe(true);
+    expect(
+      historico!.series.every(
+        (s) =>
+          s.puntos.length === 1 &&
+          s.puntos[0]?.curso === "2024-2025" &&
+          s.puntos[0]?.escalaMaxima === 10 &&
+          ["con_corte", "sin_solicitudes"].includes(s.puntos[0]?.estado ?? ""),
+      ),
+    ).toBe(true);
+    expect(
+      historico!.series.every((s) => s.puntos.every((p) => p.fuente?.url.includes("caib.es"))),
+    ).toBe(true);
+
+    const registros = getRegistrosComunidad("baleares");
+    const conSerie = registros.filter((r) => {
+      const resuelto = resolverHistorico(r, historico);
+      return resuelto && !resuelto.isSampleData && resuelto.granularidad === "via";
+    });
+    expect(conSerie.length).toBeGreaterThan(300);
+    const ejemplo = conSerie.find((r) =>
+      resolverHistorico(r, historico)?.puntos.some((p) => p.notaCorte !== null),
+    );
+    const resuelto = resolverHistorico(ejemplo!, historico);
+    expect(resuelto?.isSampleData).toBe(false);
+    // El punto 2025-2026 lo aporta el registro actual, no el archivo histórico.
+    expect(resuelto?.puntos.map((p) => p.curso)).toEqual(["2024-2025", "2025-2026"]);
+    expect(resuelto?.puntos[1]?.fuente?.url).toContain("caib.es");
+  });
+
+  it("carga Cantabria con varios cursos reales y no rellena el hueco de 2023-2024", () => {
+    const historico = getHistoricoComunidad("cantabria");
+    expect(historico).not.toBeNull();
+    expect(historico?.isSampleData).toBe(false);
+    expect(historico!.series.length).toBeGreaterThan(200);
+    const cursos = new Set(
+      historico!.series.flatMap((s) => s.puntos.map((p) => p.curso)),
+    );
+    expect(cursos.has("2021-2022")).toBe(true);
+    expect(cursos.has("2022-2023")).toBe(true);
+    expect(cursos.has("2024-2025")).toBe(true);
+    // 2023-24 solo se publicó en intervalos, no como nota exacta: no se inventa.
+    expect(cursos.has("2023-2024")).toBe(false);
+    expect(
+      historico!.series.every((s) => s.puntos.every((p) => p.escalaMaxima === 10)),
+    ).toBe(true);
+
+    const registros = getRegistrosComunidad("cantabria");
+    const conVariosCursos = registros.filter(
+      (r) => (resolverHistorico(r, historico)?.puntos.length ?? 0) >= 3,
+    );
+    expect(conVariosCursos.length).toBeGreaterThan(150);
+    const conHueco = conVariosCursos.find((r) => {
+      const resuelto = resolverHistorico(r, historico);
+      if (!resuelto) return false;
+      const analisis = analizarHistorico(resuelto.puntos, r.admision.escalaMaxima);
+      return analisis.huecos.length > 0 && resuelto.puntos.some((p) => p.curso === "2024-2025");
+    });
+    expect(conHueco).toBeDefined();
+    const analisis = analizarHistorico(
+      resolverHistorico(conHueco!, historico)!.puntos,
+      conHueco!.admision.escalaMaxima,
+    );
+    expect(analisis.huecos.some((h) => h.cursoAnterior === "2022-2023" && h.curso === "2024-2025")).toBe(true);
+    // No se conecta 2024-25 con 2022-23: son tramos distintos.
+    expect(analisis.tramos.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("los históricos reales y el ejemplo de Ceuta conviven sin mezclarse", () => {
+    const comunidades = getComunidadesConHistorico();
+    expect(comunidades).toEqual(expect.arrayContaining(["baleares", "cantabria", "ceuta"]));
+    expect(getHistoricoComunidad("ceuta")?.isSampleData).toBe(true);
+    for (const slug of ["baleares", "cantabria"] as const) {
+      const dataset = getHistoricoComunidad(slug)!;
+      const payload = getPayloadHistoricoComunidad(slug)!;
+      expect(payload.v).toBe(1);
+      expect(payload.isSampleData).toBe(false);
+      expect(descomprimirHistorico(payload).series.length).toBe(dataset.series.length);
+    }
   });
 });
 

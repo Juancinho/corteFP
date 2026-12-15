@@ -24,8 +24,7 @@
       "puntos": [
         { "curso": "2022-2023", "notaCorte": 17.5, "escalaMaxima": 22, "estado": "con_corte" },
         { "curso": "2023-2024", "notaCorte": 18.2, "escalaMaxima": 22, "estado": "con_corte" },
-        { "curso": "2024-2025", "notaCorte": 18.55, "escalaMaxima": 22, "estado": "con_corte" },
-        { "curso": "2025-2026", "notaCorte": 18.81, "escalaMaxima": 22, "estado": "con_corte" }
+        { "curso": "2024-2025", "notaCorte": 18.55, "escalaMaxima": 22, "estado": "con_corte" }
       ]
     },
     {
@@ -42,8 +41,7 @@
       "granularidad": "via",
       "puntos": [
         { "curso": "2023-2024", "notaCorte": null, "escalaMaxima": 22, "estado": "sin_corte_vacantes" },
-        { "curso": "2024-2025", "notaCorte": 14.8, "escalaMaxima": 22, "estado": "con_corte" },
-        { "curso": "2025-2026", "notaCorte": 14.5, "escalaMaxima": 22, "estado": "con_corte" }
+        { "curso": "2024-2025", "notaCorte": 14.8, "escalaMaxima": 22, "estado": "con_corte" }
       ]
     }
   ]

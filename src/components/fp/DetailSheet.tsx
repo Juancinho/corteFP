@@ -126,7 +126,7 @@ export function DetailSheet({
   const tendencia = analisisHistorico.variacion;
   const subtituloEvolucion = historicoResuelto
     ? historicoResuelto.granularidad === "via"
-      ? "Nota de corte de esta vía en cursos anteriores."
+      ? "Nota de corte de esta vía en los cursos publicados."
       : `${GRANULARIDAD_LABEL[historicoResuelto.granularidad]}.`
     : "Nota de corte de esta vía en cursos anteriores.";
   const coords = centro.coordenadas;

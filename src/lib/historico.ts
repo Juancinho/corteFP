@@ -337,9 +337,35 @@ export interface HistoricoResuelto {
 }
 
 /**
+ * Añade el curso actual del registro a una serie de la misma vía si aún no
+ * está: los archivos históricos guardan solo cursos anteriores y el dato
+ * vigente (2025-2026) sigue siendo el del registro actual, sin duplicarlo ni
+ * mezclarlo con fuentes oficiales de años ya cerrados.
+ */
+function fusionarPuntoActual(
+  puntos: HistoricoItem[],
+  registro: RegistroFP,
+): HistoricoItem[] {
+  const { admision } = registro;
+  if (puntos.some((punto) => punto.curso === admision.curso)) return puntos;
+  return [
+    ...puntos,
+    {
+      curso: admision.curso,
+      notaCorte: admision.notaCorte,
+      escalaMaxima: admision.escalaMaxima,
+      estado: admision.estado,
+      fuente: admision.fuente,
+    },
+  ];
+}
+
+/**
  * Devuelve la serie histórica aplicable a un registro actual. Prioriza la de
  * mayor granularidad (misma vía > centro+ciclo+turno > centro+ciclo > ciclo).
  * Si no hay sidecar, acepta el `admision.historico` heredado del propio registro.
+ * Solo en series de la misma vía se añade el curso actual del registro; en
+ * series agregadas de menor granularidad no se mezcla un dato individual.
  */
 export function resolverHistorico(
   registro: RegistroFP,
@@ -355,9 +381,13 @@ export function resolverHistorico(
       });
     const serie = candidatas[0];
     if (serie) {
+      const mismaVia =
+        serie.granularidad === "via" &&
+        serie.viaAcceso !== null &&
+        serie.adjudicacion !== null;
       return {
         id: serie.id,
-        puntos: serie.puntos,
+        puntos: mismaVia ? fusionarPuntoActual(serie.puntos, registro) : serie.puntos,
         granularidad: serie.granularidad,
         isSampleData: dataset.isSampleData,
         ...(dataset.fuenteGeneral ? { fuenteGeneral: dataset.fuenteGeneral } : {}),
@@ -369,7 +399,7 @@ export function resolverHistorico(
   if (legado && legado.length > 0) {
     return {
       id: `legado-${registro.id}`,
-      puntos: legado,
+      puntos: fusionarPuntoActual(legado, registro),
       granularidad: "via",
       isSampleData: registro.isSampleData,
     };
