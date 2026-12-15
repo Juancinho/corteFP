@@ -60,6 +60,15 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  prefetch={false}
+                  href="/recientes"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Consultas recientes
+                </Link>
+              </li>
+              <li>
                 <Link prefetch={false} href="/#familias"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
