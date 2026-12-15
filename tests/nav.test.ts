@@ -74,9 +74,9 @@ describe("navegación principal", () => {
     expect(hrefComunidad("castilla-y-leon")).toBe("/comunidades/castilla-y-leon");
   });
 
-  it("mantiene «Mi lista» preparado sin enlazar a una ruta inexistente por defecto", () => {
+  it("enlaza «Mi lista» a la ruta existente /mi-lista", () => {
     expect(RUTA_MI_LISTA).toBe("/mi-lista");
-    expect(MI_LISTA_DISPONIBLE).toBe(false);
+    expect(MI_LISTA_DISPONIBLE).toBe(true);
   });
 
   it("compone el nombre accesible del comparador con su contador", () => {
