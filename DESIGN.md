@@ -83,7 +83,7 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 - Cabecera con migas, titular, resumen, metadatos útiles (curso, actualización, portal oficial) y silueta en un campo tintado sin marco pesado. La explicación del baremo vive en una franja entre dos filetes, no en una tarjeta más.
 - **Barra de filtros fija** en cristal: búsqueda, grado, familia, «Más filtros» y control «Mi nota» (switch + slider Glisse). En móvil se compacta en una cápsula con «Filtros», slider de nota cuando está activo y contador de resultados. La hoja de filtros (lateral en escritorio, inferior en móvil) contiene todos los criterios y el bloque de nota con su leyenda.
 - **Tabla tipo libro mayor:** sin tarjeta contenedora con sombra; cabecera de columnas en caja baja, filas amplias, nota de corte grande en cifras tabulares, badge de escala en la cabecera de la columna (no repetido en cada fila), estado de comparación como punto + etiqueta. Al activar «Mi nota», la fila se tiñe suavemente y aparece un resumen de cuántos ciclos entras / estás al límite / quedas por encima.
-- **Ficha lateral:** resumen de la oferta, desglose por vía/cupo, evolución histórica (o estado vacío explicando que la fuente no la publica), ubicación con enlace a OpenStreetMap y trazabilidad de la fuente. CTA fija al pie.
+- **Ficha lateral:** resumen de la oferta, desglose por vía/cupo, evolución histórica (o estado vacío explicando que la fuente no la publica), ubicación con búsqueda limpia en OpenStreetMap, tarjeta clicable, «Cómo llegar» y «Ver en Google Maps», y trazabilidad de la fuente. Si el registro oficial incluye la web del centro o del ciclo se enlaza directamente; si no, se ofrece una búsqueda acotada del ciclo en la web del centro. CTA fija al pie.
 
 ### Catálogo oficial (`/ciclos`)
 
@@ -104,6 +104,7 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 - En la ficha de comunidad, el baremo se pliega en un desplegable en móvil y la cabecera se compacta para que los resultados queden a la vista antes.
 - Los rangos normalizados se escriben «base 10» en lugar de asteriscos; los subtítulos de cada ciclo usan una insignia discreta de corte.
 - Los desplegables de filtros usan el componente temático (Radix) en claro y oscuro, nunca el `<select>` nativo del sistema.
+- El buscador global se abre a pantalla completa en móvil (con «Cancelar»), muestra sugerencias curadas antes de escribir, conserva el foco al pulsar chips o «Limpiar búsqueda» y presenta resultados agrupados con total y estado de carga/error/vacío.
 
 ### Comparador
 
@@ -123,5 +124,5 @@ Cinco niveles de cobalto (sin datos, 0, y cuatro tramos crecientes de número de
 - **URL:** filtros, orden, página, nota y registro abierto se sincronizan con la query string.
 - **Formularios:** atributos `name`, `autoComplete="off"`, `spellCheck={false}` y etiquetas accesibles en búsquedas.
 - **Táctil:** controles de la hoja móvil a 40–44 px, `overscroll-contain` en hojas y `touch-action: manipulation`.
-- **Rendimiento:** índice de búsqueda bajo demanda, payload comprimido por índices, tabla paginada y transiciones limitadas a propiedades compositivas.
-- **Pendiente razonable:** no se virtualiza el índice de búsqueda porque nunca se renderizan más de 32 resultados; el filtrado de una comunidad grande (5.221 filas) es lineal en memoria y usa `useDeferredValue`.
+- **Rendimiento:** búsqueda server-side bajo demanda (sugerencias de ~4,5 KB y como máximo 40 resultados agrupados; el índice de ~1,8 MB nunca llega al cliente), payload columnar v2 con diccionarios y webs (`web`/`webCiclo`) y cachés en repositorio, tablas paginadas y transiciones limitadas a propiedades compositivas.
+- **Pendiente razonable:** no se virtualiza el índice de búsqueda porque nunca se renderizan más de 40 resultados y el filtrado ocurre en servidor; el filtrado de una comunidad grande (5.221 filas) es lineal en memoria y usa `useDeferredValue`. Las webs de los centros aún no están enriquecidas en los JSON (los campos están soportados y se muestra el fallback de búsqueda).

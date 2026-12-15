@@ -112,6 +112,13 @@ export const FuenteSchema = z.object({
 });
 export type Fuente = z.infer<typeof FuenteSchema>;
 
+const UrlHttpSchema = z
+  .string()
+  .trim()
+  .url("La URL no es válida")
+  .max(600)
+  .refine((valor) => /^https?:\/\//i.test(valor), "La URL debe empezar por http:// o https://");
+
 export const CentroSchema = z.object({
   nombre: z.string().trim().min(3).max(180),
   codigoCentro: z.string().trim().min(3, "Código de centro demasiado corto").max(24),
@@ -120,6 +127,8 @@ export const CentroSchema = z.object({
   coordenadas: z
     .tuple([z.number().min(-20).max(6), z.number().min(27).max(45)])
     .optional(),
+  /** Web oficial del centro, si se conoce. */
+  web: UrlHttpSchema.optional(),
 });
 export type Centro = z.infer<typeof CentroSchema>;
 
@@ -130,6 +139,8 @@ export const CicloSchema = z.object({
   familiaProfesional: FamiliaProfesionalSchema,
   modalidad: ModalidadSchema,
   turno: TurnoSchema,
+  /** Página concreta del ciclo en la web del centro, si existe. */
+  webCiclo: UrlHttpSchema.optional(),
 });
 export type Ciclo = z.infer<typeof CicloSchema>;
 
@@ -396,6 +407,18 @@ export interface CicloDestacado {
   comunidadPrincipal: ComunidadId;
   rango: RangoNotas | null;
   isSampleData: boolean;
+}
+
+/** Versión compacta de un ciclo para la home (sin listas de comunidades repetidas). */
+export interface CicloHome {
+  nombre: string;
+  codigoCiclo: string;
+  grado: Grado;
+  familiaProfesional: FamiliaProfesional;
+  centros: number;
+  comunidades: number;
+  comunidadPrincipal: ComunidadId;
+  rango: RangoNotas | null;
 }
 
 export interface ResumenFamilia {

@@ -16,6 +16,7 @@ import {
   normalizarTexto,
   prepararRegistros,
 } from "@/lib/fp-utils";
+import { comprimirRegistros, type PayloadComunidad } from "@/lib/payload";
 import {
   CatalogoCiclosSchema,
   DatasetComunidadSchema,
@@ -73,6 +74,13 @@ function buscarDuplicados(registros: RegistroAdmision[]): string[] {
 
 const cacheDatasets = new Map<ComunidadId, ArchivoCcaa<DatasetComunidad>>();
 const cacheResumenes = new Map<ComunidadId, ResumenComunidad>();
+const cacheCargas = new Map<ComunidadId, CargaComunidad | null>();
+const cachePayloads = new Map<ComunidadId, PayloadComunidad | null>();
+let cacheTodosRegistros: RegistroFP[] | null = null;
+let cacheResumenFamilias: ResumenFamilia[] | null = null;
+let cacheCiclosDestacados: CicloDestacado[] | null = null;
+let cacheSearchIndex: SearchIndexItem[] | null = null;
+let cacheSugerenciasBusqueda: { items: SearchIndexItem[]; total: number } | null = null;
 
 function leerDatasetSinCache(id: ComunidadId): ArchivoCcaa<DatasetComunidad> {
   const ruta = path.join(DATA_DIR, `${id}.json`);
@@ -120,12 +128,29 @@ export interface CargaComunidad {
 }
 
 export function getCargaComunidad(id: ComunidadId): CargaComunidad | null {
+  if (cacheCargas.has(id)) return cacheCargas.get(id) ?? null;
   const archivo = leerDatasetComunidad(id);
-  if (archivo.estado !== "ok") return null;
-  return {
-    dataset: archivo.data,
-    registros: prepararRegistros(archivo.data.registros, archivo.data.isSampleData),
-  };
+  const carga =
+    archivo.estado === "ok"
+      ? {
+          dataset: archivo.data,
+          registros: prepararRegistros(archivo.data.registros, archivo.data.isSampleData),
+        }
+      : null;
+  cacheCargas.set(id, carga);
+  return carga;
+}
+
+/**
+ * Payload compacto servidor→cliente de una comunidad. Se calcula una sola vez
+ * por proceso: comprimir 5.000+ filas en cada petición SSR era trabajo repetido.
+ */
+export function getPayloadComunidad(id: ComunidadId): PayloadComunidad | null {
+  if (cachePayloads.has(id)) return cachePayloads.get(id) ?? null;
+  const carga = getCargaComunidad(id);
+  const payload = carga ? comprimirRegistros(carga.registros) : null;
+  cachePayloads.set(id, payload);
+  return payload;
 }
 
 export function getRegistrosComunidad(id: ComunidadId): RegistroFP[] {
@@ -261,10 +286,14 @@ export function getResumenesComunidades(): ResumenComunidad[] {
 
 /** Todos los registros de las comunidades con archivo válido. */
 export function getAllRegistrosCargados(): RegistroFP[] {
-  return CCAA_METADATA.flatMap((meta) => getRegistrosComunidad(meta.id));
+  if (!cacheTodosRegistros) {
+    cacheTodosRegistros = CCAA_METADATA.flatMap((meta) => getRegistrosComunidad(meta.id));
+  }
+  return cacheTodosRegistros;
 }
 
 export function getResumenFamilias(): ResumenFamilia[] {
+  if (cacheResumenFamilias) return cacheResumenFamilias;
   const registros = getAllRegistrosCargados();
   const acumulado = new Map<
     string,
@@ -283,7 +312,7 @@ export function getResumenFamilias(): ResumenFamilia[] {
     acumulado.set(r.ciclo.familiaProfesional, actual);
   }
 
-  return FAMILIAS_META.map((familia) => {
+  cacheResumenFamilias = FAMILIAS_META.map((familia) => {
     const datos = acumulado.get(familia.nombre);
     return {
       nombre: familia.nombre,
@@ -292,6 +321,7 @@ export function getResumenFamilias(): ResumenFamilia[] {
       comunidades: datos?.comunidades.size ?? 0,
     };
   });
+  return cacheResumenFamilias;
 }
 
 /**
@@ -299,6 +329,7 @@ export function getResumenFamilias(): ResumenFamilia[] {
  * demanda: cuenta centros y registros publicados). Se usa en la home.
  */
 export function getCiclosDestacados(limite = 6): CicloDestacado[] {
+  if (cacheCiclosDestacados) return cacheCiclosDestacados.slice(0, limite);
   const registros = getAllRegistrosCargados();
   const grupos = new Map<
     string,
@@ -332,7 +363,7 @@ export function getCiclosDestacados(limite = 6): CicloDestacado[] {
 
   const nombreComunidad = new Map(CCAA_METADATA.map((c) => [c.id, c.nombre]));
 
-  return [...grupos.entries()]
+  cacheCiclosDestacados = [...grupos.entries()]
     .map(([key, g]) => {
       const comunidadPrincipal =
         [...g.comunidades.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "galicia";
@@ -358,8 +389,9 @@ export function getCiclosDestacados(limite = 6): CicloDestacado[] {
         b.centros - a.centros ||
         b.registros - a.registros ||
         a.nombre.localeCompare(b.nombre, "es"),
-    )
-    .slice(0, limite);
+    );
+
+  return cacheCiclosDestacados.slice(0, limite);
 }
 
 /**
@@ -368,6 +400,7 @@ export function getCiclosDestacados(limite = 6): CicloDestacado[] {
  * archivo aparecen como destinos informativos.
  */
 export function getSearchIndex(): SearchIndexItem[] {
+  if (cacheSearchIndex) return cacheSearchIndex;
   const items: SearchIndexItem[] = [];
   const resumenes = getResumenesComunidades();
   const resumenPorId = new Map(resumenes.map((r) => [r.id, r]));
@@ -515,7 +548,68 @@ export function getSearchIndex(): SearchIndexItem[] {
     });
   }
 
+  cacheSearchIndex = items;
   return items;
+}
+
+/**
+ * Sugerencias para el estado inicial del buscador (sin consulta): un puñado de
+ * destinos útiles en lugar de obligar a descargar todo el índice en el móvil.
+ */
+export function getSugerenciasBusqueda(): { items: SearchIndexItem[]; total: number } {
+  if (cacheSugerenciasBusqueda) return cacheSugerenciasBusqueda;
+
+  const items: SearchIndexItem[] = [];
+  for (const ciclo of getCiclosDestacados(5)) {
+    items.push({
+      id: `sugerencia:ciclo:${ciclo.key}`,
+      tipo: "ciclo",
+      titulo: ciclo.nombre,
+      subtitulo: `${GRADO_LABEL[ciclo.grado]} · ${ciclo.centros} centros en ${ciclo.comunidades.length} comunidades`,
+      href: `/comunidades/${ciclo.comunidadPrincipal}?q=${encodeURIComponent(ciclo.codigoCiclo)}`,
+      keywords: `${ciclo.nombre} ${ciclo.codigoCiclo} ${ciclo.familiaProfesional}`,
+      comunidadId: ciclo.comunidadPrincipal,
+      grado: ciclo.grado,
+    });
+  }
+
+  const resumenes = getResumenesComunidades()
+    .filter((r) => r.tieneDatos)
+    .sort((a, b) => b.totalRegistros - a.totalRegistros)
+    .slice(0, 6);
+  for (const resumen of resumenes) {
+    const meta = getCcaaMeta(resumen.id);
+    if (!meta) continue;
+    items.push({
+      id: `sugerencia:comunidad:${meta.id}`,
+      tipo: "comunidad",
+      titulo: meta.nombre,
+      subtitulo: `${resumen.totalCiclos} ciclos · ${resumen.totalCentros} centros · curso ${resumen.curso}`,
+      href: `/comunidades/${meta.id}`,
+      keywords: `${meta.nombreOficial} ${meta.capital} comunidad autónoma`,
+      comunidadId: meta.id,
+    });
+  }
+
+  const familiasConDatos = getResumenFamilias()
+    .filter((f) => f.ciclos > 0)
+    .sort((a, b) => b.registros - a.registros || b.ciclos - a.ciclos)
+    .slice(0, 4);
+  for (const conteo of familiasConDatos) {
+    const meta = FAMILIAS_META.find((f) => f.nombre === conteo.nombre);
+    if (!meta) continue;
+    items.push({
+      id: `sugerencia:familia:${meta.id}`,
+      tipo: "familia",
+      titulo: meta.nombre,
+      subtitulo: `Familia profesional · ${conteo.ciclos} ciclos cargados`,
+      href: `/?familia=${meta.id}#familias`,
+      keywords: `familia profesional ${meta.nombre}`,
+    });
+  }
+
+  cacheSugerenciasBusqueda = { items, total: getSearchIndex().length };
+  return cacheSugerenciasBusqueda;
 }
 
 /* ───────────────────────── Catálogo oficial de TodoFP ───────────────────────── */

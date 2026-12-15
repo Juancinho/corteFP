@@ -10,6 +10,7 @@ import {
   getResumenesComunidades,
   getResumenFamilias,
 } from "@/data/repository";
+import type { CicloHome } from "@/types/fp";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,18 @@ export default async function HomePage({ searchParams }: HomePageProps) {
 
   const resumenes = getResumenesComunidades();
   const resumenFamilias = getResumenFamilias();
-  const ciclos = getCiclosDestacados(2000);
+  // Solo los campos que pinta la home: evita enviar cientos de KB de nombres de
+  // comunidades repetidos en el payload RSC.
+  const ciclos: CicloHome[] = getCiclosDestacados(2000).map((c) => ({
+    nombre: c.nombre,
+    codigoCiclo: c.codigoCiclo,
+    grado: c.grado,
+    familiaProfesional: c.familiaProfesional,
+    centros: c.centros,
+    comunidades: c.comunidades.length,
+    comunidadPrincipal: c.comunidadPrincipal,
+    rango: c.rango,
+  }));
   const catalogo = getCatalogoCiclos();
   const resumenCatalogo = getResumenCatalogo();
   const catalogoPorFamilia = Object.fromEntries(

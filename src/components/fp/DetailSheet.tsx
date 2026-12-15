@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Info,
   MapPin,
+  Navigation,
   Plus,
   School,
   TrendingDown,
@@ -108,11 +109,40 @@ export function DetailSheet({
   const comparacion = compararNotaConUsuario(registro, notaUsuario, escalaUsuario, usarNota);
   const tendencia = getTendencia(admision.historico);
   const coords = centro.coordenadas;
+  // Consulta de geocodificación limpia: sin repetir localidad y provincia cuando
+  // coinciden (Madrid, Madrid) y con país para desambiguar centros homónimos.
+  const consultaMapa = [
+    centro.nombre,
+    localidad,
+    provincia.trim().toLowerCase() !== localidad.trim().toLowerCase() ? provincia : null,
+    "España",
+  ]
+    .filter(Boolean)
+    .join(", ");
   const urlMapa = coords
-    ? `https://www.openstreetmap.org/?mlat=${coords[1]}&mlon=${coords[0]}#map=16/${coords[1]}/${coords[0]}`
-    : `https://www.openstreetmap.org/search?query=${encodeURIComponent(
-        `${centro.nombre}, ${localidad}, ${provincia}`,
-      )}`;
+    ? `https://www.openstreetmap.org/?mlat=${coords[1]}&mlon=${coords[0]}#map=17/${coords[1]}/${coords[0]}`
+    : `https://www.openstreetmap.org/search?query=${encodeURIComponent(consultaMapa)}`;
+  const urlComoLlegar = coords
+    ? `https://www.google.com/maps/dir/?api=1&destination=${coords[1]},${coords[0]}`
+    : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(consultaMapa)}`;
+  const urlGoogleMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consultaMapa)}`;
+
+  // Enlaces al centro y al ciclo en el centro. Si el archivo oficial trae la
+  // web del centro o la página del ciclo se enlazan directamente; si no, se
+  // ofrece una búsqueda acotada para localizar esa oferta en la web del centro.
+  const webCentro = centro.web ?? null;
+  const webCiclo = ciclo.webCiclo ?? null;
+  let hostCentro: string | null = null;
+  if (webCentro) {
+    try {
+      hostCentro = new URL(webCentro).hostname.replace(/^www\./i, "");
+    } catch {
+      hostCentro = null;
+    }
+  }
+  const urlBuscarCicloCentro = `https://www.google.com/search?q=${encodeURIComponent(
+    hostCentro ? `site:${hostCentro} ${ciclo.nombre}` : `${centro.nombre} ${ciclo.nombre}`,
+  )}`;
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -192,12 +222,50 @@ export function DetailSheet({
                 </p>
                 <p className="mt-1 flex items-start gap-1.5 text-[12px] leading-relaxed text-muted-foreground">
                   <MapPin className="mt-0.5 size-3.5 shrink-0" />
-                  {localidad}, {provincia}
+                  {localidad}
+                  {provincia.trim().toLowerCase() !== localidad.trim().toLowerCase()
+                    ? `, ${provincia}`
+                    : ""}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <TitularidadBadge titularidad={centro.titularidad} />
                   {!centro.codigoCentro.startsWith("EDU-") && (
                     <Badge variant="soft">Cód. centro {centro.codigoCentro}</Badge>
+                  )}
+                </div>
+                <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-semibold">
+                  {webCentro && (
+                    <a
+                      href={webCentro}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                    >
+                      Web del centro
+                      <ExternalLink className="size-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                  {webCiclo && (
+                    <a
+                      href={webCiclo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                    >
+                      Ciclo en la web del centro
+                      <ExternalLink className="size-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                  {!webCiclo && (
+                    <a
+                      href={urlBuscarCicloCentro}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                    >
+                      {webCentro ? "Buscar este ciclo en su web" : "Buscar el ciclo en la web del centro"}
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
                   )}
                 </div>
               </div>
@@ -391,21 +459,28 @@ export function DetailSheet({
               Ubicación del centro
             </h3>
             <div className="mt-3 overflow-hidden rounded-[22px] border border-border bg-[var(--surface-soft)]">
-              <div
-                className="relative flex h-[112px] items-center justify-center overflow-hidden border-b border-border"
+              <a
+                href={urlMapa}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Abrir la ubicación de ${centro.nombre} en OpenStreetMap`}
+                className="group relative flex h-[132px] items-center justify-center overflow-hidden border-b border-border outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/40"
                 style={{
                   backgroundImage:
-                    "radial-gradient(color-mix(in srgb, var(--foreground) 12%, transparent) 1px, transparent 1px), linear-gradient(135deg, color-mix(in srgb, var(--accent-strong) 10%, transparent), transparent 60%)",
+                    "radial-gradient(color-mix(in srgb, var(--foreground) 13%, transparent) 1px, transparent 1px), linear-gradient(135deg, color-mix(in srgb, var(--accent-strong) 11%, transparent), transparent 62%)",
                   backgroundSize: "18px 18px, 100% 100%",
                 }}
-                aria-hidden="true"
               >
-                <span className="absolute size-24 rounded-full border border-[color-mix(in_srgb,var(--accent-strong)_22%,transparent)]" />
-                <span className="absolute size-40 rounded-full border border-[color-mix(in_srgb,var(--accent-strong)_12%,transparent)]" />
-                <span className="relative flex size-11 items-center justify-center rounded-full bg-[var(--accent-strong)] text-white shadow-[0_12px_24px_-10px_color-mix(in_srgb,var(--accent-strong)_85%,transparent)] dark:text-slate-950">
+                <span className="absolute size-24 rounded-full border border-[color-mix(in_srgb,var(--accent-strong)_22%,transparent)] transition-transform duration-300 group-hover:scale-110 group-active:scale-95" />
+                <span className="absolute size-44 rounded-full border border-[color-mix(in_srgb,var(--accent-strong)_12%,transparent)] transition-transform duration-300 group-hover:scale-105" />
+                <span className="relative flex size-11 items-center justify-center rounded-full bg-[var(--accent-strong)] text-white shadow-[0_12px_24px_-10px_color-mix(in_srgb,var(--accent-strong)_85%,transparent)] transition-transform duration-300 group-hover:-translate-y-0.5 dark:text-slate-950">
                   <MapPin className="size-5" />
                 </span>
-              </div>
+                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-[color-mix(in_srgb,var(--surface-solid)_88%,transparent)] px-2.5 py-1 text-[11px] font-semibold text-foreground shadow-xs backdrop-blur-sm transition-colors group-hover:border-[color-mix(in_srgb,var(--accent-strong)_35%,var(--border))] group-hover:text-[var(--accent-strong)]">
+                  Abrir en OpenStreetMap
+                  <ArrowUpRight className="size-3" aria-hidden="true" />
+                </span>
+              </a>
               <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <p className="flex items-center gap-1.5 text-[13px] font-semibold text-foreground">
@@ -413,19 +488,37 @@ export function DetailSheet({
                     {centro.nombre}
                   </p>
                   <p className="mt-1 text-[12px] text-muted-foreground">
-                    {localidad}, {provincia} · {meta.nombre}
+                    {localidad}
+                    {provincia.trim().toLowerCase() !== localidad.trim().toLowerCase()
+                      ? `, ${provincia}`
+                      : ""}
+                    {meta.nombre.trim().toLowerCase() !== localidad.trim().toLowerCase() &&
+                    meta.nombre.trim().toLowerCase() !== provincia.trim().toLowerCase()
+                      ? ` · ${meta.nombre}`
+                      : ""}
                     {coords ? ` · ${coords[1].toFixed(4)}, ${coords[0].toFixed(4)}` : ""}
                   </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-semibold">
+                    <a
+                      href={urlComoLlegar}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-[var(--accent-strong)] underline-offset-4 hover:underline"
+                    >
+                      <Navigation className="size-3.5" aria-hidden="true" />
+                      Cómo llegar
+                    </a>
+                    <a
+                      href={urlGoogleMaps}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-8 items-center gap-1.5 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                    >
+                      Ver en Google Maps
+                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-                <a
-                  href={urlMapa}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cta-button cta-ghost min-h-10 shrink-0 self-start px-4 text-[12.5px] sm:self-auto"
-                >
-                  Abrir en OpenStreetMap
-                  <ArrowUpRight className="size-3.5" />
-                </a>
               </div>
             </div>
           </section>

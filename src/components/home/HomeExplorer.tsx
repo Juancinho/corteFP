@@ -22,7 +22,7 @@ import { getCcaaMeta } from "@/data/ccaa-metadata";
 import { FAMILIAS_META, getFamiliaBySlug, getFamiliaMeta } from "@/data/familias";
 import { etiquetaEscalaRango, formatEntero, formatNota, pluralize } from "@/lib/format";
 import type {
-  CicloDestacado,
+  CicloHome,
   ComunidadId,
   ResumenCatalogo,
   ResumenComunidad,
@@ -41,7 +41,7 @@ export function HomeExplorer({
 }: {
   resumenes: ResumenComunidad[];
   resumenFamilias: ResumenFamilia[];
-  ciclos: CicloDestacado[];
+  ciclos: CicloHome[];
   catalogoPorFamilia: Record<string, number>;
   resumenCatalogo: ResumenCatalogo;
   initialFamilySlug?: string | null;
@@ -359,7 +359,7 @@ export function HomeExplorer({
                 const href = `/comunidades/${ciclo.comunidadPrincipal}?q=${encodeURIComponent(ciclo.codigoCiclo)}`;
                 const escalaTexto = rango ? etiquetaEscalaRango(rango) : null;
                 return (
-                  <li key={ciclo.key}>
+                  <li key={`${ciclo.grado}|${ciclo.codigoCiclo}`}>
                     <Link
                       href={href}
                       className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 transition-colors hover:bg-secondary/45 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-5 sm:px-6 sm:py-5"
@@ -386,7 +386,7 @@ export function HomeExplorer({
                         <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-relaxed text-muted-foreground">
                           <span>
                             {pluralize(ciclo.centros, "centro", "centros")} ·{" "}
-                            {pluralize(ciclo.comunidades.length, "comunidad", "comunidades")}
+                            {pluralize(ciclo.comunidades, "comunidad", "comunidades")}
                           </span>
                           {rango && escalaTexto && (
                             <span className="tnum inline-flex items-center gap-1 rounded-md bg-[color-mix(in_srgb,var(--accent-strong)_8%,transparent)] px-1.5 py-0.5 text-[11px] font-semibold text-foreground sm:hidden">

@@ -30,7 +30,7 @@ npm run dev            # http://localhost:3000
 
 npm run typecheck      # TypeScript estricto
 npm run lint           # ESLint (Next core-web-vitals + TypeScript)
-npm test               # 31 pruebas de esquema, filtros, escalas, payload, datos reales, catálogo, fuentes oficiales y facetas
+npm test               # 35 pruebas de esquema, filtros, escalas, payload, búsqueda, datos reales, catálogo, fuentes oficiales y facetas
 npm run build          # build de producción
 npm run start          # servidor de producción
 
@@ -70,7 +70,7 @@ No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en 
 │   │   ├── layout.tsx                # fuentes, metadata, Glisse, providers
 │   │   ├── page.tsx                  # Home: hero + mapa + familias + ciclos
 │   │   ├── globals.css               # Tailwind v4 + tokens + capas Liquid Glass
-│   │   ├── api/busqueda/route.ts     # índice global bajo demanda (Cmd/Ctrl + K)
+│   │   ├── api/busqueda/route.ts     # sugerencias y búsqueda global en servidor (Cmd/Ctrl + K)
 │   │   ├── comunidades/page.tsx      # índice de las 19 comunidades
 │   │   ├── comunidades/[slug]/page.tsx
 │   │   ├── ciclos/page.tsx           # catálogo oficial completo (224 ciclos)
@@ -85,7 +85,7 @@ No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en 
 │   │   ├── fp/                       # FilterBar, ResultsTable, DetailSheet, CompareDock,
 │   │   │                             # CompareView, CommunityExplorer, CommunityHeader,
 │   │   │                             # EmptyCommunity, Badges, Sparkline, TrendChart
-│   │   ├── search/GlobalSearch.tsx   # buscador global + carga diferida del índice
+│   │   ├── search/                    # GlobalSearch (provider y carga diferida) y SearchDialog (UI)
 │   │   ├── providers/                # Theme, Ambient, Compare, AppProviders
 │   │   └── ui/                       # componentes shadcn/ui
 │   ├── data/
@@ -97,7 +97,7 @@ No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en 
 │   ├── lib/
 │   │   ├── fp-utils.ts               # filtros, orden, comparación con «Mi nota», escalas
 │   │   ├── catalogo.ts               # emparejamiento de títulos oficiales con nombres de la fuente compilada
-│   │   ├── payload.ts                # compresión servidor→cliente de registros
+│   │   ├── payload.ts                # compresión columnar v2 servidor→cliente de registros (incluye webs)
 │   │   ├── geo.ts                    # proyecciones y niveles del mapa
 │   │   ├── search.ts                 # búsqueda tolerante a acentos
 │   │   └── format.ts, constants.ts, utils.ts
@@ -326,8 +326,9 @@ npm run data:validate:all
 
 - **Capa de datos desacoplada:** `src/data/repository.ts` lee, valida con Zod, detecta duplicados y calcula resúmenes por comunidad, grado y familia; la UI nunca lee archivos directamente.
 - **Carga ligera en móvil:**
-  - El índice global (5.727 destinos, ~1,8 MB, incluidos los 71 ciclos oficiales sin notas) ya **no viaja en el HTML**: se descarga una sola vez desde `/api/busqueda` al abrir o precargar el buscador (`hover`, `pointerdown`, `Cmd/Ctrl + K`).
-  - Los registros de una comunidad se envían comprimidos por índices (`src/lib/payload.ts`): Andalucía pasa de ~4,5 MB a ~0,75 MB de HTML.
+  - El índice global (5.727 destinos, ~1,8 MB, incluidos los 71 ciclos oficiales sin notas) **nunca sale del servidor**: viaja memorizado en el proceso y se consulta con `/api/busqueda`. Sin `q` devuelve unas sugerencias curadas de pocos KB; con `q` filtra en servidor y devuelve solo los mejores resultados agrupados y el total. El diálogo (`SearchDialog`) se carga con `next/dynamic()` como chunk aparte y cancela peticiones obsoletas con `AbortController`.
+  - Los registros de una comunidad se envían comprimidos en formato columnar v2 con diccionarios (`src/lib/payload.ts`): Andalucía pasa de ~4,5 MB a menos de 350 KB de HTML; la home y los paneles usan además payloads reducidos y memorizados.
+  - En las fichas, los enlaces a OpenStreetMap usan una consulta limpia (centro, localidad y «España», sin duplicar provincia) y se acompañan de «Cómo llegar» y «Ver en Google Maps». Si el registro oficial trae `web` del centro o `webCiclo`, se enlazan directamente; si no, se ofrece una búsqueda acotada del ciclo en la web del centro.
   - La tabla pagina de 10 en 10; el filtrado usa `useDeferredValue` y muestra esqueletos mientras trabaja.
   - El cristal solo se usa en capas funcionales (navbar, controles del mapa, barra de filtros, controles de nota, dock); las filas y tarjetas repetidas usan superficies sólidas adaptativas.
 - **URL como estado:** comunidad, búsqueda, grado, familia, provincia, localidad, vía, modalidad, turno, nota, orden, página y registro abierto se reflejan en la query string y son compartibles/recargables.
@@ -345,7 +346,7 @@ npm run data:validate:all
 - **Formularios:** inputs con `aria-label`, `name`, `autoComplete="off"` y `spellCheck={false}` en búsquedas; selects nativos con fondo y color explícitos; toggles con `aria-pressed`.
 - **Estados:** hover, active, focus-visible, disabled, loading (esqueletos y «Cargando…»), error (reintento del buscador), vacío (sin resultados, sin datos, sin histórico) y `aria-live="polite"` en avisos del comparador y conteo de resultados.
 - **Motion:** muelles 320/30, `layoutId` en la pestaña activa, entrada escalonada de familias, `AnimatePresence` en panel de comunidad y tooltip; `prefers-reduced-motion` desactiva animaciones y `MotionConfig reducedMotion="user"` respeta la preferencia del sistema.
-- **Pruebas:** 31 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión, integridad de los 23.413 registros reales, cobertura de los 224 ciclos oficiales y fuentes oficiales de los 19 territorios).
+- **Pruebas:** 35 tests en Vitest (esquema, umbrales de nota, normalización de escalas, filtros, orden con nulos, disponibilidad de facetas, compresión columnar v2 y webs validadas, búsqueda en servidor y sugerencias ligeras, integridad de los 23.413 registros reales, cobertura de los 224 ciclos oficiales y fuentes oficiales de los 19 territorios).
 
 ---
 

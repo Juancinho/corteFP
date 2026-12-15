@@ -395,6 +395,14 @@ const ALIAS_COLUMNAS: Record<string, string> = {
   titularidad: "centro.titularidad",
   "centro coordenadas": "centro.coordenadas",
   coordenadas: "centro.coordenadas",
+  "centro web": "centro.web",
+  "web centro": "centro.web",
+  "web del centro": "centro.web",
+  "url centro": "centro.web",
+  "ciclo web": "ciclo.webCiclo",
+  "web ciclo": "ciclo.webCiclo",
+  "web del ciclo": "ciclo.webCiclo",
+  "url ciclo": "ciclo.webCiclo",
   "ciclo nombre": "ciclo.nombre",
   "nombre ciclo": "ciclo.nombre",
   ciclo: "ciclo.nombre",
@@ -571,6 +579,8 @@ function ingerirCsv(contenido: string, opts: Opciones): ResultadoIngesta {
     const comunidad = normalizarComunidad(valor("comunidadId") || opts.ccaa);
     const coordsRaw = valor("centro.coordenadas");
     const coordenadas = parseCoordenadas(coordsRaw);
+    const webCentro = texto(valor("centro.web"));
+    const webCiclo = texto(valor("ciclo.webCiclo"));
 
     const notaCorte = parseNumero(valor("admision.notaCorte"));
     const estado = normalizarEnum(valor("admision.estado"), ESTADO_ALIAS) ||
@@ -595,6 +605,7 @@ function ingerirCsv(contenido: string, opts: Opciones): ResultadoIngesta {
         codigoCentro: texto(valor("centro.codigoCentro")),
         titularidad: normalizarEnum(valor("centro.titularidad"), TITULARIDAD_ALIAS) || "publico",
         ...(coordenadas ? { coordenadas } : {}),
+        ...(webCentro ? { web: webCentro } : {}),
       },
       ciclo: {
         nombre: texto(valor("ciclo.nombre")),
@@ -603,6 +614,7 @@ function ingerirCsv(contenido: string, opts: Opciones): ResultadoIngesta {
         familiaProfesional: normalizarFamilia(valor("ciclo.familiaProfesional")),
         modalidad: normalizarEnum(valor("ciclo.modalidad"), MODALIDAD_ALIAS) || "presencial",
         turno: normalizarEnum(valor("ciclo.turno"), TURNO_ALIAS) || "manana",
+        ...(webCiclo ? { webCiclo } : {}),
       },
       admision: {
         curso: texto(valor("admision.curso")),

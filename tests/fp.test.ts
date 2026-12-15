@@ -8,8 +8,10 @@ import {
   getResumenCatalogo,
   getResumenesComunidades,
   getSearchIndex,
+  getSugerenciasBusqueda,
   leerDatasetComunidad,
 } from "@/data/repository";
+import { buscarEnIndiceConTotal } from "@/lib/search";
 import {
   aplicarFiltros,
   compararNotaConUsuario,
@@ -122,6 +124,21 @@ describe("esquema Zod", () => {
       registros: [crearRegistro({ nota: 21.44, escala: 28 }), crearRegistro({ nota: 68.19, escala: 70 })],
     });
     expect(dataset.success).toBe(true);
+  });
+
+  it("valida las webs del centro y del ciclo y rechaza URLs no http(s)", () => {
+    const conWebs = crearRegistro();
+    conWebs.centro.web = "https://www.ieslasmusas.es/";
+    conWebs.ciclo.webCiclo = "https://www.ieslasmusas.es/fp/higiene-bucodental";
+    expect(RegistroAdmisionSchema.safeParse(conWebs).success).toBe(true);
+
+    const mala = crearRegistro();
+    mala.centro.web = "javascript:alert(1)";
+    expect(RegistroAdmisionSchema.safeParse(mala).success).toBe(false);
+
+    const malaCiclo = crearRegistro();
+    malaCiclo.ciclo.webCiclo = "no-es-una-url";
+    expect(RegistroAdmisionSchema.safeParse(malaCiclo).success).toBe(false);
   });
 });
 
@@ -297,6 +314,16 @@ describe("payload compacto", () => {
     expect(reconstruidos[0]).toEqual(registros[0]);
     expect(JSON.stringify(payload).length).toBeLessThan(JSON.stringify(registros).length);
   });
+
+  it("conserva la web del centro y la página del ciclo tras la compresión columnar", () => {
+    const r = crearRegistro();
+    r.centro.web = "https://www.centro.example/fp";
+    r.ciclo.webCiclo = "https://www.centro.example/fp/daw";
+    const payload = comprimirRegistros([comoFP(r)]);
+    const [reconstruido] = descomprimirRegistros(payload, "galicia", false);
+    expect(reconstruido!.centro.web).toBe(r.centro.web);
+    expect(reconstruido!.ciclo.webCiclo).toBe(r.ciclo.webCiclo);
+  });
 });
 
 describe("datos reales cargados", () => {
@@ -409,6 +436,27 @@ describe("catálogo oficial completo de TodoFP", () => {
     for (const ciclo of sinNotas) {
       expect(hrefs.has(`/ciclos?q=${encodeURIComponent(ciclo.nombreCorto)}#catalogo`)).toBe(true);
     }
+  });
+});
+
+describe("búsqueda bajo demanda", () => {
+  it("las sugerencias iniciales son ligeras y no descargan el índice completo", () => {
+    const { items, total } = getSugerenciasBusqueda();
+    expect(total).toBe(getSearchIndex().length);
+    expect(items.length).toBeLessThan(25);
+    expect(Buffer.byteLength(JSON.stringify({ items, total }))).toBeLessThan(12_000);
+    expect(items.some((i) => i.tipo === "ciclo")).toBe(true);
+    expect(items.some((i) => i.tipo === "comunidad")).toBe(true);
+    expect(items.some((i) => i.tipo === "familia")).toBe(true);
+  });
+
+  it("filtra en servidor, ordena por relevancia y devuelve el total de coincidencias", () => {
+    const indice = getSearchIndex();
+    const { items, total } = buscarEnIndiceConTotal(indice, "enfermeria", 6);
+    expect(items.length).toBeLessThanOrEqual(6);
+    expect(total).toBeGreaterThanOrEqual(10);
+    expect(items[0]!.titulo.toLowerCase()).toContain("enfermer");
+    expect(buscarEnIndiceConTotal(indice, "zzzzzz", 6).total).toBe(0);
   });
 });
 

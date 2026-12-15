@@ -8,8 +8,7 @@ import {
 import { CommunityHeader } from "@/components/fp/CommunityHeader";
 import { EmptyCommunity } from "@/components/fp/EmptyCommunity";
 import { esComunidadId, getCcaaMeta } from "@/data/ccaa-metadata";
-import { getFichaComunidad } from "@/data/repository";
-import { comprimirRegistros } from "@/lib/payload";
+import { getFichaComunidad, getPayloadComunidad } from "@/data/repository";
 
 export const dynamic = "force-dynamic";
 
@@ -66,10 +65,11 @@ export default async function ComunidadPage({ params, searchParams }: ComunidadP
   if (!meta) notFound();
 
   const { resumen, carga } = getFichaComunidad(slug);
+  const payload = getPayloadComunidad(slug);
   const rawParams = await searchParams;
   const initialParams = aplanarParams(rawParams);
 
-  if (!carga || !resumen.tieneDatos) {
+  if (!carga || !payload || !resumen.tieneDatos) {
     return <EmptyCommunity meta={meta} resumen={resumen} />;
   }
 
@@ -80,7 +80,7 @@ export default async function ComunidadPage({ params, searchParams }: ComunidadP
         <CommunityExplorer
           meta={meta}
           resumen={resumen}
-          payload={comprimirRegistros(carga.registros)}
+          payload={payload}
           initialParams={initialParams}
         />
       </section>

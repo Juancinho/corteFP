@@ -21,16 +21,26 @@ function Command({ className, ...props }: React.ComponentProps<typeof CommandPri
 
 function CommandInput({
   className,
+  wrapperClassName,
   trailing,
   ...props
-}: React.ComponentProps<typeof CommandPrimitive.Input> & { trailing?: React.ReactNode }) {
+}: React.ComponentProps<typeof CommandPrimitive.Input> & {
+  wrapperClassName?: string;
+  trailing?: React.ReactNode;
+}) {
   return (
-    <div data-slot="command-input-wrapper" className="flex items-center gap-2 border-b border-border px-4">
-      <SearchIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    <div
+      data-slot="command-input-wrapper"
+      className={cn(
+        "flex items-center gap-2 border-b border-border px-4",
+        wrapperClassName,
+      )}
+    >
+      <SearchIcon className="size-[18px] shrink-0 text-muted-foreground" aria-hidden="true" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          "flex h-12 w-full min-w-0 rounded-lg bg-transparent py-3 text-[15px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50",
+          "flex h-13 w-full min-w-0 bg-transparent py-3 text-[16px] text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 sm:h-12 sm:text-[15px]",
           className,
         )}
         {...props}

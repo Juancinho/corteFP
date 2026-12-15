@@ -1,38 +1,22 @@
 "use client";
 
 import * as React from "react";
-import { useRouter } from "next/navigation";
-import {
-  ArrowUpRight,
-  GraduationCap,
-  Layers,
-  LoaderCircle,
-  Map as MapIcon,
-  MapPin,
-  School,
-  Search as SearchIcon,
-  Sparkles,
-} from "lucide-react";
+import dynamic from "next/dynamic";
 import { SearchField } from "glisse";
 
-import {
-  Command,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import type { SearchDialogProps } from "@/components/search/SearchDialog";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { agruparResultados, buscarEnIndice } from "@/lib/search";
 import { cn } from "@/lib/utils";
-import type { SearchIndexItem, SearchItemType } from "@/types/fp";
+import type { SearchIndexItem } from "@/types/fp";
+
+/**
+ * El diálogo (cmdk + Radix Dialog) se carga como chunk aparte la primera vez
+ * que se abre o precarga el buscador: no pesa en la carga inicial de la home.
+ */
+const SearchDialog = dynamic<SearchDialogProps>(
+  () => import("@/components/search/SearchDialog").then((mod) => mod.SearchDialog),
+  { ssr: false },
+);
 
 interface SearchContextValue {
   openSearch: (initialQuery?: string) => void;
@@ -48,352 +32,210 @@ export function useSearch(): SearchContextValue {
   return ctx;
 }
 
-const ICONO_TIPO: Record<SearchItemType, React.ComponentType<{ className?: string }>> = {
-  ciclo: GraduationCap,
-  centro: School,
-  localidad: MapPin,
-  familia: Layers,
-  comunidad: MapIcon,
-};
-
-const SUGERENCIAS = [
-  "Desarrollo de Aplicaciones Web",
-  "Sanidad",
-  "Administración y Finanzas",
-  "Inteligencia Artificial",
-  "Madrid",
-];
-
-function ItemResultado({
-  item,
-  onSelect,
-}: {
-  item: SearchIndexItem;
-  onSelect: (item: SearchIndexItem) => void;
-}) {
-  const Icono = ICONO_TIPO[item.tipo];
-  return (
-    <CommandItem
-      value={`${item.id} ${item.titulo}`}
-      onSelect={() => onSelect(item)}
-      className="group"
-    >
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary text-[var(--accent-strong)]">
-        <Icono className="size-4" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13.5px] font-semibold text-foreground">
-          {item.titulo}
-        </span>
-        <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-          {item.subtitulo}
-        </span>
-      </span>
-      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-data-[selected=true]:opacity-100" />
-    </CommandItem>
-  );
+interface RespuestaBusqueda {
+  items?: SearchIndexItem[];
+  total?: number;
+  modo?: "sugerencias" | "busqueda";
 }
 
-function GlobalSearchDialog({
-  open,
-  onOpenChange,
-  query,
-  onQueryChange,
-  items,
-  loading,
-  error,
-  onRetry,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  query: string;
-  onQueryChange: (query: string) => void;
+interface SugerenciasEstado {
   items: SearchIndexItem[];
-  loading: boolean;
-  error: boolean;
-  onRetry: () => void;
-}) {
-  const router = useRouter();
-
-  const seleccionar = React.useCallback(
-    (item: SearchIndexItem) => {
-      onOpenChange(false);
-      router.push(item.href);
-    },
-    [onOpenChange, router],
-  );
-
-  const resultados = React.useMemo(
-    () => (query.trim() ? buscarEnIndice(items, query, 32) : []),
-    [items, query],
-  );
-  const grupos = React.useMemo(() => agruparResultados(resultados), [resultados]);
-
-  const ciclosSugeridos = React.useMemo(
-    () => items.filter((i) => i.tipo === "ciclo").slice(0, 5),
-    [items],
-  );
-  const comunidadesConDatos = React.useMemo(
-    () => items.filter((i) => i.tipo === "comunidad" && !i.subtitulo.startsWith("Sin datos")),
-    [items],
-  );
-  const comunidadesSugeridas = (
-    comunidadesConDatos.length > 0
-      ? comunidadesConDatos
-      : items.filter((i) => i.tipo === "comunidad")
-  ).slice(0, 5);
-  const familiasSugeridas = React.useMemo(
-    () =>
-      items
-        .filter((i) => i.tipo === "familia")
-        .sort((a, b) => {
-          const na = Number(/· (\d+) ciclos/.exec(a.subtitulo)?.[1] ?? 0);
-          const nb = Number(/· (\d+) ciclos/.exec(b.subtitulo)?.[1] ?? 0);
-          return nb - na;
-        })
-        .slice(0, 4),
-    [items],
-  );
-
-  return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        showCloseButton={false}
-        className="top-[7dvh] max-h-[86dvh] w-[calc(100%-1rem)] max-w-[calc(100%-1rem)] translate-y-0 gap-0 overflow-hidden rounded-[26px] p-0 sm:top-[9dvh] sm:w-full sm:max-w-[660px]"
-      >
-        <DialogHeader className="sr-only">
-          <DialogTitle>Buscador global de FP</DialogTitle>
-          <DialogDescription>
-            Busca ciclos formativos, familias profesionales, ciudades o centros.
-          </DialogDescription>
-        </DialogHeader>
-
-        <Command shouldFilter={false} label="Buscador global de Formación Profesional">
-          <CommandInput
-            autoFocus
-            name="q"
-            autoComplete="off"
-            spellCheck={false}
-            value={query}
-            onValueChange={onQueryChange}
-            placeholder="Busca un ciclo, familia, ciudad o centro…"
-            aria-label="Buscar ciclos, familias, ciudades o centros"
-            trailing={
-              <kbd className="hidden shrink-0 rounded-md border border-border bg-secondary px-1.5 py-0.5 font-sans text-[10px] font-semibold text-muted-foreground sm:inline-block">
-                ESC
-              </kbd>
-            }
-          />
-
-          {items.length === 0 && loading ? (
-            <div
-              role="status"
-              aria-live="polite"
-              className="flex flex-col items-center gap-3 px-6 py-12 text-center"
-            >
-              <LoaderCircle className="size-5 animate-spin text-[var(--accent-strong)]" aria-hidden="true" />
-              <p className="text-[13px] font-medium text-foreground">Cargando el buscador…</p>
-              <p className="text-[12px] text-muted-foreground">
-                Preparando ciclos, centros, familias y localidades.
-              </p>
-            </div>
-          ) : items.length === 0 && error ? (
-            <div role="alert" className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-              <p className="text-sm font-semibold text-foreground">No se pudo cargar el buscador</p>
-              <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
-                Comprueba tu conexión e inténtalo de nuevo.
-              </p>
-              <button
-                type="button"
-                onClick={onRetry}
-                className="mt-2 inline-flex h-9 items-center rounded-lg border border-border bg-card px-3.5 text-[12.5px] font-medium text-foreground hover:bg-secondary"
-              >
-                Reintentar
-              </button>
-            </div>
-          ) : !query.trim() ? (
-            <CommandList>
-              <div className="flex flex-wrap items-center gap-1.5 px-2.5 pt-1.5 pb-2">
-                <span className="mr-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
-                  <Sparkles className="size-3.5" /> Prueba con
-                </span>
-                {SUGERENCIAS.map((sugerencia) => (
-                  <button
-                    key={sugerencia}
-                    type="button"
-                    onClick={() => onQueryChange(sugerencia)}
-                    className="rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-[11.5px] font-medium text-foreground transition-colors hover:bg-secondary"
-                  >
-                    {sugerencia}
-                  </button>
-                ))}
-              </div>
-
-              {ciclosSugeridos.length > 0 && (
-                <CommandGroup heading="Ciclos con datos cargados">
-                  {ciclosSugeridos.map((item) => (
-                    <ItemResultado key={item.id} item={item} onSelect={seleccionar} />
-                  ))}
-                </CommandGroup>
-              )}
-
-              <CommandGroup
-                heading={comunidadesConDatos.length > 0 ? "Comunidades con datos" : "Comunidades"}
-              >
-                {comunidadesSugeridas.map((item) => (
-                  <ItemResultado key={item.id} item={item} onSelect={seleccionar} />
-                ))}
-              </CommandGroup>
-
-              {familiasSugeridas.length > 0 && (
-                <CommandGroup heading="Familias con más oferta cargada">
-                  {familiasSugeridas.map((item) => (
-                    <ItemResultado key={item.id} item={item} onSelect={seleccionar} />
-                  ))}
-                </CommandGroup>
-              )}
-            </CommandList>
-          ) : (
-            <CommandList>
-              {resultados.length === 0 ? (
-                <div className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-muted-foreground">
-                    <SearchIcon className="size-5" />
-                  </span>
-                  <p className="text-sm font-semibold text-foreground">
-                    Sin resultados para «{query.trim()}»
-                  </p>
-                  <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
-                    Prueba con el nombre oficial del ciclo, una familia profesional, una ciudad o un
-                    centro. Solo buscamos en los datos ya cargados.
-                  </p>
-                </div>
-              ) : (
-                grupos.map((grupo) => (
-                  <CommandGroup key={grupo.tipo} heading={grupo.label}>
-                    {grupo.items.map((item) => (
-                      <ItemResultado key={item.id} item={item} onSelect={seleccionar} />
-                    ))}
-                  </CommandGroup>
-                ))
-              )}
-            </CommandList>
-          )}
-        </Command>
-
-        <div className="flex items-center justify-between gap-3 border-t border-border bg-secondary/35 px-4 py-2.5 text-[11px] text-muted-foreground">
-          <span className="hidden items-center gap-2 sm:flex">
-            <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-sans text-[10px] font-semibold">
-              ↑
-            </kbd>
-            <kbd className="rounded border border-border bg-card px-1.5 py-0.5 font-sans text-[10px] font-semibold">
-              ↓
-            </kbd>
-            para mover
-            <kbd className="ml-1 rounded border border-border bg-card px-1.5 py-0.5 font-sans text-[10px] font-semibold">
-              ↵
-            </kbd>
-            para abrir
-          </span>
-          <span className="sm:hidden">Toca un resultado para abrirlo</span>
-          <span className="tnum shrink-0 font-medium">
-            {loading && items.length === 0
-              ? "Cargando…"
-              : query.trim()
-                ? `${resultados.length} ${resultados.length === 1 ? "resultado" : "resultados"}`
-                : `${items.length} destinos`}
-          </span>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
+  total: number;
 }
+
+interface ResultadoEstado {
+  query: string;
+  items: SearchIndexItem[];
+  total: number;
+}
+
+type ErrorBusqueda =
+  | { ambito: "sugerencias" }
+  | { ambito: "busqueda"; query: string };
+
+const DEBOUNCE_MS = 110;
 
 export function GlobalSearchProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false);
+  const [dialogListo, setDialogListo] = React.useState(false);
   const [query, setQuery] = React.useState("");
-  const [items, setItems] = React.useState<SearchIndexItem[]>([]);
-  const [loading, setLoading] = React.useState(false);
-  const [error, setError] = React.useState(false);
-  const cargadoRef = React.useRef(false);
-  const cargandoRef = React.useRef(false);
+  const [reintento, setReintento] = React.useState(0);
+
+  const [sugerencias, setSugerencias] = React.useState<SugerenciasEstado | null>(null);
+  const [error, setError] = React.useState<ErrorBusqueda | null>(null);
+
+  const [resultado, setResultado] = React.useState<ResultadoEstado | null>(null);
+
+  const sugerenciasRef = React.useRef<SugerenciasEstado | null>(null);
+  const sugerenciasEnVueloRef = React.useRef<Promise<void> | null>(null);
 
   /**
-   * El índice completo (miles de ciclos, centros y localidades) no viaja en el
-   * HTML inicial: se descarga una sola vez al abrir o precargar el buscador.
+   * Sugerencias iniciales (pocos KB) en lugar del índice completo. Se cachean
+   * en memoria y se piden una sola vez; el servidor filtra por consulta.
    */
-  const cargarIndice = React.useCallback(async (forzar = false) => {
-    if (cargandoRef.current) return;
-    if (cargadoRef.current && !forzar) return;
-    cargandoRef.current = true;
-    setLoading(true);
-    setError(false);
-    try {
-      const res = await fetch("/api/busqueda", { headers: { accept: "application/json" } });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as { items?: SearchIndexItem[] };
-      setItems(Array.isArray(data.items) ? data.items : []);
-      cargadoRef.current = true;
-    } catch {
-      if (forzar) cargadoRef.current = false;
-      setError(true);
-    } finally {
-      cargandoRef.current = false;
-      setLoading(false);
+  const cargarSugerencias = React.useCallback((forzar = false) => {
+    if (!forzar) {
+      if (sugerenciasRef.current) return Promise.resolve();
+      if (sugerenciasEnVueloRef.current) return sugerenciasEnVueloRef.current;
     }
+    setError((prev) => (prev?.ambito === "sugerencias" ? null : prev));
+
+    const promesa = (async () => {
+      try {
+        const res = await fetch("/api/busqueda", { headers: { accept: "application/json" } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as RespuestaBusqueda;
+        const valor: SugerenciasEstado = {
+          items: Array.isArray(data.items) ? data.items : [],
+          total: typeof data.total === "number" ? data.total : 0,
+        };
+        sugerenciasRef.current = valor;
+        setSugerencias(valor);
+        setError((prev) => (prev?.ambito === "sugerencias" ? null : prev));
+      } catch {
+        setError({ ambito: "sugerencias" });
+      } finally {
+        sugerenciasEnVueloRef.current = null;
+      }
+    })();
+
+    sugerenciasEnVueloRef.current = promesa;
+    return promesa;
   }, []);
 
+  /**
+   * Búsqueda en servidor con debounce y cancelación. El estado de carga se
+   * deriva de si el resultado corresponde a la consulta actual: así no hay
+   * setState síncrono dentro del efecto y la UI no parpadea al teclear.
+   */
+  React.useEffect(() => {
+    if (!open) return;
+    const q = query.trim();
+    if (!q) return;
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/busqueda?q=${encodeURIComponent(q)}`, {
+          signal: ctrl.signal,
+          headers: { accept: "application/json" },
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as RespuestaBusqueda;
+        if (ctrl.signal.aborted) return;
+        setResultado({
+          query: q,
+          items: Array.isArray(data.items) ? data.items : [],
+          total: typeof data.total === "number" ? data.total : 0,
+        });
+        setError((prev) => (prev?.ambito === "busqueda" && prev.query === q ? null : prev));
+      } catch {
+        if (ctrl.signal.aborted) return;
+        setError({ ambito: "busqueda", query: q });
+      }
+    }, DEBOUNCE_MS);
+
+    return () => {
+      clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [open, query, reintento]);
+
   const prefetchSearch = React.useCallback(() => {
-    void cargarIndice();
-  }, [cargarIndice]);
+    void cargarSugerencias();
+  }, [cargarSugerencias]);
 
   const openSearch = React.useCallback(
     (initialQuery = "") => {
+      setDialogListo(true);
       setQuery(initialQuery);
+      setError((prev) => (prev?.ambito === "busqueda" ? null : prev));
+      setResultado((prev) =>
+        initialQuery.trim() && prev?.query === initialQuery.trim() ? prev : null,
+      );
       setOpen(true);
-      void cargarIndice();
+      void cargarSugerencias();
     },
-    [cargarIndice],
+    [cargarSugerencias],
   );
 
   const onOpenChange = React.useCallback((next: boolean) => {
     setOpen(next);
-    if (!next) setQuery("");
+    if (!next) {
+      setQuery("");
+      setError((prev) => (prev?.ambito === "busqueda" ? null : prev));
+    }
+  }, []);
+
+  const cambiarConsulta = React.useCallback((siguiente: string) => {
+    setError((prev) => (prev?.ambito === "busqueda" ? null : prev));
+    setQuery(siguiente);
   }, []);
 
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        void cargarIndice();
-        setOpen((prev) => {
-          if (!prev) setQuery("");
-          return !prev;
-        });
+        setDialogListo(true);
+        if (open) {
+          setOpen(false);
+          setQuery("");
+          setError((prev) => (prev?.ambito === "busqueda" ? null : prev));
+        } else {
+          setQuery("");
+          setError((prev) => (prev?.ambito === "busqueda" ? null : prev));
+          setOpen(true);
+          void cargarSugerencias();
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [cargarIndice]);
+  }, [open, cargarSugerencias]);
+
+  const reintentar = React.useCallback(() => {
+    if (query.trim()) {
+      setError((prev) => (prev?.ambito === "busqueda" ? null : prev));
+      setReintento((n) => n + 1);
+    } else {
+      void cargarSugerencias(true);
+    }
+  }, [query, cargarSugerencias]);
 
   const value = React.useMemo<SearchContextValue>(
     () => ({ openSearch, prefetchSearch, isOpen: open }),
     [openSearch, prefetchSearch, open],
   );
 
+  const q = query.trim();
+  const errorSugerencias = error?.ambito === "sugerencias";
+  const errorBusqueda = error?.ambito === "busqueda" && error.query === q ? error : null;
+  const errorActual = q ? Boolean(errorBusqueda) : errorSugerencias;
+
+  const items = q ? (resultado?.items ?? []) : (sugerencias?.items ?? []);
+  const total = q ? (resultado?.total ?? 0) : (sugerencias?.total ?? 0);
+  const coincide = Boolean(q) && resultado?.query === q;
+  const loading = errorActual ? false : q ? !coincide : !sugerencias;
+  const refreshing = Boolean(q) && !errorActual && Boolean(resultado) && !coincide;
+
   return (
     <SearchContext.Provider value={value}>
       {children}
-      <GlobalSearchDialog
-        open={open}
-        onOpenChange={onOpenChange}
-        query={query}
-        onQueryChange={setQuery}
-        items={items}
-        loading={loading}
-        error={error}
-        onRetry={() => void cargarIndice(true)}
-      />
+      {dialogListo && (
+        <SearchDialog
+          open={open}
+          onOpenChange={onOpenChange}
+          query={query}
+          onQueryChange={cambiarConsulta}
+          items={items}
+          total={total}
+          esSugerencias={!q}
+          loading={loading}
+          refreshing={refreshing}
+          error={errorActual}
+          onRetry={reintentar}
+        />
+      )}
     </SearchContext.Provider>
   );
 }
@@ -401,7 +243,7 @@ export function GlobalSearchProvider({ children }: { children: React.ReactNode }
 /**
  * Campo de búsqueda grande del hero (Glisse). Abre el buscador global al
  * pulsar o pulsar Enter/Espacio; no usa onFocus para evitar que el diálogo se
- * reabra al devolver el foco al cerrarse. Precarga el índice al pasar el
+ * reabra al devolver el foco al cerrarse. Precarga las sugerencias al pasar el
  * puntero o al enfocar con el teclado.
  */
 export function HeroSearchTrigger({ className }: { className?: string }) {
@@ -413,9 +255,8 @@ export function HeroSearchTrigger({ className }: { className?: string }) {
   return (
     <SearchField
       aria-label="Abrir el buscador global de ciclos, familias, ciudades y centros"
-      placeholder={
-        esMovil ? "Ciclo, familia, ciudad o centro…" : "Busca por ciclo, familia, ciudad o centro…"
-      }
+      aria-keyshortcuts="Control+K Meta+K"
+      placeholder={esMovil ? "Ciclo, centro o ciudad…" : "Busca por ciclo, familia, ciudad o centro…"}
       size="lg"
       readOnly
       onClick={abrir}
