@@ -66,6 +66,7 @@ No hacen falta variables de entorno. Los datos se leen de `data/ccaa/*.json` en 
 .
 ├── data/
 │   ├── ccaa/                         # 16 datasets reales normalizados (uno por comunidad)
+│   ├── calendario/                   # calendario de admisión verificado (un JSON por comunidad)
 │   ├── catalogo-ciclos.json          # catálogo oficial TodoFP: 224 ciclos, 27 familias, 4 niveles
 │   ├── fuentes/plantilla.csv         # CSV canónico de ejemplo
 │   └── raw/                          # (ignorado) descargas oficiales sin procesar
@@ -344,6 +345,7 @@ npm run data:validate:all
 - `npm run data:officialize` sincroniza las referencias visibles de los 16 JSON con `portalAdmision` de `src/data/ccaa-metadata.ts` sin tocar las notas y conserva los enlaces a documentos oficiales concretos incorporados con `data:extra-oficial`.
 - `npm run data:extra-oficial` descarga (con caché en `.cache/oficial/`) y lee los documentos oficiales de Grado Básico de Aragón (Excel), Madrid y La Rioja (PDF) y de Cursos de Especialización de Castilla-La Mancha (PDF), agrega las notas y las fusiona de forma idempotente en los JSON de `data/ccaa/`. Necesita `pdftotext` (Poppler) instalado para extraer el texto de los PDF; los datos personales de los listados de La Rioja y Castilla-La Mancha no se guardan.
 - `npm run data:enrich-web` recorre el buscador oficial de centros de FP de Galicia (`edu.xunta.gal/fp/centros`, con caché en `.cache/oficial/`), enlaza cada centro con su web y coordenadas oficiales y guarda en `ciclo.webCiclo` solo páginas concretas verificadas (por ejemplo, la de Anatomía Patológica y Citodiagnóstico en el IES Lamas de Abade). Si un centro o ciclo no tiene URL oficial verificada, la ficha no muestra enlace ni genera búsquedas en Google.
+- `npm run calendar:validate` valida `data/calendario/*.json` con Zod (fases, fuentes oficiales https, fechas de verificación no futuras y cursos pendientes sin fechas). El calendario se sirve en `/calendario` y `/calendario/<comunidad>`.
 - `npm run catalog:build` regenera `data/catalogo-ciclos.json` desde las 27 familias de TodoFP (224 ciclos; sin notas de corte).
 - `npm run map:build` regenera `src/data/spain-ccaa.topo.json` y `src/data/ccaa-siluetas.json` desde el GeoJSON de comunidades (incluye Ceuta y Melilla).
 - `npm run data:validate -- --help` muestra todas las opciones.

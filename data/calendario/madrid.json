@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "comunidadId": "madrid",
+  "cursos": [
+    {
+      "curso": "2026-2027",
+      "estadoVerificacion": "verificado",
+      "fechaUltimaModificacionOficial": "2026-07-31",
+      "fuente": {
+        "nombre": "Comunidad de Madrid · Admisión en Formación Profesional",
+        "url": "https://www.comunidad.madrid/educacion/admision-formacion-profesional",
+        "fechaVerificacion": "2026-12-15"
+      },
+      "notas": "Recoge los plazos de admisión de Grado Básico, Grado Medio, Grado Superior (general, intensiva y bilingüe), modalidad virtual y Cursos y Programas de Especialización. La Comunidad de Madrid publicó resoluciones de suspensión (28 de julio de 2026) y de reanudación y ampliación de plazos de matriculación (31 de julio de 2026) que modificaron el calendario; consulta el calendario actualizado enlazado en la fuente oficial.",
+      "fases": [
+        {
+          "id": "2026-2027-gs-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Presentación de solicitudes · Grado Superior (general, intensiva y bilingüe)",
+          "descripcion": "Plazo único de admisión. La solicitud se cumplimenta y presenta a través de la Secretaría Virtual de RAICES.",
+          "colectivo": "General",
+          "niveles": ["superior"],
+          "proceso": "ordinario",
+          "fechaInicio": "2026-06-25",
+          "fechaFin": "2026-07-02"
+        },
+        {
+          "id": "2026-2027-gm-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Presentación de solicitudes · Grado Medio (general e intensiva)",
+          "descripcion": "Plazo único de admisión. La solicitud se cumplimenta y presenta a través de la Secretaría Virtual de RAICES.",
+          "colectivo": "General",
+          "niveles": ["medio"],
+          "proceso": "ordinario",
+          "fechaInicio": "2026-06-22",
+          "fechaFin": "2026-06-29"
+        },
+        {
+          "id": "2026-2027-gb-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Presentación de solicitudes · Grado Básico",
+          "descripcion": "Plazo único de admisión. La solicitud se cumplimenta y presenta a través de la Secretaría Virtual de RAICES.",
+          "colectivo": "General",
+          "niveles": ["basico"],
+          "proceso": "ordinario",
+          "fechaInicio": "2026-06-19",
+          "fechaFin": "2026-06-26"
+        },
+        {
+          "id": "2026-2027-virtual-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Presentación de solicitudes · Grado Medio y Grado Superior virtual",
+          "descripcion": "Plazo único de admisión de la oferta virtual. La solicitud se presenta en la Secretaría Virtual de RAICES.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "distancia",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-09-01",
+          "fechaFin": "2026-09-07"
+        },
+        {
+          "id": "2026-2027-especializacion-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Presentación de solicitudes · Cursos y Programas de Especialización",
+          "descripcion": "Plazo de admisión a Cursos y Programas de Especialización. La solicitud se presenta en la Secretaría Virtual de RAICES.",
+          "colectivo": "General",
+          "niveles": ["especializacion"],
+          "proceso": "ordinario",
+          "fechaInicio": "2026-09-02",
+          "fechaFin": "2026-09-07"
+        }
+      ]
+    },
+    {
+      "curso": "2027-2028",
+      "estadoVerificacion": "pendiente_publicacion_oficial",
+      "fuente": {
+        "nombre": "Comunidad de Madrid · Admisión en Formación Profesional",
+        "url": "https://www.comunidad.madrid/educacion/admision-formacion-profesional",
+        "fechaVerificacion": "2026-12-15"
+      },
+      "notas": "A 15 de diciembre de 2026 la Comunidad de Madrid no ha publicado el calendario de admisión del curso 2027-2028. No mostramos fechas estimadas.",
+      "fases": []
+    }
+  ]
+}

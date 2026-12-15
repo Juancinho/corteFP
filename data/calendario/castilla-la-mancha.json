@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "comunidadId": "castilla-la-mancha",
+  "cursos": [
+    {
+      "curso": "2026-2027",
+      "estadoVerificacion": "verificado",
+      "fechaPublicacionOficial": "2026-04-29",
+      "fuente": {
+        "nombre": "Junta de Comunidades de Castilla-La Mancha · Admisión FP presencial (Grado Medio y Superior)",
+        "url": "https://educacion.castillalamancha.es/admision-de-alumnado/fp-presencial",
+        "documentoUrl": "https://docm.jccm.es/docm/descargarArchivo.do?ruta=2026/04/29/pdf/2026_3122.pdf&tipo=rutaDocm",
+        "fechaVerificacion": "2026-12-15"
+      },
+      "notas": "Calendario de ciclos formativos de Grado Medio y Grado Superior en modalidad presencial (Resolución de 22 de abril de 2026, publicada en el DOCM el 29 de abril de 2026). El Grado Básico y los Cursos de Especialización tienen su propio procedimiento y calendario.",
+      "fases": [
+        {
+          "id": "2026-2027-ordinario-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Periodo de solicitud (periodo ordinario)",
+          "descripcion": "Solicitud de participación en el proceso de admisión a ciclos formativos de Grado Medio y Grado Superior presencial.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-05-04",
+          "fechaFin": "2026-06-02"
+        },
+        {
+          "id": "2026-2027-ordinario-sorteo",
+          "tipo": "sorteo",
+          "titulo": "Sorteo público de desempate",
+          "descripcion": "Sorteo celebrado en la sede de la Consejería de Educación, Cultura y Deportes para resolver los empates de baremo.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-06-10",
+          "fechaFin": "2026-06-10"
+        },
+        {
+          "id": "2026-2027-ordinario-adjudicacion-provisional",
+          "tipo": "listado_provisional",
+          "titulo": "Publicación del baremo y la adjudicación provisional",
+          "descripcion": "Publicada la adjudicación provisional a ciclos formativos de Grado Medio y Grado Superior presencial.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-06-22",
+          "fechaFin": "2026-06-22"
+        },
+        {
+          "id": "2026-2027-ordinario-reclamaciones",
+          "tipo": "reclamacion",
+          "titulo": "Reclamaciones a la adjudicación provisional",
+          "descripcion": "Se presentan por EducamosCLM (o en el centro si la solicitud fue en papel). Las reclamaciones se entienden resueltas con la adjudicación definitiva.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-06-23",
+          "fechaFin": "2026-06-25"
+        },
+        {
+          "id": "2026-2027-ordinario-adjudicacion-definitiva",
+          "tipo": "listado_definitivo",
+          "titulo": "Publicación del baremo y la adjudicación definitiva",
+          "descripcion": "Publicada la adjudicación definitiva del periodo ordinario.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-06-30",
+          "fechaFin": "2026-06-30"
+        },
+        {
+          "id": "2026-2027-ordinario-matricula",
+          "tipo": "matricula",
+          "titulo": "Matrícula del alumnado con plaza (periodo ordinario)",
+          "descripcion": "Preferentemente por EducamosCLM o de forma presencial en el centro adjudicado. No matricularse supone la exclusión del proceso y la pérdida de la plaza.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-07-01",
+          "fechaFin": "2026-07-03"
+        },
+        {
+          "id": "2026-2027-espera-1-adjudicacion",
+          "tipo": "adjudicacion",
+          "titulo": "Primera adjudicación de lista de espera",
+          "descripcion": "Se realiza con las vacantes que quedan tras la matrícula ordinaria.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "lista_espera",
+          "fechaInicio": "2026-07-07",
+          "fechaFin": "2026-07-07"
+        },
+        {
+          "id": "2026-2027-espera-1-matricula",
+          "tipo": "matricula",
+          "titulo": "Matrícula de la primera adjudicación de lista de espera",
+          "descripcion": "Por EducamosCLM o de forma presencial en el centro adjudicado. No matricularse supone la exclusión del proceso.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "lista_espera",
+          "fechaInicio": "2026-07-08",
+          "fechaFin": "2026-07-10"
+        },
+        {
+          "id": "2026-2027-espera-2-adjudicacion",
+          "tipo": "adjudicacion",
+          "titulo": "Segunda adjudicación de lista de espera",
+          "descripcion": "Segunda adjudicación de lista de espera de Grado Medio y Grado Superior presencial.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "lista_espera",
+          "fechaInicio": "2026-07-14",
+          "fechaFin": "2026-07-14"
+        },
+        {
+          "id": "2026-2027-espera-2-matricula",
+          "tipo": "matricula",
+          "titulo": "Matrícula de la segunda adjudicación de lista de espera",
+          "descripcion": "Por EducamosCLM o de forma presencial en el centro adjudicado.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "lista_espera",
+          "fechaInicio": "2026-07-15",
+          "fechaFin": "2026-07-17"
+        },
+        {
+          "id": "2026-2027-extraordinario-solicitud",
+          "tipo": "solicitud",
+          "titulo": "Periodo de solicitud (periodo extraordinario)",
+          "descripcion": "Para ciclos formativos en los que hayan quedado vacantes disponibles sin lista de espera.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-02",
+          "fechaFin": "2026-09-07"
+        },
+        {
+          "id": "2026-2027-extraordinario-sorteo",
+          "tipo": "sorteo",
+          "titulo": "Sorteo público de desempate (periodo extraordinario)",
+          "descripcion": "Realizado en la sede de la Consejería de Educación, Cultura y Deportes.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-10",
+          "fechaFin": "2026-09-10"
+        },
+        {
+          "id": "2026-2027-extraordinario-adjudicacion",
+          "tipo": "listado_definitivo",
+          "titulo": "Adjudicación definitiva del periodo extraordinario",
+          "descripcion": "Publicada la adjudicación definitiva del periodo extraordinario.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-16",
+          "fechaFin": "2026-09-16"
+        },
+        {
+          "id": "2026-2027-extraordinario-matricula",
+          "tipo": "matricula",
+          "titulo": "Matrícula del periodo extraordinario",
+          "descripcion": "Por EducamosCLM o de forma presencial en el centro adjudicado, con incorporación a las clases a la mayor brevedad.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "extraordinario",
+          "fechaInicio": "2026-09-17",
+          "fechaFin": "2026-09-21"
+        },
+        {
+          "id": "2026-2027-vacantes-sin-espera",
+          "tipo": "vacantes",
+          "titulo": "Publicación de ciclos con vacantes libres sin lista de espera",
+          "descripcion": "Plazas que se pueden solicitar en el centro educativo donde esté implantada la enseñanza y se adjudican por orden de solicitud.",
+          "colectivo": "General",
+          "niveles": ["medio", "superior"],
+          "modalidad": "presencial",
+          "proceso": "ordinario",
+          "fechaInicio": "2026-09-22",
+          "fechaFin": "2026-09-22"
+        }
+      ]
+    },
+    {
+      "curso": "2027-2028",
+      "estadoVerificacion": "pendiente_publicacion_oficial",
+      "fuente": {
+        "nombre": "Junta de Comunidades de Castilla-La Mancha · Admisión FP presencial (Grado Medio y Superior)",
+        "url": "https://educacion.castillalamancha.es/admision-de-alumnado/fp-presencial",
+        "fechaVerificacion": "2026-12-15"
+      },
+      "notas": "A 15 de diciembre de 2026 la Junta de Comunidades de Castilla-La Mancha no ha publicado el calendario de admisión del curso 2027-2028. No mostramos fechas estimadas.",
+      "fases": []
+    }
+  ]
+}
